@@ -32,6 +32,8 @@
 
 ## 4. เครื่องมือ
 - Quarto 1.9+ (project type: book), R + tidyverse ใช้ native pipe `|>`
+  (เครื่องผู้เขียน 22 พ.ย. 2026: Quarto 1.11.9 ที่ `C:\Program Files\Quarto` แต่ 1.3.433 เก่ายังค้างใน
+  `AppData\Local\Programs\Quarto` และอยู่ใน PATH ผู้ใช้ เช็ก `quarto --version` ก่อน render; TinyTeX = TeX Live 2026)
 - R packages หลัก 3 ตัวสำหรับระบาดวิทยาโรคพืชที่ยึดใช้ในเล่มนี้:
   1. r4pde (https://github.com/emdelponte/r4pde)
   2. epifitter (https://alvesks.github.io/epifitter/)
@@ -101,6 +103,19 @@ quarto publish gh-pages       # เผยแพร่เว็บ
 - ห้ามเปลี่ยน pdf-engine เป็น pdflatex (ไม่รองรับฟอนต์ไทยแบบ Unicode)
 - ยังไม่ใช้ Typst สำหรับ PDF เพราะการตัดคำไทยยังไม่นิ่ง (สถานะ ณ พ.ย. 2026) ทบทวนได้ในอนาคต
 - ก่อนส่งโรงพิมพ์: ตรวจ `pdffonts _book/*.pdf` ว่าทุกฟอนต์ embedded
+  (เครื่องผู้เขียนไม่มี `pdffonts` ใช้ `pdftools::pdf_fonts()` ใน R แทน)
+- ชื่อฟอนต์ PDF ใน `_quarto.yml` คือ `"GoogleSans"` (ไม่มีวรรค) เพราะเมื่อมี `Path=./fonts/` fontspec จะใช้ชื่อนี้เป็นชื่อไฟล์
+  (`GoogleSans-Regular.ttf`) ส่วนเว็บและ ggplot ใช้ชื่อระบบ `"Google Sans"` ไม่ต้องแก้ให้ตรงกัน
+- ห้ามใส่การอ้างอิง `@key` ในเชิงอรรถ `^[...]` เพราะ `citation-location: margin` จะซ้อนรายการอ้างอิงใน sidenote
+  แล้ว LaTeX ล่ม ("There's no line here to end") ให้วาง `[@key]` ไว้ในประโยคหลักแทน
+- ไฟล์ `fonts/GoogleSans-Regular.ttf` และ `-Bold.ttf` มี PostScript name ซ้ำกัน (`GoogleSans-Regular`, แตกจาก variable font)
+  ตัวหนาแสดงถูก แต่ก่อนส่งโรงพิมพ์ควรเปลี่ยนเป็นไฟล์ static ที่ตั้งชื่อถูก
+- TinyTeX ต้องเป็น TeX Live ปีเดียวกับ CTAN ไม่งั้น `tlmgr install` ล้ม แก้ด้วย `tinytex::reinstall_tinytex(packages = TRUE)`
+  ฟอนต์ที่ต้องมี: แพ็กเกจ `dejavu` และ `lm-math` (ตรวจด้วย `kpsewhich DejaVuSansMono.ttf`)
+- mermaid ใน PDF ต้องใช้ headless Chrome ผ่าน Quarto 1.9+ (Quarto 1.3 ทำให้ Chrome รุ่นใหม่ล่ม)
+- render PDF ล้ม: หา error แรกด้วย `grep -n "^! " index.log` แล้วดูบรรทัดนั้นใน `index.tex` เพื่อย้อนหาบท
+  ไฟล์ `Exercise-in-Plant-Disease-Epidemiology.tex` ที่รากโปรเจกต์มาจาก `keep-tex: true` ไม่ต้อง commit
+- แก้ปัญหา render: เช็กรุ่น `quarto --version` / `xelatex --version` เทียบกับข้อ 4 และหาต้นเหตุจริงก่อนติดตั้งอะไรเพิ่ม
 
 ## 7. Git
 - ถ้า Claude ทำงานผ่านโฟลเดอร์ที่ mount มาจากเครื่องผู้เขียน และไม่มีสิทธิ์ลบไฟล์
@@ -127,10 +142,11 @@ quarto publish gh-pages       # เผยแพร่เว็บ
 ## 10. สถานะปัจจุบัน
 - มีโครงเล่ม: คำนำ (`index.qmd`), บทตัวอย่าง `01-disease-progress.qmd`, เอกสารอ้างอิง
 - บทที่ 1 เป็นตัวอย่างสาธิตรูปแบบ (สมการ ตาราง กราฟ ขอบกว้าง) เนื้อหาจริงยังต้องเขียน
-- ยังไม่ได้ render ด้วย Quarto บนเครื่องผู้เขียน ตั้งค่า PDF ขอบกว้าง + ภาษาไทยอาจต้องปรับ
 - (9 พ.ย. 2026) บท 3, 4 และ 5 แยกเป็นไฟล์ include แล้ว render HTML ผ่านทุกบท ยังไม่ได้ลอง PDF
   ไฟล์ `*-ori.qmd` คือร่างเดิมก่อนพี่ต้นข้าวจัดโครงใหม่ เก็บไว้เทียบ ไม่ได้อยู่ใน `chapters:`
 - ยังไม่ได้คุยสเปกกับโรงพิมพ์ (ขนาดกระดาษ, bleed, PDF/X)
 - (22 พ.ย. 2026) เพิ่มบทจากต้นฉบับ APS บท 6–20 เป็นไฟล์ `06-*.qmd` ถึง `20-*.qmd` (ต้นฉบับไม่มีบท 18 ชื่อไฟล์ใช้เลขต้นฉบับ แต่เลขบทในเล่มนับต่อเนื่อง ตกลง 22 พ.ย. 2026 ว่าไม่เว้นเลข 18)
   ไฟล์ข้อมูลเสริมของต้นฉบับไม่มี ทุกบทจึงใช้ข้อมูลสมมติที่บอกไว้ในเนื้อหาและ fig-cap; render HTML ผ่านทุกบท ยังไม่ได้ลอง PDF
   `_quarto.yml` ตั้ง `knitr: opts_chunk: dev: ragg_png` เพราะ device png ปกติของ Windows หา Google Sans ไม่เจอ
+- (22 พ.ย. 2026) render ทั้งเล่มผ่านครั้งแรกทั้ง HTML และ PDF (394 หน้า ฟอนต์ embedded ครบ) หลังอัปเกรด Quarto เป็น 1.11.9,
+  TinyTeX เป็น 2026, แก้ชื่อฟอนต์ PDF และย้ายการอ้างอิงออกจากเชิงอรรถในบท 8 (ดูข้อ 6) ยังไม่ได้ตรวจ PDF ทีละหน้า

@@ -105,7 +105,7 @@ format:
     fontsize: 11pt
     linestretch: 1.45
     # ฟอนต์ไทยอ่านจากไฟล์ใน fonts/
-    mainfont: "Google Sans"
+    mainfont: "GoogleSans"
     mainfontoptions: &googlesans
       - Path=./fonts/
       - Extension=.ttf
@@ -113,7 +113,7 @@ format:
       - BoldFont=*-Bold
       - ItalicFont=*-Italic
       - BoldItalicFont=*-Bold
-    sansfont: "Google Sans"
+    sansfont: "GoogleSans"
     sansfontoptions: *googlesans
     # DejaVu Sans Mono และ Latin Modern Math มากับ TinyTeX (tlmgr: dejavu, lm-math)
     monofont: "DejaVuSansMono"
