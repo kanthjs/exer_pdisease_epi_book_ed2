@@ -1,0 +1,333 @@
+# Quantification of Soilborne Pathogen Populations {#sec-soilborne-pathogens}
+
+<!-- เรียบเรียงจาก Chapter 12: Quantification of Soilborne Pathogen Populations (A. J. Termorshuizen, Z. K. Atallah and K. V. Subbarao), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับเป็นแบบฝึกหัดในห้องปฏิบัติการสามแบบ (plating, wet sieving, qPCR) เล่มนี้เก็บขั้นตอนไว้โดยย่อ
+     และเพิ่มการวิเคราะห์ข้อมูลด้วย R ข้อมูลทุกชุดในบทเป็นข้อมูลสมมติ
+     ไม่ใช้ภาพถ่ายเส้นใย R. solani จากต้นฉบับ (รูป 12.1) -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้มีแบบฝึกหัดในห้องปฏิบัติการสามแบบสำหรับวัดปริมาณเชื้อโรคพืชในดิน สองแบบแรกเป็นเทคนิคดั้งเดิม คือ การวางเม็ดดินบนอาหารเลี้ยงเชื้อ (plating) และการร่อนดินผ่านตะแกรงด้วยน้ำ (wet sieving) แบบที่สามใช้ quantitative PCR (qPCR) ส่วนวิเคราะห์ข้อมูลใช้ R พื้นฐานกับ `tidyverse`
+
+**การวัด *Rhizoctonia solani* ด้วย plating** ใช้โรคเน่าคอดินหลังงอก (postemergence damping-off) ของแครอทจาก *R. solani* AG4 ก่อนเริ่มผู้สอนต้องยืนยันว่าคู่พืช–เชื้อที่ใช้ทำให้ต้นกล้าเน่าคอดินจริง ใช้พืชหรือ anastomosis group อื่นแทนได้ถ้าเกิดโรคเน่าคอดิน กระบะหนึ่ง (ยาวราว 30 cm กว้าง 8 cm สูง 5 cm) ใส่วัสดุปลูกพีทล้วน ซึ่งทราบว่าเอื้อต่อ *R. solani* อีกกระบะใส่ปุ๋ยหมัก 20% ผสมพีท 80% หว่านเมล็ดแครอทสองแถวต่อกระบะแล้วปิดฝา เมื่อต้นกล้าเริ่มงอก วางเชื้อที่ปลายแถวหนึ่งของแต่ละกระบะ อีกแถวเป็นแถวควบคุม เชื้อจะเจริญผ่านดินและทำให้ต้นกล้าเน่าคอดิน วัดระยะที่เชื้อเจริญไปได้จากต้นที่แสดงอาการ และวัดปริมาณเชื้อในดินโดยวางเม็ดดินบน water agar ต้องเตรียมจานเพาะเชื้อขนาดเล็ก (เส้นผ่านศูนย์กลาง 5 cm) ที่มี water agar ผสม oxytetracycline 50 ppm จำนวน 80 จาน แบบฝึกหัดนี้ขยายได้หลายทาง เช่น เปรียบเทียบปุ๋ยหมักหรือปุ๋ยคอกหลายชนิดหลายอัตรา จุลินทรีย์ควบคุมโรค ความหนาแน่นของการหว่าน หรืออายุต้นกล้า หรือให้นักศึกษาพิสูจน์ Koch's postulates เอง
+
+**การนับ sclerotium ด้วย wet sieving** ใช้นับ sclerotium ของ *Sclerotinia minor* ในดิน เหมาะกับการทำเป็นกลุ่มเล็ก เพราะห้องปฏิบัติการไม่ค่อยมีอ่างน้ำไหลหลายจุด ทำเสร็จในคาบปฏิบัติการ 3 ชั่วโมง ต้องเตรียมตะแกรงขนาดช่อง 425 หรือ 385 µm กลุ่มละหนึ่งอัน ภาชนะแก้วปากกว้างจุ 1 L กลุ่มละห้าใบ ดินที่ชั่งหรือตวงไว้ตัวอย่างละ 100 g หรือ 100 cm³ (ต้องหาความหนาแน่นรวมของดินก่อน) อ่างที่มีน้ำไหล (ถ้ามีหัวฉีดจะดีมาก) ถังรองน้ำล้างดินเพื่อไม่ให้ท่ออุดตัน จานเพาะเชื้อสะอาด กล้อง stereoscope ปากคีบ water agar สำหรับทดสอบความมีชีวิตของ sclerotium (ถ้าได้เกิน 20 เม็ดต้องใช้มากกว่าหนึ่งจานต่อตัวอย่าง) สารฟอกขาว และน้ำกลั่นนึ่งฆ่าเชื้อ
+
+**การวัดด้วย qPCR** ใช้ *Verticillium dahliae* ในต้นมันฝรั่ง ล้างหัวมันฝรั่ง 5 หัว ผ่าเป็นสี่ส่วนให้แต่ละส่วนมีตาอย่างน้อยหนึ่งตา ปลูกในกระถาง vermiculite กลบลึก 2–3 cm ต้นงอกราว 10 วันหลังปลูก เก็บไว้กระถางละหนึ่งต้น หนึ่งสัปดาห์หลังงอก ถอนต้นอย่างระวังแล้วจุ่มรากในสารแขวนลอย conidium ของ *V. dahliae* ($10^6$ conidium ต่อ ml) นาน 10 นาที ต้นควบคุมจุ่มน้ำ แล้วย้ายปลูกในกระถาง 15 cm เลี้ยง 4 สัปดาห์ที่ 25 ± 2 °C กลางวัน 18 ± 2 °C กลางคืน ช่วงแสง 16 ชั่วโมง เก็บต้นที่แสดงอาการเหี่ยว ล้างให้สะอาด บดแล้วแบ่ง 50 mg สองส่วนไปสกัด DNA ด้วยชุดสกัดสำหรับเนื้อเยื่อพืช
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายความต่างระหว่าง inoculum density กับ inoculum potential และเลือกวิธีวัดให้เหมาะกับเชื้อ
+- แปลงสัดส่วนของเม็ดดินที่มีเชื้อเป็นความหนาแน่นของหน่วยเชื้อต่อปริมาตรดิน
+- รายงานผลการนับ sclerotium พร้อมช่วงความเชื่อมั่นและขีดจำกัดการตรวจพบ
+- สร้าง standard curve ของ qPCR คำนวณประสิทธิภาพของปฏิกิริยา และประมาณปริมาณ DNA ของตัวอย่างพร้อมความไม่แน่นอน
+
+## ความรู้พื้นฐาน
+
+เชื้อโรคพืชในดินศึกษายาก เพราะอยู่รอดในดินได้นานและมักเข้าทำลายระบบราก การอยู่รอดอาศัยโครงสร้างพักตัว เช่น เส้นใยสีเข้ม chlamydospore oospore และ sclerotium หรือ microsclerotium งานนิเวศวิทยาและระบาดวิทยาของเชื้อในดินจึงต้องการวิธีวัดความหนาแน่นของหน่วยเชื้อในดินที่เร็วและมีประสิทธิภาพ ซึ่งมักนับโครงสร้างพักตัวเหล่านี้ และเป็นพื้นฐานของการประเมินผลของกรรมวิธีและการทำนายโรคและความเสียหาย ตัวอย่างในนาข้าวคือ sclerotium ของ *R. solani* AG1-IA สาเหตุโรคกาบใบแห้ง ซึ่งลอยน้ำในแปลงและเป็น inoculum หลักข้ามฤดู
+
+ผู้วิจัยอาจสนใจ **inoculum density** หรือ **inoculum potential** inoculum density คือจำนวนหน่วยเชื้อต่อหน่วยปริมาตรหรือน้ำหนักดิน inoculum potential คือปริมาณโรคที่เชื้อทำให้เกิดได้จริง ซึ่งขึ้นกับ inoculum density ปัจจัยทางชีวภาพและกายภาพของดิน และความอ่อนแอของพืชภายใต้สภาพแวดล้อมนั้น งานเชิงพาณิชย์มักวัด inoculum density เพราะการวัด inoculum potential ต้องใช้ bioassay ที่แพงและผลขึ้นกับระบบที่ใช้ บทนี้จำกัดอยู่ที่ inoculum density
+
+วิธีที่เลือกขึ้นกับลักษณะของเชื้อ ถ้าสนใจเฉพาะหน่วยเชื้อที่อยู่รอด การผึ่งดินให้แห้ง 2–3 สัปดาห์จะฆ่าโครงสร้างชั่วคราว เช่น เส้นใย conidium หรือ zoospore ถ้าสนใจหน่วยเชื้อที่ทำให้เกิดโรค ต้องทดสอบความมีชีวิต (การงอก) ด้วย ความหนาแน่นและรูปแบบเชิงพื้นที่ของเชื้อในดินกำหนดขนาดตัวอย่าง เวลาเก็บตัวอย่างก็สำคัญ หลังเก็บเกี่ยวพืชอ่อนแอใหม่ ๆ มีโอกาสตรวจพบเชื้อสูง แต่ถ้าเชื้อลดลงในช่วงไม่มีพืชอาศัย ตัวอย่างที่เก็บหลังเก็บเกี่ยวอาจทำนายสถานการณ์ในฤดูถัดไปได้ไม่ดี ไส้เดือนฝอยบางชนิดเคลื่อนลงไปลึกขึ้นในช่วงแล้ง ความลึกของการเก็บตัวอย่างจึงสำคัญด้วย
+
+ตัวอย่างดินจากแปลงมักมีปริมาณมาก การตรวจทั้งหมดไม่สะดวก จึงคลุกให้เข้ากันแล้วสุ่มตัวอย่างย่อยที่รู้น้ำหนักหรือปริมาตรมาตรวจแยกกัน แล้วเฉลี่ยผลเป็นค่าประมาณ inoculum density ผลอาจรายงานต่อน้ำหนักหรือต่อปริมาตรดิน ถ้าเปรียบเทียบดินต่างชนิด การรายงานต่อปริมาตรมีความหมายทางชีววิทยามากกว่า แต่ต้องวัดความหนาแน่นรวมของดิน (bulk density) และ**ถ้าไม่พบหน่วยเชื้อเลย ให้รายงานเป็น "< X" (X คือขีดจำกัดการตรวจพบ) ไม่ใช่ "0"**
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## 1. การวัด *R. solani* ด้วย plating {#sec-plating}
+
+### ขั้นตอนโดยย่อ
+
+เติมวัสดุปลูกพีทลงกระบะลึก 2.5 cm อีกกระบะใช้ปุ๋ยหมัก 20% ผสมพีท 80% ดินต้องชื้นพอให้เมล็ดงอก ปลูกเมล็ดเป็นสองแถว ห่างขอบกระบะ 1.5 cm ระยะระหว่างแถว 5 cm ใช้ไม้บรรทัดวัดแล้วเจาะหลุมเล็กลึกราว 2 mm ทุก 1 cm หลุมละ 3 เมล็ด กลบบาง ๆ (เมล็ดแครอทต้องการแสงในการงอก) ปิดฝาใสแล้ววางไว้ที่ 18–25 °C
+
+3–4 วันหลังงอก ตัดชิ้นวุ้น (เส้นผ่านศูนย์กลางราว 5 mm) จากขอบโคโลนีของ *R. solani* ที่กำลังเจริญบน water agar วางชิดต้นกล้าที่ปลายแถวหนึ่งของแต่ละกระบะ วางชิ้นวุ้นที่ไม่มีเชื้อที่ปลายแถวควบคุม ปิดฝาแล้วเลี้ยงที่ 20–25 °C รักษาความชื้น ตรวจทุก 2–3 วัน บันทึกระยะที่เห็นเส้นใยหรือระยะของต้นกล้าที่เน่าคอดิน
+
+เมื่อจะวัดปริมาณเชื้อ เลือกจุดราว 2 cm² ที่ต้นกล้าแสดงอาการ และจุดหนึ่งในแถวควบคุม ใช้ปากคีบหยิบเม็ดดินขนาดไม่เกิน 1 mm ทีละเม็ด จุดละ 20 เม็ด วางเม็ดละจาน รวมทั้งหมด 80 เม็ด (2 กระบะ × 2 แถว × 20 เม็ด) เลี้ยงที่ 20–25 °C นาน 2–3 วัน (ถ้าคาบถัดไปห่างเกิน 3 วัน ให้เก็บจานในตู้เย็นเพื่อไม่ให้เส้นใยเจริญเต็มจาน) แล้วตรวจว่ามีเส้นใยของ *R. solani* รอบเม็ดดินหรือไม่ *R. solani* แยกจากราอื่นได้จากเส้นใยกว้าง (ราว 10 µm) แตกกิ่งเกือบตั้งฉากโดยกิ่งคอดเล็กน้อยที่โคน มีผนังกั้นอยู่ห่างจากจุดแตกกิ่งเล็กน้อย และไม่สร้างสปอร์ มีเพียง *Pythium* spp. ที่เจริญเร็วเท่ากันบน water agar แต่เส้นใยแคบกว่ามาก ไม่มีผนังกั้น และไม่มีรูปแบบการแตกกิ่งแบบนี้ ส่องจานใต้กล้องได้โดยตรงหลังเปิดฝา วาง cover slip บนผิววุ้นเพื่อกันเลนส์จุ่มวุ้น
+
+### อัตราการเจริญผ่านดิน
+
+@tbl-rhizoctonia-spread เป็นข้อมูลสมมติของระยะที่ต้นกล้าเน่าคอดินนับจากจุดวางเชื้อ ความชันของระยะเทียบกับเวลาคืออัตราการเจริญของเชื้อผ่านดิน
+
+```{r}
+#| label: tbl-rhizoctonia-spread
+#| tbl-cap: "Distance (cm) from the inoculation point to the farthest damped-off carrot seedling in two potting mixes. Hypothetical data from one class (three containers per mix)."
+spread <- tribble(
+  ~day, ~Peat_1, ~Peat_2, ~Peat_3, ~Compost_1, ~Compost_2, ~Compost_3,
+  0,     0,       0,       0,       0,          0,          0,
+  3,     2,       3,       2,       1,          1,          2,
+  5,     5,       6,       5,       2,          2,          3,
+  7,     8,       9,       7,       3,          4,          4,
+  10,   12,      14,      11,       5,          5,          6,
+  12,   15,      16,      14,       6,          7,          7
+)
+knitr::kable(spread)
+```
+
+```{r}
+#| label: spread-rate
+spread_long <- spread |>
+  pivot_longer(-day, names_to = c("Mix", "Container"), names_sep = "_",
+               values_to = "distance")
+rate_fit <- lm(distance ~ day * Mix, data = spread_long)
+rates <- spread_long |>
+  group_by(Mix) |>
+  summarise(rate = coef(lm(distance ~ day))[2],
+            se = summary(lm(distance ~ day))$coefficients[2, 2])
+knitr::kable(rates, digits = 2, col.names = c("Potting mix", "Spread rate (cm/day)", "SE"))
+anova(rate_fit)
+```
+
+ในข้อมูลสมมตินี้ เชื้อเจริญผ่านวัสดุพีทล้วนราว `r round(rates$rate[rates$Mix == "Peat"], 1)` cm ต่อวัน และผ่านวัสดุที่ผสมปุ๋ยหมักเพียงราว `r round(rates$rate[rates$Mix == "Compost"], 1)` cm ต่อวัน พจน์ปฏิสัมพันธ์ `day:Mix` ใน ANOVA ทดสอบว่าความชันสองแบบต่างกันหรือไม่ ข้อควรระวังคือ ระยะของแต่ละกระบะที่วัดซ้ำตามเวลาไม่เป็นอิสระต่อกัน การทดสอบที่เหมาะกว่าคือหาความชันของแต่ละกระบะก่อน แล้วเปรียบเทียบความชันหกค่า (สามกระบะต่อวัสดุ) ด้วย t-test ซึ่งผู้อ่านทำได้ในแบบฝึกหัด
+
+### จากสัดส่วนเม็ดดินที่มีเชื้อสู่ความหนาแน่นของเชื้อ {#sec-crumb-density}
+
+ผล plating เป็นข้อมูลแบบมีหรือไม่มี เม็ดดิน 20 เม็ดจากแต่ละจุด มีกี่เม็ดที่มีเชื้อเจริญออกมา ค่าที่ได้โดยตรงจึงเป็นสัดส่วน $\hat{p}$ ของเม็ดดินที่มีเชื้อ พร้อมช่วงความเชื่อมั่นแบบ binomial
+
+แต่สัดส่วนไม่ใช่ความหนาแน่น เม็ดดินที่มีหน่วยเชื้อ 1 หน่วยหรือ 5 หน่วยก็ให้ผลบวกเหมือนกัน ถ้าสมมติว่าหน่วยเชื้อกระจายแบบสุ่มในดิน จำนวนหน่วยเชื้อในเม็ดดินปริมาตร $v$ มี Poisson distribution ที่ค่าเฉลี่ย $\lambda v$ เมื่อ $\lambda$ คือจำนวนหน่วยเชื้อต่อหน่วยปริมาตรดิน ความน่าจะเป็นที่เม็ดดินมีเชื้ออย่างน้อยหนึ่งหน่วยคือ
+
+$$
+p = 1 - e^{-\lambda v} \qquad \Longrightarrow \qquad \hat{\lambda} = \frac{-\ln(1 - \hat{p})}{v}
+$$ {#eq-crumb-density}
+
+หลักการเดียวกันนี้คือ multiple infection transformation ที่ใช้แปลง incidence เป็นจำนวนแผล และเป็นพื้นฐานของวิธี most probable number
+
+```{r}
+#| label: tbl-crumb-plating
+#| tbl-cap: "Soil crumbs (out of 20) yielding R. solani on water agar, with exact binomial 95% confidence intervals and propagule density estimated by the Poisson transformation, assuming a crumb volume of 0.5 mm3. Hypothetical data."
+crumb_volume_cm3 <- 0.5e-3          # 0.5 mm3 per crumb (assumed)
+plating <- tribble(
+  ~Mix,      ~Row,         ~positive, ~plated,
+  "Peat",    "Inoculated",  14,        20,
+  "Peat",    "Control",      0,        20,
+  "Compost", "Inoculated",   6,        20,
+  "Compost", "Control",      0,        20
+) |>
+  mutate(p_hat = positive / plated,
+         lower = map2_dbl(positive, plated, \(x, n) binom.test(x, n)$conf.int[1]),
+         upper = map2_dbl(positive, plated, \(x, n) binom.test(x, n)$conf.int[2]),
+         density_per_cm3 = -log(1 - p_hat) / crumb_volume_cm3,
+         density_upper = -log(1 - upper) / crumb_volume_cm3)
+plating |>
+  select(Mix, Row, positive, plated, p_hat, lower, upper, density_per_cm3, density_upper) |>
+  knitr::kable(digits = c(0, 0, 0, 0, 2, 2, 2, 0, 0),
+               col.names = c("Mix", "Row", "Positive", "Plated", "Proportion", "95% CI lower",
+                             "95% CI upper", "Propagules per cm3", "Upper 95% limit per cm3"))
+```
+
+แถวควบคุมไม่มีเม็ดดินที่มีเชื้อเลย แสดงว่าการทดลองไม่ปนเปื้อน แต่ต้องรายงานความหนาแน่นเป็น "น้อยกว่า" ขีดบนของช่วงความเชื่อมั่น ไม่ใช่ศูนย์ การเทียบสัดส่วนระหว่างวัสดุปลูกใช้ Fisher's exact test ได้
+
+```{r}
+#| label: fisher-plating
+fisher.test(matrix(c(14, 6, 6, 14), nrow = 2,
+                   dimnames = list(Mix = c("Peat", "Compost"), Crumb = c("Positive", "Negative"))))
+```
+
+ข้อจำกัดของ @eq-crumb-density มีสองข้อ ข้อแรก ปริมาตรของเม็ดดินที่หยิบด้วยปากคีบไม่เท่ากันและวัดยาก ค่าความหนาแน่นจึงหยาบตามค่า $v$ ที่สมมติ ข้อสอง *R. solani* ในบริเวณที่มันกำลังเจริญผ่านไม่ได้กระจายแบบสุ่ม แต่เป็นเส้นใยต่อเนื่อง สมมติฐาน Poisson จึงเป็นเพียงการประมาณ
+
+---
+
+## 2. การนับ sclerotium ด้วย wet sieving {#sec-wet-sieving}
+
+### ขั้นตอนโดยย่อ
+
+การกระจายของโครงสร้างพักตัวในดินทั้งแนวนอนและแนวดิ่งขึ้นกับประวัติการปลูกพืชของแปลง ระยะเวลาที่ปลูกพืชอ่อนแอ การไถพรวน และปัจจัยดินอื่น โดยทั่วไป inoculum ของเชื้อในดินส่วนใหญ่อยู่ในชั้น 0–25 cm เพราะการไถพรวนและการกระจายของราก จึงเก็บตัวอย่างจากชั้นนี้ เดินในแปลงเป็นรูปตัว W, X หรือ Z เก็บตัวอย่างย่อยอย่างน้อย 20 จุดต่อแปลงรวมเป็นตัวอย่างประกอบหนึ่งตัวอย่าง สำหรับแบบฝึกหัดนี้ เก็บจากสองแปลงที่ต่างชนิดดินหรือต่างระดับเชื้อ ถ้าดินเปียกให้ผึ่งแห้ง 2–3 สัปดาห์ เพราะความชื้นมีผลต่อทั้งปริมาตรและน้ำหนักของดิน
+
+ชั่งดินตัวอย่างละ 100 g (หรือตวง 100 cm³) เทลงตะแกรง 425 หรือ 385 µm แล้วล้างด้วยน้ำไหล ดินเหนียวบางชนิดต้องแช่ใน Calgon (sodium polymetaphosphate) 1% 100 ml นาน 2 นาทีก่อนร่อน ฉีดน้ำย้อนส่วนที่ค้างบนตะแกรงลงจานเพาะเชื้อ ส่องด้วย stereoscope ที่กำลังขยาย 10× นับ sclerotium แล้วใช้ปากคีบย้ายไปไว้ในฝาจาน ดินทรายร่อนเร็วกว่าดินเหนียว wet sieving เหมาะเฉพาะเชื้อที่สร้าง sclerotium ใหญ่ (เส้นผ่านศูนย์กลาง 0.5–20 mm) เช่น *Sclerotinia* spp.
+
+ทดสอบความมีชีวิตของ sclerotium ทั้งหมด โดยผึ่งให้แห้ง 3–5 ชั่วโมง (ความชื้นของ sclerotium มีผลต่อความมีชีวิต) ฆ่าเชื้อที่ผิวด้วย sodium hypochlorite 1% นาน 3 นาที ล้างน้ำกลั่นนึ่งฆ่าเชื้อสองครั้ง วางบน water agar 2% บ่มที่ 23 ± 2 °C นาน 3–5 วัน แล้วบันทึกร้อยละของ sclerotium ที่งอก
+
+### precision, bias และ efficiency
+
+ความน่าเชื่อถือของวิธีตรวจดินขึ้นกับคุณสมบัติสามข้อ [@nicot1987] **precision** คือความซ้ำได้ของวิธี วัดด้วยส่วนเบี่ยงเบนมาตรฐานหรือ standard error ของค่าเฉลี่ย **bias** คือความใกล้ของค่าประมาณกับจำนวนหน่วยเชื้อจริง ว่าวิธีนั้นประมาณต่ำหรือสูงเกินอย่างเป็นระบบหรือไม่ **efficiency** คือเวลาที่ใช้ต่อตัวอย่าง วิธีที่เร็วแต่ไม่แม่น หรือแม่นแต่ช้ามาก ใช้ประโยชน์ได้จำกัด วิธีที่แม่น ไม่ลำเอียง และเร็ว เป็นสิ่งที่ต้องการแต่ไม่ค่อยได้สำหรับเชื้อในดิน bias วัดได้ด้วยการเติม sclerotium จำนวนที่รู้ลงในดินปลอดเชื้อแล้วดูว่าวิธีนั้นนับคืนได้กี่เปอร์เซ็นต์ (recovery)
+
+### วิเคราะห์ผลการนับ
+
+```{r}
+#| label: sclerotia-data
+# Hypothetical counts of S. minor sclerotia per 100 cm3 soil
+# (two fields, five groups each processing one 100-cm3 subsample)
+sclerotia <- tribble(
+  ~field,   ~group, ~sclerotia, ~germinated,
+  "Field A", 1,      9,          7,
+  "Field A", 2,     12,          9,
+  "Field A", 3,      6,          5,
+  "Field A", 4,     11,          8,
+  "Field A", 5,      8,          7,
+  "Field B", 1,      1,          1,
+  "Field B", 2,      0,          0,
+  "Field B", 3,      2,          1,
+  "Field B", 4,      0,          0,
+  "Field B", 5,      1,          0
+)
+```
+
+ถ้า sclerotium กระจายแบบสุ่มในดินที่คลุกเข้ากันดีแล้ว จำนวนที่นับได้ในตัวอย่างย่อยแต่ละตัวอย่างมี Poisson distribution ผลรวมของห้าตัวอย่างย่อยจึงให้ช่วงความเชื่อมั่นแบบ exact ของความหนาแน่นต่อ 100 cm³ ได้ ถ้าไม่พบเลยในตัวอย่างทั้งหมดปริมาตร $V$ ขีดบน 95% ของความหนาแน่นคือ $-\ln(0.05)/V \approx 3/V$ ซึ่งคือค่าที่ควรรายงานเป็น "< X"
+
+```{r}
+#| label: tbl-sclerotia-summary
+#| tbl-cap: "Inoculum density of S. minor sclerotia (per 100 cm3 soil) from five 100-cm3 subsamples per field, with exact Poisson 95% confidence intervals, index of dispersion among subsamples and the proportion of viable sclerotia. Hypothetical data."
+sclerotia |>
+  group_by(field) |>
+  summarise(total = sum(sclerotia), n_sub = n(),
+            density = total / n_sub,
+            lower = poisson.test(total, n_sub)$conf.int[1],
+            upper = poisson.test(total, n_sub)$conf.int[2],
+            D = var(sclerotia) / mean(sclerotia),
+            viable = sum(germinated) / sum(sclerotia)) |>
+  knitr::kable(digits = 2,
+               col.names = c("Field", "Sclerotia counted", "Subsamples", "Per 100 cm3",
+                             "95% CI lower", "95% CI upper", "Index of dispersion", "Proportion viable"))
+```
+
+ต้นฉบับถือว่า inoculum density ของ *S. minor* สูงเมื่อเกิน 7 sclerotium ต่อดิน 100 cm³ แปลง A จึงเป็นแปลงที่มีเชื้อมาก ขณะที่แปลง B มีเชื้อน้อย แต่ช่วงความเชื่อมั่นของแปลง A ครอบค่า 7 ด้วย การสรุปว่า "เกินเกณฑ์" อย่างมั่นใจจึงต้องใช้ตัวอย่างมากกว่านี้ index of dispersion ใกล้ 1 แปลว่าการคลุกดินดีพอที่ตัวอย่างย่อยจะเป็น Poisson ในแปลงจริงที่ไม่ได้คลุก sclerotium มักเกาะกลุ่ม [@dillard1985] ความแปรปรวนระหว่างตัวอย่างจะสูงกว่านี้มาก
+
+### ต้องใช้ดินเท่าใดจึงตรวจพบ
+
+ความน่าจะเป็นที่จะพบ sclerotium อย่างน้อยหนึ่งเม็ดในดินปริมาตร $V$ (หน่วย 100 cm³) เมื่อความหนาแน่นจริงเป็น $\lambda$ ต่อ 100 cm³ คือ $1 - e^{-\lambda V}$ จากสมการนี้หาปริมาตรดินที่ต้องตรวจเพื่อให้โอกาสตรวจพบถึง 95% ได้ คือ $V = -\ln(0.05)/\lambda \approx 3/\lambda$
+
+```{r}
+#| label: fig-detection-volume
+#| fig-cap: "Probability of finding at least one sclerotium in a sample of soil against the volume assayed, for three true inoculum densities, assuming a random (Poisson) distribution of sclerotia. The dashed line marks 95% detection probability."
+#| fig-width: 7
+#| fig-height: 3.8
+expand_grid(V = seq(0, 10, by = 0.05), lambda = c(0.3, 1, 3)) |>
+  mutate(p_detect = 1 - exp(-lambda * V),
+         Density = factor(paste(lambda, "per 100 cm3"), levels = paste(c(0.3, 1, 3), "per 100 cm3"))) |>
+  ggplot(aes(100 * V, p_detect, linetype = Density)) +
+  geom_line() +
+  geom_hline(yintercept = 0.95, linetype = "dashed", colour = "grey50") +
+  labs(x = expression("Soil volume assayed (cm"^3*")"), y = "Probability of detection",
+       linetype = "True density")
+```
+
+ถ้าความหนาแน่นจริงเพียง 0.3 sclerotium ต่อ 100 cm³ ต้องตรวจดินราว 1,000 cm³ จึงมีโอกาสพบ 95% การตรวจดิน 100 cm³ ตัวอย่างเดียวแล้วไม่พบ จึงไม่ได้บอกว่าแปลงปลอดเชื้อ
+
+---
+
+## 3. การวัดด้วย qPCR {#sec-qpcr}
+
+### หลักการ
+
+real-time quantitative PCR (qPCR) เริ่มใช้ในงานโรคพืชตั้งแต่ต้นทศวรรษ 2000 ตรวจ DNA เป้าหมายได้แม้มีจำนวนน้อยมาก (ในทางทฤษฎีถึงหนึ่งสำเนา) และจำเพาะสูง qPCR ใช้การเรืองแสงระบุและวัดปริมาณ DNA เป้าหมายโดยไม่ต้องดูผลบนเจล เครื่อง qPCR กระตุ้นสารเรืองแสงที่ความยาวคลื่นเฉพาะแล้ววัดแสงที่ปล่อยออกมา เมื่อสกัด DNA ได้แล้ว การตรวจ ระบุชนิด และวัดปริมาณเสร็จได้ในไม่ถึงชั่วโมง ขณะที่การเพาะเชื้อบนอาหารอาจใช้หลายวันถึงหลายสัปดาห์ และต้องรู้สัณฐานของเชื้อ ความสามารถในการแยกเชื้อที่ใกล้ชิดกัน เช่น *V. dahliae* กับ *V. tricorpus* และ *V. albo-atrum* ขึ้นกับความจำเพาะของ primer แต่ความสัมพันธ์โดยตรงระหว่างปริมาณ DNA กับจำนวน microsclerotium ที่มีชีวิตยังไม่มี
+
+qPCR ที่ใช้บ่อยที่สุดใช้สีที่แทรกระหว่างสาย DNA คู่ เช่น SYBR Green ทุกรอบที่ DNA เพิ่มขึ้น สีแทรกได้มากขึ้นและแสงเพิ่มขึ้น วิธีอื่นใช้สารเรืองแสงติดกับ primer หรือกับ probe ที่จับกับ DNA เป้าหมาย ที่นิยมคือ TaqMan probe ซึ่ง exonuclease ของ DNA polymerase ย่อย probe ระหว่างขยาย ปล่อยสารเรืองแสงออกมา SYBR Green ทำ melt curve analysis ได้ ซึ่งช่วยยืนยันว่าสิ่งที่ขยายได้เป็นเป้าหมายจริง TaqMan ทำไม่ได้ ไม่ว่าใช้วิธีใด การออกแบบ primer และ probe คือขั้นที่สำคัญที่สุดต่อความจำเพาะ และควรทดสอบ annealing temperature แบบ gradient ทุกครั้งที่เปลี่ยนเครื่อง สารเคมี หรือภาชนะ
+
+### ขั้นตอนโดยย่อ
+
+ต้องตรวจว่า DNA ไม่มีสารยับยั้ง PCR มากเกินไป โดยวัดการดูดกลืนแสงที่ 230 nm (สารฟีนอลและสารอินทรีย์) 260 nm (กรดนิวคลีอิก) และ 280 nm (โปรตีน) DNA ที่สะอาดควรมีอัตราส่วน 260/230 และ 260/280 เกิน 1.8 ไม่อย่างนั้นต้องทำความสะอาดเพิ่ม เตรียม DNA ตัวอย่างหนึ่งเป็นสารละลายเจือจาง 5 และ 10 เท่า (ผสม DNA กับน้ำ 1:4 และ 1:9) ถ้ามี DNA จากเชื้อบริสุทธิ์ ให้เจือจางทีละ 10 เท่าเป็นชุดเพื่อทำ standard curve ทำปฏิกิริยาซ้ำอย่างน้อยสามซ้ำ ใช้ DNA 1 ng และ primer ชนิดละ 200 nM ในปริมาตร 20 µl ที่มี SYBR Green บัฟเฟอร์ MgCl₂ 1.5 mM dNTP ชนิดละ 200 nM และ Taq polymerase primer ที่ใช้คือ VertBt-F (AAC AAC AGT CCG ATG GAT AAT TC) และ VertBt-R (GTA CCG GGC TCG AGA TCG) ของ @atallah2007^[ต้นฉบับพิมพ์ความเข้มข้นของ primer เป็น 200 mM ซึ่งน่าจะเป็นความผิดพลาดของการพิมพ์ ความเข้มข้นที่ใช้ทั่วไปอยู่ในระดับ nM] ต้องมี negative control ที่ใส่น้ำแทน DNA เพื่อดู primer dimer และการปนเปื้อน โปรแกรมขยายคือ denature เริ่มต้นที่ 95 °C อย่างน้อย 2 นาที ตามด้วย 40 รอบของ 95 °C 5 วินาที และ 60 °C 10 วินาที แล้วทำ melt curve โดยเพิ่มอุณหภูมิทีละน้อยจาก annealing temperature ถึง 95 °C ผลิตภัณฑ์ของ primer คู่นี้มีจุดหลอมเหลวราว 85–87 °C
+
+### Standard curve และประสิทธิภาพของปฏิกิริยา
+
+ตัวอย่างที่เป็นบวกให้เส้นการเรืองแสงรูปตัว S ค่า **Ct** (cycle threshold หรือ Cq) คือรอบที่เส้นการเรืองแสงตัดเส้นที่กำหนดขอบเขตของสัญญาณรบกวน ยิ่งมี DNA เป้าหมายตั้งต้นมาก Ct ยิ่งต่ำ ถ้าประสิทธิภาพ 100% DNA เพิ่มเป็นสองเท่าทุกรอบ Ct ที่ต่างกันหนึ่งรอบจึงเท่ากับ DNA ตั้งต้นต่างกันสองเท่า และ DNA ที่ต่างกัน 10 เท่าให้ Ct ต่างกัน $\log_2 10 = 3.32$ รอบ
+
+standard curve คือความสัมพันธ์เชิงเส้นระหว่าง Ct กับ log ของปริมาณ DNA ตั้งต้น $Q$
+
+$$
+\mathrm{Ct} = \beta_0 + \beta_1 \log_{10} Q
+$$ {#eq-standard-curve}
+
+ประสิทธิภาพของปฏิกิริยา $E$ (สัดส่วนที่ DNA เพิ่มขึ้นต่อรอบ) คำนวณจากความชัน
+
+$$
+E = 10^{-1/\beta_1} - 1
+$$ {#eq-qpcr-efficiency}
+
+ถ้า $E = 1$ (100%) ความชัน $\beta_1 = -3.32$ ค่าที่ยอมรับได้ทั่วไปอยู่ราว 90–110% [@bustin2009miqe] ถ้าต่างจากนี้มาก มักมีปัญหา เช่น primer ออกแบบไม่ดี มีตำแหน่งจับหลายตำแหน่ง หรือมีสารยับยั้ง PCR
+
+```{r}
+#| label: qpcr-standard
+# Hypothetical Ct values: 10-fold dilution series of V. dahliae DNA, three replicates
+standards <- tibble(
+  dna_ng = rep(c(10, 1, 0.1, 0.01, 0.001), each = 3),
+  Ct = c(18.12, 18.25, 18.05, 21.58, 21.47, 21.66, 25.01, 24.88, 25.12,
+         28.42, 28.61, 28.35, 31.97, 31.70, 32.15)
+)
+std_fit <- lm(Ct ~ log10(dna_ng), data = standards)
+slope <- coef(std_fit)[2]
+efficiency <- 10^(-1 / slope) - 1
+c(intercept = unname(coef(std_fit)[1]), slope = unname(slope),
+  R2 = summary(std_fit)$r.squared, efficiency_percent = unname(100 * efficiency))
+```
+
+```{r}
+#| label: fig-standard-curve
+#| fig-cap: "qPCR standard curve: Ct against log10 DNA amount for a 10-fold dilution series (three replicates per dilution) with the fitted line. Open triangles: unknown samples placed on the curve at their mean Ct. Hypothetical data."
+#| fig-width: 6.5
+#| fig-height: 4
+unknowns <- tribble(
+  ~sample,       ~Ct1,  ~Ct2,  ~Ct3,
+  "Plant 1",     23.41, 23.55, 23.38,
+  "Plant 2",     26.92, 27.10, 26.85,
+  "Plant 3",     29.88, 30.21, 30.05,
+  "Control",     NA,    NA,    NA      # no amplification within 40 cycles
+)
+inv_pred <- function(ct_mean, n_rep, fit) {
+  b0 <- coef(fit)[1]; b1 <- coef(fit)[2]
+  x_hat <- (ct_mean - b0) / b1
+  # approximate SE of the inverse prediction (calibration) on the log10 scale
+  s <- sigma(fit); n <- nobs(fit)
+  xs <- fit$model$`log10(dna_ng)`
+  se <- s / abs(b1) * sqrt(1 / n_rep + 1 / n + (x_hat - mean(xs))^2 / sum((xs - mean(xs))^2))
+  tibble(log10_dna = unname(x_hat), se = unname(se))
+}
+unk <- unknowns |>
+  filter(!is.na(Ct1)) |>
+  rowwise() |>
+  mutate(Ct = mean(c(Ct1, Ct2, Ct3)), inv_pred(Ct, 3, std_fit)) |>
+  ungroup() |>
+  mutate(dna_ng = 10^log10_dna,
+         lower = 10^(log10_dna - qt(0.975, nobs(std_fit) - 2) * se),
+         upper = 10^(log10_dna + qt(0.975, nobs(std_fit) - 2) * se))
+ggplot(standards, aes(log10(dna_ng), Ct)) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "black", linewidth = 0.5) +
+  geom_point(data = unk, aes(log10_dna, Ct), shape = 2, size = 3) +
+  labs(x = expression(log[10]~"DNA (ng)"), y = "Ct")
+```
+
+```{r}
+#| label: tbl-unknowns
+#| tbl-cap: "Estimated V. dahliae DNA in plant samples from the standard curve, with approximate 95% calibration intervals. The non-inoculated control did not amplify within 40 cycles. Hypothetical data."
+unk |>
+  transmute(sample, Ct, dna_pg = 1000 * dna_ng, lower = 1000 * lower, upper = 1000 * upper) |>
+  knitr::kable(digits = c(0, 2, 1, 1, 1),
+               col.names = c("Sample", "Mean Ct", "DNA (pg)", "95% lower (pg)", "95% upper (pg)"))
+```
+
+ในข้อมูลสมมตินี้ ความชันของ standard curve คือ `r round(slope, 2)` ประสิทธิภาพราว `r round(100 * efficiency)`% อยู่ในช่วงที่ยอมรับได้ ต้นที่ 1 มี DNA ของเชื้อมากกว่าต้นที่ 3 ราว `r round(unk$dna_ng[1] / unk$dna_ng[3])` เท่า ช่วง calibration ของแต่ละตัวอย่างกว้างราว ±`r round(100 * (10^(qt(0.975, nobs(std_fit) - 2) * mean(unk$se)) - 1))`% บนสเกลปกติ ซึ่งมาจากความคลาดเคลื่อนของ Ct ทั้งของตัวอย่างและของ standard ข้อสังเกตสำคัญคือ การประมาณปริมาณ DNA ทำได้เฉพาะในช่วงของ standard curve ตัวอย่างที่ Ct สูงกว่า standard ที่เจือจางที่สุดควรรายงานว่าต่ำกว่าขีดจำกัดการวัดปริมาณ ไม่ใช่ประมาณจากการต่อเส้นออกไป
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch12-exercises}
+
+**Plating**
+
+1. *R. solani* เจริญผ่านดินเพื่อเข้าทำลายต้นกล้าแครอทด้วยอัตราเท่าใด หาความชันของแต่ละกระบะใน @tbl-rhizoctonia-spread แล้วเปรียบเทียบความชันระหว่างวัสดุปลูกสองแบบด้วย t-test ผลต่างจาก ANOVA ของ `rate_fit` หรือไม่ เพราะอะไร
+2. ร้อยละของเม็ดดินที่มีเชื้อในแต่ละจุดเก็บเป็นเท่าใด การทดลองสำเร็จหรือไม่ (แถวควบคุมปลอดโรคหรือไม่)
+3. แปลงผลเป็นปริมาณ inoculum ต่อปริมาตรดินด้วย @eq-crumb-density ถ้าปริมาตรเม็ดดินจริงเป็น 0.2 หรือ 1 mm³ แทน 0.5 mm³ ค่าที่ได้เปลี่ยนไปเท่าใด ข้อสมมติใดของวิธีนี้น่าจะไม่เป็นจริงมากที่สุด
+4. เมื่อรวมข้อมูลทั้งชั้นเรียน ปุ๋ยหมักมีผลต่อโรคเน่าคอดินจาก *Rhizoctonia* อย่างไร ใช้ GLM แบบ binomial กับข้อมูลเม็ดดินจากหลายกระบะ และตรวจ overdispersion ระหว่างกระบะ
+
+**Wet sieving**
+
+5. พบ sclerotium ในดินที่ตรวจหรือไม่ แยกจากเมล็ดวัชพืชที่หน้าตาคล้ายกันได้ง่ายเพียงใด และจะยืนยันได้อย่างไรว่าเป็น sclerotium ของรา
+6. เทียบความหนาแน่นของดินแต่ละตัวอย่างกับเกณฑ์ 7 sclerotium ต่อ 100 cm³ ของ *S. minor* โดยใช้ช่วงความเชื่อมั่นใน @tbl-sclerotia-summary ถ้าต้องการให้ช่วงความเชื่อมั่นของแปลง A ไม่ครอบค่า 7 ต้องตรวจดินกี่ตัวอย่างย่อย (ลองจำลองด้วย `rpois()`) ค้นเอกสารหาเกณฑ์แบบเดียวกันของ sclerotium ของ *R. solani* ในนาข้าว
+7. sclerotium ทุกเม็ดมีชีวิตหรือไม่ ความมีชีวิตใกล้กันในทุกตัวอย่างหรือไม่ (ใช้ `prop.test()` เทียบสองแปลง) เขียนเหตุผลที่ sclerotium บางส่วนไม่มีชีวิต
+
+**qPCR**
+
+8. ตรวจพบ *V. dahliae* ในเนื้อเยื่อของต้นที่ปลูกเชื้อหรือไม่ และไม่พบในต้นควบคุมหรือไม่ จุดหลอมเหลวของผลิตภัณฑ์อยู่ในช่วงที่ถูกต้องหรือไม่
+9. ค่า Ct ของ DNA สองส่วนจากต้นเดียวกันใกล้กันหรือไม่ ความต่างระหว่าง DNA สองส่วนเทียบกับความต่างระหว่างต้นเป็นอย่างไร ใช้ ANOVA แบบ random effect แยกความแปรปรวนสองระดับนี้
+10. ความชันของ standard curve และประสิทธิภาพของปฏิกิริยาเป็นเท่าใด ลองตัดจุดของ standard ที่เจือจางที่สุดออกแล้วคำนวณใหม่ ประสิทธิภาพเปลี่ยนไปเท่าใด และ DNA ของต้นที่ 3 ที่ประมาณได้เปลี่ยนไปเท่าใด
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@nicot1987 อธิบายวิธีประเมิน precision และ bias ของวิธีตรวจดิน @dillard1985 แสดงความสัมพันธ์ระหว่างรูปแบบเชิงพื้นที่และความหนาแน่นของ sclerotium ของ *S. minor* กับโรคของผักกาดหอม @atallah2007 พัฒนา qPCR ที่ใช้ในบทนี้ ส่วน @bustin2009miqe เป็นแนวทางมาตรฐานในการรายงานผล qPCR

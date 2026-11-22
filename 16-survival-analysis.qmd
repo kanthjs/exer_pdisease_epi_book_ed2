@@ -1,0 +1,278 @@
+# Survival Analysis of Time-to-Event Data in Botanical Epidemiology {#sec-survival-analysis}
+
+<!-- เรียบเรียงจาก Chapter 16: Survival Analysis of Time-to-Event Data in Botanical Epidemiology (P. S. Ojiambo, H. K. Ngugi and H. Scherm), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ SAS (PROC LIFETEST, LIFEREG, PHREG) กับไฟล์ Cherry_LSpot.prn ซึ่งเล่มนี้ไม่มี
+     เล่มนี้ใช้แพ็กเกจ survival ใน R และจำลองข้อมูลสมมติให้มีโครงสร้างใกล้กับที่ต้นฉบับบรรยาย ตัวเลขจึงไม่ตรงกับตาราง 16.1–16.4 ของต้นฉบับ
+     พี่ต้นข้าว (22 พ.ย. 2026): ต้นฉบับจัดกลุ่มใบตามจำนวนแผลสุดท้ายก่อนร่วง (spotgrp) ซึ่งใช้ข้อมูลจากอนาคต เล่มนี้เพิ่มหัวข้ออธิบายปัญหาและวิธี time-dependent covariate -->
+
+## การเตรียมตัว {.unnumbered}
+
+ผู้อ่านควรคุ้นกับแนวคิดสถิติพื้นฐาน เช่น ความแปรปรวน การแจกแจงความถี่ probability density function และ regression ต้นฉบับใช้ SAS เล่มนี้ใช้แพ็กเกจ `survival` ซึ่งมาพร้อม R และ `tidyverse` การทำแบบฝึกหัดใช้เวลา 2–3 ชั่วโมง
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายว่าข้อมูลแบบใดควรวิเคราะห์ด้วย survival analysis และ censoring คืออะไร
+- ประมาณ survivor function ด้วย Kaplan–Meier และเปรียบเทียบระหว่างกลุ่มด้วย log-rank test
+- ฟิตและตีความ accelerated failure time (AFT) model และ proportional hazards (PH) model
+- ตรวจข้อสมมติ proportional hazards และใช้ time-dependent covariate อย่างถูกต้อง
+
+## บทนำ
+
+survival analysis คือการวิเคราะห์ทางสถิติของ **ข้อมูลเวลาจนเกิดเหตุการณ์** (time-to-event data) คำนี้ใช้มากที่สุดในวิทยาศาสตร์การแพทย์ ซึ่งเหตุการณ์ที่สนใจมักเป็นความตาย และวิเคราะห์เวลาที่รอดชีวิตหลังเริ่มป่วย หลังวินิจฉัย หรือหลังเริ่มการรักษา วิศวกรรมใช้คำว่า reliability analysis หรือ failure-time analysis ในความหมายเดียวกัน
+
+ในงานโรคพืช ข้อมูลเวลาจนเกิดเหตุการณ์พบบ่อยมาก เช่น เวลาจนสปอร์งอก เวลาจนใบที่เป็นโรคร่วง เวลาจนไข่ไส้เดือนฝอยตาย [@scherm2004survival] หรือในข้าว เวลาตั้งแต่ปลูกเชื้อจนแผลโรคไหม้ปรากฏ (incubation period) เป้าหมายของ survival analysis คือหาหรือสร้างแบบจำลองของปัจจัยที่มีผลต่อเวลาจนเกิดเหตุการณ์ (survival time) เช่น ความเสี่ยงที่จะเกิดเหตุการณ์ภายในเวลาหนึ่ง การเปรียบเทียบการแจกแจงของ survival time ระหว่างกลุ่ม (เช่น แปลงที่พ่นสารต่างชนิด) หรือผลเชิงปริมาณของปัจจัยต่อระยะเวลาที่รอด
+
+ฟังดูเหมือนใช้ regression ธรรมดาได้ โดยให้ survival time เป็นตัวแปรตามและปัจจัยเป็นตัวแปรอิสระ แต่ข้อมูลแบบนี้มีลักษณะสองข้อที่ทำให้วิธีทั่วไปใช้ไม่ได้ ข้อแรก survival time มักไม่มี normal distribution ข้อสองซึ่งสำคัญกว่า คือข้อมูลมักมี **censored observation** หมายถึงข้อมูลที่ไม่รู้เวลาจนเกิดเหตุการณ์ที่แน่นอน ส่วนใหญ่เพราะเหตุการณ์ยังไม่เกิดเมื่อสิ้นสุดการสังเกต กรณีนี้เรียกว่า **right censoring** เรารู้ว่าหน่วยนั้นรอดอย่างน้อยถึงวันสุดท้ายของการสังเกต แต่ไม่รู้ว่านานกว่านั้นเท่าใด การวิเคราะห์ทั่วไปต้องตัดข้อมูล censored ทิ้ง ซึ่งลดอำนาจการทดสอบและอาจทำให้ผลลำเอียง
+
+บทนี้ครอบคลุมชนิดข้อมูลที่เหมาะกับ survival analysis การประมาณ survivor function และ hazard function การเปรียบเทียบ survivor function และการสร้างแบบจำลองด้วย PH และ AFT model หัวข้อขั้นสูง เช่น left censoring, competing risks, mixed model และ Bayesian survival model ไม่อยู่ในบทนี้ ดูได้จาก @allison2010
+
+### การเก็บข้อมูล
+
+survival analysis ติดตามกลุ่มของหน่วยศึกษาไปตามเวลา (longitudinal) แล้วบันทึกเวลาที่แต่ละหน่วยเกิดเหตุการณ์ เช่น ติดตามใบที่เป็นโรคแต่ละใบว่าร่วงเมื่อใด ในทางปฏิบัติอาจสังเกตเวลาที่เกิดเหตุการณ์ได้ไม่แน่นอน แต่การสังเกตควรถี่พอให้ประมาณเวลาได้แม่น ถ้าจะเปรียบเทียบระหว่างกรรมวิธี ต้องมีหน่วยศึกษาพอในแต่ละกลุ่ม ขนาดขั้นต่ำที่มักแนะนำคือ 30 หน่วยต่อกลุ่ม และต้องคาดไว้ว่าบางหน่วยจะยังไม่เกิดเหตุการณ์เมื่อสิ้นสุดการทดลอง
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(survival)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## survivor function และ hazard function {#sec-survivor-hazard}
+
+**survivor function** $S(t)$ คือความน่าจะเป็นที่หน่วยศึกษารอด (ยังไม่เกิดเหตุการณ์) อย่างน้อยถึงเวลา $t$ คือ $S(t) = \Pr(T > t)$ เมื่อ $T$ คือ survival time วิธีประมาณที่นิยมที่สุดคือ **Kaplan–Meier (K–M) estimator** [@kaplan1958] ซึ่งเป็นค่าประมาณแบบ nonparametric maximum likelihood
+
+$$
+\hat{S}(t) = \prod_{j:\, t_j \le t} \frac{n_j - d_j}{n_j}
+$$ {#eq-kaplan-meier}
+
+เมื่อ $t_j$ คือเวลาที่มีเหตุการณ์เกิดขึ้น $n_j$ คือจำนวนหน่วยที่ยังเสี่ยง (ยังไม่เกิดเหตุการณ์และยังไม่ถูก censor) ก่อนเวลา $t_j$ และ $d_j$ คือจำนวนเหตุการณ์ที่เวลา $t_j$ หน่วยที่ถูก censor ก่อน $t_j$ ไม่นับใน $n_j$ แต่ข้อมูลของมันถูกใช้ตลอดช่วงที่ยังรอด ซึ่งเป็นจุดที่ K–M ต่างจากการตัดข้อมูล censored ทิ้ง
+
+$\hat{S}(0) = 1$ (ทุกหน่วยยัง "รอด" ที่ $t = 0$) แล้วลดลงเรื่อย ๆ จนเหลือเท่ากับสัดส่วนที่ถูก censor เมื่อสิ้นสุดการสังเกต $t = 0$ ไม่จำเป็นต้องเป็นวันเดียวกันของทุกหน่วย แต่เป็นเวลาที่แต่ละหน่วยเข้าสู่การศึกษา เช่น ในการติดตามต้นไม้หลายปีหลังวินิจฉัยว่าเป็นโรคเหี่ยวของ laurel ($t = 0$ คือวันที่วินิจฉัยของแต่ละต้น)
+
+**hazard function** $h(t)$ คือความเสี่ยงชั่วขณะที่เหตุการณ์จะเกิดในช่วงเวลาสั้นมาก ๆ หลัง $t$ โดยมีเงื่อนไขว่ายังไม่เกิดจนถึง $t$
+
+$$
+h(t) = \lim_{\Delta t \to 0} \frac{\Pr(t \le T < t + \Delta t \mid T \ge t)}{\Delta t}
+$$ {#eq-hazard}
+
+hazard function มีได้หลายรูป คงที่ตามเวลา เพิ่มขึ้นเรื่อย ๆ ลดลงเรื่อย ๆ หรือซับซ้อนกว่านั้น เช่น hazard ของการตายของมนุษย์ตลอดช่วงชีวิตเป็นรูปตัว U สูงในปีแรกหลังเกิด แล้วต่ำ แล้วเพิ่มขึ้นเมื่อเข้าวัยชรา ลองคิดว่า hazard ของต้นกล้าที่เป็นโรคเน่าคอดินมีรูปอย่างไร และ hazard ของโรคจากเชื้อที่เข้าทำลายเนื้อเยื่อพืชที่กำลังแก่เป็นหลักมีรูปอย่างไร
+
+ค่าที่ใช้บรรยาย survival อีกค่าคือ **median survival time** คือเวลาที่คาดว่าหน่วยครึ่งหนึ่งเกิดเหตุการณ์แล้ว
+
+---
+
+## ข้อมูลตัวอย่าง: การร่วงของใบเชอร์รี่ที่เป็นโรคใบจุด {#sec-cherry-data}
+
+ต้นฉบับใช้ข้อมูลปี 2006 จากเพนซิลเวเนีย เป็นเวลาจนใบร่วงของใบเชอร์รี่เปรี้ยว (*Prunus cerasus*) ที่เป็นโรคใบจุด (cherry leaf spot) จาก *Blumeriella jaapii* ซึ่งข้ามฤดูบนใบที่ร่วงอยู่บนพื้น ใบที่เป็นโรคเหลืองและร่วงก่อนเวลา ทำให้ผลผลิตลดและต้นเสี่ยงต่อความเสียหายในฤดูหนาว การทดลองติดป้ายกิ่ง 3–7 กิ่งบนต้น 6 ต้นที่สุ่มเลือก ระบุตำแหน่งกิ่งในทรงพุ่มว่าต่ำ (0–1.5 m จากพื้น) หรือสูง (> 1.5 m) ตรวจใบแต่ละใบทุก 5–7 วัน นับจำนวนแผลต่อใบ และบันทึกเวลาที่ใบร่วง กำหนด $t = 0$ เป็นวันที่ 30 มิถุนายน
+
+ไฟล์ข้อมูลของต้นฉบับไม่ได้แนบมากับเล่มนี้ เราจึงจำลองข้อมูลสมมติที่มีโครงสร้างเดียวกัน ใบแต่ละใบมีจำนวนแผลเริ่มต้น (`indis`) และอัตราที่แผลใหม่เกิดต่อสัปดาห์ ซึ่งสูงกว่าในทรงพุ่มต่ำที่ใกล้แหล่งเชื้อบนพื้น เวลาจนร่วงจริงมาจาก Weibull distribution ที่ร่วงเร็วขึ้นเมื่อมีแผลเริ่มต้นมากและแผลเพิ่มเร็ว เพราะตรวจเป็นรอบ เวลาที่บันทึก (`mnt_def`) จึงเป็นจุดกึ่งกลางระหว่างวันตรวจที่ใบยังอยู่กับวันตรวจที่ใบร่วงแล้ว ตามที่ต้นฉบับทำ ใบที่ยังไม่ร่วงในวันตรวจสุดท้ายถูก censor (`status = 0`)
+
+```{r}
+#| label: simulate-cherry
+set.seed(1601)
+assess <- c(0, 6, 12, 19, 25, 31, 38, 44, 50, 57, 63)   # assessment days
+shoots <- tibble(tree = rep(1:6, times = c(4, 6, 3, 7, 5, 5))) |>
+  mutate(shoot = row_number(),
+         canopy = sample(c("Low", "High"), n(), replace = TRUE))
+cherry <- shoots |>
+  slice(rep(seq_len(n()), each = 8)) |>
+  mutate(leaf = row_number(),
+         indis = rnbinom(n(), mu = if_else(canopy == "Low", 4, 2), size = 2),
+         spot_rate = rgamma(n(), shape = 3, rate = 3 / if_else(canopy == "Low", 5, 3.5)),
+         T_true = rweibull(n(), shape = 4.2, scale = exp(4.15 - 0.03 * indis - 0.035 * spot_rate)),
+         k = findInterval(T_true, assess),
+         status = if_else(T_true > max(assess), 0L, 1L),
+         mnt_def = if_else(status == 1L,
+                           (assess[k] + assess[pmin(k + 1, length(assess))]) / 2,
+                           max(assess)),
+         mxdis = round(indis + spot_rate * pmin(T_true, max(assess)) / 7),
+         spotgrp = factor(if_else(mxdis <= 25, "<= 25 spots", "> 25 spots")),
+         canpygrp = factor(canopy, levels = c("Low", "High")))
+cherry |> select(tree, shoot, canopy, indis, mxdis, spotgrp, mnt_def, status) |> head()
+```
+
+ตัวแปร `spotgrp` จัดกลุ่มใบตามจำนวนแผลสูงสุดก่อนร่วง (≤ 25 หรือ > 25 แผลต่อใบ) ตามต้นฉบับ ตัวแปร `T_true`, `k` และ `spot_rate` เป็นค่าที่ใช้สร้างข้อมูลซึ่งในงานจริงไม่มีทางรู้ เราจะไม่ใช้ในการวิเคราะห์ ยกเว้นในหัวข้อ @sec-future-covariate
+
+---
+
+## ขั้นที่ 1: Kaplan–Meier และการเปรียบเทียบ survivor function {#sec-km}
+
+```{r}
+#| label: km-spotgrp
+km_spot <- survfit(Surv(mnt_def, status) ~ spotgrp, data = cherry)
+print(km_spot, rmean = max(assess))
+```
+
+```{r}
+#| label: fig-km-spotgrp
+#| fig-cap: "Kaplan-Meier estimates of the probability that a cherry leaf remains on the tree, for leaves with at most 25 and more than 25 leaf spots before abscission. Crosses mark censored leaves. Hypothetical data."
+#| fig-width: 7
+#| fig-height: 4
+km_df <- function(fit) {
+  s <- summary(fit, censored = TRUE)
+  tibble(time = s$time, surv = s$surv, n.censor = s$n.censor,
+         group = str_remove(as.character(s$strata), ".*=")) |>
+    group_by(group) |>
+    group_modify(\(d, k) bind_rows(tibble(time = 0, surv = 1, n.censor = 0), d)) |>
+    ungroup()
+}
+km_spot_df <- km_df(km_spot)
+ggplot(km_spot_df, aes(time, surv, linetype = group)) +
+  geom_step() +
+  geom_point(data = filter(km_spot_df, n.censor > 0), shape = 3) +
+  labs(x = "Days after 30 June", y = "Proportion of leaves retained", linetype = NULL)
+```
+
+สองค่าที่ `print()` แสดงต้องอ่านอย่างระวัง `rmean` คือ restricted mean survival time ภายในช่วงที่สังเกต (ไม่เกินวันตรวจสุดท้าย) ซึ่งต่ำกว่าค่าเฉลี่ยจริงเมื่อมีข้อมูล censored ส่วน median คือเวลาที่ $\hat{S}(t)$ ลดลงถึง 0.5
+
+### การทดสอบความต่าง
+
+สมมติฐานว่างคือ survivor function ของสองกลุ่มเท่ากันทุกเวลา $S_1(t) = S_2(t)$ ทดสอบได้ด้วย **log-rank test** หรือ **Wilcoxon test** (ใน R คือ `survdiff()` ที่ `rho = 0` และ `rho = 1` ตามลำดับ ซึ่ง `rho = 1` คือรูปแบบ Peto–Peto ของ Wilcoxon test) Wilcoxon test ให้น้ำหนักกับเวลาช่วงต้นมากกว่า จึงไวต่อความต่างที่เกิดช่วงหลังน้อยกว่า log-rank test มีอำนาจสูงสุดเมื่อ hazard ของสองกลุ่มเป็นสัดส่วนคงที่ต่อกันตลอดเวลา เช่น กลุ่มหนึ่งมี hazard เป็นสองเท่าของอีกกลุ่มเสมอ
+
+```{r}
+#| label: logrank
+lr <- survdiff(Surv(mnt_def, status) ~ spotgrp, data = cherry, rho = 0)
+wx <- survdiff(Surv(mnt_def, status) ~ spotgrp, data = cherry, rho = 1)
+tibble(Test = c("Log-rank", "Wilcoxon (Peto-Peto)"),
+       `Chi-square` = c(lr$chisq, wx$chisq),
+       `P-value` = c(pchisq(lr$chisq, 1, lower.tail = FALSE), pchisq(wx$chisq, 1, lower.tail = FALSE))) |>
+  knitr::kable(digits = 3)
+```
+
+ในข้อมูลสมมตินี้ ใบที่มีแผลมากกว่า 25 แผลกลับ**ร่วงช้ากว่า**เล็กน้อย ทั้งที่ในการสร้างข้อมูล แผลที่เพิ่มเร็วทำให้ใบร่วงเร็วขึ้น ผลที่ขัดกันนี้ไม่ใช่ความบังเอิญ สาเหตุอธิบายใน @sec-future-covariate
+
+---
+
+## ขั้นที่ 2: AFT และ PH model {#sec-aft-ph}
+
+ถ้า log-rank test เทียบได้กับ ANOVA ของ survival analysis แบบจำลองที่เทียบได้กับ regression มีสองแบบหลัก ซึ่งสมมติผลของตัวแปรอิสระต่างกัน
+
+**proportional hazards (PH) model** หรือ Cox model สมมติว่าตัวแปรอิสระคูณ hazard ด้วยค่าคงที่
+
+$$
+h(t \mid \mathbf{x}) = h_0(t)\, \exp(\beta_1 x_1 + \beta_2 x_2 + \cdots)
+$$ {#eq-cox}
+
+เมื่อ $h_0(t)$ คือ baseline hazard ซึ่งไม่ต้องระบุรูป การประมาณ $\beta$ ใช้ partial likelihood จึงเรียกว่า semiparametric $e^{\beta}$ คือ **hazard ratio** (HR)
+
+**accelerated failure time (AFT) model** สมมติว่าตัวแปรอิสระคูณ**เวลา**ด้วยค่าคงที่ เหมือนทำให้นาฬิกาชีวิตเดินเร็วขึ้นหรือช้าลง
+
+$$
+\log T = \gamma_0 + \gamma_1 x_1 + \gamma_2 x_2 + \cdots + \sigma W
+$$ {#eq-aft}
+
+เมื่อ $W$ คือความคลาดเคลื่อนที่ต้องระบุการแจกแจง เช่น extreme value distribution ซึ่งทำให้ $T$ มี Weibull distribution หรือ logistic (ได้ log-logistic) หรือ normal (ได้ lognormal) แต่ละการแจกแจงให้ hazard รูปต่างกัน การเลือกจึงมีผลต่อการตีความ [@ojiambo2005blueberry] $\sigma$ คือ scale parameter ของ AFT ซึ่งสำหรับ Weibull สัมพันธ์กับ shape parameter $k = 1/\sigma$
+
+เพราะ PH ทำงานบน hazard แต่ AFT ทำงานบนเวลา เครื่องหมายของสัมประสิทธิ์จึงมีความหมายตรงข้ามกัน $\gamma > 0$ ใน AFT แปลว่ารอดนานขึ้น ส่วน $\beta > 0$ ใน PH แปลว่า hazard สูงขึ้น คือรอดสั้นลง สำหรับ Weibull ทั้งสองแบบเป็นแบบจำลองเดียวกัน โดย $\beta = -\gamma/\sigma$
+
+```{r}
+#| label: aft-model
+aft <- survreg(Surv(mnt_def, status) ~ indis + spotgrp, data = cherry, dist = "weibull")
+summary(aft)$table
+c(Weibull_scale = aft$scale, Weibull_shape = 1 / aft$scale)
+```
+
+```{r}
+#| label: aft-interpret
+#| include: false
+g_indis <- coef(aft)[["indis"]]
+g_spot <- coef(aft)[["spotgrp> 25 spots"]]
+```
+
+ใน AFT model ตัวแปรตามคือ $\log T$ สัมประสิทธิ์ $\gamma$ จึงแปลงเป็นร้อยละการเปลี่ยนของ survival time ได้ด้วย $100(e^{\gamma} - 1)$ [@allison2010] แผลเริ่มต้นเพิ่มหนึ่งแผลเปลี่ยนเวลาจนร่วง `r round(100 * (exp(g_indis) - 1), 1)`% คือร่วงเร็วขึ้น ส่วนใบกลุ่ม > 25 แผลมีเวลาจนร่วงต่างจากกลุ่ม ≤ 25 แผล `r round(100 * (exp(g_spot) - 1), 1)`% shape parameter ราว `r round(1 / aft$scale, 1)` (มากกว่า 1) แปลว่า hazard ของการร่วงเพิ่มขึ้นตามเวลา ซึ่งเข้ากับชีววิทยาของใบที่แก่ลงและแผลที่สะสม
+
+```{r}
+#| label: cox-model
+cox <- coxph(Surv(mnt_def, status) ~ indis + spotgrp, data = cherry)
+summary(cox)$coefficients
+```
+
+```{r}
+#| label: cox-interpret
+#| include: false
+hr_indis <- exp(coef(cox)[["indis"]])
+```
+
+ใน PH model hazard ratio ของ `indis` เท่ากับ `r round(hr_indis, 3)` แปลว่า เมื่อแผลเริ่มต้นเพิ่มหนึ่งแผล และตัวแปรอื่นคงที่ อัตราการร่วงของใบเพิ่มขึ้น `r round(100 * (hr_indis - 1), 1)`% ต้นฉบับอธิบาย hazard ratio ของตัวแปรกลุ่มเพิ่มว่า ถ้า HR = 2.17 ใบในกลุ่มหนึ่งที่ยังไม่ร่วงถึงเวลาหนึ่งมีโอกาสร่วงในช่วงถัดไปเป็น 2.17 เท่าของอีกกลุ่ม และความน่าจะเป็นที่ใบจากกลุ่มนั้นร่วงก่อนเท่ากับ HR/(1 + HR) = 0.685 ประโยคหลังนี้ถูกเฉพาะเมื่อ hazard เป็นสัดส่วนคงที่ตลอดเวลา
+
+---
+
+## ขั้นที่ 3: ตรวจข้อสมมติ proportional hazards {#sec-ph-check}
+
+ข้อสมมติสำคัญของ PH model คือ hazard ratio ของตัวแปรอิสระคงที่ตลอดการศึกษา PH model ไม่ได้สมมติว่า hazard คงที่ แต่สมมติว่าตัวแปรอิสระคูณ hazard ด้วยค่าคงที่ ต้นฉบับตรวจโดยเพิ่ม time-dependent covariate คือผลคูณของตัวแปรอิสระกับเวลา (`indis × t`) ถ้าพจน์นี้มีนัยสำคัญ แปลว่าข้อสมมติไม่เป็นจริงสำหรับตัวแปรนั้น ใน R ทำได้สองทาง ทางแรกใช้ `tt()` ใน `coxph()` ซึ่งคูณตัวแปรกับเวลาที่แต่ละช่วงความเสี่ยง ทางที่สองใช้ `cox.zph()` ซึ่งทดสอบความสัมพันธ์ระหว่าง scaled Schoenfeld residual กับเวลา
+
+```{r}
+#| label: ph-check
+cox_tt <- coxph(Surv(mnt_def, status) ~ indis + tt(indis) + spotgrp, data = cherry,
+                tt = function(x, t, ...) x * t)
+summary(cox_tt)$coefficients
+cox.zph(cox)
+```
+
+::: {.callout-warning}
+### อย่าสร้าง time-dependent covariate ด้วยเวลาที่เกิดเหตุการณ์ของแต่ละหน่วย
+
+ต้นฉบับสร้างตัวแปร `indist = indis × mnt_def` แล้วใส่ลงใน PH model ตัวแปรนี้ถูกต้องก็ต่อเมื่อคำนวณ**ภายใน** PROC PHREG (programming statement) ซึ่ง SAS แทน `mnt_def` ด้วยเวลาของแต่ละ risk set ถ้าคำนวณไว้ล่วงหน้าใน DATA step แล้วใส่เป็นตัวแปรธรรมดา ตัวแปรจะใช้ survival time ของหน่วยนั้นเอง ซึ่งสัมพันธ์กับผลตอบสนองโดยตรงจากวิธีสร้าง และให้ผลลำเอียงอย่างรุนแรง สิ่งที่ต้องการคือผลคูณระหว่างตัวแปรกับ**เวลาที่กำลังประเมินความเสี่ยง** ไม่ใช่เวลาที่หน่วยนั้นเกิดเหตุการณ์ ใน R จึงใช้ `tt()` หรือข้อมูลแบบ counting process ห้ามเขียน `coxph(Surv(mnt_def, status) ~ indis + I(indis * mnt_def))`
+:::
+
+ถ้าข้อสมมติ proportional hazards ไม่เป็นจริงสำหรับตัวแปรใด มีทางเลือกสามทาง คือ เปลี่ยนไปใช้ AFT model ใส่ time-dependent covariate ของตัวแปรนั้นไว้ในแบบจำลอง หรือ stratify ตามตัวแปรนั้น (`strata()` ใน `coxph()`) ซึ่งให้แต่ละชั้นมี baseline hazard ของตัวเอง [@allison2010]
+
+---
+
+## ตัวแปรที่ใช้ข้อมูลจากอนาคต {#sec-future-covariate}
+
+ผลใน @sec-km และ @sec-aft-ph บอกว่าใบที่มีแผลมากกว่า 25 แผลร่วงช้ากว่าหรือไม่ต่างจากใบที่มีแผลน้อย ทั้งที่ข้อมูลถูกสร้างให้แผลที่เพิ่มเร็วทำให้ใบร่วงเร็วขึ้น สาเหตุคือ `spotgrp` จัดกลุ่มตาม**จำนวนแผลสูงสุดก่อนร่วง** ซึ่งเป็นข้อมูลที่รู้ได้ก็ต่อเมื่อใบร่วงแล้ว ใบที่อยู่บนต้นนานมีเวลาสะสมแผลมากกว่า จึงมีโอกาสตกในกลุ่ม > 25 แผลมากกว่า ความสัมพันธ์ระหว่างกลุ่มกับเวลาจนร่วงจึงมีส่วนหนึ่งที่เกิดจากวิธีจัดกลุ่มเอง ไม่ใช่จากผลของโรค ในระบาดวิทยาการแพทย์เรียกความลำเอียงแบบนี้ว่า immortal time bias ใบในกลุ่มแผลมาก "ต้องรอด" นานพอที่จะมีแผลมาก
+
+```{r}
+#| label: fig-future-bias
+#| fig-cap: "Maximum number of spots before abscission against time to abscission for each leaf (hypothetical data). Leaves that stay longer on the tree have more time to accumulate spots, so grouping leaves by their final spot count mixes cause and effect."
+#| fig-width: 6.5
+#| fig-height: 4
+ggplot(cherry, aes(mnt_def, mxdis, shape = factor(status, labels = c("Censored", "Abscised")))) +
+  geom_jitter(width = 0.6, height = 0, alpha = 0.7) +
+  geom_hline(yintercept = 25.5, linetype = "dashed") +
+  scale_shape_manual(values = c(3, 16)) +
+  labs(x = "Days to abscission", y = "Maximum spots before abscission", shape = NULL)
+```
+
+วิธีที่ถูกคือใช้จำนวนแผล ณ แต่ละวันตรวจเป็น **time-dependent covariate** ข้อมูลถูกจัดเป็นแบบ counting process ใบหนึ่งใบมีหลายแถว แต่ละแถวคือช่วงระหว่างวันตรวจสองวัน (`tstart`, `tstop`] พร้อมจำนวนแผลที่นับได้ ณ ต้นช่วง ความเสี่ยงที่จะร่วงในช่วงนั้นจึงสัมพันธ์กับจำนวนแผลที่มีอยู่จริง ณ เวลานั้น ไม่ใช่จำนวนแผลในอนาคต ในงานจริงจำนวนแผลแต่ละวันตรวจมาจากการบันทึกโดยตรง ในข้อมูลจำลองนี้เราคำนวณจากอัตราการเกิดแผลที่ใช้สร้างข้อมูล
+
+```{r}
+#| label: counting-process
+cherry_long <- survSplit(Surv(mnt_def, status) ~ ., data = cherry,
+                         cut = assess[-1], start = "tstart", end = "tstop") |>
+  mutate(spots_now = round(indis + spot_rate * tstart / 7))   # spots counted at start of interval
+cherry_long |> filter(leaf == 1) |> select(leaf, tstart, tstop, status, spots_now)
+
+cox_td <- coxph(Surv(tstart, tstop, status) ~ spots_now, data = cherry_long)
+summary(cox_td)$coefficients
+```
+
+เมื่อใช้จำนวนแผล ณ เวลาปัจจุบัน hazard ratio ต่อแผลมากกว่า 1 ชัดเจน (`r round(exp(coef(cox_td)), 3)` ต่อแผล) ซึ่งเป็นทิศทางที่ถูกตามที่สร้างข้อมูล ข้อสรุปจาก `spotgrp` จึงกลับทิศได้เพราะวิธีนิยามตัวแปร ในข้อมูลจริงของต้นฉบับ ใบที่มีแผลมากร่วงเร็วกว่า แปลว่าผลของโรคแรงพอที่จะชนะความลำเอียงนี้ แต่ขนาดของ hazard ratio ที่รายงานก็ยังลำเอียงอยู่ บทเรียนทั่วไปคือ ตัวแปรอิสระใน survival analysis ต้องรู้ค่าได้ ณ เวลาที่ประเมินความเสี่ยง ไม่ใช่หลังจากนั้น
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch16-exercises}
+
+1. **ตำแหน่งในทรงพุ่ม:** ตัวแปร `canpygrp` แบ่งใบตามตำแหน่งในทรงพุ่ม (`Low` ≤ 1.5 m, `High` > 1.5 m)
+   a. ในทางชีววิทยา คาดว่าใบที่อยู่ใกล้พื้นจะร่วงเร็วหรือช้ากว่าใบในทรงพุ่มบน เพราะอะไร
+   b. พล็อต Kaplan–Meier ของสองกลุ่ม restricted mean survival time และ standard error ของแต่ละกลุ่มเป็นเท่าใด survival time ต่างกันอย่างมีนัยสำคัญหรือไม่ (log-rank test)
+   c. อธิบายผลในทางชีววิทยา
+2. **ระดับโรคเริ่มต้น:** สร้างตัวแปร `disclass` = 1 ถ้า `indis` ≤ 3 และ = 2 ถ้า `indis` > 3
+   a. Kaplan–Meier ของสองกลุ่มบอกอะไรเกี่ยวกับเวลาจนใบร่วง
+   b. restricted mean survival time และ standard error ของแต่ละกลุ่มเป็นเท่าใด ตีความอย่างไร
+   c. ร้อยละของใบที่ถูก censor ในแต่ละกลุ่มเป็นเท่าใด
+   d. survival time ต่างกันอย่างมีนัยสำคัญหรือไม่ ตัวแปรนี้มีปัญหาแบบเดียวกับ `spotgrp` หรือไม่ เพราะอะไร
+3. **AFT:** ฟิต AFT model แบบ Weibull ที่มี `disclass` และ `mxdis` เป็นตัวแปรอิสระ ตีความสัมประสิทธิ์ของแต่ละตัวเป็นร้อยละการเปลี่ยนของ survival time ลองเปลี่ยน `dist` เป็น `"loglogistic"` และ `"lognormal"` แล้วเทียบ AIC
+4. **PH:** ฟิต PH model ที่มี `disclass` และ `mxdis` ตีความ hazard ratio ของแต่ละตัว ทำไม hazard ratio ของ `mxdis` จึงน่าจะลำเอียง และลำเอียงไปทางใด
+5. **ข้อสมมติ PH:** ใช้ `tt()` สร้าง time-dependent covariate ของ `mxdis` แล้วทดสอบข้อสมมติ proportional hazards ร่วมกับ `cox.zph()` ข้อสมมติถูกละเมิดหรือไม่ ถ้าถูกละเมิด จะแนะนำวิธีใด
+6. **(ขั้นสูง) frailty:** ใบบนกิ่งเดียวกันและต้นเดียวกันไม่เป็นอิสระต่อกัน ใส่ `frailty(tree)` หรือ `cluster(tree)` ใน `coxph()` แล้วดูว่า standard error เปลี่ยนไปอย่างไร
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@scherm2004survival ทบทวนการใช้ survival analysis ในระบาดวิทยาพืช @ojiambo2005blueberry เป็นตัวอย่างการวิเคราะห์เวลาจนใบบลูเบอร์รี่ร่วงจากโรคใบจุด Septoria รวมถึงการเลือกการแจกแจงของ AFT model @allison2010 เป็นคู่มือ survival analysis ที่ละเอียดและอ่านง่าย (ใช้ SAS แต่แนวคิดใช้กับ R ได้ทั้งหมด) และ @kaplan1958 เป็นบทความต้นแบบของ Kaplan–Meier estimator

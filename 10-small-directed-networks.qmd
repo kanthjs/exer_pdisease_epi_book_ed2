@@ -1,0 +1,580 @@
+# Generation and Comparative Topological Analysis of Small-Size Directed Networks {#sec-directed-networks}
+
+<!-- เรียบเรียงจาก Chapter 10: Generation and Comparative Topological Analysis of Small-Size Directed Networks (M. Moslonka-Lefebvre and M. Pautasso), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ Matlab กับไฟล์ฟังก์ชันที่ไม่ได้แนบมากับเล่มนี้ จึงเขียนตัวสร้างเครือข่ายใหม่ใน R ตามอัลกอริทึมที่ต้นฉบับบรรยาย และใช้ igraph คำนวณ shortest path
+     พี่ต้นข้าว (22 พ.ย. 2026): ตัวสร้าง scale-free ใช้เฉพาะกฎ c และ e ของต้นฉบับ (เหมือนตัวอย่างในรูป 10.1D) จำนวนซ้ำลดจาก 100 เหลือ 50 เพื่อให้ render เร็ว
+     สมการ SISc ใส่เพดาน x <= 1 เพิ่ม (ต้นฉบับพิมพ์เป็นสมการเชิงเส้นไม่มีเพดาน) -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` และ `igraph` (และ `ggraph` สำหรับวาดเครือข่าย ถ้ามี) ต้นฉบับใช้ Matlab กับชุดฟังก์ชันสำเร็จรูป เล่มนี้เขียนตัวสร้างเครือข่ายทั้งหมดใหม่เป็นฟังก์ชัน R สั้น ๆ ตามอัลกอริทึมที่ต้นฉบับบรรยาย เครือข่ายทั้งหมดเก็บเป็น adjacency matrix ผู้อ่านควรคุ้นกับการคูณเมทริกซ์ใน R (`%*%`) ต้นฉบับประเมินเวลาไว้ 1–2 วัน ถ้าคุ้นกับเครือข่ายและการเขียนโปรแกรมอยู่แล้วจะใช้เวลาน้อยกว่านั้นมาก
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- สร้าง directed network (digraph) แบบ local, random, small-world และ scale-free ที่มีจำนวน node และ link ตามกำหนด
+- คำนวณ degree, clustering coefficient และ shortest path length ของ digraph
+- เปรียบเทียบสมบัติเชิง topology ระหว่างโครงสร้างเครือข่ายและระหว่างระดับการเชื่อมต่อ
+- เชื่อมสมบัติของเครือข่ายเข้ากับ epidemic threshold ของโรคที่แพร่ผ่านเครือข่าย
+
+## บทนำ
+
+### เครือข่ายกับระบาดวิทยาพืช
+
+ลองมองต้นไม้รอบตัว ไม่ว่าจะเป็นไม้ประดับหรือพืชปลูก มีโอกาสสูงที่ต้นนั้นไม่ได้อยู่ตรงนั้นมาตั้งแต่ต้น ในโลกปัจจุบัน เมล็ด ต้นกล้า และต้นพืชถูกขนย้ายไปไกลเป็นปกติ ลองนึกภาพพืชทั้งหมดที่กำลังเดินทางอยู่ในขณะนี้พร้อมเชื้อโรคที่ติดไปด้วย ทุกต้นเดินทางจากต้นทางไปปลายทาง ซึ่งรวมกันเป็นเครือข่าย **เครือข่าย** (network) คือชุดของ **node** ที่เชื่อมกันด้วย **link** [@watts1999] เครือข่ายใช้เป็นแบบจำลองในระบาดวิทยาพืชได้ทั้งในฐานะแนวคิดนามธรรม เป็นโครงสร้างทางกายภาพ และเป็นโครงที่พืชและเชื้อโรคไหลไปตามพื้นที่และเวลา [@jeger2007networks; @moslonka2011networks] ตัวอย่างในบริบทไทยคือเครือข่ายการแลกเปลี่ยนเมล็ดพันธุ์ข้าวระหว่างเกษตรกร ศูนย์ข้าวชุมชน และศูนย์เมล็ดพันธุ์ ซึ่งพาเชื้อที่ติดมากับเมล็ดได้
+
+### Directed network
+
+ทางคณิตศาสตร์ เครือข่ายของ $N$ node เขียนเป็น adjacency matrix $\mathbf{A}$ ขนาด $N \times N$ โดย $A(i,j) = 1$ ถ้ามี link จาก node $i$ ไป node $j$ และ $A(i,j) = 0$ ถ้าไม่มี ($i \ne j$) บทนี้ไม่ยอมให้มี self-loop เส้นทแยงมุมของ $\mathbf{A}$ จึงเป็น 0 ทั้งหมด node $j$ ที่ $A(i,j) \ne 0$ หรือ $A(j,i) \ne 0$ เรียกว่าเพื่อนบ้าน (neighbor) ของ $i$ เพื่อนบ้านในเครือข่าย (topological neighbor) ไม่จำเป็นต้องอยู่ใกล้กันทางภูมิศาสตร์
+
+บทนี้สนใจกรณีทั่วไปที่ $A(i,j)$ ไม่จำเป็นต้องเท่ากับ $A(j,i)$ ลองนึกถึงเครือข่ายการค้าเมล็ดพันธุ์ เกษตรกรที่ซื้อเมล็ดจากผู้ค้ารายหนึ่งอาจไม่ได้ขายเมล็ดกลับให้ผู้ค้ารายนั้น เครือข่ายแบบนี้จึงมีทิศทาง เรียกว่า **directed network** หรือ **digraph** link จาก $i$ ไป $j$ เรียกว่า arrow หรือ directed link เขียนเป็น $(i,j)$ แม้ digraph จะใกล้ความจริงของระบบชีวภาพหลายระบบ แต่ถูกใช้สร้างแบบจำลองการระบาดน้อยกว่าเครือข่ายไม่มีทิศ เพราะวิเคราะห์ทางคณิตศาสตร์ได้ยากกว่า เครือข่ายการค้าพืชสวนมักไม่สมมาตร โอกาสที่เรือนเพาะชำส่งต้นไม้ไปร้านค้าปลีกต่างจากโอกาสที่ร้านค้าปลีกส่งกลับมาก [@moslonka2009threshold]
+
+### โครงสร้างเครือข่ายสี่แบบ
+
+การจัดเรียงเลข 0 และ 1 ใน $\mathbf{A}$ หรือ topology ของเครือข่าย แบ่งได้เป็นสี่แบบหลัก (@fig-network-types)
+
+1. **Local network** มี arrow เฉพาะระหว่าง node ที่อยู่ใกล้กัน เช่น เชื้อแพร่จากต้นหนึ่งไปต้นข้างเคียงในแปลง
+2. **Random network** node เชื่อมกันแบบสุ่ม เช่น แมลงที่หากินแบบสุ่มพาสปอร์จากต้นไม้หนึ่งไปอีกต้นในป่า
+3. **Small-world network** เป็น local network ที่บาง link ถูกโยงใหม่แบบสุ่ม เกิดเป็น "ทางลัด" เช่น ร้านขายต้นไม้ที่ค้าขายในท้องถิ่นเป็นหลัก แต่บางครั้งมีคำสั่งซื้อจากที่ไกล
+4. **Scale-free network** node ใหม่เชื่อมกับ node ที่มีการเชื่อมต่อมากอยู่แล้วด้วยความน่าจะเป็นสูงกว่า เกิด node ที่เชื่อมต่อมากเป็นพิเศษ (hub) จำนวนน้อย เช่น สวนพฤกษศาสตร์ไม่กี่แห่งที่แลกเมล็ดกับที่อื่นจำนวนมาก ขณะที่ส่วนใหญ่แลกกับไม่กี่แห่ง
+
+### เครือข่ายขนาดเล็ก
+
+งานด้านระบาดวิทยาเครือข่ายส่วนใหญ่ศึกษาเครือข่ายขนาดใหญ่ (หลายพัน node ขึ้นไป) แต่เครือข่ายที่เกี่ยวกับระบาดวิทยาพืชหลายกรณีมีขนาดจำกัด (ไม่เกินหลักร้อย node) เครือข่ายขนาดเล็กจำลองด้วยคอมพิวเตอร์ได้ง่าย แต่ใช้ทฤษฎีบทเชิงเส้นกำกับ (asymptotic) ที่พัฒนาสำหรับเครือข่ายขนาดใหญ่ได้น้อย และไวต่อค่าเริ่มต้นกับผลแบบสุ่มมากกว่า เช่น การมีส่วนที่ไม่เชื่อมกับส่วนอื่น (disconnected component) [@pautasso2008threshold; @moslonka2009threshold]
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(igraph)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## สมบัติเชิง topology ของ digraph {#sec-topology}
+
+การเปรียบเทียบเครือข่ายใช้สมบัติหลักสามอย่าง คือ degree, clustering coefficient และ shortest path length ซึ่งต้องปรับนิยามให้ใช้กับ adjacency matrix ที่ไม่สมมาตรได้
+
+**Degree** ของ node $i$ ใน digraph มีสามแบบ out-degree $k_{out,i} = \sum_j A(i,j)$ คือจำนวน arrow ที่ออกจาก $i$ in-degree $k_{in,i} = \sum_j A(j,i)$ คือจำนวน arrow ที่เข้าสู่ $i$ และ total-degree $k_{tot,i} = k_{in,i} + k_{out,i}$
+
+**Clustering coefficient** $C_i$ บอกว่าเพื่อนบ้านของ node $i$ เชื่อมกันเองมากเพียงใด บทนี้ใช้นิยามสำหรับ digraph ของ @fagiolo2007 ซึ่งนับสามเหลี่ยมทุกแบบที่ $i$ อยู่ โดยไม่สนทิศของ arrow
+
+$$
+C_i = \frac{\left[(\mathbf{A} + \mathbf{A}^\top)^3\right]_{ii}}{2\left[k_{tot,i}(k_{tot,i} - 1) - 2\,k^{\leftrightarrow}_i\right]}
+$$ {#eq-clustering-directed}
+
+เมื่อ $k^{\leftrightarrow}_i = (\mathbf{A}^2)_{ii}$ คือจำนวนเพื่อนบ้านที่มี arrow ทั้งไปและกลับกับ $i$ ตัวเศษนับสามเหลี่ยมที่เกิดขึ้นจริง ตัวส่วนคือจำนวนสามเหลี่ยมสูงสุดที่เป็นไปได้ clustering ของเครือข่าย $C$ คือค่าเฉลี่ยของ $C_i$ ทุก node
+
+**Shortest path length** $L(i,j)$ คือจำนวน arrow น้อยที่สุดที่ต้องเดินตามทิศเพื่อไปจาก $i$ ถึง $j$ ถ้าไปไม่ถึงกำหนดให้เป็นอนันต์ shortest path length ของเครือข่าย $L$ คือค่าเฉลี่ยของ $L(i,j)$ ที่มีค่าจำกัดทุกคู่ $i \ne j$^[ต้นฉบับนิยาม $L(i,i)$ เป็นระยะสั้นที่สุดอันดับสองจาก $i$ กลับมา $i$ และคำนวณด้วยอัลกอริทึมของ Floyd–Warshall เล่มนี้ไม่นับคู่ $i = i$ และใช้ `igraph::distances()` ซึ่งให้ค่าเดียวกันสำหรับคู่ $i \ne j$]
+
+```{r}
+#| label: topology-functions
+# Mean clustering coefficient for directed networks (Fagiolo 2007)
+clustering_dir <- function(A) {
+  S <- A + t(A)
+  num <- diag(S %*% S %*% S)
+  k_tot <- rowSums(A) + colSums(A)
+  k_bi <- diag(A %*% A)
+  den <- 2 * (k_tot * (k_tot - 1) - 2 * k_bi)
+  mean(ifelse(den > 0, num / den, 0))
+}
+
+# Mean of finite shortest path lengths following arrow directions
+path_length <- function(A) {
+  D <- distances(
+    graph_from_adjacency_matrix(A, mode = "directed"),
+    mode = "out"
+  )
+  diag(D) <- Inf
+  mean(D[is.finite(D)])
+}
+```
+
+---
+
+## การสร้างเครือข่าย {#sec-network-generation}
+
+### 1. Local digraph ที่มีความแปรผัน
+
+**Ring lattice** ขนาด $(k, N)$ เป็น local digraph ที่ไม่มีความแปรผันเลย มี $M = kN$ arrow เรียงเป็นวง แต่ละ node มีเพื่อนบ้าน $2k$ node คือมี arrow ออกไป $k$ node และเข้ามาจาก $k$ node สร้างได้โดยลาก arrow จาก node $i$ ไปยัง $i+1, i+2, \ldots, i+k$ ทุก node
+
+ถ้าต้องการหลายซ้ำที่ไม่เหมือนกันทุกประการ ต้องเพิ่มความแปรผันเข้าไป ต้นฉบับเสนอสามวิธี วิธีที่ 1 สร้าง ring lattice ขนาด $(k+1, N)$ แล้วลบ arrow ออก $N$ arrow แบบสุ่ม วิธีที่ 2 เลือก node แบบสุ่มแล้วโยง arrow ของมันกับเพื่อนบ้านตามเข็มนาฬิกา $c$ node ($c \le k$) ใหม่แบบสุ่ม วิธีที่ 3 ใช้ geometric distribution ซึ่งบทนี้ใช้เป็นหลัก
+
+วิธีที่ 3 เริ่มจาก adjacency matrix ว่าง แล้ววนเลือก node $i$ ตามลำดับ $1, 2, \ldots, N, 1, 2, \ldots$ แต่ละรอบเลือก node $j$ ตามเข็มนาฬิกาที่ระยะ $d(i,j) = q + 1$ เมื่อ $q$ คือจำนวนครั้งที่ล้มเหลวก่อนสำเร็จครั้งแรกของ geometric distribution
+
+$$
+\Pr(q) = p\,(1 - p)^q, \qquad q = 0, 1, 2, \ldots
+$$ {#eq-geometric}
+
+ถ้า $A(i,j) = 0$ จึงสร้าง arrow แล้วตั้ง $A(i,j) = 1$ ทำซ้ำจนได้ $M$ arrow ต้นฉบับให้สุ่มใหม่เมื่อ $A(i,j) = 1$ อยู่แล้ว แต่เมื่อ $M$ ใหญ่เมื่อเทียบกับ $N$ วิธีนั้นแทบไม่จบ เช่น ที่ $N = 100$, $M = 1000$ และ $p = 0.8$ แต่ละ node ต้องมีเพื่อนบ้านปลายทาง 10 node แต่โอกาสสุ่มได้ระยะ 10 ขึ้นไปมีเพียงราว $0.2^9$ เล่มนี้จึงเลื่อนไปยัง node ว่างถัดไปตามเข็มนาฬิกาแทนการสุ่มใหม่ ยิ่ง $p$ ต่ำ ความแปรผันของ local digraph ยิ่งมาก และต้องตั้ง $p$ สูงพอที่จะไม่เกิดการเชื่อมระยะไกล
+
+```{r}
+#| label: local-generators
+ring_regular <- function(k, N) {
+  A <- matrix(0L, N, N)
+  for (i in 1:N) {
+    for (s in 1:k) {
+      A[i, (i + s - 1) %% N + 1] <- 1L
+    }
+  }
+  A
+}
+
+# Method 1: remove N arrows at random from a (k + 1, N) ring lattice
+var_local <- function(k, N) {
+  A <- ring_regular(k + 1, N)
+  A[sample(which(A == 1L), N)] <- 0L
+  A
+}
+
+# Method 3: local digraph from a geometric distribution of clockwise distances
+geo_local <- function(N, M, p) {
+  A <- matrix(0L, N, N)
+  i <- 0
+  for (m in seq_len(M)) {
+    i <- i %% N + 1
+    d <- rgeom(1, p) + 1 # clockwise distance q + 1
+    j <- (i + d - 1) %% N + 1
+    while (j == i || A[i, j] == 1L) {
+      # taken: move to next free clockwise node
+      d <- d + 1
+      j <- (i + d - 1) %% N + 1
+    }
+    A[i, j] <- 1L
+  }
+  A
+}
+```
+
+### 2. Random digraph
+
+random digraph สร้างด้วยแบบจำลอง $G(N, M)$ คือวาง $M$ arrow แบบสุ่มสม่ำเสมอระหว่างคู่ node ทั้งหมดที่ไม่ใช่ self-loop
+
+```{r}
+#| label: random-generator
+rand_net <- function(N, M) {
+  A <- matrix(0L, N, N)
+  A[sample(which(row(A) != col(A)), M)] <- 1L
+  A
+}
+```
+
+### 3. Small-world digraph
+
+small-world network อยู่ระหว่าง local กับ random สร้างได้ด้วย beta model ของ Watts [@watts1999] ที่ขยายให้ใช้กับ digraph เริ่มจาก local digraph ที่มี $N$ node และ $M$ arrow แล้วโยง arrow ใหม่ด้วยความน่าจะเป็น $b$ จำนวน arrow รวมยังเป็น $M$ เท่าเดิม ขั้นตอนมีสามขั้น ขั้นแรก สำหรับแต่ละ arrow $(i,j)$ สุ่มเลขจาก uniform distribution ถ้าน้อยกว่า $b$ ให้ลบ arrow นั้น ขั้นที่สอง ให้ $alt(i)$ คือจำนวน arrow ของ node $i$ ที่ถูกลบ สุ่ม node ปลายทางใหม่ $alt(i)$ node โดยไม่ซ้ำ และไม่รวม $i$ เองกับ node ที่ $i$ ยังมี arrow ไปหาอยู่ ขั้นที่สาม สร้าง arrow จาก $i$ ไปยัง node ที่สุ่มได้
+
+เมื่อ $b = 0$ จะได้ local digraph เดิม เมื่อ $b = 1$ จะได้เครือข่ายที่ใกล้ random network ระหว่างนั้นได้ small-world network ซึ่งมี clustering สูงเหมือน local network แต่ shortest path length ต่ำเหมือน random network [@watts1998]
+
+```{r}
+#| label: smallworld-generator
+small_world <- function(N, M, p, b) {
+  A <- geo_local(N, M, p)
+  for (i in 1:N) {
+    out <- which(A[i, ] == 1L)
+    altered <- out[runif(length(out)) < b]
+    if (length(altered) == 0) {
+      next
+    }
+    A[i, altered] <- 0L
+    candidates <- setdiff(seq_len(N), c(i, which(A[i, ] == 1L)))
+    new_j <- candidates[sample.int(length(candidates), length(altered))]
+    A[i, new_j] <- 1L
+  }
+  A
+}
+```
+
+### 4. Scale-free digraph
+
+scale-free digraph สร้างด้วยอัลกอริทึมที่ได้แนวคิดจาก @barabasi1999 แนวคิดหลักคือเริ่มจากเครือข่ายเล็ก ๆ ที่เรียกว่า seed แล้วขยายทีละขั้น node ที่มีอยู่ถูกเลือกด้วยความน่าจะเป็นแปรตาม degree ของมัน (preferential attachment) เช่น เลือก node $i$ ตาม total-degree ด้วยความน่าจะเป็น $k_{tot,i} / \sum_j k_{tot,j}$ ต้นฉบับมีกฎห้าข้อที่ควบคุมด้วยพารามิเตอร์ $a, b, c, d, e$ บทนี้ใช้สองข้อตามตัวอย่างใน @fig-network-types คือ
+
+- กฎ $c$: เพิ่ม node ใหม่ $i$ หนึ่ง node พร้อม arrow หนึ่ง arrow ไปหรือมาจาก node เดิม $j$ ที่เลือกตาม total-degree ทิศของ arrow สุ่มด้วยโอกาสเท่ากัน ทำซ้ำ $c$ ครั้งต่อขั้น
+- กฎ $e$: เพิ่ม arrow หนึ่ง arrow (ไม่เพิ่ม node) จาก node เดิม $i$ ไป node เดิม $j$ ($i \ne j$) ที่เลือกตาม total-degree ทั้งคู่ ทำซ้ำ $e$ ครั้งต่อขั้น
+
+seed มี 4 node และ 8 arrow บทนี้ตั้ง $c = 3$ แล้วเลือก $e$ ให้จำนวน arrow สุดท้ายใกล้ $M$ แล้วปรับให้เท่ากับ $M$ พอดี เพราะทั้งสองกฎเลือก node ตาม total-degree node ที่มี in-degree สูงจึงมักมี out-degree สูงด้วย เครือข่ายที่ได้เป็น **two-way scale-free** ซึ่ง in-degree กับ out-degree ของ node มีสหสัมพันธ์เชิงบวก การแยกประเภทนี้สำคัญทางชีววิทยา เพราะ epidemic threshold ของ scale-free network ต่ำกว่าเครือข่ายแบบอื่น (ความเสี่ยงที่โรคจะระบาดสูงกว่า) ก็ต่อเมื่อ in-degree กับ out-degree มีสหสัมพันธ์เชิงบวกเท่านั้น [@moslonka2009threshold]
+
+```{r}
+#| label: scalefree-generator
+scale_free <- function(N, M, c_new = 3) {
+  n0 <- 4
+  A <- matrix(0L, N, N)
+  A[1:n0, 1:n0] <- ring_regular(2, n0) # seed: 4 nodes, 8 arrows
+  e_new <- max(0, round((M - sum(A) - (N - n0)) / ((N - n0) / c_new)))
+  pick <- function(w) sample.int(length(w), 1, prob = w)
+  tot_deg <- function(n) {
+    rowSums(A[1:n, 1:n, drop = FALSE]) + colSums(A[1:n, 1:n, drop = FALSE])
+  }
+  n <- n0
+  while (n < N) {
+    for (s in seq_len(c_new)) {
+      # rule c: new node + arrow
+      if (n >= N) {
+        break
+      }
+      j <- pick(tot_deg(n))
+      n <- n + 1
+      if (runif(1) < 0.5) A[n, j] <- 1L else A[j, n] <- 1L
+    }
+    for (s in seq_len(e_new)) {
+      # rule e: new arrow between old nodes
+      w <- tot_deg(n)
+      repeat {
+        i <- pick(w)
+        j <- pick(w)
+        if (i != j && A[i, j] == 0L) break
+      }
+      A[i, j] <- 1L
+    }
+  }
+  while (sum(A) < M) {
+    # top up to exactly M arrows
+    w <- rowSums(A) + colSums(A)
+    repeat {
+      i <- pick(w)
+      j <- pick(w)
+      if (i != j && A[i, j] == 0L) break
+    }
+    A[i, j] <- 1L
+  }
+  if (sum(A) > M) {
+    A[sample(which(A == 1L), sum(A) - M)] <- 0L
+  }
+  A
+}
+```
+
+```{r}
+#| label: fig-network-types
+#| fig-cap: "Examples of the four directed network types with 25 nodes and 50 arrows: local (geometric local, p = 0.8), random, small-world (p = 0.8, b = 0.1) and scale-free (c = 3). Nodes are arranged on a circle; node size is proportional to total degree."
+#| fig-width: 8
+#| fig-height: 8
+#| eval: !expr requireNamespace("ggraph", quietly = TRUE)
+library(ggraph)
+set.seed(1010)
+examples <- list(
+  Local = geo_local(25, 50, 0.8),
+  Random = rand_net(25, 50),
+  `Small-world` = small_world(25, 50, 0.8, 0.1),
+  `Scale-free` = scale_free(25, 50)
+)
+plots <- imap(examples, \(A, nm) {
+  g <- graph_from_adjacency_matrix(A, mode = "directed")
+  V(g)$deg <- degree(g, mode = "all")
+  ggraph(g, layout = "circle") +
+    geom_edge_link(
+      arrow = arrow(length = unit(1.5, "mm"), type = "closed"),
+      end_cap = circle(2, "mm"),
+      edge_width = 0.3,
+      edge_colour = "grey40"
+    ) +
+    geom_node_point(aes(size = deg), show.legend = FALSE) +
+    scale_size(range = c(1, 5)) +
+    coord_fixed() +
+    ggtitle(nm) +
+    theme_void(base_family = "Google Sans")
+})
+patchwork::wrap_plots(plots, ncol = 2)
+```
+
+---
+
+## แบบฝึกหัดที่ 1: local network {#sec-ex-local}
+
+local network เป็นโครงสร้างที่ง่ายที่สุด มักสร้างเป็น ring lattice แต่ถ้าต้องการหลายซ้ำต้องเพิ่มความแปรผัน คำถามคือวิธีใดในสามวิธีเหมาะที่สุด ลองเทียบวิธีที่ 1 (`var_local`) กับวิธีที่ 3 (`geo_local`) ที่ $N = 100$ และ $M = 400$ ($k = 4$)
+
+```{r}
+#| label: tbl-local-compare
+#| tbl-cap: "Topological properties of 50 replicate local networks (N = 100, M = 400) generated by removing arrows from a ring lattice (method 1) or by a geometric distribution of clockwise distances (method 3, p = 0.8). Values are means with standard deviations in parentheses."
+set.seed(1011)
+summ <- function(x) sprintf("%.3f (%.3f)", mean(x), sd(x))
+local_cmp <- bind_rows(
+  map(1:50, \(r) {
+    A <- var_local(4, 100)
+    tibble(Method = "1: ring lattice minus N arrows", A = list(A))
+  }),
+  map(1:50, \(r) {
+    A <- geo_local(100, 400, 0.8)
+    tibble(Method = "3: geometric (p = 0.8)", A = list(A))
+  })
+) |>
+  mutate(
+    arrows = map_dbl(A, sum),
+    sd_out = map_dbl(A, \(a) sd(rowSums(a))),
+    sd_in = map_dbl(A, \(a) sd(colSums(a))),
+    C = map_dbl(A, clustering_dir),
+    L = map_dbl(A, path_length)
+  )
+local_cmp |>
+  group_by(Method) |>
+  summarise(
+    Arrows = mean(arrows),
+    `SD of out-degree` = summ(sd_out),
+    `SD of in-degree` = summ(sd_in),
+    Clustering = summ(C),
+    `Path length` = summ(L)
+  ) |>
+  knitr::kable()
+```
+
+วิธีที่ 1 ให้ $M = (k+1)N - N = kN$ arrow ตามต้องการ และมีความแปรผันทั้ง in-degree และ out-degree วิธีที่ 3 วนสร้าง arrow ให้ทุก node เท่ากัน out-degree จึงเท่ากันหมด (ส่วนเบี่ยงเบนมาตรฐานเป็นศูนย์) ความแปรผันอยู่ที่ in-degree และระยะของ arrow เท่านั้น ข้อดีของวิธีที่ 3 คือกำหนด $M$ ได้อิสระ ไม่ต้องเป็นพหุคูณของ $N$ และควบคุมระดับความแปรผันได้ด้วย $p$ ในเชิงระบาดวิทยา ความแปรผันของ in-degree บอกว่าบาง node รับเชื้อจากหลายแหล่ง ส่วนความแปรผันของ out-degree บอกว่าบาง node เป็นแหล่งแพร่เชื้อใหญ่ วิธีที่เลือกจึงควรสะท้อนว่าระบบจริงมีความไม่เท่ากันแบบใด
+
+---
+
+## แบบฝึกหัดที่ 2: small-world network {#sec-ex-smallworld}
+
+small-world network ใกล้ local หรือ random เพียงใดขึ้นกับสัมประสิทธิ์การโยงใหม่ $b$ คำถามคือ ที่ $p = 0.8$ ค่า $b$ ช่วงใดให้ small-world phenomenon ชัดที่สุด คือ clustering ยังสูงเหมือน local network แต่ shortest path length ต่ำเหมือน random network ตั้ง $N = 100$ และ $M = 400$ แล้วสร้าง 50 ซ้ำที่แต่ละค่า $b$
+
+```{r}
+#| label: sw-sensitivity
+#| cache: true
+set.seed(1012)
+sw_sens <- expand_grid(
+       b = c(0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1),
+       rep = 1:50
+) |>
+       mutate(
+              A = map(b, \(bb) small_world(100, 400, 0.8, bb)),
+              C = map_dbl(A, clustering_dir),
+              L = map_dbl(A, path_length)
+       ) |>
+       select(-A)
+```
+
+```{r}
+#| label: fig-sw-sensitivity
+#| fig-cap: "Mean clustering coefficient C(b) and mean shortest path length L(b) of small-world networks (N = 100, M = 400, p = 0.8), each relative to its value at b = 0, against the rewiring coefficient b (log scale). Points are means of 50 replicates; bars are +/- 1 SD."
+#| fig-width: 7
+#| fig-height: 4
+sw_sum <- sw_sens |>
+  pivot_longer(c(C, L), names_to = "Measure") |>
+  group_by(Measure) |>
+  mutate(rel = value / mean(value[b == 0])) |>
+  group_by(Measure, b) |>
+  summarise(mean = mean(rel), sd = sd(rel), .groups = "drop") |>
+  mutate(
+    Measure = recode(
+      Measure,
+      C = "Clustering C(b)/C(0)",
+      L = "Path length L(b)/L(0)"
+    )
+  )
+sw_sum |>
+  filter(b > 0) |>
+  ggplot(aes(b, mean, shape = Measure, linetype = Measure)) +
+  geom_line() +
+  geom_point(size = 2) +
+  geom_errorbar(aes(ymin = mean - sd, ymax = mean + sd), width = 0.05) +
+  scale_x_log10() +
+  scale_shape_manual(values = c(16, 1)) +
+  labs(
+    x = "Rewiring coefficient b (log scale)",
+    y = "Relative to b = 0",
+    shape = NULL,
+    linetype = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: sw-numbers
+#| include: false
+sw_at <- function(m, bb) {
+  sw_sum |> filter(str_starts(Measure, m), b == bb) |> pull(mean)
+}
+```
+
+shortest path length ลดลงเร็วมากเมื่อเริ่มโยงใหม่เพียงเล็กน้อย ที่ $b = 0.05$ เหลือราว `r round(100 * sw_at("Path", 0.05))`% ของค่าที่ $b = 0$ ขณะที่ clustering ยังเหลือราว `r round(100 * sw_at("Clust", 0.05))`% ที่ $b = 0.1$ path length เหลือ `r round(100 * sw_at("Path", 0.1))`% และ clustering เหลือ `r round(100 * sw_at("Clust", 0.1))`% ช่วง $b$ ราว 0.02–0.1 จึงให้ small-world phenomenon ชัดที่สุด เหตุผลคือทางลัดเพียงไม่กี่เส้นก็ย่นระยะระหว่าง node ที่อยู่คนละฝั่งของวงได้มาก แต่การลบ arrow ออกไม่กี่ arrow แทบไม่ทำลายสามเหลี่ยมในละแวกเดิม
+
+ผลเชิงระบาดวิทยาคือ การเชื่อมระยะไกลเพียงเล็กน้อยในระบบที่ส่วนใหญ่ค้าขายในท้องถิ่น เช่น การซื้อเมล็ดพันธุ์ข้ามจังหวัดเป็นครั้งคราว ทำให้เชื้อไปถึง node ทั้งเครือข่ายได้เร็วขึ้นมาก ทั้งที่โครงสร้างโดยรวมยังดูเป็นท้องถิ่น
+
+---
+
+## แบบฝึกหัดที่ 3 และ 4: ความต่างระหว่างโครงสร้างและระดับการเชื่อมต่อ {#sec-ex-compare}
+
+shortest path length และ clustering มีความหมายทางระบาดวิทยามาก path length ต่ำทำให้เชื้อแพร่ทั่วเครือข่ายได้ง่าย เพราะจำนวนขั้นจาก node หนึ่งไปอีก node โดยเฉลี่ยน้อย clustering สูง โดยเฉพาะช่วงต้นของการระบาด มักทำให้โรคพัฒนาช้าลง เพราะ node ที่ติดเชื้อมักเชื่อมกับ node ที่ติดเชื้ออยู่แล้ว (ไม่ใช่ node ที่ยังรับเชื้อได้) เราสร้างเครือข่ายสี่แบบที่ $N = 100$ และ $M$ = 100, 200, 400 และ 1,000 arrow แบบละ 50 ซ้ำ ใช้ small-world ที่ $b = 0.1$ ตามผลของแบบฝึกหัดที่ 2
+
+```{r}
+#| label: compare-structures
+#| cache: true
+generators <- list(
+  Local = \(M) geo_local(100, M, 0.8),
+  Random = \(M) rand_net(100, M),
+  `Small-world` = \(M) small_world(100, M, 0.8, 0.1),
+  `Scale-free` = \(M) scale_free(100, M)
+)
+set.seed(1013)
+nets <- expand_grid(
+  Type = names(generators),
+  M = c(100, 200, 400, 1000),
+  rep = 1:50
+) |>
+  mutate(
+    A = map2(Type, M, \(ty, m) generators[[ty]](m)),
+    C = map_dbl(A, clustering_dir),
+    L = map_dbl(A, path_length),
+    r_in_out = map_dbl(A, \(a) suppressWarnings(cor(rowSums(a), colSums(a)))),
+    lambda_max = map_dbl(A, \(a) max(Re(eigen(a, only.values = TRUE)$values))),
+    Type = fct_inorder(Type)
+  )
+```
+
+```{r}
+#| label: fig-compare-structures
+#| fig-cap: "Mean clustering coefficient and mean shortest path length of four network types (N = 100) at four connectivity levels. Points are means of 50 replicates; bars are +/- 1 SD."
+#| fig-width: 8
+#| fig-height: 4
+nets |>
+  pivot_longer(c(C, L), names_to = "Measure") |>
+  mutate(
+    Measure = recode(
+      Measure,
+      C = "Clustering coefficient",
+      L = "Shortest path length"
+    )
+  ) |>
+  group_by(Type, M, Measure) |>
+  summarise(mean = mean(value), sd = sd(value), .groups = "drop") |>
+  ggplot(aes(M, mean, shape = Type, linetype = Type)) +
+  geom_line() +
+  geom_point(size = 2) +
+  geom_errorbar(aes(ymin = mean - sd, ymax = mean + sd), width = 0.03) +
+  scale_x_log10(breaks = c(100, 200, 400, 1000)) +
+  facet_wrap(~Measure, scales = "free_y") +
+  labs(
+    x = "Number of arrows M (log scale)",
+    y = NULL,
+    shape = NULL,
+    linetype = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: anova-structures
+anova_tbl <- nets |>
+  filter(M == 400) |>
+  pivot_longer(c(C, L), names_to = "Measure") |>
+  group_by(Measure) |>
+  summarise(
+    F = anova(lm(value ~ Type))$`F value`[1],
+    p = anova(lm(value ~ Type))$`Pr(>F)`[1]
+  )
+knitr::kable(
+  anova_tbl,
+  digits = 3,
+  col.names = c("Measure (M = 400)", "F", "p-value")
+)
+```
+
+ที่ระดับการเชื่อมต่อเดียวกัน โครงสร้างต่างกันให้สมบัติต่างกันชัดเจน (ANOVA ที่ $M = 400$ มีนัยสำคัญมากทั้งสองสมบัติ ซึ่งไม่น่าแปลกใจ เพราะความแปรปรวนภายในแบบต่ำมาก) local network มี clustering สูงที่สุดและ path length ยาวที่สุด random network มี clustering ต่ำที่สุด small-world มี clustering ใกล้ local แต่ path length ใกล้ random ส่วน scale-free มี path length สั้นที่สุดเพราะ hub เป็นทางผ่านของ node ส่วนใหญ่
+
+เมื่อเพิ่มระดับการเชื่อมต่อ path length ลดลงในทุกโครงสร้าง และ clustering ของ random network เพิ่มตามความหนาแน่นของ arrow ที่ $M = 100$ (เฉลี่ยหนึ่ง arrow ต่อ node) path length ของ random network กลับสั้นกว่าที่ $M = 200$ ทั้งที่เชื่อมต่อน้อยกว่า เพราะเครือข่ายแตกเป็นส่วนย่อยจำนวนมาก และ $L$ เฉลี่ยเฉพาะคู่ที่ไปถึงกันได้ ซึ่งมักอยู่ใกล้กัน ตัวเลขนี้จึงต้องอ่านคู่กับสัดส่วนคู่ที่ไปถึงกันได้เสมอ ข้อนี้สำคัญในทางปฏิบัติ เพราะเครือข่ายการค้าพืชมีการเชื่อมต่อเพิ่มขึ้นตลอดหลายทศวรรษที่ผ่านมา
+
+---
+
+## โรคแพร่บนเครือข่าย: แบบจำลอง SISc {#sec-sisc}
+
+ต้นฉบับนิยามแบบจำลองการระบาดบน digraph ที่ใช้ในงานวิจัยของผู้เขียน คือแบบจำลอง susceptible–infected–susceptible แบบต่อเนื่อง (SISc) สถานะการติดเชื้อของแต่ละ node เป็นค่าต่อเนื่อง $x_i(t)$ ตั้งแต่ 0 (ไม่มีเชื้อเลย) ถึง 1 (ติดเชื้อเต็มที่) ซึ่งใกล้ความจริงของการระบาดผ่านการค้าพืช เพราะเรือนเพาะชำอาจไม่มีเชื้อเลย ติดเชื้อทั้งหมด หรืออยู่ระหว่างนั้น [@pautasso2008threshold] ให้ $p_p$ คือความน่าจะเป็นที่การติดเชื้อคงอยู่ถึงช่วงเวลาถัดไป (persistence) และ $p_t$ คือความน่าจะเป็นที่หน่วยติดเชื้อถ่ายทอดเชื้อไปยังหน่วยที่รับเชื้อได้ (transmission) สมการของต้นฉบับคือ
+
+$$
+x_i(t + 1) = \min\left\{1,\; p_p\,x_i(t) + p_t \sum_{j=1}^{N} A(j,i)\,x_j(t)\right\}
+$$ {#eq-sisc}
+
+พจน์ $A(j,i)\,x_j(t)$ รวมเชื้อที่ไหลเข้าสู่ $i$ จากทุก node $j$ ที่มี arrow มาหา $i$^[ต้นฉบับพิมพ์สมการโดยไม่มี $\min\{1, \cdot\}$ ซึ่งทำให้ $x_i$ เกิน 1 ได้ ขัดกับนิยามว่า $x_i$ อยู่ระหว่าง 0 ถึง 1 เล่มนี้จึงใส่เพดานไว้ ส่วนที่เป็นเชิงเส้นซึ่งกำหนด epidemic threshold ไม่เปลี่ยน]
+
+เมื่อ $x$ ยังเล็ก เพดานไม่มีผล ระบบจึงเป็นเชิงเส้น $\mathbf{x}(t+1) = (p_p \mathbf{I} + p_t \mathbf{A}^\top)\,\mathbf{x}(t)$ เชื้อจะเพิ่มขึ้นในระยะยาวก็ต่อเมื่อค่าเฉพาะ (eigenvalue) ที่ใหญ่ที่สุดของเมทริกซ์นี้มากกว่า 1 ให้ $\lambda_{max}$ คือ eigenvalue ที่ใหญ่ที่สุดของ $\mathbf{A}$ จะได้ **epidemic threshold**
+
+$$
+p_t^{*} = \frac{1 - p_p}{\lambda_{max}}
+$$ {#eq-epidemic-threshold}
+
+ถ้า $p_t > p_t^{*}$ โรคระบาดได้ ถ้า $p_t < p_t^{*}$ โรคหายไป เครือข่ายที่มี $\lambda_{max}$ ใหญ่จึงมี threshold ต่ำและเสี่ยงต่อการระบาดสูง
+
+```{r}
+#| label: tbl-lambda
+#| tbl-cap: "Correlation between in- and out-degree of nodes, largest eigenvalue of the adjacency matrix and the epidemic threshold p_t* for p_p = 0.5 (N = 100, M = 400; means of 50 replicates). The correlation is not defined (NA) for local and small-world networks because every node has the same out-degree."
+nets |>
+  filter(M == 400) |>
+  group_by(Type) |>
+  summarise(
+    `In/out-degree correlation` = mean(if_else(is.nan(r_in_out), NA, r_in_out)),
+    `lambda_max` = mean(lambda_max),
+    `Threshold p_t*` = mean((1 - 0.5) / lambda_max)
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+```{r}
+#| label: fig-sisc
+#| fig-cap: "Mean infection level after 200 time steps of the SISc model (p_p = 0.5) started from one fully infected node chosen at random, against the probability of transmission p_t, for the four network types (N = 100, M = 400; 20 networks per type and value). Vertical lines: mean epidemic thresholds from the largest eigenvalue."
+#| fig-width: 7
+#| fig-height: 4
+#| cache: true
+sisc <- function(A, pp, pt, steps = 200) {
+  x <- numeric(nrow(A))
+  x[sample(nrow(A), 1)] <- 1
+  At <- t(A)
+  for (s in seq_len(steps)) {
+    x <- pmin(1, pp * x + pt * as.vector(At %*% x))
+  }
+  mean(x)
+}
+set.seed(1014)
+sisc_res <- nets |>
+  filter(M == 400, rep <= 20) |>
+  select(Type, rep, A, lambda_max) |>
+  expand_grid(pt = seq(0.02, 0.2, by = 0.01)) |>
+  mutate(final = map2_dbl(A, pt, \(a, p) sisc(a, 0.5, p)))
+thr <- sisc_res |>
+  distinct(Type, rep, lambda_max) |>
+  group_by(Type) |>
+  summarise(thr = mean(0.5 / lambda_max))
+sisc_res |>
+  group_by(Type, pt) |>
+  summarise(final = mean(final), .groups = "drop") |>
+  ggplot(aes(pt, final, shape = Type, linetype = Type)) +
+  geom_line() +
+  geom_point() +
+  geom_vline(
+    data = thr,
+    aes(xintercept = thr, linetype = Type),
+    colour = "grey50"
+  ) +
+  labs(
+    x = expression("Probability of transmission " * p[t]),
+    y = "Mean infection level",
+    shape = NULL,
+    linetype = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: lambda-ratio
+#| include: false
+lam <- nets |>
+  filter(M == 400) |>
+  group_by(Type) |>
+  summarise(l = mean(lambda_max))
+lam_ratio <- lam$l[lam$Type == "Scale-free"] /
+  mean(lam$l[lam$Type != "Scale-free"])
+```
+
+scale-free network ที่สร้างในบทนี้เป็นแบบ two-way มีสหสัมพันธ์ระหว่าง in-degree กับ out-degree สูง $\lambda_{max}$ จึงใหญ่กว่าเครือข่ายแบบอื่นราว `r round(lam_ratio, 1)` เท่า และ threshold ต่ำกว่าในสัดส่วนเดียวกัน โรคระบาดได้แม้ $p_t$ ต่ำ เพราะ hub ที่รับเชื้อจากหลายแหล่งก็ส่งต่อไปหลายปลายทางด้วย แต่ระดับการติดเชื้อเฉลี่ยของ scale-free network เหนือ threshold กลับต่ำกว่าแบบอื่น เพราะ node ที่เพิ่มด้วยกฎ $c$ จำนวนมากมี arrow เพียงเส้นเดียว ถ้า arrow นั้นชี้ออก node นั้นไม่มีทางรับเชื้อได้เลย เชื้อจึงไปถึงได้เฉพาะ node ที่อยู่ปลายน้ำของ node เริ่มต้น ขนาดของการระบาดจึงขึ้นกับว่าเริ่มที่ node ใดมาก [@pautasso2010startnode] ส่วน local, random และ small-world ที่ $M$ เท่ากันมี $\lambda_{max}$ ใกล้กัน (ราว $M/N = 4$) threshold จึงใกล้กัน แต่ระดับการติดเชื้อเหนือ threshold ต่างกันตามโครงสร้าง ผลนี้ตรงกับข้อสรุปของ @moslonka2009threshold ว่าความเสี่ยงที่สูงของ scale-free network ขึ้นกับสหสัมพันธ์เชิงบวกระหว่าง link เข้าและออก ไม่ใช่การกระจายของ degree อย่างเดียว ในทางการจัดการ การตรวจสุขอนามัยพืชที่ node ซึ่งทั้งรับและส่งพืชจำนวนมาก เช่น ศูนย์กระจายเมล็ดพันธุ์ขนาดใหญ่ จึงลดความเสี่ยงของทั้งเครือข่ายได้คุ้มค่าที่สุด
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch10-exercises}
+
+1. **Local network:** อ่านโค้ดของ `ring_regular()`, `var_local()` และ `geo_local()` แล้วเขียนวิธีที่ 2 (เลือก node สุ่มแล้วโยง arrow ไปยังเพื่อนบ้านตามเข็มนาฬิกา $c$ node ใหม่แบบสุ่ม) เอง สร้าง local network ทั้งสามวิธีที่ $N$ = 100 และ 500 และ $M$ = 500 และ 700 วิธีใดเหมาะที่สุดในการสร้าง local network ที่มีความแปรผัน และมีผลทางระบาดวิทยาอย่างไร
+2. **Small-world:** ทำ @fig-sw-sensitivity ซ้ำที่ $p$ = 0.5 และ 0.95 ช่วง $b$ ที่ให้ small-world phenomenon เปลี่ยนไปหรือไม่ ทำตารางค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานของ clustering และ path length
+3. **โครงสร้างต่างกัน:** ใช้ `nets` ทดสอบ ANOVA ที่แต่ละระดับ $M$ แล้วใช้ `TukeyHSD()` ดูว่าคู่ใดต่างกัน มีคู่ที่ไม่ต่างกันที่ระดับการเชื่อมต่อใดบ้าง
+4. **ระดับการเชื่อมต่อ:** เพิ่มคอลัมน์สัดส่วนคู่ node ที่ไปถึงกันได้ ($\Pr[L(i,j) < \infty]$) ใน `nets` แล้วพล็อตเทียบกับ $M$ สำหรับแต่ละโครงสร้าง ตัวเลขนี้ช่วยอธิบายค่า path length ที่ดูแปลกของ random network ที่ $M = 100$ อย่างไร
+5. **SISc:** ทำ @fig-sisc ซ้ำที่ $p_p$ = 0.2 และ 0.8 threshold ที่สังเกตจากกราฟตรงกับ @eq-epidemic-threshold หรือไม่ ลองเริ่มการระบาดที่ node ที่มี out-degree สูงสุดเทียบกับ node ที่มี out-degree ต่ำสุด ผลต่างกันอย่างไร [@pautasso2010startnode]
+6. **(ขั้นสูง) one-way scale-free:** ดัดแปลง `scale_free()` ให้กฎ $c$ เลือก node เดิมตาม in-degree เมื่อสร้าง arrow เข้า และตาม out-degree เมื่อสร้าง arrow ออก เพื่อให้สหสัมพันธ์ระหว่าง in-degree กับ out-degree ลดลงหรือเป็นลบ แล้วเทียบ $\lambda_{max}$ และ threshold กับแบบ two-way
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@jeger2007networks และ @moslonka2011networks ทบทวนการใช้เครือข่ายในระบาดวิทยาพืชตั้งแต่ระดับยีนถึงระดับทวีป @pautasso2008threshold และ @moslonka2009threshold ศึกษา epidemic threshold ของ SISc บน digraph ขนาดเล็ก @watts1998 และ @barabasi1999 เป็นบทความต้นแบบของ small-world และ scale-free network ส่วน @fagiolo2007 อธิบาย clustering coefficient ของ digraph

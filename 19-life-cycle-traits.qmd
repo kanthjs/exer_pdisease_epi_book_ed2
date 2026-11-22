@@ -1,0 +1,356 @@
+# Measure of Life-Cycle Traits of a Biotrophic Pathogen {#sec-life-cycle-traits}
+
+<!-- เรียบเรียงจาก Chapter 19: Measure of Life-Cycle Traits of a Biotrophic Pathogen (C. Lannou and S. Soubeyrand), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ไฟล์ข้อมูล LAT-01.dump, SPR-01.dump, SPR-5a.dump และสคริปต์ chap19.R ซึ่งเล่มนี้ไม่มี
+     ข้อมูลทุกชุดในบทนี้จึงเป็นข้อมูลสมมติที่จำลองให้มีโครงสร้างตามที่ต้นฉบับบรรยาย ตัวเลขไม่ใช่ค่าจริงของ Puccinia triticina
+     หมายเหตุ: ไฟล์ต้นฉบับ APS ที่มีไม่มีบทที่ 18 ชื่อไฟล์นี้ใช้เลขบทของต้นฉบับ (19) แต่ Quarto นับเป็นบทที่ 18 ของเล่ม (ตกลง 22 พ.ย. 2026: ใช้เลขบทต่อเนื่อง ไม่เว้นเลข 18) -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ R กับ `tidyverse`, `lme4` และ `emmeans` ต้นฉบับแจกไฟล์ข้อมูลจริงจากการทดลองกับเชื้อราสนิมใบข้าวสาลี (*Puccinia triticina*) และสคริปต์ R ซึ่งไม่ได้แนบมากับเล่มนี้ ข้อมูลทุกชุดในบทนี้จึงเป็น**ข้อมูลสมมติ**ที่จำลองให้มีลักษณะตามที่ต้นฉบับบรรยาย ผลที่ได้จึงใช้ฝึกวิธีวิเคราะห์ ไม่ใช่ข้อเท็จจริงเกี่ยวกับเชื้อ การทำแบบฝึกหัดใช้เวลาราว 2–3 ชั่วโมง
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- ประมาณ latent period ($T_{50}$) จากข้อมูลจำนวนแผลที่สร้างสปอร์ตามเวลาด้วยหลายวิธี และใช้ thermal time
+- วิเคราะห์การสร้างสปอร์ต่อแผลโดยคำนึงถึงผลของความหนาแน่นของแผล
+- แยกการสร้างสปอร์ต่อแผลเป็นขนาดแผลกับความสามารถในการสร้างสปอร์ต่อพื้นที่ และวิเคราะห์ด้วย mixed model ที่มี isolate ซ้อนใน pathotype
+
+## บทนำ
+
+สำหรับเชื้อโรคพืชหลายชนิด ความสัมพันธ์แบบ gene-for-gene กำหนดว่าจีโนไทป์ของเชื้อเข้าทำลายจีโนไทป์ของพืชได้หรือไม่ (compatible) pathotype จึงนิยามได้เป็น "ฟีโนไทป์ของความสามารถก่อโรคเชิงคุณภาพ" pathotype ของ isolate บอกว่ามันเข้าทำลายพันธุ์หนึ่งได้หรือไม่ แต่ pathotype ที่ compatible ทุกตัวไม่ได้ก่อโรคมากเท่ากัน บางตัว **aggressive** กว่าและขยายพันธุ์ได้เร็วกว่า สำหรับเชื้อราที่เป็น biotroph ความ aggressive มักแยกเป็นลักษณะย่อยของวงจรชีวิต เช่น infection efficiency, latent period, อัตราการสร้างสปอร์, infectious period และขนาดแผล บทนี้เน้น latent period การสร้างสปอร์ และขนาดแผล การทบทวนนิยาม องค์ประกอบของ aggressiveness และความสัมพันธ์กับ fitness ของเชื้ออยู่ใน @lannou2012 ส่วนผลของลักษณะเหล่านี้ต่ออัตราการเพิ่มของโรคดูได้ใน @sackett2005 และ @vandenbosch2008r0 ในข้าว แนวคิดเดียวกันใช้เปรียบเทียบ isolate ของเชื้อโรคไหม้ที่ compatible กับพันธุ์เดียวกันแต่สร้างแผลใหญ่และสร้างสปอร์ได้ต่างกัน
+
+### Latent period
+
+สำหรับเชื้อรา **latent period** คือช่วงเวลาตั้งแต่ติดเชื้อจนแผลเริ่มสร้างสปอร์ เป็นพารามิเตอร์สำคัญเพราะสัมพันธ์กับเวลาต่อรุ่นของเชื้อ จึงมีผลมากต่ออัตราการพัฒนาของการระบาดและ fitness ของเชื้อ ปกติวัดโดยปลูกเชื้อบนใบแล้วประเมินเวลาที่แผลเริ่มสร้างสปอร์ แต่ในการปลูกเชื้อ แผลไม่ได้เริ่มสร้างสปอร์พร้อมกัน จึงต้องคำนึงถึงความแปรผันระหว่างแผล การใช้เวลาจนเห็นแผลแรกสร้างสปอร์ถือว่าไม่แม่น วิธีที่ดีกว่าคือเวลาที่แผลครึ่งหนึ่งของจำนวนแผลสุดท้ายเริ่มสร้างสปอร์ ($T_{50}$) [@knott1991] ซึ่งต้องนับแผลที่สร้างสปอร์ทุกช่วงเวลาสม่ำเสมอ แล้วประมาณ $T_{50}$ ด้วย linear interpolation ระหว่างสองค่าที่ใกล้ที่สุด หรือแม่นกว่านั้นคือฟิตแบบจำลองให้กับการเปลี่ยนจากระยะแฝงเป็นระยะสร้างสปอร์ แล้วหา $T_{50}$ จากแบบจำลอง [@shaner1980] ซึ่งใช้ข้อมูลทุกจุด
+
+พัฒนาการทางชีววิทยาของสิ่งมีชีวิตมักขึ้นกับอุณหภูมิ แผลราสนิมก็เช่นกัน การเปรียบเทียบระหว่างการทดลองจึงควรแสดง latent period เป็น **thermal time** [@lovell2004time] ซึ่งเป็นผลสะสมของอุณหภูมิเหนืออุณหภูมิฐานตลอดช่วงเวลา หน่วยเป็น degree-day เช่น ถ้าอุณหภูมิเฉลี่ย 25 °C นาน 2 วัน แล้ว 20 °C อีก 4 วัน thermal time คือ $(2 \times 25) + (4 \times 20) = 130$ degree-days (อุณหภูมิฐาน 0 °C)
+
+### อัตราการสร้างสปอร์และขนาดแผล
+
+อัตราการสร้างสปอร์คือจำนวนสปอร์ที่แผลหนึ่งแผล (หรือพื้นที่แผลหนึ่งหน่วย) สร้างต่อหน่วยเวลา เป็นองค์ประกอบสำคัญของ fitness เพราะกำหนดความสามารถในการแพร่ ในทางปฏิบัติเก็บสปอร์จากใบที่เป็นโรคแล้วชั่งหรือนับ *P. triticina* สร้างสปอร์ต่อเนื่องตลอด infectious period อัตราสูงในแผลอายุน้อยแล้วค่อย ๆ ลดลงจนแผลตาย
+
+ขนาดแผลคือพื้นที่ผิวที่สร้างสปอร์ ใน *P. triticina* แผลมีขนาดค่อนข้างจำกัด แต่ในเชื้ออย่าง *Phytophthora infestans* หรือ *P. striiformis* แผลขยายได้มาก กรณีนั้นขนาดแผลอธิบายการพัฒนาของการระบาดได้มาก และอัตราการขยายของแผลเป็นปัจจัยสำคัญในการแข่งขันแย่งเนื้อเยื่อพืชของเชื้อ [@berger1997]
+
+### สภาพแวดล้อม
+
+องค์ประกอบของ aggressiveness ได้รับผลจากสภาพแวดล้อม latent period ขึ้นกับอุณหภูมิจึงควรแสดงเป็น thermal time สำหรับ biotroph พืชอาศัยคือสภาพแวดล้อมเฉพาะที่ของแผล สถานะทางสรีรวิทยาของพืช เช่น ปริมาณไนโตรเจนในใบ มีผลต่อการสร้างสปอร์ อีกปัจจัยสำคัญคือ **ความหนาแน่นของแผล** บนใบ แผลที่อยู่ใกล้กันแย่งทรัพยากรกัน การพัฒนาของแผลจึงขึ้นกับความหนาแน่นของแผลรอบข้าง ซึ่งทำให้การเปรียบเทียบจีโนไทป์ของเชื้อซับซ้อนขึ้น
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(lme4)
+library(emmeans)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## 1. การประมาณ latent period {#sec-latent-period}
+
+ในการทดลองของต้นฉบับ ปลูกเชื้อราสนิมบนใบธงของข้าวสาลีในโรงเรือน แล้วนับแผลที่สร้างสปอร์ทุกราว 12 ชั่วโมงนาน 8 วัน ข้อมูลสมมติด้านล่างจำลองใบ 6 ใบ (สอง isolate isolate ละสามใบ) ที่อุณหภูมิเฉลี่ยราว 20 °C แต่ละการตรวจบันทึก thermal time สะสม (degree-days) และจำนวนแผลที่สร้างสปอร์แล้ว
+
+```{r}
+#| label: latency-data
+set.seed(1901)
+leaves <- tibble(leaf = paste0("L", 1:6), isolate = rep(c("Isolate A", "Isolate B"), each = 3),
+                 n_lesions = c(38, 45, 41, 36, 44, 40),
+                 T50_true = c(rep(125, 3), rep(140, 3)) + rnorm(6, 0, 3))
+obs_times <- seq(0, 8, by = 0.5)                          # days, every 12 h
+daily_temp <- 20 + 2 * sin(2 * pi * obs_times / 7)        # hypothetical mean temperature
+latency <- leaves |>
+  mutate(lesion_lat = map2(n_lesions, T50_true, \(n, m) rlnorm(n, log(m), 0.07))) |>
+  expand_grid(day = obs_times) |>
+  mutate(dd = (0.5 * cumsum(c(0, head(daily_temp, -1))))[match(day, obs_times)],  # 0.5 day x temperature per 12 h step
+         sporulating = map2_int(lesion_lat, dd, \(l, d) sum(l <= d)),
+         prop = sporulating / n_lesions) |>
+  select(leaf, isolate, n_lesions, day, dd, sporulating, prop)
+latency |> filter(leaf == "L1", day >= 5) |> knitr::kable(digits = 1)
+```
+
+### (a) ดูจากกราฟ
+
+```{r}
+#| label: fig-latency
+#| fig-cap: "Proportion of lesions sporulating against thermal time on six inoculated leaves. The dashed line marks 50%. Hypothetical data."
+#| fig-width: 7
+#| fig-height: 4
+ggplot(latency, aes(dd, prop, group = leaf, linetype = isolate)) +
+  geom_line() + geom_point(size = 1) +
+  geom_hline(yintercept = 0.5, linetype = "dashed", colour = "grey50") +
+  coord_cartesian(xlim = c(90, 170)) +
+  labs(x = "Thermal time (degree-days)", y = "Proportion of lesions sporulating", linetype = NULL)
+```
+
+### (b) linear interpolation และ (c) ฟิตแบบจำลอง
+
+linear interpolation ใช้สองการตรวจที่คร่อม 50% เท่านั้น ส่วนการฟิตแบบจำลองใช้ข้อมูลทุกจุด ใช้ได้ทั้ง logistic model และ Gompertz model สำหรับ logistic เราฟิตด้วย GLM แบบ binomial ซึ่งให้ $T_{50} = -\beta_0/\beta_1$ สำหรับ Gompertz ซึ่งไม่สมมาตร เราฟิต $y = \exp\{-\exp[-r(t - t_0)]\}$ ด้วย `nls()` แล้วหา $T_{50} = t_0 - \ln(\ln 2)/r$
+
+```{r}
+#| label: t50-methods
+t50_interp <- function(d) {
+  i <- which(d$prop >= 0.5)[1]
+  approx(d$prop[(i - 1):i], d$dd[(i - 1):i], xout = 0.5)$y
+}
+t50_logistic <- function(d) {
+  fit <- glm(cbind(sporulating, n_lesions - sporulating) ~ dd, family = binomial, data = d)
+  unname(-coef(fit)[1] / coef(fit)[2])
+}
+t50_gompertz <- function(d) {
+  fit <- nls(prop ~ exp(-exp(-r * (dd - t0))), data = d, start = list(r = 0.1, t0 = 120))
+  unname(coef(fit)["t0"] - log(log(2)) / coef(fit)["r"])
+}
+t50_tbl <- latency |>
+  group_by(leaf, isolate) |>
+  group_modify(\(d, k) tibble(Interpolation = t50_interp(d),
+                              Logistic = t50_logistic(d),
+                              Gompertz = t50_gompertz(d))) |>
+  ungroup() |>
+  left_join(select(leaves, leaf, True = T50_true), by = "leaf")
+knitr::kable(t50_tbl, digits = 1)
+```
+
+### (d) เปรียบเทียบวิธี
+
+ในข้อมูลจำลองเรารู้ $T_{50}$ จริงของแต่ละใบ (คอลัมน์ `True`) จึงเทียบความคลาดเคลื่อนของแต่ละวิธีได้
+
+```{r}
+#| label: t50-errors
+t50_tbl |>
+  pivot_longer(c(Interpolation, Logistic, Gompertz), names_to = "Method", values_to = "T50") |>
+  group_by(Method) |>
+  summarise(`Mean error` = mean(T50 - True), RMSE = sqrt(mean((T50 - True)^2))) |>
+  knitr::kable(digits = 2)
+```
+
+ทุกวิธีให้ค่าใกล้กันและใกล้ค่าจริง เพราะการตรวจถี่ (ทุก 12 ชั่วโมงหรือราว 10 degree-days) ข้อได้เปรียบของการฟิตแบบจำลองจะชัดขึ้นเมื่อการตรวจห่างขึ้น หรือเมื่อจำนวนแผลน้อยจนสัดส่วนกระโดด ซึ่งผู้อ่านทดลองได้ในแบบฝึกหัด ข้อควรระวังของ GLM คือ แผลชุดเดียวกันถูกนับซ้ำทุกการตรวจ ข้อมูลแต่ละจุดจึงไม่เป็นอิสระต่อกัน standard error ของ $T_{50}$ จาก GLM จึงต่ำเกินจริง ค่าประมาณแบบจุดยังใช้ได้ แต่ถ้าต้องการช่วงความเชื่อมั่นควรใช้ bootstrap ระดับแผล หรือใช้ survival analysis กับเวลาที่แต่ละแผลเริ่มสร้างสปอร์ (@sec-survival-analysis)
+
+---
+
+## 2. การสร้างสปอร์ต่อแผล {#sec-spore-production}
+
+ต้นฉบับเปรียบเทียบการสร้างสปอร์ของสาม isolate (สาม pathotype) บนพืชที่ได้ปุ๋ยไนโตรเจนสองระดับ คือมาตรฐาน (N+) และลดลง (N−) ระดับละ 15 ใบ การสร้างสปอร์ต่อแผลคือน้ำหนักสปอร์รวมที่เก็บได้ตลอดอายุของแผลจากใบหนึ่ง หารด้วยจำนวนแผลบนใบนั้น ข้อมูลสมมติด้านล่างจำลองให้ความหนาแน่นของแผลต่างกันระหว่างใบ และ (เหมือนที่เกิดได้จริงเมื่อปลูกเชื้อด้วยสปอร์ที่มีอัตรางอกต่างกัน) isolate C มีความหนาแน่นของแผลเฉลี่ยสูงกว่า isolate อื่น หน่วยของการสร้างสปอร์เป็นหน่วยสมมติ
+
+```{r}
+#| label: spore-data
+set.seed(1902)
+spores <- expand_grid(isolate = c("A", "B", "C"), N = c("N+", "N-"), leaf = 1:15) |>
+  mutate(density = rgamma(n(), shape = 4, rate = 4 / if_else(isolate == "C", 12, 6)),   # lesions per cm2
+         log_mu = log(60) + c(A = 0, B = 0.15, C = 0.25)[isolate] +
+           if_else(N == "N-", -0.3, 0) - 0.05 * density,
+         spores_per_lesion = exp(log_mu + rnorm(n(), 0, 0.2)),
+         N = factor(N, levels = c("N+", "N-"))) |>
+  select(-log_mu)
+```
+
+### (a) boxplot และ (b) ANOVA โดยไม่คำนึงถึงความหนาแน่น
+
+```{r}
+#| label: fig-spore-boxplot
+#| fig-cap: "Spore production per lesion of three isolates on plants with standard (N+) and reduced (N-) nitrogen fertilization; 15 leaves per combination. Hypothetical data."
+#| fig-width: 6.5
+#| fig-height: 4
+ggplot(spores, aes(isolate, spores_per_lesion, fill = N)) +
+  geom_boxplot(outlier.shape = 1) +
+  scale_fill_manual(values = c("white", "grey70")) +
+  labs(x = "Isolate", y = "Spore production per lesion", fill = "Fertilization")
+```
+
+```{r}
+#| label: anova-naive
+fit_naive <- lm(spores_per_lesion ~ isolate * N, data = spores)
+anova(fit_naive)
+emmeans(fit_naive, ~ isolate)
+```
+
+จาก boxplot และ ANOVA isolate C ดูสร้างสปอร์ต่อแผลน้อยที่สุดหรือไม่ต่างจากอื่น และพืชที่ได้ไนโตรเจนมาตรฐานสนับสนุนการสร้างสปอร์มากกว่า แบบจำลองควรมีผลหลักของ isolate ผลหลักของไนโตรเจน และปฏิสัมพันธ์ เพื่อดูว่าผลของไนโตรเจนเหมือนกันทุก isolate หรือไม่
+
+### (c) ตรวจ residual
+
+```{r}
+#| label: fig-naive-residuals
+#| fig-cap: "Residuals against fitted values (left) and normal Q-Q plot of residuals (right) for the ANOVA of spore production per lesion without lesion density."
+#| fig-width: 8
+#| fig-height: 3.5
+res_plots <- function(fit) {
+  d <- tibble(fitted = fitted(fit), resid = resid(fit))
+  p1 <- ggplot(d, aes(fitted, resid)) + geom_point(shape = 1) +
+    geom_hline(yintercept = 0, linetype = "dashed") + labs(x = "Fitted", y = "Residual")
+  p2 <- ggplot(d, aes(sample = resid)) + stat_qq(shape = 1) + stat_qq_line() +
+    labs(x = "Theoretical quantile", y = "Sample quantile")
+  patchwork::wrap_plots(p1, p2)
+}
+res_plots(fit_naive)
+```
+
+residual กระจายกว้างขึ้นเมื่อค่าทำนายสูงขึ้น และหางของ Q-Q plot เบี่ยงจากเส้นตรง ข้อสมมติเรื่องความแปรปรวนคงที่และ normal distribution จึงไม่ค่อยเป็นจริง ซึ่งพบบ่อยในข้อมูลการสร้างสปอร์ที่มีผลเป็นแบบคูณ การแปลงด้วย log มักช่วยได้
+
+### (d) ผลของความหนาแน่นของแผล
+
+```{r}
+#| label: fig-density
+#| fig-cap: "Spore production per lesion (log scale) against lesion density for the three isolates and two fertilization levels. Lines are fitted from the ANCOVA model with a common density slope. Hypothetical data."
+#| fig-width: 7
+#| fig-height: 4
+fit_ancova <- lm(log(spores_per_lesion) ~ isolate * N + density, data = spores)
+spores |>
+  mutate(fit = exp(fitted(fit_ancova))) |>
+  ggplot(aes(density, spores_per_lesion, shape = isolate)) +
+  geom_point() +
+  geom_line(aes(y = fit, linetype = isolate)) +
+  scale_y_log10() +
+  facet_wrap(~N) +
+  labs(x = expression("Lesion density (lesions cm"^-2*")"), y = "Spore production per lesion (log scale)",
+       shape = "Isolate", linetype = "Isolate")
+```
+
+การสร้างสปอร์ต่อแผลลดลงเมื่อความหนาแน่นของแผลสูงขึ้น เพราะแผลที่อยู่ชิดกันแย่งสารอาหารและพื้นที่ใบที่ยังมีชีวิต และเพราะ isolate C ถูกวัดบนใบที่แผลหนาแน่นกว่าโดยเฉลี่ย การเปรียบเทียบ isolate โดยไม่คำนึงถึงความหนาแน่นจึงไม่ยุติธรรม
+
+### (e) ใส่ผลของความหนาแน่นในการวิเคราะห์
+
+ถ้าสมมติว่าผลของความหนาแน่นเท่ากันทุก isolate ใช้ความหนาแน่นเป็น covariate (ANCOVA) บนสเกล log ซึ่งให้ผลของ isolate และไนโตรเจนเป็นแบบคูณ
+
+```{r}
+#| label: ancova
+anova(fit_ancova)
+```
+
+```{r}
+#| label: fig-ancova-residuals
+#| fig-cap: "Residual diagnostics for the ANCOVA of log spore production per lesion with lesion density as a covariate."
+#| fig-width: 8
+#| fig-height: 3.5
+res_plots(fit_ancova)
+```
+
+residual ของแบบจำลองนี้กระจายสม่ำเสมอและใกล้ normal distribution มากขึ้น ผลของความหนาแน่นมีนัยสำคัญมาก และอธิบายความแปรปรวนส่วนใหญ่ที่แบบจำลองเดิมนับเป็นความคลาดเคลื่อน ผลของไนโตรเจนชัดขึ้น พืชที่ได้ไนโตรเจนลดลงให้สปอร์ต่อแผลน้อยกว่า เพราะ biotroph ได้สารอาหารทั้งหมดจากเนื้อเยื่อพืชที่ยังมีชีวิต ใบที่ขาดไนโตรเจนจึงเลี้ยงแผลได้น้อยลง
+
+### (f) ค่าเฉลี่ยที่ปรับแล้ว
+
+การคำนวณค่าเฉลี่ยของแต่ละ isolate ตรง ๆ จากข้อมูลไม่สมเหตุสมผล เพราะค่าเฉลี่ยนั้นขึ้นกับความหนาแน่นของแผลที่บังเอิญเกิดในแต่ละ isolate ทางแก้คือคำนวณค่าเฉลี่ยที่ปรับให้อยู่ที่ความหนาแน่นเดียวกัน (estimated marginal means) จาก ANCOVA แล้วแปลงกลับจากสเกล log
+
+```{r}
+#| label: tbl-emmeans
+#| tbl-cap: "Raw means of spore production per lesion and estimated marginal means from the ANCOVA at the overall mean lesion density (back-transformed from the log scale, i.e., geometric means), with 95% confidence intervals. Hypothetical data."
+raw <- spores |> group_by(isolate) |> summarise(`Raw mean` = mean(spores_per_lesion),
+                                                 `Mean density` = mean(density))
+adj <- emmeans(fit_ancova, ~ isolate, type = "response") |> as_tibble() |>
+  select(isolate, `Adjusted mean` = response, lower = lower.CL, upper = upper.CL)
+left_join(raw, adj, by = "isolate") |> knitr::kable(digits = 1)
+pairs(emmeans(fit_ancova, ~ isolate), type = "response")
+```
+
+เมื่อปรับความหนาแน่นแล้ว ลำดับของ isolate เปลี่ยนไป isolate C ซึ่งดูด้อยในค่าเฉลี่ยดิบ กลับสร้างสปอร์ต่อแผลมากที่สุดเมื่อเทียบที่ความหนาแน่นเดียวกัน ตัวอย่างนี้แสดงว่าการเปรียบเทียบ aggressiveness ต้องควบคุมหรือปรับความหนาแน่นของแผลเสมอ ทั้งในการออกแบบ (ปรับความเข้มข้นของสปอร์ที่ใช้ปลูกเชื้อให้ได้ความหนาแน่นใกล้กัน) และในการวิเคราะห์
+
+### (g) เมื่อข้อสมมติของ linear model ไม่เป็นจริง
+
+ถ้าการแปลงข้อมูลไม่ช่วย ทางเลือกอื่นคือ GLM ที่มีการแจกแจงเหมาะกับข้อมูลบวกที่เบ้ขวา เช่น `glm(..., family = Gamma(link = "log"))` หรือ randomization test หรือวิธี Bayesian (@sec-bayesian-introduction และ @sec-bayesian-methods)
+
+---
+
+## 3. องค์ประกอบของการสร้างสปอร์ต่อแผล {#sec-spore-components}
+
+แบบฝึกหัดนี้เปรียบเทียบ pathotype สามตัว แต่ละ pathotype วัดจากหลาย isolate ที่เป็นตัวแทนความหลากหลายของ pathotype นั้นในประชากรในแปลง แต่ละ isolate วัดซ้ำ 6 ครั้ง วัดตัวแปรสามตัว คือ การสร้างสปอร์ต่อแผล ขนาดแผล (mm², จากการวิเคราะห์ภาพ) และความสามารถในการสร้างสปอร์ (spore production capacity) คือการสร้างสปอร์ต่อหน่วยพื้นที่เนื้อเยื่อที่สร้างสปอร์ ตามนิยาม
+
+$$
+\text{spores per lesion} = \text{lesion size} \times \text{spore production capacity}
+$$ {#eq-spore-decomposition}
+
+บนสเกล log ความสัมพันธ์นี้กลายเป็นผลบวก ผลของ pathotype ต่อ log ของการสร้างสปอร์ต่อแผลจึงเท่ากับผลรวมของผลต่อ log ของขนาดแผลและต่อ log ของความสามารถในการสร้างสปอร์
+
+```{r}
+#| label: component-data
+set.seed(1903)
+iso <- tibble(pathotype = rep(c("P1", "P2", "P3"), each = 5)) |>
+  mutate(isolate = paste0(pathotype, "-", rep(1:5, 3)),
+         size_eff = c(P1 = 0.25, P2 = 0, P3 = -0.05)[pathotype] + rnorm(n(), 0, 0.08),
+         cap_eff = c(P1 = -0.20, P2 = 0, P3 = 0.15)[pathotype] + rnorm(n(), 0, 0.08))
+components <- iso |>
+  slice(rep(seq_len(n()), each = 6)) |>
+  mutate(lesion_size = exp(log(0.6) + size_eff + rnorm(n(), 0, 0.12)),          # mm2
+         capacity = exp(log(0.05) + cap_eff + rnorm(n(), 0, 0.12)),             # units per mm2
+         spores_per_lesion = lesion_size * capacity)
+```
+
+```{r}
+#| label: fig-components
+#| fig-cap: "Spore production per lesion, lesion size and spore production capacity (spores per unit of sporulating tissue) of isolates of three pathotypes (points: isolate means; boxes: distribution of the six replicates of all isolates). Hypothetical data, arbitrary spore units."
+#| fig-width: 8.5
+#| fig-height: 3.8
+components |>
+  select(pathotype, isolate, `Spores per lesion` = spores_per_lesion,
+         `Lesion size (mm2)` = lesion_size, `Capacity (per mm2)` = capacity) |>
+  pivot_longer(-c(pathotype, isolate)) |>
+  mutate(name = fct_inorder(name)) |>
+  ggplot(aes(pathotype, value)) +
+  geom_boxplot(outlier.shape = NA, colour = "grey60") +
+  stat_summary(aes(group = isolate), fun = mean, geom = "point",
+               position = position_jitter(width = 0.15, seed = 1), shape = 1) +
+  facet_wrap(~name, scales = "free_y") +
+  labs(x = "Pathotype", y = NULL)
+```
+
+### เปรียบเทียบ pathotype ด้วย mixed model
+
+isolate ซ้อนอยู่ใน pathotype และเป็นตัวแทนของประชากร isolate จึงควรเป็น random effect ถ้าใช้ ANOVA ธรรมดาโดยถือว่าการวัดซ้ำทุกครั้งเป็นอิสระ จะนับการวัดซ้ำ 6 ครั้งของ isolate เดียวกันเป็นข้อมูลอิสระ ซึ่งเป็น pseudoreplication และทำให้ความต่างระหว่าง pathotype ดูมีนัยสำคัญเกินจริง หน่วยการทดลองที่ถูกต้องสำหรับคำถามเรื่อง pathotype คือ isolate
+
+```{r}
+#| label: mixed-models
+vars <- c(spores_per_lesion = "Spores per lesion", lesion_size = "Lesion size",
+          capacity = "Spore production capacity")
+mixed_results <- imap(vars, \(label, v) {
+  fit <- lmer(as.formula(paste0("log(", v, ") ~ pathotype + (1 | isolate)")), data = components)
+  emmeans(fit, ~ pathotype) |>
+    as_tibble() |>
+    transmute(Variable = label, pathotype, log_mean = emmean, SE)
+}) |> bind_rows()
+mixed_results |>
+  select(Variable, pathotype, log_mean) |>
+  pivot_wider(names_from = pathotype, values_from = log_mean) |>
+  knitr::kable(digits = 3, caption = NULL)
+```
+
+```{r}
+#| label: pathotype-tests
+fit_spl <- lmer(log(spores_per_lesion) ~ pathotype + (1 | isolate), data = components)
+fit_size <- lmer(log(lesion_size) ~ pathotype + (1 | isolate), data = components)
+fit_cap <- lmer(log(capacity) ~ pathotype + (1 | isolate), data = components)
+map(list(`Spores per lesion` = fit_spl, `Lesion size` = fit_size, Capacity = fit_cap),
+    \(f) pairs(emmeans(f, ~ pathotype), type = "response") |> as_tibble() |>
+      select(contrast, ratio, p.value)) |>
+  bind_rows(.id = "Variable") |>
+  knitr::kable(digits = 3)
+```
+
+ค่าในตารางแรกอยู่บนสเกล log สังเกตว่าในแต่ละ pathotype ค่าของ "spores per lesion" เท่ากับผลรวมของ "lesion size" กับ "spore production capacity" ตาม @eq-spore-decomposition ในข้อมูลสมมตินี้ การสร้างสปอร์ต่อแผลของสาม pathotype ต่างกันน้อย แต่เมื่อแยกองค์ประกอบ จะเห็นว่า P1 สร้างแผลใหญ่แต่สร้างสปอร์ต่อพื้นที่น้อย ขณะที่ P3 สร้างแผลเล็กกว่าแต่สร้างสปอร์ต่อพื้นที่มาก กลยุทธ์ต่างกันแต่ผลรวมใกล้กัน
+
+การแยกองค์ประกอบให้ข้อมูลที่การวัดการสร้างสปอร์ต่อแผลอย่างเดียวให้ไม่ได้ ข้อแรก ชี้กลไกทางชีววิทยาที่ต่างกันระหว่าง pathotype ข้อสอง องค์ประกอบสองตัวมีความหมายต่างกันในการระบาด แผลที่ใหญ่ใช้เนื้อเยื่อพืชมากและแย่งพื้นที่กับแผลอื่นได้ดีกว่าเมื่อความหนาแน่นสูง ส่วนความสามารถในการสร้างสปอร์ต่อพื้นที่บอกประสิทธิภาพที่เชื้อใช้เนื้อเยื่อพืช ข้อสาม พันธุ์ต้านทานอาจกระทบองค์ประกอบสองตัวนี้ต่างกัน การคัดเลือกความต้านทานแบบลดอัตราจึงควรวัดทั้งสองตัว [@pariaud2009]
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch19-exercises}
+
+**Latent period**
+
+1. ประมาณ $T_{50}$ ของแต่ละใบด้วยสามวิธีตาม @sec-latent-period แล้วเทียบว่าวิธีใดมีประสิทธิภาพที่สุด
+2. ลบการตรวจออกให้เหลือทุก 24 ชั่วโมงแทนทุก 12 ชั่วโมง แล้วประมาณ $T_{50}$ ใหม่ ความคลาดเคลื่อนของแต่ละวิธีเปลี่ยนไปอย่างไร ทำซ้ำด้วยจำนวนแผลต่อใบ 10 แผลแทน 40 แผล
+3. ถ้าอุณหภูมิในการทดลองที่สองเฉลี่ย 15 °C แทน 20 °C latent period ในหน่วยวันจะยาวขึ้นราวกี่วัน ถ้า $T_{50}$ ในหน่วย degree-days คงที่ (อุณหภูมิฐาน 0 °C) และทำไมการรายงานเป็น degree-days จึงช่วยเปรียบเทียบระหว่างการทดลอง
+4. คำนวณช่วงความเชื่อมั่นของ $T_{50}$ ของใบ L1 ด้วย bootstrap ระดับแผล (สุ่มเวลาเริ่มสร้างสปอร์ของแต่ละแผลซ้ำแบบใส่คืน) แล้วเทียบกับช่วงที่ได้จาก standard error ของ GLM
+
+**การสร้างสปอร์**
+
+5. ใน ANOVA ของ @sec-spore-production ควรรวมผลใดบ้าง ปฏิสัมพันธ์ isolate × ไนโตรเจนมีนัยสำคัญหรือไม่ และมีความหมายทางชีววิทยาอย่างไร
+6. ทดสอบข้อสมมติว่าผลของความหนาแน่นเท่ากันทุก isolate โดยเพิ่ม `density:isolate` ใน ANCOVA
+7. ทำไมการคำนวณค่าเฉลี่ยดิบของแต่ละ isolate จึงไม่สมเหตุสมผล และ estimated marginal means แก้ปัญหานี้อย่างไร ค่าเฉลี่ยที่ได้ปรับไว้ที่ความหนาแน่นเท่าใด ถ้าเปลี่ยนเป็นความหนาแน่นอื่น (`at = list(density = 3)`) ความต่างระหว่าง isolate เปลี่ยนหรือไม่ เพราะอะไร
+8. ฟิต `glm(spores_per_lesion ~ isolate * N + density, family = Gamma(link = "log"))` แล้วเทียบกับ ANCOVA บนสเกล log
+
+**องค์ประกอบของการสร้างสปอร์**
+
+9. เปรียบเทียบสาม pathotype สำหรับตัวแปรแต่ละตัวด้วย ANOVA ธรรมดา (`lm`) ที่ถือว่าทุกการวัดเป็นอิสระ แล้วเทียบค่า p กับ mixed model ทำไมจึงต่างกัน
+10. การแยกการสร้างสปอร์ต่อแผลเป็นขนาดแผลกับความสามารถในการสร้างสปอร์ให้ข้อมูลอะไรเพิ่ม และถ้าจะคัดเลือกพันธุ์ข้าวต้านทานโรคไหม้แบบลดอัตรา ควรวัดองค์ประกอบใดบ้าง
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@lannou2012 ทบทวนความแปรผันและการคัดเลือกของลักษณะเชิงปริมาณในเชื้อโรคพืช @pariaud2009 เป็นงานวิเคราะห์องค์ประกอบของ aggressiveness ของราสนิมใบข้าวสาลีฉบับเต็มที่บทนี้อ้างอิง @shaner1980 เสนอการฟิตแบบจำลองเพื่อประมาณ latent period @lovell2004time อภิปรายการวัดเวลาในระบาดวิทยาพืช รวมถึง thermal time และ @vandenbosch2008r0 เชื่อมลักษณะของวงจรชีวิตเข้ากับ basic reproduction number

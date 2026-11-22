@@ -1,0 +1,544 @@
+# Epidemiology Simulation Games {#sec-epidemiology-games}
+
+<!-- เรียบเรียงจาก Chapter 13: Epidemiology Simulation Games (N. McRoberts and G. Hughes), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับเป็นเกมกระดาษกับดินสอ เล่มนี้เก็บกติกาเกมไว้ให้เล่นด้วยมือ และเพิ่มฟังก์ชัน R ที่เล่นเกมเดียวกัน
+     เพื่อตรวจผลการเล่นด้วยมือ ทำซ้ำหลายรอบ และใช้ผลเป็นข้อมูลฝึกวิเคราะห์
+     ตารางเลขสุ่มของต้นฉบับ (ตาราง 13.1) ไม่ได้คัดลอกมา เล่มนี้ให้สร้างตารางเลขสุ่มเองด้วย R
+     ตำแหน่งเริ่มต้นของสองแปลงเป็นตำแหน่งที่เล่มนี้กำหนดเอง ตามคำบรรยายในต้นฉบับ (แปลงที่ 1 เกาะกลุ่มกลางแปลง แปลงที่ 2 เป็นสองคู่ที่มุมบนขวาและล่างซ้าย) -->
+
+## การเตรียมตัว {.unnumbered}
+
+แบบฝึกหัดนี้แทบไม่ต้องเตรียมอะไร ผู้เล่นแต่ละคนต้องมี
+
+1. ตารางเกมสองแผ่น (ตาราง 25 × 25 ช่อง) ซึ่งพิมพ์ได้จากโค้ดใน @sec-game-grids
+2. ดินสอกับยางลบ หรือปากกาที่ลบได้
+3. กระดาษบันทึกข้อมูลระหว่างเล่น หรือคอมพิวเตอร์
+4. พื้นที่โต๊ะพอวางกระดาษหลายแผ่น
+
+ถ้าเล่นเป็นกลุ่ม แต่ละกลุ่มควรมีที่คุยกันได้โดยไม่รบกวนกลุ่มอื่น เพราะการอภิปรายมักคึกคัก ส่วนที่ใช้ R ใช้เพียง `tidyverse`
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- จำลองการระบาดด้วยมือตามกติกาง่าย ๆ และสรุปผลเป็นเส้นการพัฒนาของโรค
+- อธิบายว่าการแพร่ระยะใกล้ การแพร่ระยะไกล และจำนวนต้นปกติที่เหลือ ร่วมกันกำหนดรูปของเส้นการพัฒนาของโรคอย่างไร
+- ขยายเกมให้มีสถานะ H-L-I-R พันธุ์ต้านทาน หรือสภาพอากาศแบบสุ่ม
+- ใช้ผลของเกมเป็นข้อมูลฝึกการวิเคราะห์เชิงเวลาและเชิงพื้นที่
+
+## บทนำ
+
+บทนี้แนะนำวิธีจำลองการแพร่ของโรคพืชที่ง่ายแต่ยืดหยุ่น เกมนี้คิดโดย Norman W. Simmonds ซึ่งใช้สอนหลักระบาดวิทยาให้นักศึกษาปริญญาตรีปีปลายสาขาพืชไร่และโรคพืชที่ Edinburgh ในทศวรรษ 1980 ผู้เขียนต้นฉบับปรับเกมจนเล่นได้จากการอ่านกติกาอย่างละเอียดโดยไม่ต้องมีผู้สอน
+
+เกมใช้การกระทำด้วยมือบนกระดาษจำลองการติดเชื้อและการแพร่ในประชากรพืชที่แทนด้วยช่องในตาราง โดยพื้นฐานจึงเป็น cellular automaton อย่างง่าย [@ilachinski2001] วิธีนี้มีประโยชน์ต่อการทำความเข้าใจกลไกของการระบาดหลายข้อ ข้อแรก มันเน้นที่กระบวนการ และเพราะผู้เล่นลงมือสร้างการจำลองเอง กระบวนการจึงไม่ซ่อนอยู่ในคอมพิวเตอร์ ข้อสอง มันแสดงความเชื่อมโยงระหว่างการแพร่ในพื้นที่กับการพัฒนาของโรคตามเวลา และช่วยให้เห็นว่ารูปแบบเชิงพื้นที่เกิดจากปฏิสัมพันธ์ของสองส่วนนี้อย่างไร ข้อสาม มันช่วยให้เข้าใจความสัมพันธ์ระหว่างพารามิเตอร์ต่าง ๆ ของการระบาด เช่น ความต่างระหว่างอัตราการเปลี่ยนแปลงของโรค ณ ขณะหนึ่งกับ apparent infection rate จะชัดเจนทันทีสำหรับคนที่ต้องจำลองการระบาดด้วยมือตั้งแต่ต้นจนจบ ข้อสี่ มันฝึกการคิดอย่างเป็นตรรกะและการจัดการข้อมูล ซึ่งเป็นจุดเริ่มต้นของการเขียนอัลกอริทึม
+
+เกมนี้ไม่มีสมการ มีเพียงกติกาง่าย ๆ ที่จำลองกระบวนการของการระบาด ผลของเกมสรุปด้วยสมการได้ แต่สมการไม่ได้ขับเคลื่อนการระบาด กระบวนการต่างหากที่ขับเคลื่อน การจำลองด้วยมือ วาดกราฟสรุป แล้วจึงฟิตสมการ ช่วยวางม้ากับเกวียนของชีววิทยาและคณิตศาสตร์ไว้ถูกลำดับ
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## เกมระบาดวิทยาอย่างง่าย {#sec-simple-game}
+
+อ่านกติกาข้อ 1–5 ให้ครบก่อนเริ่มเล่น
+
+### 1. กติกา
+
+แปลงพืชแทนด้วยตาราง 625 ช่อง (25 × 25) แต่ละช่องคือพืชหนึ่งต้น การระบาดเริ่มที่เวลา $t = 0$ ด้วยต้นติดเชื้อ 4 ต้น ผู้เล่นได้ตารางสองแผ่นที่มีช่องดำ 4 ช่องในรูปแบบต่างกัน แผ่นแรก 4 ต้นเกาะกลุ่มอยู่กลางแปลง แผ่นที่สองเป็นสองคู่อยู่ทางมุมบนขวาและมุมล่างซ้าย เล่นทีละแปลงให้จบก่อนเริ่มแปลงถัดไป และควรเริ่มจากแปลงที่เกาะกลุ่มกลางแปลงก่อน เพราะง่ายกว่า
+
+โรคแพร่ได้สองกระบวนการ ซึ่งเกิดในทั้งสองแปลง
+
+a. **การแพร่ระยะใกล้** ต้นติดเชื้อทำให้ต้นปกติที่อยู่ติดกันทุกต้นติดเชื้อ รวมถึงต้นที่ติดกันแค่ที่มุม (เพื่อนบ้าน 8 ทิศ) ดังนั้นที่ $t = 1$ ต้นปกติรอบต้นติดเชื้อเริ่มต้นทุกต้นติดเชื้อ แล้วทำซ้ำที่ $t = 2, 3, \ldots$
+
+b. **การแพร่ระยะไกล** เมื่อมีต้นติดเชื้ออย่างน้อย 50 ต้น (ไม่ใช่ก่อนนั้น) จึงมี inoculum พอสำหรับการแพร่ระยะไกล จากนั้นทุก ๆ 50 ต้นที่ติดเชื้อ (นับรวมทุกรอบที่ผ่านมา) ทำให้เกิดการติดเชื้อใหม่หนึ่งต้นที่ตำแหน่งสุ่มในแปลง ต้นที่ติดเชื้อจากการแพร่ระยะไกลที่เวลา $t$ เริ่มแพร่ระยะใกล้ที่เวลา $t + 1$
+
+เล่นจนทุกต้นในแปลงติดเชื้อ
+
+### 2. ในแต่ละช่วงเวลาเกิดอะไรขึ้น
+
+ในแต่ละช่วงเวลา ขั้นแรกทำเครื่องหมายและนับการติดเชื้อใหม่จากต้นข้างเคียง (การแพร่ระยะใกล้) แล้วคำนวณจำนวนต้นติดเชื้อทั้งหมด หาว่าเป็นกี่เท่าของ 50 โดยปัดลง เช่น 183 ต้นเท่ากับ 3 เท่าเต็มของ 50 จึงมีการกระโดด (การแพร่ระยะไกล) 3 ครั้ง ใช้ตารางเลขสุ่มหาตำแหน่งที่กระโดดไปตก ครั้งละหนึ่งคู่ ทำเครื่องหมายและนับการติดเชื้อใหม่จากการกระโดด แล้วรวมกับการติดเชื้อจากการแพร่ระยะใกล้ของช่วงเวลานั้น เป็นอันจบช่วงเวลา ต้นที่ติดเชื้อจากการกระโดดจะเริ่มแพร่ไปยังต้นข้างเคียงในช่วงเวลาถัดไป
+
+สรุปคือ การแพร่ระยะไกลในช่วงเวลา $t$ มีได้ 0 ครั้ง (ติดเชื้อ 0–49 ต้น) 1 ครั้ง (50–99 ต้น) 2 ครั้ง (100–149 ต้น) เพิ่มขึ้นครั้งละหนึ่งทุก 50 ต้น โดยนับจากจำนวนสะสมหลังการแพร่ระยะใกล้ของช่วงเวลานั้น ในเกมรุ่นนี้ ต้นติดเชื้อแพร่เชื้อได้ตลอดไป เมื่อมีต้นติดเชื้อ 150 ต้น ทุกช่วงเวลาหลังจากนั้นจะมีการกระโดดอย่างน้อย 3 ครั้ง
+
+### 3. ตารางเลขสุ่ม
+
+ขอบล่างและขอบขวาของตารางมีเลข 1–25 กำกับ คือพิกัดตะวันออก (easting, E) และพิกัดเหนือ (northing, N) เลขสุ่มหนึ่งคู่ (E, N) ให้ตำแหน่งที่การกระโดดไปตก เช่น (4, 12) คือช่องในคอลัมน์ที่ 4 แถวที่ 12 ถ้าการกระโดดไปตกที่ต้นที่ติดเชื้ออยู่แล้ว การติดเชื้อนั้นสูญเปล่า เพราะเราบันทึกเพียง incidence (เป็นหรือไม่เป็นโรค) ไม่นับการติดเชื้อซ้ำ
+
+ตารางเลขสุ่มสร้างได้ด้วย R ด้านล่าง ผู้สอนอาจกำหนดตำแหน่งเริ่มใช้ตารางให้ หรือผู้เล่นเลือกเองจากเลข 1–100 แล้วใช้ตารางตามลำดับลงไปทีละคอลัมน์ เมื่อเริ่มแปลงที่สอง ให้ใช้คู่ถัดจากคู่สุดท้ายที่ใช้ในแปลงแรก ถ้าใช้หมดให้วนกลับไปต้นตาราง
+
+```{r}
+#| label: random-table
+set.seed(1313) # change the seed to give each player a different table
+random_table <- tibble(
+  E = sample(1:25, 100, replace = TRUE),
+  N = sample(1:25, 100, replace = TRUE)
+)
+# Print as 5 column pairs of 20 rows each
+matrix(paste(random_table$E, random_table$N), ncol = 5) |>
+  as_tibble(.name_repair = \(x) paste("Column", 1:5)) |>
+  head(8)
+```
+
+### 4. สิ่งที่ต้องบันทึก
+
+ในแต่ละช่วงเวลา บันทึก (a) จำนวนต้นที่ติดเชื้อใหม่ในช่วงเวลานั้น (b) จำนวนต้นติดเชื้อสะสม และ (c) จำนวนการกระโดดที่สำเร็จ (ทำให้เกิดการติดเชื้อใหม่) ในช่วงเวลานั้น
+
+### 5. เคล็ดลับ
+
+a. แต่ละช่วงเวลาเริ่มด้วยการแพร่ระยะใกล้ ตามด้วยการกระโดดเมื่อ inoculum พอ
+
+b. เขียนเลขของช่วงเวลา (1, 2, 3, ...) ลงในช่องที่ติดเชื้อใหม่ เช่น ต้นที่ติดเชื้อในช่วงเวลาที่ 2 เขียนเลข 2
+
+c. นับต้นที่ติดเชื้อไปพร้อมกับการเขียน ง่ายกว่านับทีหลังมาก สิ้นเกมต้องได้ 625 ต้นพอดี
+
+d. เมื่อทำการแพร่ระยะใกล้ครบแล้ว จดจำนวนไว้ก่อน เพื่อใช้คำนวณจำนวนการกระโดดและรวมยอดให้ถูก
+
+e. ขีดเลขสุ่มที่ใช้แล้วในตาราง ทำเครื่องหมาย X สำหรับการกระโดดที่สำเร็จ และ O สำหรับที่ตกลงบนต้นที่ติดเชื้อแล้ว
+
+### 6. ประมวลผล
+
+เมื่อเล่นจบทั้งสองแปลง ให้วาดกราฟของแต่ละแปลง (a) จำนวนต้นติดเชื้อสะสมเทียบกับเวลา (b) จำนวนต้นที่ติดเชื้อใหม่ในแต่ละช่วงเวลาเทียบกับเวลา และ (c) จำนวนการกระโดดที่สำเร็จในแต่ละช่วงเวลาเทียบกับเวลา คิดให้ดีว่ากราฟแบบใดเหมาะกับข้อมูลแต่ละชนิด เช่น ข้อมูลรายช่วงเวลาที่ไม่ต่อเนื่องควรใช้จุดหรือแท่ง ไม่ใช่เส้นเชื่อมที่ทำให้ดูเหมือนรู้ค่าระหว่างจุด
+
+---
+
+## เล่นเกมด้วย R {#sec-game-in-r}
+
+ฟังก์ชันด้านล่างเล่นเกมตามกติกาข้อ 1–2 ทุกประการ ใช้ตรวจผลการเล่นด้วยมือได้ (ใส่ตารางเลขสุ่มชุดเดียวกับที่ใช้เล่น) และใช้เล่นซ้ำหลายร้อยรอบเพื่อดูว่าผลแปรผันแค่ไหน แต่ขอแนะนำให้เล่นด้วยมืออย่างน้อยหนึ่งแปลงก่อนดูส่วนนี้ เพราะการเรียนรู้ส่วนใหญ่เกิดจากการลงมือทำ
+
+```{r}
+#| label: game-function
+# Infect all healthy 8-neighbours of infected cells (short-range dispersal)
+neighbours_of <- function(inf) {
+  n <- nrow(inf)
+  padded <- matrix(FALSE, n + 2, n + 2)
+  padded[2:(n + 1), 2:(n + 1)] <- inf
+  out <- matrix(FALSE, n, n)
+  for (dr in -1:1) {
+    for (dc in -1:1) {
+      out <- out | padded[(2 + dr):(n + 1 + dr), (2 + dc):(n + 1 + dc)]
+    }
+  }
+  out & !inf
+}
+
+play_game <- function(start, size = 25, jump_every = 50, jumps = NULL) {
+  # start: two-column matrix of (E, N) positions; jumps: optional table of (E, N) pairs
+  time_inf <- matrix(NA_integer_, size, size) # rows = N, columns = E
+  time_inf[cbind(start[, 2], start[, 1])] <- 0L
+  next_jump <- 1
+  records <- list()
+  t <- 0
+  while (anyNA(time_inf)) {
+    t <- t + 1
+    inf <- !is.na(time_inf)
+    short <- neighbours_of(inf)
+    time_inf[short] <- t
+    n_jumps <- sum(!is.na(time_inf)) %/% jump_every
+    success <- 0
+    for (k in seq_len(n_jumps)) {
+      if (is.null(jumps)) {
+        pos <- sample(size, 2, replace = TRUE)
+      } else {
+        pos <- unlist(jumps[(next_jump - 1) %% nrow(jumps) + 1, ])
+        next_jump <- next_jump + 1
+      }
+      if (is.na(time_inf[pos[2], pos[1]])) {
+        time_inf[pos[2], pos[1]] <- t
+        success <- success + 1
+      }
+    }
+    records[[t]] <- tibble(
+      time = t,
+      new_short = sum(short),
+      jumps = n_jumps,
+      successful_jumps = success,
+      new_total = sum(short) + success,
+      cumulative = sum(!is.na(time_inf))
+    )
+  }
+  list(
+    history = bind_rows(
+      tibble(
+        time = 0,
+        new_short = 0,
+        jumps = 0,
+        successful_jumps = 0,
+        new_total = nrow(start),
+        cumulative = nrow(start)
+      ),
+      bind_rows(records)
+    ),
+    map = time_inf
+  )
+}
+
+# Starting positions (E, N)
+field_1 <- rbind(c(12, 12), c(13, 12), c(12, 13), c(13, 13)) # aggregated, centre
+field_2 <- rbind(c(19, 19), c(20, 20), c(6, 6), c(7, 7)) # two pairs, NE and SW
+```
+
+### ตารางเกมสำหรับพิมพ์ {#sec-game-grids}
+
+```{r}
+#| label: fig-game-grids
+#| fig-cap: "Game grids (25 x 25 plants) with the four initially infected plants (black) for field 1 (aggregated in the centre) and field 2 (two pairs towards the north-east and south-west corners). Print these for hand play."
+#| fig-width: 8
+#| fig-height: 4.3
+grid_df <- function(start, label) {
+  expand_grid(E = 1:25, N = 1:25) |>
+    mutate(
+      infected = paste(E, N) %in% paste(start[, 1], start[, 2]),
+      Field = label
+    )
+}
+bind_rows(grid_df(field_1, "Field 1"), grid_df(field_2, "Field 2")) |>
+  ggplot(aes(E, N, fill = infected)) +
+  geom_tile(colour = "grey60", linewidth = 0.2) +
+  scale_fill_manual(values = c("white", "black"), guide = "none") +
+  scale_x_continuous(breaks = c(1, 5, 10, 15, 20, 25), expand = c(0, 0)) +
+  scale_y_continuous(breaks = c(1, 5, 10, 15, 20, 25), expand = c(0, 0)) +
+  coord_fixed() +
+  facet_wrap(~Field) +
+  labs(x = "Easting (E)", y = "Northing (N)")
+```
+
+### ตัวอย่างหนึ่งรอบ
+
+เล่นทั้งสองแปลงด้วยตารางเลขสุ่มชุดเดียวกัน โดยแปลงที่สองใช้เลขสุ่มต่อจากแปลงแรก
+
+```{r}
+#| label: one-game
+g1 <- play_game(field_1, jumps = random_table)
+used <- sum(g1$history$jumps)
+g2 <- play_game(field_2, jumps = random_table[c((used + 1):100, 1:used), ])
+games <- bind_rows(
+  g1$history |> mutate(Field = "Field 1: aggregated centre"),
+  g2$history |> mutate(Field = "Field 2: two pairs")
+)
+```
+
+```{r}
+#| label: fig-game-maps
+#| fig-cap: "Time step at which each plant became infected in one play of each field. Darker cells were infected earlier."
+#| fig-width: 8
+#| fig-height: 4.3
+map_df <- function(m, label) {
+  expand_grid(N = 1:25, E = 1:25) |>
+    mutate(time = as.vector(t(m)), Field = label)
+}
+bind_rows(map_df(g1$map, "Field 1"), map_df(g2$map, "Field 2")) |>
+  ggplot(aes(E, N, fill = time)) +
+  geom_tile() +
+  geom_text(aes(label = time), size = 1.6, colour = "white") +
+  scale_fill_gradient(low = "black", high = "grey85") +
+  coord_fixed(expand = FALSE) +
+  facet_wrap(~Field) +
+  labs(x = "Easting (E)", y = "Northing (N)", fill = "Time step")
+```
+
+```{r}
+#| label: fig-game-curves
+#| fig-cap: "Results of one play of each field: cumulative infected plants, plants newly infected per time step and successful long-range jumps per time step."
+#| fig-width: 8.5
+#| fig-height: 3.5
+games |>
+       select(
+              time,
+              Field,
+              `Cumulative infected` = cumulative,
+              `Newly infected` = new_total,
+              `Successful jumps` = successful_jumps
+       ) |>
+       pivot_longer(-c(time, Field)) |>
+       ggplot(aes(time, value, shape = Field)) +
+       geom_point() +
+       facet_wrap(~name, scales = "free_y") +
+       scale_shape_manual(values = c(16, 1)) +
+       labs(x = "Time step", y = NULL, shape = NULL) +
+       theme(legend.position = "bottom")
+```
+
+แปลงที่ 1 ใช้เวลา `r max(g1$history$time)` ช่วงเวลา แปลงที่ 2 ใช้ `r max(g2$history$time)` ช่วงเวลาจึงติดเชื้อครบ 625 ต้น ช่วงแรกของทั้งสองแปลง โรคเพิ่มจากการแพร่ระยะใกล้อย่างเดียว ซึ่งให้วงของต้นติดเชื้อที่ขยายออกทีละชั้น จำนวนต้นที่ติดเชื้อใหม่ต่อช่วงเวลาจึงเพิ่มตามเส้นรอบวงของวง ไม่ได้เพิ่มแบบเอกซ์โพเนนเชียลตามจำนวนต้นติดเชื้อ เพราะต้นที่อยู่กลางวงไม่มีต้นปกติให้ติดอีกแล้ว เมื่อการกระโดดเริ่มขึ้น focus ใหม่แต่ละ focus ก็สร้างแนวหน้าของตัวเอง การติดเชื้อใหม่ต่อช่วงเวลาจึงเร่งขึ้น จนเมื่อต้นปกติเหลือน้อย การติดเชื้อใหม่ก็ลดลง และการกระโดดส่วนใหญ่ตกบนต้นที่ติดเชื้อแล้ว แปลงที่ 2 เริ่มด้วยสอง focus ตั้งแต่ต้น เส้นรอบวงรวมจึงยาวกว่าและโรคเพิ่มเร็วกว่าในช่วงแรก
+
+### เล่นซ้ำ 200 รอบ
+
+ผลของเกมแต่ละรอบขึ้นกับตำแหน่งที่กระโดดไปตก ลองเล่นซ้ำ 200 รอบต่อแปลงด้วยเลขสุ่มชุดใหม่ทุกรอบ
+
+```{r}
+#| label: many-games
+#| cache: true
+set.seed(1314)
+many <- bind_rows(
+  map(1:200, \(i) {
+    play_game(field_1)$history |>
+      mutate(run = i, Field = "Field 1: aggregated centre")
+  }),
+  map(1:200, \(i) {
+    play_game(field_2)$history |> mutate(run = i, Field = "Field 2: two pairs")
+  })
+)
+```
+
+```{r}
+#| label: fig-many-games
+#| fig-cap: "Cumulative infected plants in 200 plays of each field (grey lines) with the median (black line). Each play uses different random jump positions."
+#| fig-width: 8
+#| fig-height: 3.8
+ggplot(many, aes(time, cumulative)) +
+  geom_line(aes(group = run), colour = "grey75", linewidth = 0.2) +
+  stat_summary(fun = median, geom = "line", linewidth = 0.8) +
+  facet_wrap(~Field) +
+  labs(x = "Time step", y = "Cumulative infected plants")
+```
+
+```{r}
+#| label: tbl-many-games
+#| tbl-cap: "Number of time steps needed to infect all 625 plants in 200 plays of each field."
+many |>
+  group_by(Field, run) |>
+  summarise(duration = max(time), .groups = "drop") |>
+  group_by(Field) |>
+  summarise(
+    Mean = mean(duration),
+    Min = min(duration),
+    Median = median(duration),
+    Max = max(duration)
+  ) |>
+  knitr::kable(digits = 1)
+```
+
+ความต่างระหว่างสองแปลงเป็นผลของรูปแบบเชิงพื้นที่ของ inoculum เริ่มต้นเพียงอย่างเดียว เพราะจำนวนต้นติดเชื้อเริ่มต้นเท่ากัน (4 ต้น) และกติกาเหมือนกันทุกอย่าง inoculum ที่เกาะกลุ่มมีเส้นรอบวงสั้น ต้นติดเชื้อจำนวนมากอยู่ติดกันเองและไม่มีต้นปกติให้ติด การระบาดจึงช้ากว่า ข้อนี้มีความหมายต่อการจัดการ เช่น การเก็บเศษซากพืชหรือต้นข้าวเรื้อที่เป็นแหล่งเชื้อ ลดทั้งปริมาณ inoculum และอาจเปลี่ยนรูปแบบเชิงพื้นที่ของ inoculum ที่เหลือด้วย
+
+### ฟิตเส้นการพัฒนาของโรค
+
+ผลของเกมเป็นข้อมูลฝึกฟิตเส้นการพัฒนาของโรคได้ดี เพราะเรารู้กติกาที่สร้างข้อมูล ลองฟิต logistic model (@sec-models-of-disease-progress) ให้กับ incidence ของเกมหนึ่งรอบด้วย `nls()`
+
+```{r}
+#| label: fit-game-logistic
+inc <- g1$history |> mutate(y = cumulative / 625)
+logi_fit <- nls(
+  y ~ 1 / (1 + ((1 - y0) / y0) * exp(-r * time)),
+  data = inc,
+  start = list(y0 = 0.01, r = 0.5)
+)
+summary(logi_fit)$coefficients
+```
+
+```{r}
+#| label: fig-fit-game
+#| fig-cap: "Disease incidence in one play of field 1 (points) with the fitted logistic curve (line) and the residuals."
+#| fig-width: 8
+#| fig-height: 3.5
+inc <- inc |> mutate(fitted = fitted(logi_fit), residual = y - fitted)
+p_fit <- ggplot(inc, aes(time, y)) +
+  geom_point() +
+  geom_line(aes(y = fitted)) +
+  labs(x = "Time step", y = "Incidence")
+p_res <- ggplot(inc, aes(time, residual)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_point() +
+  labs(x = "Time step", y = "Residual")
+patchwork::wrap_plots(p_fit, p_res)
+```
+
+logistic model ฟิตข้อมูลได้ใกล้ แต่ residual มีรูปแบบเป็นระบบ ไม่ใช่การกระจายแบบสุ่มรอบศูนย์ เพราะกลไกของเกมไม่ใช่ logistic ช่วงแรกโรคเพิ่มตามเส้นรอบวงของ focus (ช้ากว่าเอกซ์โพเนนเชียล) แล้วเร่งขึ้นเมื่อการกระโดดสร้าง focus ใหม่ ซึ่งเป็นตัวอย่างที่ดีว่าการฟิตได้ดีไม่ได้แปลว่าแบบจำลองถูก
+
+---
+
+## ขยายเกม {#sec-extending-game}
+
+เกมอย่างง่ายแทบไม่มีรายละเอียดทางชีววิทยา แต่ก็แสดงแนวคิดพื้นฐานได้ชุดหนึ่ง เช่น การติดต่อ (contagion) และผลของจำนวนต้นปกติที่จำกัดต่ออัตราการพัฒนาของโรค [@madden2007study] เกมขยายให้สมจริงขึ้นได้หลายทาง ต้นฉบับแนะนำให้ทำเป็นกลุ่มละ 3–4 คน การเรียนรู้ส่วนใหญ่มาจากการคิด ลองทำ และทดสอบเอง และจะได้เรียนรู้มากจากการเขียนกติกาให้คนอื่นเล่นได้โดยไม่ต้องถาม ซึ่งยากกว่าที่คิด ทุกครั้งที่ขยายเกม ถามตัวเองเสมอว่าเกมของเรามีลักษณะใดของระบบจริง และละหรือทำให้ง่ายลงในส่วนใด หัวข้อนี้ให้ตัวอย่างการขยายสามแบบเป็นโค้ด R ผู้อ่านควรลองเล่นด้วยมือด้วย
+
+### สถานะ H-L-I-R
+
+แบบจำลองการพัฒนาของโรคแบบ H-L-I-R (healthy, latent, infectious, removed) ใช้กันมากขึ้นในช่วงหลัง [@madden2007study; @zadoks1971] แม้ปกติจะเขียนเป็นสมการเชิงอนุพันธ์ แต่จำลองด้วยเกมได้เช่นกัน ความยากหลักคือการ "ทำบัญชี" ติดตามสถานะของทุกต้น ต้องติดตามสามอย่าง คือ สถานะปัจจุบันของแต่ละต้น เวลาที่อยู่ในสถานะนั้นแล้ว และจำนวนต้นในแต่ละสถานะ ในรุ่นที่ง่ายที่สุด แต่ละต้นอยู่ในสถานะ L และ I อย่างละหนึ่งช่วงเวลา ต้น H กลายเป็น L เมื่ออยู่ติดกับต้น I หรือเมื่อถูกการกระโดดตก จำนวนการกระโดดขึ้นกับจำนวนต้น I เท่านั้น และต้นที่เป็น R แล้วอยู่ใน R จนจบเกม
+
+```{r}
+#| label: hlir-game
+play_hlir <- function(
+  start,
+  latent = 1,
+  infectious = 1,
+  jump_every = 50,
+  size = 25,
+  max_t = 200
+) {
+  state <- matrix("H", size, size)
+  age <- matrix(0L, size, size)
+  state[cbind(start[, 2], start[, 1])] <- "I"
+  out <- list()
+  for (t in 1:max_t) {
+    inf <- state == "I"
+    new_L <- neighbours_of(inf) & state == "H"
+    n_jumps <- sum(inf) %/% jump_every
+    for (k in seq_len(n_jumps)) {
+      pos <- sample(size, 2, replace = TRUE)
+      if (state[pos[2], pos[1]] == "H") new_L[pos[2], pos[1]] <- TRUE
+    }
+    age <- age + 1L
+    to_I <- state == "L" & age >= latent
+    to_R <- state == "I" & age >= infectious
+    state[to_R] <- "R"
+    state[to_I] <- "I"
+    age[to_I | to_R] <- 0L
+    state[new_L] <- "L"
+    age[new_L] <- 0L
+    out[[t]] <- tibble(
+      time = t,
+      H = sum(state == "H"),
+      L = sum(state == "L"),
+      I = sum(state == "I"),
+      R = sum(state == "R")
+    )
+    if (!any(state %in% c("L", "I"))) break
+  }
+  bind_rows(out)
+}
+set.seed(1315)
+hlir_runs <- bind_rows(
+  play_hlir(field_1, 1, 1) |> mutate(Version = "L = 1, I = 1"),
+  play_hlir(field_1, 1, 3) |> mutate(Version = "L = 1, I = 3"),
+  play_hlir(field_1, 3, 1) |> mutate(Version = "L = 3, I = 1")
+)
+```
+
+```{r}
+#| label: fig-hlir-game
+#| fig-cap: "Numbers of healthy (H), latent (L), infectious (I) and removed (R) plants over time in three H-L-I-R versions of the game started from field 1, differing in the durations (time steps) of the latent and infectious states."
+#| fig-width: 8.5
+#| fig-height: 3.8
+hlir_runs |>
+  pivot_longer(H:R, names_to = "State", values_to = "plants") |>
+  mutate(State = factor(State, levels = c("H", "L", "I", "R"))) |>
+  ggplot(aes(time, plants, linetype = State)) +
+  geom_line() +
+  facet_wrap(~Version) +
+  labs(x = "Time step", y = "Number of plants", linetype = NULL)
+```
+
+เมื่อระยะแพร่เชื้อยาวขึ้น (I = 3) การระบาดเร็วขึ้นและต้นทั้งแปลงติดเชื้อเร็วกว่า เพราะแต่ละต้นแพร่เชื้อได้นานขึ้นและส่งการกระโดดได้มากขึ้น เมื่อระยะแฝงยาวขึ้น (L = 3) การระบาดช้าลงมาก การยืดระยะแฝงและการหดระยะแพร่เชื้อเป็นกลไกของความต้านทานแบบลดอัตรา (rate-reducing resistance) ที่ทราบกันดี เกมนี้จึงใช้สำรวจผลของความต้านทานแบบนี้ได้
+
+### พันธุ์ต้านทานผสม
+
+เกมใช้สำรวจผลของพันธุ์ผสม (cultivar mixture) ของต้นอ่อนแอกับต้นต้านทานได้ ในกรณีง่ายที่สุด ประชากรพืชเป็นต้นอ่อนแอผสมต้นต้านทาน และเชื้อมี virulence แบบเดียว ผลของพันธุ์ผสมต่ออัตราการพัฒนาของโรคเป็นที่รู้ทั้งในทางทฤษฎีและในการทดลองหลายระบบ [@garrett1999mixtures] การจำลองจึงมีเป้าให้เทียบ ฟังก์ชันด้านล่างกำหนดให้ช่องที่เป็นต้นต้านทานติดเชื้อไม่ได้ทั้งจากการแพร่ระยะใกล้และระยะไกล โดยสุ่มตำแหน่งต้นต้านทานตามสัดส่วนที่กำหนด
+
+```{r}
+#| label: mixture-game
+#| cache: true
+play_mixture <- function(
+  start,
+  p_resistant,
+  size = 25,
+  jump_every = 50,
+  max_t = 100
+) {
+  resistant <- matrix(runif(size^2) < p_resistant, size, size)
+  resistant[cbind(start[, 2], start[, 1])] <- FALSE
+  inf <- matrix(FALSE, size, size)
+  inf[cbind(start[, 2], start[, 1])] <- TRUE
+  susceptible_total <- sum(!resistant)
+  out <- list()
+  for (t in 1:max_t) {
+    new <- neighbours_of(inf) & !resistant
+    inf <- inf | new
+    for (k in seq_len(sum(inf) %/% jump_every)) {
+      pos <- sample(size, 2, replace = TRUE)
+      if (!resistant[pos[2], pos[1]]) inf[pos[2], pos[1]] <- TRUE
+    }
+    out[[t]] <- tibble(
+      time = t,
+      incidence_susceptible = sum(inf) / susceptible_total
+    )
+    if (sum(inf) == susceptible_total) break
+  }
+  bind_rows(out)
+}
+set.seed(1316)
+mix <- expand_grid(p_resistant = c(0, 0.25, 0.5, 0.75), run = 1:20) |>
+  mutate(res = map(p_resistant, \(p) play_mixture(field_1, p))) |>
+  unnest(res)
+```
+
+```{r}
+#| label: fig-mixture
+#| fig-cap: "Disease incidence among susceptible plants over time in random mixtures with 0, 25, 50 and 75% resistant plants (field 1 start; median of 20 plays per mixture)."
+#| fig-width: 7
+#| fig-height: 3.8
+mix |>
+  group_by(p_resistant, time) |>
+  summarise(incidence = median(incidence_susceptible), .groups = "drop") |>
+  mutate(
+    Resistant = factor(
+      paste0(100 * p_resistant, "%"),
+      levels = paste0(c(0, 25, 50, 75), "%")
+    )
+  ) |>
+  ggplot(aes(time, incidence, linetype = Resistant, shape = Resistant)) +
+  geom_line() +
+  geom_point(size = 1.2) +
+  labs(
+    x = "Time step",
+    y = "Incidence among susceptible plants",
+    linetype = "Resistant plants",
+    shape = "Resistant plants"
+  )
+```
+
+แม้จะดูเฉพาะต้นอ่อนแอ ยิ่งมีต้นต้านทานมาก โรคในต้นอ่อนแอยิ่งเพิ่มช้า เพราะต้นต้านทานกั้นการแพร่ระยะใกล้ และดักการกระโดดที่ตกบนมัน เมื่อสัดส่วนต้นต้านทานสูงพอ การแพร่ระยะใกล้แทบหยุดลง และกลุ่มต้นอ่อนแอบางกลุ่มติดเชื้อได้ก็ต่อเมื่อมีการกระโดดไปตกโดยตรง ผลนี้คล้ายแนวคิด percolation ในฟิสิกส์ ผู้อ่านลองเปลี่ยนการจัดเรียงต้นต้านทานจากแบบสุ่มเป็นแถวสลับได้ในแบบฝึกหัด
+
+### สภาพอากาศแบบสุ่ม
+
+เกมอย่างง่ายไม่มีผลของสภาพแวดล้อมเลย การเพิ่มผลแบบนี้ทำได้ในสามขั้น ขั้นแรก เลือกกระบวนการที่ได้รับผลจากสภาพอากาศ เช่น การงอกของสปอร์ การติดเชื้อ หรือการแพร่ ขั้นที่สอง กำหนดสภาพอากาศที่กระบวนการนั้นต้องการ ขั้นที่สาม หากลไกสุ่มให้สภาพนั้นเกิด เช่น โยนเหรียญ ทอดลูกเต๋า หรือจับเม็ดสีจากถุง
+
+ถ้าต้องการให้ความถี่ในเกมตรงกับความจริง ต้องเลือกกลไกที่ให้ความน่าจะเป็นถูกต้อง สมมติการแพร่ต้องการฝน และในระบบจริงฝนตกราวสัปดาห์ละครั้ง ถ้าแต่ละช่วงเวลาคือหนึ่งวัน การกำหนดให้หน้า 3 ของลูกเต๋าแทนวันที่ฝนตกให้ความน่าจะเป็น $p = 1/6$ ซึ่งสูงกว่า $1/7$ เล็กน้อย ถ้าต้องการให้ตรงกว่านี้ ใช้เม็ดหมาก 7 เม็ดที่มีสีหนึ่ง 1 เม็ด จับแล้วใส่คืนทุกครั้ง
+
+ข้อควรระวังคือ ความถี่จะใกล้ค่าที่ต้องการในระยะยาว แต่ในช่วงสั้น ๆ อาจต่างไปมาก ความน่าจะเป็นที่ไม่มีการแพร่เลยตลอด $n$ ช่วงเวลาติดกันคือ
+
+$$
+O = q^n, \qquad q = 1 - p
+$$ {#eq-no-dispersal}
+
+```{r}
+#| label: tbl-no-rain
+#| tbl-cap: "Probability of no dispersal (no rain) for n consecutive time steps when rain occurs with probability 1/6 or 1/7 per step."
+tibble(n = c(3, 5, 7, 10, 14)) |>
+  mutate(`p = 1/6 (die)` = (5 / 6)^n, `p = 1/7 (counters)` = (6 / 7)^n) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c("Consecutive steps n", "p = 1/6 (die)", "p = 1/7 (counters)")
+  )
+```
+
+ด้วยลูกเต๋า โอกาสไม่มีการแพร่ตลอด 5 ช่วงเวลาเท่ากับ 0.40 และตลอด 10 ช่วงเวลาเท่ากับ 0.16 ช่วงที่ไม่มีการติดเชื้อใหม่ติดกันหลายช่วงจึงเกิดได้บ่อยโดยบังเอิญ ซึ่งผู้เล่นอาจรู้สึกว่าน่าเบื่อ แต่ถ้ารวมกับระยะแพร่เชื้อที่มีขีดจำกัด (สถานะ R ใน H-L-I-R) เกมจะแสดงสิ่งที่เกิดจริง คือการระบาดหยุดลงได้เพราะไม่มีสภาพที่เหมาะต่อการแพร่ตลอดอายุที่แผลยังสร้างสปอร์ได้
+
+---
+
+## ใช้เกมเป็นห้องปฏิบัติการสร้างข้อมูล {#sec-game-data-lab}
+
+การวิเคราะห์การระบาดของโรคพืชต้องใช้ข้อมูลทั้งเชิงพื้นที่และเชิงเวลา การเข้าใจว่าสองมิตินี้เชื่อมกันอย่างไรเป็นเรื่องที่ท้าทายที่สุดเรื่องหนึ่งของการเป็นนักระบาดวิทยา [@madden2007study] ในงานจริง การเก็บข้อมูลที่ดีทั้งสองมิติทำได้ยาก และเรามักไม่รู้กลไกการแพร่ที่แท้จริง ผลของเกมที่รู้กติกาทุกข้อจึงเป็นข้อมูลฝึกวิเคราะห์ที่ดี เพราะเรารู้คำตอบล่วงหน้าว่าควรได้อะไร
+
+**การวิเคราะห์เชิงเวลา** ข้อมูลจำนวนต้นติดเชื้อสะสมใช้ฝึกฟิตเส้นการพัฒนาของโรคตาม @sec-models-of-disease-progress และ @sec-visualizing-describing-dpc ได้ และเพราะรู้ว่าแต่ละต้นติดเชื้อที่ช่วงเวลาใด (`g1$map`) จึงใช้ฝึก survival analysis ได้ด้วย ถ้าสร้างเกมแบบ H-L-I-R ก็ฝึกประมาณพารามิเตอร์ของแบบจำลองสมการเชิงอนุพันธ์ได้ แต่ถ้าเกมมีส่วนสุ่ม พารามิเตอร์ที่ประมาณได้จะต่างจากกติกาของเกมบ้าง แม้แบบจำลองที่ฟิตจะตรงกับเกมทุกประการ
+
+**การวิเคราะห์เชิงพื้นที่** แผนที่ของเกมแบ่งเป็น quadrat แล้ววิเคราะห์การแจกแจงของจำนวนต้นเป็นโรคต่อ quadrat ตาม @sec-spatial-patterns และ @sec-patterns-distributions-sampling ได้ ใช้ศึกษาความสัมพันธ์ของ incidence ระหว่างสองระดับในลำดับชั้นเชิงพื้นที่ [@hughes1997hierarchy] หรือดูว่าพารามิเตอร์เชิงพื้นที่สัมพันธ์กับพารามิเตอร์เชิงเวลาอย่างไร [@gosme2009cascade] และเพราะเกมให้ข้อมูลที่ความละเอียดสูงสุด วิธีวิเคราะห์รูปแบบทุกวิธี รวมทั้ง spatial autocorrelation และ geostatistics ใช้ได้ทั้งหมด
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch13-exercises}
+
+1. **เขียนรายงาน:** เล่นเกมอย่างง่ายด้วยมือทั้งสองแปลง แล้วเขียนรายงานราว 1,000 คำ (ไม่รวมกราฟ ตาราง เอกสารอ้างอิง และภาคผนวก) ประกอบด้วยบทนำ วิธีการ ผล อภิปราย และสรุป ไม่ต้องมีบทคัดย่อ ในส่วนผล อ้างถึงกราฟทุกรูปในเนื้อความ บรรยายกราฟแต่ละรูป และเปรียบเทียบทั้งภายในและระหว่างแปลง โดยเฉพาะผลของรูปแบบเริ่มต้นของต้นเป็นโรคต่อการพัฒนาของการระบาด ใส่แผนที่และข้อมูลทั้งหมดในภาคผนวก
+2. **ตรวจด้วย R:** ใส่ตารางเลขสุ่มที่ใช้เล่นจริงเข้า `play_game()` แล้วเทียบผลกับที่เล่นด้วยมือ ถ้าไม่ตรง หาว่าต่างกันที่ช่วงเวลาใดและเพราะอะไร
+3. **แบบจำลองเชิงกลยุทธ์:** เกมนี้เป็นแบบจำลองเชิงกลยุทธ์ (strategic model) ที่ใช้แสดงหลักการทั่วไป ไม่ใช่แบบจำลองเชิงยุทธวิธี (tactical model) ที่ใช้วางมาตรการจัดการโรคในแปลงจริง เกมแสดงหลักการระบาดวิทยาข้อใดบ้าง และทำไมการวิจารณ์ว่าเกม "ไม่สมจริง" จึงไม่ใช่คำวิจารณ์ที่ถูกต้อง
+4. **apparent infection rate:** คำนวณ $\ln[y/(1-y)]$ ของผลเกมหนึ่งรอบ แล้วหาความชันระหว่างช่วงเวลาที่ติดกันทุกคู่ (apparent infection rate รายช่วง) ค่านี้คงที่หรือไม่ และเปลี่ยนไปอย่างไรเมื่อการกระโดดเริ่มขึ้น
+5. **H-L-I-R:** คงระยะ L + I รวม 4 ช่วงเวลา แต่เปลี่ยนสัดส่วนเป็น (1, 3), (2, 2) และ (3, 1) แล้วเทียบเวลาที่ต้นทั้งแปลงติดเชื้อและจำนวนต้นสูงสุดที่อยู่ในสถานะ I พร้อมกัน เพิ่มกติกาให้ต้น R กลับเป็น H ด้วยความน่าจะเป็น 0.1 ต่อช่วงเวลา แล้วดูว่าโรคคงอยู่ในแปลงหรือหายไป
+6. **พันธุ์ผสม:** แก้ `play_mixture()` ให้ต้นต้านทานอยู่เป็นแถวสลับกับต้นอ่อนแอ (เช่น ทุกแถวคี่เป็นต้นต้านทาน) แทนการสุ่ม แล้วเทียบกับแบบสุ่มที่สัดส่วนเดียวกัน การจัดเรียงแบบใดชะลอโรคได้มากกว่า ผลขึ้นกับว่าการแพร่ส่วนใหญ่เป็นระยะใกล้หรือระยะไกลอย่างไร
+7. **ฝนแบบสุ่ม:** เพิ่มกติกาใน `play_hlir()` ว่าการแพร่ทั้งระยะใกล้และระยะไกลเกิดเฉพาะช่วงเวลาที่ "ฝนตก" (ความน่าจะเป็น 1/6) และให้ระยะแพร่เชื้อเป็น 5 ช่วงเวลา เล่นซ้ำ 200 รอบ การระบาดหยุดลงก่อนติดเชื้อครบแปลงกี่รอบ ถ้าเปลี่ยนระยะแพร่เชื้อเป็น 3 และ 10 ช่วงเวลา ผลเปลี่ยนไปอย่างไร
+8. **ข้อมูลเชิงพื้นที่:** แบ่งแผนที่ของเกม ณ ช่วงเวลาที่ incidence ราว 0.2 เป็น quadrat ขนาด 5 × 5 ต้น แล้ววิเคราะห์ด้วย `epiphy::fit_two_distr()` ตาม @sec-patterns-distributions-sampling เทียบแปลงที่ 1 กับแปลงที่ 2
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@madden2007study อธิบายแบบจำลอง H-L-I-R และการวิเคราะห์เชิงพื้นที่และเวลา @zadoks1971 เป็นต้นแบบของการวิเคราะห์ระบบของการระบาด @garrett1999mixtures ทบทวนระบาดวิทยาของพันธุ์ผสม @gosme2009cascade เป็นตัวอย่างแบบจำลองการแพร่ข้ามหลายระดับของลำดับชั้นเชิงพื้นที่ ส่วน @ilachinski2001 เป็นตำราของ cellular automata

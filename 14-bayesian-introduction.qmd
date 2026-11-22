@@ -1,0 +1,540 @@
+# Introduction to Bayesian Methods {#sec-bayesian-introduction}
+
+<!-- เรียบเรียงจาก Chapter 14: Introduction to Bayesian Methods (J. Yuen and A. L. Mila), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ WinBUGS/OpenBUGS ผ่านเมนูของโปรแกรม เล่มนี้เขียน Gibbs sampler ของแบบจำลองเดียวกันเองใน R
+     เพราะ full conditional ของ linear regression ที่ใช้ prior แบบ conjugate มีรูปปิด ผู้อ่านจึงเห็นทุกขั้นของ Gibbs sampling
+     ข้อมูลโรคใบไหม้มันฝรั่งในสวีเดน 6 และ 11 จุด มาจากต้นฉบับ -->
+
+## การเตรียมตัว {.unnumbered}
+
+ต้นฉบับใช้โปรแกรม WinBUGS หรือ OpenBUGS ("BUGS" ย่อจาก Bayesian inference Using Gibbs Sampling ซึ่งเป็น Markov chain Monte Carlo หรือ MCMC แบบหนึ่ง) เล่มนี้ทำทุกอย่างใน R โดยเขียน Gibbs sampler เองด้วยโค้ดไม่ถึง 30 บรรทัด ใช้ `tidyverse` สำหรับจัดการและพล็อตข้อมูล และ `coda` สำหรับค่าวินิจฉัยการลู่เข้า ถ้าต้องการใช้แบบจำลองที่ซับซ้อนกว่านี้ในงานจริง ใน R มีแพ็กเกจ `brms` และ `rstan` (ใช้ Stan) หรือ `rjags` (ใช้ JAGS ซึ่งใช้ภาษาเดียวกับ BUGS) แต่การเขียนเองสักครั้งช่วยให้เข้าใจว่าโปรแกรมเหล่านั้นทำอะไร
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายความต่างระหว่างแนวคิดแบบ Bayesian กับแบบ frequentist รวมถึงความหมายของ prior, posterior และ credibility interval
+- อธิบายและเขียน Gibbs sampler สำหรับ linear regression อย่างง่าย
+- ประเมินการลู่เข้าของ MCMC ด้วย trace plot, autocorrelation และ Gelman–Rubin statistic และกำหนด burn-in
+- เปรียบเทียบผลของ prior ต่าง ๆ และของขนาดข้อมูลต่อ posterior
+
+## บทนำ
+
+วิธี Bayesian ตั้งอยู่บนปรัชญาที่ต่างจากวิธีสถิติที่เราส่วนใหญ่เรียนมา ซึ่งเรียกว่าวิธี **frequentist** ในมุมมองแบบ Bayesian ปริมาณที่สนใจ (พารามิเตอร์) ไม่ได้คงที่ แต่มีการแจกแจงเสมอ ไม่มีค่า "จริง" ค่าเดียวที่เราพยายามหา มีแต่ชุดของค่าที่เป็นไปได้ซึ่งสรุปด้วยการแจกแจง [@bolstad2007; @mila2011bayesian] เช่น ในการทดลองเทียบพันธุ์ต้านทานหลายพันธุ์ ผลผลิตของแต่ละพันธุ์ถูกมองเป็นการแจกแจง ขณะที่มุมมองแบบ frequentist มองว่าผลผลิตที่สังเกตได้มาจากค่าเฉลี่ยรวม (คงที่) ผลของยีนต้านทาน (คงที่) ผลของบล็อก (คงที่) และความคลาดเคลื่อนที่มีความแปรปรวนค่าหนึ่ง (คงที่) และค่าเฉลี่ยศูนย์ (คงที่)
+
+นอกจากนี้ การวิเคราะห์แบบ Bayesian ไม่ได้มองข้อมูลจากการทดลองแยกเดี่ยว แต่รวมเข้ากับสิ่งที่รู้มาก่อน ข้อนี้เคยเป็นประเด็นถกเถียงรุนแรง เพราะไม่ชัดเสมอว่าข้อมูลที่รู้มาก่อนคืออะไรและรู้ดีแค่ไหน [@sutton2001] ข้อมูลที่รู้มาก่อนเรียกว่า **prior distribution** เมื่อรวมกับข้อมูลจะได้ **posterior distribution** ตามทฤษฎีบทของ Bayes
+
+$$
+p(\theta \mid y) = \frac{p(y \mid \theta)\,p(\theta)}{p(y)} \;\propto\; p(y \mid \theta)\,p(\theta)
+$$ {#eq-bayes}
+
+เมื่อ $\theta$ คือพารามิเตอร์ $y$ คือข้อมูล $p(\theta)$ คือ prior $p(y \mid \theta)$ คือ likelihood และ $p(\theta \mid y)$ คือ posterior
+
+ผลของการทดลองจึงตีความต่างกัน การวิเคราะห์แบบ frequentist ให้ค่าประมาณแบบจุดและตัววัดความไม่แน่นอน เช่น confidence interval ส่วนการวิเคราะห์แบบ Bayesian ให้ posterior distribution ของพารามิเตอร์ ซึ่งมักสรุปด้วย **credibility interval** การตีความสองช่วงนี้ต่างกันโดยสิ้นเชิง [@gelman1995; @mila2011bayesian] credibility interval 95% ที่เป็น 0.15–0.45 แปลว่าพื้นที่ใต้ posterior 95% อยู่ในช่วงนี้ ซึ่งบางครั้งเรียกว่า "Bayesian confidence interval" แต่ไม่ควรสับสนกับ confidence interval แบบ frequentist
+
+ปัญหาง่าย ๆ บางอย่าง เช่น ผลของ sensitivity และ specificity ของตัวทำนาย คำนวณแบบ Bayesian ได้ด้วยมือ แต่ปัญหาที่ซับซ้อนกว่าต้องใช้วิธีเชิงตัวเลข ปัญหาเหล่านี้เขียนได้เป็นชุดของตัวแปรสุ่มกับความน่าจะเป็นแบบมีเงื่อนไขระหว่างกัน (Bayesian network) เมื่อกำหนดเครือข่ายนี้แล้ว จะประมาณการแจกแจงร่วมของพารามิเตอร์ด้วย MCMC ซึ่งมักใช้ Metropolis–Hastings algorithm หรือรูปพิเศษของมันคือ **Gibbs sampling**
+
+Gibbs sampling เป็นกระบวนการวนซ้ำ ใช้ค่าปัจจุบันของพารามิเตอร์สุ่มค่าถัดไปของพารามิเตอร์ทีละตัวจากการแจกแจงแบบมีเงื่อนไข ทำซ้ำหลายพันครั้ง แล้วใช้ชุดค่าที่ได้บรรยายการแจกแจงของพารามิเตอร์ วิธีนี้ต้องมีค่าเริ่มต้น ซึ่งมีผลต่อค่าช่วงแรก จึงมักตัดค่าช่วงแรกทิ้ง เรียกว่า **burn-in** การจำลองจากค่าเริ่มต้นชุดเดียวเรียกว่า chain เดียว ถ้าจำลองหลาย chain จากค่าเริ่มต้นต่างกัน จะคำนวณค่าสถิติช่วยตัดสินการลู่เข้าได้
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## ข้อมูลและแบบจำลอง {#sec-bayes-model}
+
+ข้อมูลเป็นความรุนแรงของโรคใบไหม้ (late blight, *Phytophthora infestans*) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate [@vanderplank1963]
+
+```{r}
+#| label: blight-data
+blight <- tibble(
+  julian_day = c(204, 215, 221, 228, 235, 243),
+  disease = c(3.7, 15, 80.6, 94.4, 96.9, 99.1)
+) |>
+  mutate(ldisease = qlogis(disease / 100))
+knitr::kable(
+  blight,
+  digits = 3,
+  col.names = c("Julian day", "Severity (%)", "logit(severity)")
+)
+```
+
+แบบจำลองแบบ Bayesian ที่ต้นฉบับเขียนในภาษา BUGS คือ
+
+$$
+\begin{aligned}
+\text{logit}(y_i) &\sim N\!\left(\alpha + \beta\,t_i,\; \sigma^2 = 1/\tau\right) \\
+\alpha &\sim N(0,\; \text{precision } 10^{-6}) \\
+\beta &\sim N(0,\; \text{precision } 10^{-6}) \\
+\tau &\sim \text{Gamma}(0.001,\; 0.001)
+\end{aligned}
+$$ {#eq-bayes-apparent}
+
+เมื่อ $y_i$ คือสัดส่วนความรุนแรงที่วัน $t_i$ $\alpha$ คือจุดตัดแกน (ในต้นฉบับชื่อ `alpha`) $\beta$ คือ apparent infection rate (`app_inf`) และ $\tau$ คือ precision ของความคลาดเคลื่อน (`tau`) ภาษา BUGS เขียน normal distribution ด้วยค่าเฉลี่ยและ **precision** ซึ่งเท่ากับหนึ่งหารด้วย**ความแปรปรวน**^[ต้นฉบับเขียนว่า precision คือส่วนกลับของ standard deviation ซึ่งไม่ถูก precision คือส่วนกลับของความแปรปรวน $\tau = 1/\sigma^2$ ตามที่ต้นฉบับเองใช้ในแบบฝึกหัดที่ 3] prior ที่มี precision $10^{-6}$ (ส่วนเบี่ยงเบนมาตรฐาน 1,000) แทบไม่ให้ข้อมูลใดเลย เรียกว่า noninformative, weak หรือ flat prior
+
+### Gibbs sampler ที่เขียนเอง
+
+ข้อดีของแบบจำลองนี้คือการแจกแจงแบบมีเงื่อนไขของพารามิเตอร์แต่ละตัว เมื่อรู้ค่าของตัวอื่น (full conditional) มีรูปปิด ให้ prior ของ $\alpha$ และ $\beta$ มีค่าเฉลี่ย $m_\alpha, m_\beta$ และ precision $p_\alpha, p_\beta$ และ prior ของ $\tau$ เป็น Gamma($a$, $b$) จะได้
+
+$$
+\begin{aligned}
+\alpha \mid \beta, \tau, y &\sim N\!\left(\frac{\tau \sum_i (y_i - \beta t_i) + p_\alpha m_\alpha}{n\tau + p_\alpha},\; \frac{1}{n\tau + p_\alpha}\right) \\
+\beta \mid \alpha, \tau, y &\sim N\!\left(\frac{\tau \sum_i t_i (y_i - \alpha) + p_\beta m_\beta}{\tau \sum_i t_i^2 + p_\beta},\; \frac{1}{\tau \sum_i t_i^2 + p_\beta}\right) \\
+\tau \mid \alpha, \beta, y &\sim \text{Gamma}\!\left(a + \frac{n}{2},\; b + \frac{1}{2}\sum_i (y_i - \alpha - \beta t_i)^2\right)
+\end{aligned}
+$$ {#eq-full-conditionals}
+
+เมื่อ $y_i$ ในที่นี้คือ logit ของระดับโรค และ $n$ คือจำนวนข้อมูล Gibbs sampler สุ่ม $\alpha$ จากสมการแรกโดยใช้ $\beta$ และ $\tau$ ปัจจุบัน แล้วสุ่ม $\beta$ โดยใช้ $\alpha$ ที่เพิ่งได้ แล้วสุ่ม $\tau$ วนไปเรื่อย ๆ BUGS ทำแบบเดียวกันนี้ เพียงแต่หา full conditional ให้อัตโนมัติ
+
+```{r}
+#| label: gibbs-sampler
+gibbs_apparent <- function(
+  t,
+  y,
+  n_iter,
+  init = c(alpha = 0, beta = 0, tau = 1),
+  prior_alpha = c(mean = 0, prec = 1e-6),
+  prior_beta = c(mean = 0, prec = 1e-6),
+  prior_tau = c(shape = 0.001, rate = 0.001)
+) {
+  n <- length(y)
+  alpha <- init[["alpha"]]
+  beta <- init[["beta"]]
+  tau <- init[["tau"]]
+  out <- matrix(
+    NA_real_,
+    n_iter,
+    3,
+    dimnames = list(NULL, c("alpha", "app_inf", "tau"))
+  )
+  for (k in seq_len(n_iter)) {
+    prec_a <- n * tau + prior_alpha[["prec"]]
+    alpha <- rnorm(
+      1,
+      (tau *
+        sum(y - beta * t) +
+        prior_alpha[["prec"]] * prior_alpha[["mean"]]) /
+        prec_a,
+      sqrt(1 / prec_a)
+    )
+    prec_b <- tau * sum(t^2) + prior_beta[["prec"]]
+    beta <- rnorm(
+      1,
+      (tau *
+        sum(t * (y - alpha)) +
+        prior_beta[["prec"]] * prior_beta[["mean"]]) /
+        prec_b,
+      sqrt(1 / prec_b)
+    )
+    tau <- rgamma(
+      1,
+      prior_tau[["shape"]] + n / 2,
+      prior_tau[["rate"]] + sum((y - alpha - beta * t)^2) / 2
+    )
+    out[k, ] <- c(alpha, beta, tau)
+  }
+  as_tibble(out) |> mutate(iter = row_number(), .before = 1)
+}
+```
+
+---
+
+## แบบฝึกหัดที่ 1: เส้นทางของ chain และการลู่เข้า {#sec-bayes-ex1}
+
+### chain เดียว
+
+ต้นฉบับให้กด update ทีละ 100 รอบ แล้วจดค่าเฉลี่ยของพารามิเตอร์ตั้งแต่ 100 ถึง 1,000 รอบ (ทีละ 100) และที่ 2,000 ถึง 5,000 รอบ ใน R เราสุ่ม 5,000 รอบครั้งเดียวแล้วคำนวณค่าเฉลี่ยสะสมได้ทันที เริ่มที่ค่าตามต้นฉบับ $\alpha = 0$, $\beta = 0$, $\tau = 1$
+
+```{r}
+#| label: one-chain
+set.seed(1401)
+chain1 <- gibbs_apparent(blight$julian_day, blight$ldisease, n_iter = 5000)
+checkpoints <- c(seq(100, 1000, by = 100), 2000, 3000, 4000, 5000)
+map(checkpoints, \(k) {
+    chain1 |>
+        filter(iter <= k) |>
+        summarise(
+            iterations = k,
+            alpha = mean(alpha),
+            app_inf = mean(app_inf),
+            tau = mean(tau)
+        )
+}) |>
+    bind_rows() |>
+    knitr::kable(
+        digits = 4,
+        col.names = c("Iterations", "Mean alpha", "Mean app_inf", "Mean tau")
+    )
+```
+
+```{r}
+#| label: fig-trace-one
+#| fig-cap: "Trace plots of the first 5,000 Gibbs sampling iterations for the intercept (alpha), apparent infection rate (app_inf) and precision (tau), starting from alpha = 0, app_inf = 0, tau = 1."
+#| fig-width: 8
+#| fig-height: 5.5
+chain1 |>
+  pivot_longer(-iter) |>
+  mutate(name = factor(name, levels = c("alpha", "app_inf", "tau"))) |>
+  ggplot(aes(iter, value)) +
+  geom_line(linewidth = 0.2) +
+  facet_wrap(~name, ncol = 1, scales = "free_y") +
+  labs(x = "Iteration", y = NULL)
+```
+
+ค่าเฉลี่ยสะสมเปลี่ยนมากในช่วงแรก และเปลี่ยนน้อยลงเรื่อย ๆ เมื่อจำนวนรอบเพิ่ม ความต่างระหว่าง 100 กับ 200 รอบจึงใหญ่กว่าความต่างระหว่าง 4,000 กับ 5,000 รอบมาก จาก trace plot จะเห็นว่าค่าช่วงแรกยังอยู่ใกล้ค่าเริ่มต้นและเคลื่อนช้า ๆ ไปหาบริเวณที่ posterior มีความหนาแน่นสูง ค่าช่วงนี้ไม่ได้แทน posterior จึงควรตัดทิ้งเป็น burn-in
+
+### Autocorrelation
+
+แม้ chain จะไปถึงบริเวณที่ถูกต้องแล้ว ค่าที่ติดกันก็ยังสัมพันธ์กันสูง เพราะแต่ละรอบเริ่มจากค่ารอบก่อน autocorrelation สูงแปลว่า chain เคลื่อนช้าและค่า 5,000 ค่ามีข้อมูลเท่ากับค่าอิสระจำนวนน้อยกว่านั้นมาก จำนวนนี้เรียกว่า effective sample size
+
+```{r}
+#| label: autocorrelation
+post1 <- chain1 |> filter(iter > 2000)
+acf_tbl <- map(c("alpha", "app_inf", "tau"), \(v) {
+  tibble(
+    parameter = v,
+    lag = 0:30,
+    acf = acf(post1[[v]], lag.max = 30, plot = FALSE)$acf[, 1, 1]
+  )
+}) |>
+  bind_rows()
+ess <- coda::effectiveSize(coda::mcmc(as.matrix(post1[, c(
+  "alpha",
+  "app_inf",
+  "tau"
+)])))
+round(ess)
+```
+
+```{r}
+#| label: fig-acf
+#| fig-cap: "Autocorrelation of the Gibbs samples (iterations 2,001-5,000) for the three parameters at lags 0-30."
+#| fig-width: 8
+#| fig-height: 3.2
+ggplot(acf_tbl, aes(lag, acf)) +
+  geom_hline(yintercept = 0, colour = "grey50") +
+  geom_segment(aes(xend = lag, yend = 0)) +
+  facet_wrap(~parameter) +
+  labs(x = "Lag", y = "Autocorrelation")
+```
+
+$\alpha$ และ $\beta$ มี autocorrelation สูงมากแม้ที่ lag 30 effective sample size ของ 3,000 รอบจึงเหลือเพียง `r round(ess[["app_inf"]])` สำหรับ $\beta$ ส่วน $\tau$ แทบไม่มี autocorrelation สาเหตุอยู่ที่ Julian day มีค่าราว 200–240 ไกลจากศูนย์มาก ค่าประมาณของ $\alpha$ กับ $\beta$ จึงมีสหสัมพันธ์เชิงลบเกือบสมบูรณ์ (เพิ่มความชันนิดเดียวต้องลดจุดตัดแกนลงมาก) Gibbs sampler ที่สุ่มทีละตัวตามแนวแกนจึงเคลื่อนไปตามสันแคบ ๆ ของ posterior ได้ทีละน้อย
+
+วิธีแก้ง่าย ๆ คือ **center** ตัวแปรอิสระ ใช้ $t_i - \bar{t}$ แทน $t_i$ แล้วแปลง $\alpha$ กลับทีหลัง ($\alpha = \alpha_c - \beta \bar{t}$)
+
+```{r}
+#| label: centred
+set.seed(1402)
+t_bar <- mean(blight$julian_day)
+chain_c <- gibbs_apparent(
+  blight$julian_day - t_bar,
+  blight$ldisease,
+  n_iter = 5000
+) |>
+  mutate(alpha = alpha - app_inf * t_bar)
+ess_c <- coda::effectiveSize(coda::mcmc(as.matrix(filter(
+  chain_c,
+  iter > 2000
+)[, c("alpha", "app_inf", "tau")])))
+rbind(original = round(ess), centred = round(ess_c))
+```
+
+หลัง center แล้ว effective sample size ของ $\beta$ เพิ่มจาก `r round(ess[["app_inf"]])` เป็น `r round(ess_c[["app_inf"]])` จาก 3,000 รอบเท่ากัน การเปลี่ยนรูปแบบจำลอง (reparameterization) แบบนี้เป็นเทคนิคพื้นฐานของการทำ MCMC ให้มีประสิทธิภาพ ซอฟต์แวร์รุ่นใหม่อย่าง Stan ใช้ algorithm ที่ไม่ไวต่อปัญหานี้เท่า Gibbs sampling
+
+### สอง chain และ Gelman–Rubin statistic
+
+ต้นฉบับให้เริ่ม chain ที่สองจาก $\alpha = 100$, $\beta = 10$, $\tau = 2$ ซึ่งไกลจาก chain แรกมาก ถ้าทั้งสอง chain ลู่เข้าสู่ posterior เดียวกัน ค่าของทั้งคู่ควรปนกันจนแยกไม่ออก
+
+```{r}
+#| label: two-chains
+set.seed(1403)
+chains <- bind_rows(
+  gibbs_apparent(blight$julian_day, blight$ldisease, 5000) |>
+    mutate(chain = "Chain 1"),
+  gibbs_apparent(
+    blight$julian_day,
+    blight$ldisease,
+    5000,
+    init = c(alpha = 100, beta = 10, tau = 2)
+  ) |>
+    mutate(chain = "Chain 2")
+)
+```
+
+```{r}
+#| label: fig-two-chains
+#| fig-cap: "Trace plots of two Gibbs sampling chains started from (alpha, app_inf, tau) = (0, 0, 1) and (100, 10, 2), first 1,000 iterations. The second chain starts far outside the plotted range of app_inf and alpha and moves towards the first."
+#| fig-width: 8
+#| fig-height: 5.5
+chains |>
+  filter(iter <= 1000) |>
+  pivot_longer(c(alpha, app_inf, tau)) |>
+  mutate(name = factor(name, levels = c("alpha", "app_inf", "tau"))) |>
+  ggplot(aes(iter, value, linetype = chain)) +
+  geom_line(linewidth = 0.3) +
+  facet_wrap(~name, ncol = 1, scales = "free_y") +
+  labs(x = "Iteration", y = NULL, linetype = NULL)
+```
+
+**Gelman–Rubin statistic** ($\hat{R}$) เทียบความแปรปรวนระหว่าง chain กับความแปรปรวนภายใน chain [@gelman1992] ถ้า chain ทั้งหมดลู่เข้าสู่การแจกแจงเดียวกัน ความแปรปรวนสองแบบควรใกล้กัน และ $\hat{R}$ ใกล้ 1 ค่าที่ต่ำกว่าราว 1.1 (เกณฑ์ที่เข้มกว่าใช้ 1.01) ถือว่าลู่เข้าแล้ว OpenBUGS แสดงค่านี้เป็นกราฟ "bgr diag" ใน R คำนวณด้วย `coda::gelman.diag()` และดูการเปลี่ยนตามจำนวนรอบด้วย `coda::gelman.plot()`
+
+```{r}
+#| label: gelman-rubin
+to_mcmc_list <- function(d, from = 1, to = Inf) {
+  d |>
+    filter(iter >= from, iter <= to) |>
+    group_split(chain) |>
+    map(\(x) {
+      coda::mcmc(
+        as.matrix(x[, c("alpha", "app_inf", "tau")]),
+        start = min(x$iter)
+      )
+    }) |>
+    coda::mcmc.list()
+}
+rhat_by_n <- map(c(200, 500, 1000, 2000, 5000), \(n) {
+  coda::gelman.diag(to_mcmc_list(chains, to = n), autoburnin = FALSE)$psrf[,
+    1
+  ] |>
+    as_tibble_row() |>
+    mutate(iterations = n, .before = 1)
+}) |>
+  bind_rows()
+knitr::kable(rhat_by_n, digits = 3, caption = NULL)
+```
+
+```{r}
+#| label: gelman-rubin-centred
+set.seed(1406)
+chains_c <- bind_rows(
+  gibbs_apparent(blight$julian_day - t_bar, blight$ldisease, 5000) |>
+    mutate(chain = "Chain 1"),
+  gibbs_apparent(
+    blight$julian_day - t_bar,
+    blight$ldisease,
+    5000,
+    init = c(alpha = 100, beta = 10, tau = 2)
+  ) |>
+    mutate(chain = "Chain 2")
+)
+rhat_c <- map(c(200, 500, 1000, 2000, 5000), \(n) {
+  coda::gelman.diag(to_mcmc_list(chains_c, to = n), autoburnin = FALSE)$psrf[,
+    1
+  ] |>
+    as_tibble_row() |>
+    mutate(iterations = n, .before = 1)
+}) |>
+  bind_rows()
+knitr::kable(rhat_c, digits = 3)
+```
+
+แม้ที่ 5,000 รอบ $\hat{R}$ ของ $\alpha$ และ $\beta$ จากแบบจำลองเดิมยังเป็น `r round(rhat_by_n$app_inf[5], 2)` ซึ่ง**ยังไม่ลู่เข้า** chain ที่สองยังเดินทางมาจากค่าเริ่มต้นที่ไกลตามสันแคบ ๆ ของ posterior ไม่เสร็จ ถ้าดูแค่ค่าเฉลี่ยของ chain เดียวใน 5,000 รอบ เราอาจคิดว่าได้คำตอบแล้ว ซึ่งเป็นอันตรายที่พบบ่อยของ MCMC เมื่อ center ตัวแปรเวลา (ตารางที่สอง) $\hat{R}$ ลดลงใกล้ 1 ตั้งแต่หลักร้อยรอบ ข้อสรุปจาก trace plot และจาก $\hat{R}$ ควรตรงกัน ถ้าไม่ตรง ให้เชื่อสิ่งที่บอกว่ายังไม่ลู่เข้า
+
+---
+
+## แบบฝึกหัดที่ 2: burn-in และจำนวนรอบ {#sec-bayes-ex2}
+
+ต้นฉบับให้รัน 2,000 รอบแรกโดยไม่เก็บค่า แล้วจึงเริ่มเก็บ ค่าช่วงแรกที่ตัดทิ้งนี้คือ burn-in คำถามต่อมาคือ หลัง burn-in ต้องเก็บกี่รอบ ค่าสรุปจึงนิ่ง
+
+```{r}
+#| label: tbl-after-burnin
+#| tbl-cap: "Posterior summaries of the apparent infection rate after a burn-in of 2,000 iterations, using increasing numbers of retained iterations (single chain)."
+set.seed(1404)
+long_chain <- gibbs_apparent(
+  blight$julian_day,
+  blight$ldisease,
+  n_iter = 2000 + 20000
+) |>
+  filter(iter > 2000) |>
+  mutate(kept = iter - 2000)
+map(c(100, 500, 1000, 2000, 5000, 20000), \(k) {
+  long_chain |>
+    filter(kept <= k) |>
+    summarise(
+      Retained = k,
+      Mean = mean(app_inf),
+      SD = sd(app_inf),
+      `2.5%` = quantile(app_inf, 0.025),
+      `97.5%` = quantile(app_inf, 0.975)
+    )
+}) |>
+  bind_rows() |>
+  knitr::kable(digits = 4)
+```
+
+ตารางนี้ใช้แบบจำลองเดิม (ไม่ center) และแสดงอันตรายที่ไม่ชัดในตอนแรก ค่าเฉลี่ยของ apparent infection rate แกว่งอยู่แถว 0.22–0.24 ตลอด ดูเหมือนนิ่ง แต่ส่วนเบี่ยงเบนมาตรฐานจาก 100 รอบเป็นเพียง `r round(sd(long_chain$app_inf[1:100]), 4)` ขณะที่จาก 20,000 รอบเป็น `r round(sd(long_chain$app_inf), 3)` ช่วงสั้น ๆ ของ chain ที่มี autocorrelation สูงสำรวจ posterior ได้เพียงส่วนเล็ก ความไม่แน่นอนจึงถูกประเมินต่ำเกินมาก ค่าจาก 20,000 รอบใกล้กับ posterior SD จาก chain ที่ center แล้ว (@tbl-priors แถวแรก) การใช้รอบมากไม่ทำให้ผลผิด แต่เปลืองเวลาและหน่วยความจำ สิ่งที่ควรดูจึงเป็น effective sample size และ $\hat{R}$ ไม่ใช่จำนวนรอบ และวิธีที่ดีกว่าการเพิ่มรอบคือแก้ให้ chain ผสมดีขึ้นตั้งแต่ต้น
+
+---
+
+## แบบฝึกหัดที่ 3: ผลของ prior และขนาดข้อมูล {#sec-bayes-ex3}
+
+prior ของ apparent infection rate ในแบบจำลองเดิมมีค่าเฉลี่ย 0 และ precision ต่ำมาก ข้อมูลนี้มาจากพันธุ์อ่อนแอที่ไม่พ่นสาร ซึ่งจากการทดลองอื่นทราบว่า apparent infection rate มักอยู่ระหว่าง 0.2–0.5 ต่อวัน prior ที่สมจริงกว่าจึงเป็น $N(0.3,\ \text{precision } 16)$ ซึ่งมีส่วนเบี่ยงเบนมาตรฐาน $1/\sqrt{16} = 0.25$ และลองเทียบกับ prior ที่แคบมาก $N(0.45,\ \text{precision } 400)$ (ส่วนเบี่ยงเบนมาตรฐาน 0.05) แล้วลองเพิ่มข้อมูลเป็น 11 จุดตามต้นฉบับ ทุกกรณีใช้ burn-in 2,000 รอบและเก็บ 5,000 รอบ ใช้ตัวแปรเวลาที่ center แล้วเพื่อให้ chain ผสมดี
+
+```{r}
+#| label: prior-comparison
+#| cache: true
+blight11 <- tibble(
+  julian_day = c(204, 215, 221, 228, 235, 243, 202, 206, 209, 218, 224),
+  disease = c(3.7, 15, 80.6, 94.4, 96.9, 99.1, 2, 5, 11, 56, 86)
+) |>
+  mutate(ldisease = qlogis(disease / 100))
+
+run_prior <- function(data, prior_beta, label) {
+  t_bar <- mean(data$julian_day)
+  gibbs_apparent(
+    data$julian_day - t_bar,
+    data$ldisease,
+    7000,
+    prior_beta = prior_beta
+  ) |>
+    filter(iter > 2000) |>
+    mutate(Scenario = label)
+}
+set.seed(1405)
+priors <- bind_rows(
+  run_prior(
+    blight,
+    c(mean = 0, prec = 1e-6),
+    "6 points, prior N(0, prec 1e-6)"
+  ),
+  run_prior(
+    blight,
+    c(mean = 0.3, prec = 16),
+    "6 points, prior N(0.3, prec 16)"
+  ),
+  run_prior(
+    blight,
+    c(mean = 0.45, prec = 400),
+    "6 points, prior N(0.45, prec 400)"
+  ),
+  run_prior(
+    blight11,
+    c(mean = 0, prec = 1e-6),
+    "11 points, prior N(0, prec 1e-6)"
+  ),
+  run_prior(
+    blight11,
+    c(mean = 0.45, prec = 400),
+    "11 points, prior N(0.45, prec 400)"
+  )
+) |>
+  mutate(Scenario = fct_inorder(Scenario))
+```
+
+```{r}
+#| label: tbl-priors
+#| tbl-cap: "Posterior mean, standard deviation, median and 95% credibility interval of the apparent infection rate (per day) under different priors and data sizes (burn-in 2,000, 5,000 retained iterations)."
+priors |>
+  group_by(Scenario) |>
+  summarise(
+    mean = mean(app_inf),
+    sd = sd(app_inf),
+    `2.5%` = quantile(app_inf, 0.025),
+    median = median(app_inf),
+    `97.5%` = quantile(app_inf, 0.975)
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+```{r}
+#| label: fig-priors
+#| fig-cap: "Posterior densities of the apparent infection rate under different priors and data sizes. The vertical dashed line is the least-squares estimate from the six original points."
+#| fig-width: 8
+#| fig-height: 4.5
+ols6 <- coef(lm(ldisease ~ julian_day, data = blight))[2]
+ggplot(priors, aes(app_inf, linetype = Scenario)) +
+  geom_density() +
+  geom_vline(xintercept = ols6, linetype = "dashed", colour = "grey50") +
+  coord_cartesian(xlim = c(0, 0.8)) +
+  labs(
+    x = "Apparent infection rate (per day)",
+    y = "Posterior density",
+    linetype = NULL
+  ) +
+  guides(linetype = guide_legend(ncol = 1))
+```
+
+prior $N(0.3,\ \text{precision } 16)$ แทบไม่เปลี่ยน posterior เทียบกับ flat prior เพราะกว้างมากเมื่อเทียบกับข้อมูล prior $N(0.45,\ \text{precision } 400)$ ดึง posterior เข้าหา 0.45 อย่างชัดเจนและทำให้แคบลง เพราะ prior มีข้อมูลมากพอ ๆ กับหรือมากกว่าข้อมูล 6 จุด ยิ่ง precision ของ prior สูง prior ยิ่งมีน้ำหนักต่อ posterior ส่วนการเพิ่มข้อมูลเป็น 11 จุดทำให้ posterior แคบลงภายใต้ flat prior และลดอิทธิพลของ prior ที่แคบลง posterior ภายใต้ prior สองแบบจึงเข้าใกล้กันเมื่อข้อมูลมากขึ้น ซึ่งเป็นหลักทั่วไปของการวิเคราะห์แบบ Bayesian
+
+ข้อควรสังเกตคือ ข้อมูล 11 จุดเป็นการประเมินที่ปะปนจากสองชุด จุดที่เพิ่มเข้ามาอยู่ในช่วงต้นการระบาด และความสัมพันธ์บนสเกล logit อาจไม่เป็นเส้นตรงตลอดช่วง การเพิ่มข้อมูลจึงเปลี่ยนค่าประมาณด้วย ไม่ใช่แค่ทำให้แคบลง
+
+---
+
+## แบบฝึกหัดที่ 4: เทียบกับการวิเคราะห์แบบ frequentist {#sec-bayes-ex4}
+
+ฟิต linear regression ของ logit ของระดับโรคกับ Julian day ด้วยข้อมูล 6 จุด แล้วเทียบกับ posterior ภายใต้ flat prior
+
+```{r}
+#| label: frequentist
+fit_ols <- lm(ldisease ~ julian_day, data = blight)
+freq <- tibble(
+  Method = "Least squares (lm)",
+  estimate = coef(fit_ols)[2],
+  sd = summary(fit_ols)$coefficients[2, 2],
+  lower = confint(fit_ols)[2, 1],
+  upper = confint(fit_ols)[2, 2]
+)
+bayes <- priors |>
+  filter(Scenario == "6 points, prior N(0, prec 1e-6)") |>
+  summarise(
+    Method = "Bayesian (flat prior)",
+    estimate = mean(app_inf),
+    sd = sd(app_inf),
+    lower = quantile(app_inf, 0.025),
+    upper = quantile(app_inf, 0.975)
+  )
+bind_rows(freq, bayes) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c(
+      "Method",
+      "Estimate",
+      "SE / posterior SD",
+      "95% lower",
+      "95% upper"
+    )
+  )
+```
+
+ค่าประมาณแบบจุดของสองวิธีเกือบเท่ากัน เพราะ prior แทบไม่มีข้อมูล posterior จึงถูกกำหนดโดย likelihood ซึ่งเป็นสิ่งเดียวกับที่ least squares ใช้ (ภายใต้ความคลาดเคลื่อนแบบ normal) ช่วงทั้งสองก็ใกล้กัน posterior SD อาจกว้างกว่า standard error เล็กน้อย เพราะการวิเคราะห์แบบ Bayesian รวมความไม่แน่นอนของ $\tau$ เข้าไปด้วย
+
+ตัวเลขใกล้กัน แต่ความหมายต่างกัน confidence interval 95% แปลว่า ถ้าทำการทดลองซ้ำหลายครั้งภายใต้สภาพเดิมทุกประการ แล้วสร้างช่วงด้วยวิธีเดียวกัน ช่วง 95% ของทั้งหมดจะครอบค่า apparent infection rate จริง ส่วน credibility interval 95% แปลว่า มีโอกาส 95% ที่ apparent infection rate อยู่ในช่วงนี้ เมื่อพิจารณาจากข้อมูลและ prior ข้อความแบบหลังคือสิ่งที่คนส่วนใหญ่อยากพูดถึงช่วงความเชื่อมั่น แต่ใช้ได้กับ credibility interval เท่านั้น
+
+ข้อสังเกตอีกข้อคือ ข้อมูลชุดนี้มีจุดที่ระดับโรคสูงมาก (96.9% และ 99.1%) ซึ่งบนสเกล logit ไวต่อความคลาดเคลื่อนเล็กน้อยของการประเมิน การสมมติว่าความคลาดเคลื่อนบนสเกล logit มีความแปรปรวนเท่ากันทุกจุดจึงอาจไม่เป็นจริง ข้อนี้เป็นปัญหาของแบบจำลอง ไม่ใช่ของวิธี Bayesian หรือ frequentist และเป็นเหตุผลหนึ่งที่ @sec-visualizing-describing-dpc แนะนำให้ฟิตแบบจำลองไม่เชิงเส้นบนสเกลเดิม
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch14-exercises}
+
+**แบบฝึกหัดที่ 1**
+
+1. ค่าของ `alpha`, `app_inf` และ `tau` เปลี่ยนไปอย่างไรเมื่อจำนวนรอบเพิ่ม ถ้าเทียบความต่างระหว่าง 100 กับ 200 รอบ กับความต่างระหว่าง 4,000 กับ 5,000 รอบ การเปลี่ยนแปลงมากที่สุดเกิดที่ช่วงใด
+2. เมื่อจำนวนรอบเพิ่ม สอง chain เป็นอย่างไร ต้องใช้กี่รอบจนสอง chain ไม่ต่างกันอย่างเห็นได้ชัดสำหรับทั้งสามพารามิเตอร์
+3. ข้อสรุปนี้ตรงกับ Gelman–Rubin statistic หรือไม่ ลองพล็อต `coda::gelman.plot(to_mcmc_list(chains))`
+
+**แบบฝึกหัดที่ 2**
+
+4. ค่าที่ไม่นำมาใช้ 2,000 รอบแรกเรียกว่าอะไร และทำไมต้องตัดทิ้ง
+5. ต้องใช้กี่รอบ ค่าสถิติที่บรรยาย posterior จึงไม่ค่อยเปลี่ยน การใช้รอบมากเกินไปมีข้อดีหรือข้อเสียอย่างไร ตอบโดยอ้างถึง effective sample size
+
+**แบบฝึกหัดที่ 3**
+
+6. prior $N(0.3,\ \text{precision } 16)$ เปลี่ยนผลเทียบกับ $N(0,\ \text{precision } 10^{-6})$ หรือไม่
+7. การเปลี่ยน precision ของ prior มีผลอย่างไร precision เท่าใดตรงกับส่วนเบี่ยงเบนมาตรฐาน 0.01 ลองใช้ prior นั้นแล้วอธิบายผล
+8. ถ้าคง prior เดิม $N(0,\ \text{precision } 10^{-6})$ แต่ใช้ข้อมูล 11 จุด ผลเป็นอย่างไร
+
+**แบบฝึกหัดที่ 4**
+
+9. เทียบค่าประมาณแบบจุดจาก regression แบบดั้งเดิมกับผลแบบ Bayesian สรุปได้อย่างไรเกี่ยวกับพารามิเตอร์และค่าสถิติที่บรรยายพารามิเตอร์จากสองแนวทาง
+10. ข้อความใดบรรยาย confidence interval 95% ได้ถูกกว่า และข้อความใดบรรยาย credibility interval ได้ถูกกว่า
+    a. มีโอกาส 95% ที่ apparent infection rate อยู่ในช่วงนี้
+    b. ถ้าทำการทดลองนี้ซ้ำหลายครั้ง (ภายใต้สภาพเดิมทุกประการ) และสร้างช่วงด้วยวิธีเดียวกัน ช่วง 95% ของทั้งหมดจะครอบค่า apparent infection rate
+11. **(ขั้นสูง)** ถ้ามี `brms` ฟิตแบบจำลองเดียวกันด้วย `brm(ldisease ~ julian_day, data = blight, prior = prior(normal(0.3, 0.25), class = "b"))` แล้วเทียบ posterior กับ Gibbs sampler ของเรา สังเกตว่า `brms` กำหนด prior ด้วยส่วนเบี่ยงเบนมาตรฐาน ไม่ใช่ precision
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@bolstad2007 เป็นตำราเบื้องต้นของสถิติแบบ Bayesian ที่อ่านง่าย @gelman1995 เป็นตำราหลักที่ละเอียดกว่า @gelman1992 อธิบายการวินิจฉัยการลู่เข้าด้วยหลาย chain ส่วน @mila2011bayesian แสดงการใช้วิธี Bayesian ใน meta-analysis ของงานโรคพืช ซึ่งต่อยอดในบทถัดไป

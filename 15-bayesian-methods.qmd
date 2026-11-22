@@ -1,0 +1,441 @@
+# Use of Bayesian Methods {#sec-bayesian-methods}
+
+<!-- เรียบเรียงจาก Chapter 15: Use of Bayesian Methods (A. L. Mila and J. Yuen), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ SAS (PROC LOGISTIC) และ OpenBUGS เล่มนี้ใช้ glm() และ random-walk Metropolis ที่เขียนเองใน R
+     ข้อมูล 15 สวนมาจากต้นฉบับ (ต้นฉบับระบุว่าเป็นข้อมูลสมมติ)
+     ข้อมูลใหม่ 6 สวนในแบบฝึกหัดที่ 5 อยู่ในไฟล์ Chapter_15_update.txt ซึ่งเล่มนี้ไม่มี จึงสร้างข้อมูลสมมติขึ้นใหม่
+     พี่ต้นข้าว (22 พ.ย. 2026): ข้อมูลมี overdispersion รุนแรง (residual deviance/df ราว 22) ซึ่งต้นฉบับไม่ได้กล่าวถึง เล่มนี้จึงเพิ่มหัวข้อ beta-binomial -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ต่อจาก @sec-bayesian-introduction ควรทำแบบฝึกหัดในบทนั้นก่อน ต้นฉบับใช้ SAS กับ OpenBUGS เล่มนี้ใช้ `glm()` ใน R แทน PROC LOGISTIC และเขียน MCMC แบบ random-walk Metropolis เอง เพราะ logistic regression ไม่มี full conditional รูปปิดอย่าง linear regression ในบทก่อน ใช้ `tidyverse` และ `coda`
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- ฟิต logistic regression แบบ frequentist และแบบ Bayesian และเปรียบเทียบผล
+- อธิบายหลักการของ Metropolis algorithm และตรวจการลู่เข้า
+- ใช้ posterior จากข้อมูลชุดแรกเป็น prior ของการวิเคราะห์ข้อมูลชุดใหม่ (Bayesian updating)
+- ตรวจ overdispersion และอธิบายผลของมันต่อทั้งการวิเคราะห์แบบ frequentist และแบบ Bayesian
+
+## บทนำ
+
+### แนวคิดหลักของสถิติแบบ Bayesian
+
+วิธี Bayesian ตอบคำถามที่ซับซ้อนได้อย่างตรงไปตรงมา เครื่องมือคำนวณแบบ Bayesian ทำให้จัดการปัญหาที่ซับซ้อนมาก เช่น แบบจำลองหลายระดับ (multilevel model) และ random effect ซ้อนกัน ซึ่งฟิตด้วยวิธีอื่นได้ยาก แต่เดิมต้องเขียนโปรแกรมขั้นสูง ซึ่งจำกัดอยู่ในนักวิทยาศาสตร์ไม่กี่คน ปัจจุบันซอฟต์แวร์ทั่วไปจัดการแบบจำลองเหล่านี้ได้มากขึ้น
+
+วิธี Bayesian ใช้ข้อมูลทั้งหมดที่มีและสังเคราะห์ความรู้ [@mila2004bayesian] ซึ่งหมายถึงการรวมข้อมูลที่รู้มาก่อนเป็น prior เพราะ prior ควรแทนความรู้ทั้งหมดที่มีนอกจากข้อมูลชุดนี้ การวิเคราะห์แบบ Bayesian จึงไม่ละทิ้งข้อมูลที่เกี่ยวข้อง
+
+สถิติแบบ Bayesian เหมาะกับการตัดสินใจเป็นพิเศษ การตัดสินใจยากเพราะความไม่แน่นอน ผลของการตัดสินใจไม่แน่นอนเพราะเราไม่รู้ข้อเท็จจริงหรือพารามิเตอร์บางตัว วิธี Bayesian วัดความไม่แน่นอนเหล่านี้ด้วยความน่าจะเป็นได้โดยตรง ข้อดีอื่นคือ ใช้กับข้อมูลน้อยหรือข้อมูลขาดหายได้ ได้การแจกแจงเต็มรูปของพารามิเตอร์ และปรับปรุงผลได้เมื่อมีข้อมูลใหม่ [@mila2004bayesian; @mila2011bayesian]
+
+### ตัวอย่าง: latent infection ของพิสตาชิโอ
+
+โรค panicle and shoot blight ของพิสตาชิโอ สาเหตุจาก *Fusicoccum* sp. (ระยะไม่อาศัยเพศของ *Botryosphaeria dothidea*) เป็นโรคสำคัญทางเศรษฐกิจในแคลิฟอร์เนีย มีรายงานผลผลิตลดลง 40–100% เมื่อผลติดเชื้อรุนแรง เชื้อเข้าทำลายตา ช่อดอกอ่อน ใบ กิ่ง และช่อผลได้ตลอดฤดู ช่อผลอาจตายภายใน 2–3 สัปดาห์หลังติดเชื้อ pycnidium เป็นแหล่ง primary inoculum หลัก อุณหภูมิ ฝน และระยะเวลาที่ผิวพืชเปียกมีผลต่อโรคมาก [@mila2005pistachio] การติดเชื้ออาจแฝงอยู่ระยะหนึ่ง (latent infection) ก่อนแสดงอาการ การรู้ระดับ latent infection จึงสำคัญ เพราะในที่สุดการติดเชื้อเหล่านี้จะแสดงอาการ
+
+ข้อมูลในแบบฝึกหัดนี้มาจากเทคนิค ONFIT ซึ่งเก็บผลพิสตาชิโอขนาดเต็มที่เนื้อในยังนิ่ม นำไปแช่แข็งแล้วบ่มที่อุณหภูมิที่เหมาะกับเชื้อ เพื่อเร่งให้การติดเชื้อแฝงแสดงอาการ ข้อมูลมาจาก 15 สวนในปี 1999–2003 แต่ละสวนตรวจ 100 ผล นำจำนวนผลที่มี latent infection (`onfit`) ไปถดถอยกับ cumulative degree days (`CDD`) ฝนรวม (`rain`) และจำนวนวันที่ฝนตกต่อเนื่อง (`ww`) ของเดือนมีนาคมและเมษายนของแต่ละปี ต้นฉบับระบุว่าแบบฝึกหัดอิงงานวิจัยจริงในแคลิฟอร์เนีย [@mila2006pistachio] แต่ตัวเลขเป็นข้อมูลสมมติ
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+```{r}
+#| label: onfit-data
+# Data from the APS exercise (stated there to be hypothetical)
+onfit <- tibble(
+  onfit = c(0, 6, 0, 0, 41, 5, 36, 12, 0, 8, 2, 21, 0, 6, 4),
+  CDD = c(2, 3, 5, 1, 2, 2, 8.5, 7, 2.5, 2.5, 1, 1.5, 1, 13, 14),
+  rain = c(
+    0.7,
+    0.41,
+    2.77,
+    0.17,
+    0.96,
+    1.17,
+    1.47,
+    2.37,
+    0.59,
+    0.53,
+    0.32,
+    0.68,
+    1.31,
+    2.7,
+    2.71
+  ),
+  ww = c(2, 2, 3, 3, 4, 2, 5, 6, 2, 4, 1, 0, 0, 13, 10),
+  N = 100
+)
+```
+
+---
+
+## แบบฝึกหัดที่ 1: logistic regression แบบ frequentist {#sec-bayes2-ex1}
+
+logistic regression (หรือ unconditional logistic regression) สัมพันธ์ logit ของสัดส่วน (ที่มีตัวเศษและตัวส่วนชัดเจน) กับตัวแปรอิสระหลายตัว ผลตอบสนองคือจำนวน "สำเร็จ" จากจำนวนครั้งที่ทดลอง ในที่นี้คือจำนวนผลที่มี latent infection ($y_i$) จาก $N_i = 100$ ผลของสวนที่ $i$
+
+$$
+y_i \sim \text{Binomial}(N_i,\; p_i), \qquad
+\text{logit}(p_i) = \alpha_0 + \alpha_1\,\text{CDD}_i + \alpha_2\,\text{rain}_i + \alpha_3\,\text{ww}_i
+$$ {#eq-onfit-logistic}
+
+ใน R ใช้ `glm()` ที่มี `family = binomial` (ลิงก์ logit เป็นค่าตั้งต้น)
+
+```{r}
+#| label: glm-onfit
+fit_glm <- glm(
+  cbind(onfit, N - onfit) ~ CDD + rain + ww,
+  family = binomial,
+  data = onfit
+)
+summary(fit_glm)$coefficients
+dispersion <- deviance(fit_glm) / df.residual(fit_glm)
+dispersion
+```
+
+ตามผลนี้ ฝนรวมมีผลเชิงลบที่มีนัยสำคัญ และ CDD มีผลเชิงบวกเกือบมีนัยสำคัญ แต่ก่อนเชื่อตัวเลขเหล่านี้ ต้องดู residual deviance หารด้วย degrees of freedom ซึ่งได้ `r round(dispersion, 1)` ถ้าข้อมูลเป็น binomial จริง ค่านี้ควรใกล้ 1 ค่าที่ได้สูงกว่า 1 มาก แปลว่ามี **overdispersion** รุนแรง จำนวนผลที่ติดเชื้อแปรปรวนระหว่างสวนมากกว่าที่ binomial คาดไว้ราว `r round(dispersion)` เท่า ซึ่งสมเหตุสมผล เพราะสวนต่างกันในหลายเรื่องที่ไม่อยู่ในแบบจำลอง (พันธุ์ อายุต้น ปริมาณ inoculum การให้น้ำ) และผลในสวนเดียวกันติดเชื้อไม่เป็นอิสระต่อกัน (ดู @sec-patterns-distributions-sampling)
+
+ผลของ overdispersion คือ standard error จาก binomial ต่ำเกินจริงราว $\sqrt{`r round(dispersion, 1)`} \approx `r round(sqrt(dispersion), 1)`$ เท่า วิธีแก้แบบ frequentist ที่ง่ายที่สุดคือ quasi-binomial
+
+```{r}
+#| label: quasi-onfit
+fit_quasi <- glm(
+  cbind(onfit, N - onfit) ~ CDD + rain + ww,
+  family = quasibinomial,
+  data = onfit
+)
+summary(fit_quasi)$coefficients
+```
+
+หลังปรับแล้ว ไม่มีตัวแปรใดมีนัยสำคัญเลย ข้อสรุปเปลี่ยนไปทั้งหมด ข้อนี้สำคัญต่อหัวข้อต่อไป เพราะการวิเคราะห์แบบ Bayesian ที่ใช้ likelihood แบบ binomial เดียวกันก็จะมีปัญหาเดียวกัน prior ไม่ได้แก้ปัญหาของ likelihood ที่ผิด
+
+---
+
+## แบบฝึกหัดที่ 2 และ 3: logistic regression แบบ Bayesian {#sec-bayes2-ex2}
+
+### prior
+
+การวิเคราะห์แบบ Bayesian ต้องกำหนด prior เสมอ แม้เราจะไม่มีความรู้มาก่อนเลย ในกรณีนั้นใช้ prior ที่ "คลุมเครือ" (vague หรือ noninformative) เช่น normal distribution ที่ค่าเฉลี่ย 0 และความแปรปรวนสูงมาก ต้นฉบับใช้ `dnorm(0, 0.0001)` ในภาษา BUGS คือความแปรปรวน 10,000 (ส่วนเบี่ยงเบนมาตรฐาน 100) ซึ่งเกือบเป็นเส้นแบนในช่วงที่พารามิเตอร์น่าจะอยู่ แปลว่าทุกค่ามีความเป็นไปได้เท่ากัน ตรงข้ามกับ prior ที่ให้ข้อมูลมาก เช่น `dnorm(1, 1000)` (ค่าเฉลี่ย 1 ความแปรปรวน 0.001) ซึ่งบอกว่าเรามั่นใจมากว่าพารามิเตอร์อยู่ใกล้ 1 (@fig-vague-prior)
+
+```{r}
+#| label: fig-vague-prior
+#| fig-cap: "A noninformative prior, normal with mean 0 and precision 0.0001 (variance 10,000), and a very informative prior, normal with mean 1 and precision 1,000 (variance 0.001)."
+#| fig-width: 7
+#| fig-height: 3.5
+tibble(x = seq(-3, 3, length.out = 1000)) |>
+       mutate(
+              `Noninformative: N(0, precision 0.0001)` = dnorm(
+                     x,
+                     0,
+                     sqrt(1 / 1e-4)
+              ),
+              `Informative: N(1, precision 1000)` = dnorm(x, 1, sqrt(1 / 1000))
+       ) |>
+       pivot_longer(-x, names_to = "Prior", values_to = "density") |>
+       ggplot(aes(x, density, linetype = Prior)) +
+       geom_line() +
+       scale_y_sqrt() +
+       labs(
+              x = "Parameter value",
+              y = "Density (square-root scale)",
+              linetype = NULL
+       ) +
+       theme(legend.position = "bottom")
+```
+
+### random-walk Metropolis
+
+Gibbs sampler ในบทก่อนใช้ได้เพราะ full conditional มีรูปปิด logistic regression ไม่มีคุณสมบัตินี้ BUGS จึงใช้วิธีอื่นภายใน (เช่น adaptive rejection sampling) เล่มนี้ใช้ **random-walk Metropolis** ซึ่งเป็นรูปพื้นฐานที่สุดของ Metropolis–Hastings algorithm แต่ละรอบเสนอค่าใหม่ $\theta^*$ โดยบวกค่าสุ่มจาก normal distribution เข้ากับค่าปัจจุบัน $\theta$ แล้วยอมรับค่าใหม่ด้วยความน่าจะเป็น
+
+$$
+\min\left\{1,\; \frac{p(y \mid \theta^*)\,p(\theta^*)}{p(y \mid \theta)\,p(\theta)}\right\}
+$$ {#eq-metropolis}
+
+ถ้าไม่ยอมรับก็ใช้ค่าเดิมซ้ำ ค่าเสนอที่ทำให้ posterior สูงขึ้นจะถูกยอมรับเสมอ ค่าที่ทำให้ posterior ต่ำลงถูกยอมรับบางครั้ง chain จึงสำรวจ posterior ทั้งหมดได้ ประสิทธิภาพขึ้นกับขนาดก้าวของค่าเสนอ ก้าวใหญ่เกินถูกปฏิเสธบ่อย ก้าวเล็กเกินเคลื่อนช้า ในที่นี้ใช้ covariance ของค่าประมาณจาก `glm()` คูณด้วย $2.38^2/d$ ($d$ คือจำนวนพารามิเตอร์) เป็น covariance ของค่าเสนอ ซึ่งเป็นค่าที่ทฤษฎีบอกว่าใกล้ค่าเหมาะสมสำหรับ posterior ที่ใกล้ normal
+
+```{r}
+#| label: metropolis
+metropolis <- function(log_post, init, prop_cov, n_iter) {
+  d <- length(init)
+  L <- t(chol(prop_cov))
+  theta <- init
+  lp <- log_post(theta)
+  out <- matrix(NA_real_, n_iter, d, dimnames = list(NULL, names(init)))
+  accepted <- 0
+  for (k in seq_len(n_iter)) {
+    proposal <- theta + as.vector(L %*% rnorm(d))
+    lp_new <- log_post(proposal)
+    if (log(runif(1)) < lp_new - lp) {
+      theta <- proposal
+      lp <- lp_new
+      accepted <- accepted + 1
+    }
+    out[k, ] <- theta
+  }
+  attr(out, "acceptance") <- accepted / n_iter
+  out
+}
+
+X <- model.matrix(~ CDD + rain + ww, data = onfit)
+colnames(X) <- c("alpha0", "alpha1", "alpha2", "alpha3")
+
+# Log posterior: binomial likelihood + independent normal priors
+log_post_binom <- function(
+  theta,
+  y = onfit$onfit,
+  n = onfit$N,
+  Xm = X,
+  prior_mean = rep(0, 4),
+  prior_sd = rep(100, 4)
+) {
+  eta <- as.vector(Xm %*% theta)
+  sum(dbinom(y, n, plogis(eta), log = TRUE)) +
+    sum(dnorm(theta, prior_mean, prior_sd, log = TRUE))
+}
+prop_cov <- vcov(fit_glm) * 2.38^2 / 4
+```
+
+### 1,000 รอบโดยไม่มี burn-in
+
+ต้นฉบับให้เริ่มที่ $\alpha_0 = 1$, $\alpha_1 = 0$, $\alpha_2 = 1$, $\alpha_3 = 1$ แล้วรัน 1,000 รอบโดยไม่ตัด burn-in
+
+```{r}
+#| label: run-1000
+set.seed(1501)
+init <- c(alpha0 = 1, alpha1 = 0, alpha2 = 1, alpha3 = 1)
+run1 <- metropolis(log_post_binom, init, prop_cov, 1000)
+attr(run1, "acceptance")
+```
+
+```{r}
+#| label: fig-trace-1000
+#| fig-cap: "Trace plots (left) and posterior densities (right) of the four logistic regression coefficients from 1,000 Metropolis iterations with no burn-in, starting from (1, 0, 1, 1)."
+#| fig-width: 8.5
+#| fig-height: 6
+trace_density <- function(m, burn = 0) {
+  d <- as_tibble(m) |>
+    mutate(iter = row_number()) |>
+    filter(iter > burn) |>
+    pivot_longer(-iter)
+  p1 <- ggplot(d, aes(iter, value)) +
+    geom_line(linewidth = 0.2) +
+    facet_wrap(~name, ncol = 1, scales = "free_y") +
+    labs(x = "Iteration", y = NULL)
+  p2 <- ggplot(d, aes(value)) +
+    geom_density() +
+    facet_wrap(~name, ncol = 1, scales = "free") +
+    labs(x = "Value", y = "Density")
+  patchwork::wrap_plots(p1, p2, ncol = 2)
+}
+trace_density(run1)
+```
+
+trace ช่วงแรกเคลื่อนจากค่าเริ่มต้นลงไปหาบริเวณของ posterior โดยเฉพาะ $\alpha_0$ ที่เริ่มที่ 1 แต่ค่าที่ถูกอยู่ราว −2 และ $\alpha_2$ ที่เริ่มที่ 1 แต่ค่าที่ถูกเป็นลบ density จึงมีหางยาวหรือมีหลายยอดที่เกิดจากค่าช่วงแรก ซึ่งเป็นสัญญาณว่ายังไม่ลู่เข้า หรือยังไม่ได้ตัด burn-in
+
+### 10,000 รอบ ตัด 5,000 รอบแรก
+
+```{r}
+#| label: run-10000
+set.seed(1502)
+run2 <- metropolis(log_post_binom, init, prop_cov, 10000)
+post2 <- run2[5001:10000, ]
+coda::effectiveSize(coda::mcmc(post2))
+```
+
+```{r}
+#| label: fig-trace-10000
+#| fig-cap: "Trace plots and posterior densities of the four coefficients from 10,000 Metropolis iterations after discarding the first 5,000 as burn-in."
+#| fig-width: 8.5
+#| fig-height: 6
+trace_density(run2, burn = 5000)
+```
+
+หลังตัด burn-in trace เป็นแถบแนวนอนที่ไม่มีแนวโน้ม และ density เรียบ ซึ่งเป็นลักษณะของ chain ที่ลู่เข้าแล้ว
+
+---
+
+## แบบฝึกหัดที่ 4: สรุป posterior {#sec-bayes2-ex4}
+
+```{r}
+#| label: tbl-posterior-binom
+#| tbl-cap: "Posterior summaries of the logistic regression coefficients (binomial likelihood, noninformative priors; 5,000 iterations after burn-in) compared with maximum likelihood estimates and standard errors from glm()."
+summ_post <- function(m) {
+  as_tibble(m) |>
+    pivot_longer(everything(), names_to = "Parameter") |>
+    group_by(Parameter) |>
+    summarise(
+      mean = mean(value),
+      sd = sd(value),
+      `2.5%` = quantile(value, 0.025),
+      median = median(value),
+      `97.5%` = quantile(value, 0.975)
+    )
+}
+post_binom <- summ_post(post2)
+post_binom |>
+  mutate(
+    `glm estimate` = coef(fit_glm),
+    `glm SE` = sqrt(diag(vcov(fit_glm)))
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+ภายใต้ prior ที่คลุมเครือ posterior mean ใกล้ค่าประมาณจาก `glm()` และ posterior SD ใกล้ standard error เพราะ posterior ถูกกำหนดโดย likelihood แทบทั้งหมด การสรุปแบบ Bayesian ของ $\alpha_2$ (ผลของฝน) เช่น "มีความน่าจะเป็น 95% ว่าผลของฝนต่อ logit ของ latent infection อยู่ระหว่าง `r round(post_binom$"2.5%"[3], 2)` ถึง `r round(post_binom$"97.5%"[3], 2)` ต่อมิลลิเมตร" ซึ่งต่างจากการตีความ confidence interval ตามที่อธิบายใน @sec-bayes-ex4 และเราคำนวณความน่าจะเป็นที่ผลของฝนเป็นลบได้โดยตรงจากสัดส่วนของตัวอย่าง posterior ที่น้อยกว่าศูนย์ ซึ่งได้ `r round(mean(post2[, "alpha2"] < 0), 3)`
+
+แต่ข้อสรุปทั้งหมดนี้รับปัญหา overdispersion มาจาก likelihood แบบ binomial เต็ม ๆ หัวข้อถัดไปแก้ปัญหานี้ในกรอบ Bayesian
+
+### likelihood แบบ beta-binomial
+
+วิธีหนึ่งที่รับ overdispersion ในกรอบ Bayesian คือเปลี่ยน likelihood เป็น beta-binomial (@sec-patterns-distributions-sampling) ซึ่งให้ $p_i$ ของแต่ละสวนแปรผันรอบค่าเฉลี่ยตาม beta distribution ด้วย intra-cluster correlation $\rho$ ความแปรปรวนจึงเป็น $N_i p_i (1 - p_i)[1 + (N_i - 1)\rho]$ แบบจำลองมีพารามิเตอร์เพิ่มหนึ่งตัว คือ $\rho$ เราใช้ prior แบบ uniform บน $(0, 1)$ สำหรับ $\rho$ และให้ MCMC ทำงานบนสเกล $\text{logit}(\rho)$
+
+```{r}
+#| label: betabinom
+dbetabinom_log <- function(y, n, p, rho) {
+  a <- p * (1 - rho) / rho
+  b <- (1 - p) * (1 - rho) / rho
+  lchoose(n, y) + lbeta(y + a, n - y + b) - lbeta(a, b)
+}
+log_post_bb <- function(theta) {
+  beta <- theta[1:4]
+  rho <- plogis(theta[5])
+  p <- plogis(as.vector(X %*% beta))
+  sum(dbetabinom_log(onfit$onfit, onfit$N, p, rho)) +
+    sum(dnorm(beta, 0, 100, log = TRUE)) +
+    dlogis(theta[5], log = TRUE) # uniform(0, 1) prior on rho
+}
+# Pilot run, then tune the proposal covariance from the pilot samples
+prop_cov_bb <- diag(c(diag(vcov(fit_quasi)), 0.25)) * 2.38^2 / 5
+set.seed(1503)
+pilot <- metropolis(log_post_bb, c(init, logit_rho = -2), prop_cov_bb, 10000)
+prop_cov_bb <- cov(pilot[5001:10000, ]) * 2.38^2 / 5
+run_bb <- metropolis(log_post_bb, pilot[10000, ], prop_cov_bb, 30000)
+post_bb <- run_bb[10001:30000, ]
+post_bb[, "logit_rho"] <- plogis(post_bb[, "logit_rho"])
+colnames(post_bb)[5] <- "rho"
+c(acceptance = attr(run_bb, "acceptance"))
+round(coda::effectiveSize(coda::mcmc(post_bb)))
+```
+
+```{r}
+#| label: fig-binom-vs-bb
+#| fig-cap: "Posterior means and 95% credibility intervals of the regression coefficients under the binomial and beta-binomial likelihoods."
+#| fig-width: 7
+#| fig-height: 3.5
+bind_rows(
+        post_binom |> mutate(Likelihood = "Binomial"),
+        summ_post(post_bb[, 1:4]) |> mutate(Likelihood = "Beta-binomial")
+) |>
+        ggplot(aes(mean, Parameter, shape = Likelihood)) +
+        geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
+        geom_pointrange(
+                aes(xmin = `2.5%`, xmax = `97.5%`),
+                position = position_dodge(width = 0.5)
+        ) +
+        scale_shape_manual(values = c(16, 1)) +
+        labs(x = "Coefficient (logit scale)", y = NULL, shape = NULL)
+```
+
+```{r}
+#| label: bb-summary
+#| include: false
+sum_bb <- summ_post(post_bb)
+```
+
+posterior ของ $\rho$ มีค่าเฉลี่ยราว `r round(sum_bb$mean[sum_bb$Parameter == "rho"], 2)` ซึ่งแปลว่าตัวคูณความแปรปรวน $1 + 99\rho$ ราว `r round(1 + 99 * sum_bb$mean[sum_bb$Parameter == "rho"])` สอดคล้องกับ residual deviance/df ของ `glm()` ภายใต้ beta-binomial ช่วงความน่าเชื่อของทุกสัมประสิทธิ์กว้างขึ้นมาก และช่วงของสัมประสิทธิ์ของตัวแปรสภาพอากาศทั้งสามตัวครอบศูนย์ ซึ่งตรงกับผลของ quasi-binomial ข้อสรุปที่ระมัดระวังจากข้อมูล 15 สวนนี้คือ ยังบอกไม่ได้ว่าตัวแปรสภาพอากาศใดมีผลต่อ latent infection
+
+---
+
+## แบบฝึกหัดที่ 5: ปรับปรุงผลด้วยข้อมูลใหม่ {#sec-bayes-updating}
+
+ข้อดีสำคัญของวิธี Bayesian คือปรับปรุงความรู้ได้เมื่อมีข้อมูลใหม่ posterior จากข้อมูลชุดแรกกลายเป็น prior ของการวิเคราะห์ชุดถัดไป สมมติว่าหลังวิจัยต่ออีกหนึ่งปี ได้ข้อมูลจากสวนใหม่อีก 6 สวน (@tbl-new-orchards ข้อมูลสมมติที่เล่มนี้สร้างขึ้น เพราะไฟล์ข้อมูลใหม่ของต้นฉบับไม่ได้แนบมา)
+
+```{r}
+#| label: tbl-new-orchards
+#| tbl-cap: "Latent infection (ONFIT) data from six additional orchards in a new year. Hypothetical data created for this book."
+new_orchards <- tibble(
+  onfit = c(3, 15, 0, 28, 7, 10),
+  CDD = c(4, 6, 2, 9, 3, 5),
+  rain = c(1.1, 0.9, 2.2, 1.6, 0.8, 1.9),
+  ww = c(3, 4, 5, 7, 2, 6),
+  N = 100
+)
+knitr::kable(new_orchards)
+```
+
+ต้นฉบับแนะนำให้เขียน prior ของการวิเคราะห์ใหม่ด้วยค่าเฉลี่ยและ precision ของ posterior จากแบบฝึกหัดที่ 4 คือประมาณ posterior ของแต่ละสัมประสิทธิ์ด้วย normal distribution ที่ค่าเฉลี่ยเท่ากับ posterior mean และส่วนเบี่ยงเบนมาตรฐานเท่ากับ posterior SD (precision $= 1/\text{SD}^2$) เราทำสองแบบเพื่อเทียบกัน แบบแรกใช้ posterior ของ binomial model เป็น prior แล้ววิเคราะห์ 6 สวนใหม่ แบบที่สองวิเคราะห์ทั้ง 21 สวนพร้อมกันด้วย prior ที่คลุมเครือ ถ้าการประมาณ posterior ด้วย normal ใช้ได้ดี สองแบบควรให้ผลใกล้กัน
+
+```{r}
+#| label: updating
+X_new <- model.matrix(~ CDD + rain + ww, data = new_orchards)
+log_post_update <- function(theta) {
+  log_post_binom(
+    theta,
+    y = new_orchards$onfit,
+    n = new_orchards$N,
+    Xm = X_new,
+    prior_mean = post_binom$mean,
+    prior_sd = post_binom$sd
+  )
+}
+set.seed(1504)
+run_update <- metropolis(
+  log_post_update,
+  post_binom$mean |> setNames(colnames(X)),
+  diag(post_binom$sd^2) * 2.38^2 / 4,
+  10000
+)
+post_update <- run_update[5001:10000, ]
+
+all21 <- bind_rows(onfit, new_orchards)
+X_all <- model.matrix(~ CDD + rain + ww, data = all21)
+log_post_all <- function(theta) {
+  log_post_binom(theta, y = all21$onfit, n = all21$N, Xm = X_all)
+}
+set.seed(1505)
+run_all <- metropolis(log_post_all, init, prop_cov, 10000)
+post_all <- run_all[5001:10000, ]
+```
+
+```{r}
+#| label: tbl-updating
+#| tbl-cap: "Posterior means and 95% credibility intervals of the coefficients (binomial likelihood): first 15 orchards with a noninformative prior; six new orchards with the first posterior as prior; and all 21 orchards together with a noninformative prior."
+ci_text <- function(m) {
+  summ_post(m) |>
+    transmute(
+      Parameter,
+      value = sprintf("%.3f (%.3f to %.3f)", mean, `2.5%`, `97.5%`)
+    )
+}
+list(
+  `15 orchards` = post2,
+  `6 new, prior from 15` = post_update,
+  `All 21` = post_all
+) |>
+  map(ci_text) |>
+  imap(\(d, nm) rename(d, !!nm := value)) |>
+  reduce(left_join, by = "Parameter") |>
+  knitr::kable()
+```
+
+ข้อมูล 6 สวนใหม่เปลี่ยน posterior ไปจากเดิมพอสมควร ผลของ CDD เพิ่มขึ้นและช่วงความน่าเชื่อแคบลงจนไม่ครอบศูนย์ ผลของฝนเป็นลบชัดขึ้น การวิเคราะห์ต่อเนื่องสองขั้น (ใช้ posterior เป็น prior) ให้ผลใกล้กับการวิเคราะห์ทั้ง 21 สวนพร้อมกัน ซึ่งเป็นสมบัติที่ควรเป็นของการวิเคราะห์แบบ Bayesian เมื่อ prior ที่ส่งต่อแทน posterior เดิมได้ดี ความต่างที่เหลือ เช่น จุดตัดแกน มาจากการประมาณ posterior ด้วย normal distribution ที่เป็นอิสระต่อกันของแต่ละสัมประสิทธิ์ ซึ่งละทิ้งสหสัมพันธ์ระหว่างสัมประสิทธิ์ไป ถ้าต้องการส่งต่อให้ครบ ควรใช้ multivariate normal ที่มี covariance ของ posterior หรือวิเคราะห์ข้อมูลทั้งหมดพร้อมกัน
+
+ในแง่ชีววิทยา ข้อมูลอีกหนึ่งปีดูเหมือนช่วยยืนยันว่า CDD และฝนมีผลต่อ latent infection แต่ความแม่นนี้เป็นภาพลวงส่วนหนึ่ง เพราะตารางนี้ใช้ likelihood แบบ binomial ซึ่งไม่รับ overdispersion ระหว่างสวน แต่ละสวนจึงถูกนับว่ามีข้อมูลเท่ากับผล 100 ผลที่เป็นอิสระต่อกัน ทั้งที่จริงมีข้อมูลน้อยกว่านั้นมาก ถ้าใช้ beta-binomial ช่วงความน่าเชื่อจะกว้างกว่าในตารางนี้ทุกแถว (แบบฝึกหัดข้อ 7) และข้อมูลสมมติ 6 สวนที่เล่มนี้สร้างขึ้นก็ไม่ควรใช้ตีความทางชีววิทยาจริง
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch15-exercises}
+
+1. **frequentist:** ค่าประมาณของจุดตัดแกน CDD ฝน และ ww และ standard error ของแต่ละพารามิเตอร์เป็นเท่าใด เมื่อปรับด้วย quasi-binomial standard error เปลี่ยนไปกี่เท่า
+2. **1,000 รอบ:** trace, density และ autocorrelation (ใช้ `acf()`) จาก 1,000 รอบที่ไม่มี burn-in เป็นอย่างไร ค่าสถิติเป็นเท่าใด ใกล้กับผลของ `glm()` หรือไม่
+3. **10,000 รอบ ตัด 5,000:** การเปลี่ยนจำนวนรอบและ burn-in มีความหมายอย่างไร trace, density และ autocorrelation เปลี่ยนไปอย่างไร ค่าสถิติใกล้กับ `glm()` มากขึ้นหรือไม่
+4. **ตีความ:** สรุป posterior ของ $\alpha_0$ และ $\alpha_3$ เป็นย่อหน้าเดียวในบริบทแบบ Bayesian และคำนวณความน่าจะเป็นที่ $\alpha_3 > 0$
+5. **ส่งต่อ prior:** จากผลของแบบฝึกหัดที่ 3 เขียน posterior ของ $\alpha_0$ ถึง $\alpha_3$ ในรูปที่ใช้เป็น prior ในภาษา BUGS ได้ (ค่าเฉลี่ยและ precision) แล้วเขียนในรูปที่ `brms` ใช้ (ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐาน)
+6. **ข้อมูลใหม่:** เครื่องมือใดใช้ตรวจการลู่เข้า ค่าสถิติจาก 1,000 รอบและจาก 10,000 รอบ (ตัด 5,000) ต่างกันอย่างไร ช่วงความน่าเชื่อ 95% หลังเพิ่มข้อมูลใหม่ต่างจากเดิมเพียงใด และข้อมูลอีกหนึ่งปีมีคุณค่าแค่ไหนในเชิงชีววิทยา
+7. **overdispersion:** ทำการปรับปรุงด้วยข้อมูลใหม่ (แบบฝึกหัดที่ 5) ซ้ำโดยใช้ likelihood แบบ beta-binomial ส่งต่อ prior ของ $\rho$ ด้วย beta distribution ที่มีค่าเฉลี่ยและความแปรปรวนเท่ากับ posterior ของ $\rho$ ผลต่างจากแบบ binomial อย่างไร
+8. **(ขั้นสูง) random effect:** แบบจำลองอีกแบบสำหรับ overdispersion คือใส่ random effect ระดับสวน $\text{logit}(p_i) = \ldots + u_i$, $u_i \sim N(0, \sigma_u^2)$ ถ้ามี `brms` ฟิตด้วย `brm(onfit | trials(N) ~ CDD + rain + ww + (1 | orchard), family = binomial)` (ต้องสร้างคอลัมน์ `orchard` ก่อน) แล้วเทียบกับผลของ beta-binomial
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@mila2004bayesian เป็นบทความสั้นที่แนะนำการวิเคราะห์แบบ Bayesian ในงานโรคพืช @mila2006pistachio ใช้วิธี Bayesian ปรับปรุงการทำนายโรค panicle and shoot blight ของพิสตาชิโอ ซึ่งเป็นที่มาของแบบฝึกหัดนี้ @mila2005pistachio รายงานผลของ latent infection และสภาพอากาศต่อโรค ส่วน @mila2011bayesian ใช้วิธี Bayesian ใน meta-analysis

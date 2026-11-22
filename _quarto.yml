@@ -26,6 +26,20 @@ book:
     - 03-visualizing-describing-dpc.qmd
     - 04-analysis-of-spatial-pattern.qmd
     - 05-patterns-distributions-and-sampling.qmd
+    - 06-chaotic-dynamics.qmd
+    - 07-natural-enemies-virus.qmd
+    - 08-distance-based-point-patterns.qmd
+    - 09-disease-spread-focus-expansion.qmd
+    - 10-small-directed-networks.qmd
+    - 11-airborne-pathogens.qmd
+    - 12-soilborne-pathogens.qmd
+    - 13-epidemiology-games.qmd
+    - 14-bayesian-introduction.qmd
+    - 15-bayesian-methods.qmd
+    - 16-survival-analysis.qmd
+    - 17-sequential-sampling.qmd
+    - 19-life-cycle-traits.qmd
+    - 20-population-genetics.qmd
     - references.qmd
   appendices:
     - appendix-glossary.qmd
@@ -48,3 +62,71 @@ crossref:
   tbl-prefix: "ตารางที่"
   sec-prefix: "หัวข้อ"
   chapters: true
+
+# ใช้ ragg วาดกราฟ: device png ปกติของ Windows หา Google Sans ไม่เจอ (เตือน font family not found) แต่ ragg/systemfonts เจอ
+knitr:
+  opts_chunk:
+    dev: "ragg_png"
+
+# ---------- ฟอนต์และรูปแบบ: คัดลอกจากโปรเจกต์ Plant_Epi_Thai_book (22 พ.ย. 2026) ----------
+format:
+  # ---------- ฉบับออนไลน์ ----------
+  html:
+    theme:
+      light: [cosmo, custom.scss]
+      dark:  [cosmo, custom.scss, custom-dark.scss]
+    mainfont: "Google Sans"
+    toc: true
+    toc-location: right
+    toc-title: "ในบทนี้"
+    number-sections: true
+    code-link: true          # ชื่อฟังก์ชัน R ในโค้ดลิงก์ไปหน้าคู่มือ
+    code-copy: true
+    reader-mode: true
+    html-math-method: mathjax
+    grid:
+      sidebar-width: 260px
+      body-width: 760px
+      margin-width: 300px
+
+  # ---------- ฉบับพิมพ์ (XeLaTeX) ----------
+  pdf:
+    pdf-engine: xelatex
+    documentclass: scrbook
+    classoption: [twoside, openright]
+    papersize: a4
+    geometry:
+      - inner=25mm
+      - top=25mm
+      - bottom=25mm
+      - textwidth=115mm
+      - marginparsep=7mm
+      - marginparwidth=48mm
+    fontsize: 11pt
+    linestretch: 1.45
+    # ฟอนต์ไทยอ่านจากไฟล์ใน fonts/
+    mainfont: "Google Sans"
+    mainfontoptions: &googlesans
+      - Path=./fonts/
+      - Extension=.ttf
+      - UprightFont=*-Regular
+      - BoldFont=*-Bold
+      - ItalicFont=*-Italic
+      - BoldItalicFont=*-Bold
+    sansfont: "Google Sans"
+    sansfontoptions: *googlesans
+    # DejaVu Sans Mono และ Latin Modern Math มากับ TinyTeX (tlmgr: dejavu, lm-math)
+    monofont: "DejaVuSansMono"
+    monofontoptions:
+      - Extension=.ttf
+      - BoldFont=*-Bold
+      - ItalicFont=*-Oblique
+      - BoldItalicFont=*-BoldOblique
+      - Scale=MatchLowercase
+    mathfont: "latinmodern-math.otf"
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    colorlinks: true
+    include-in-header: preamble.tex
+    keep-tex: true

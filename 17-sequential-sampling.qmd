@@ -1,0 +1,436 @@
+# Sequential Sampling for Disease Incidence {#sec-sequential-sampling}
+
+<!-- เรียบเรียงจาก Chapter 17: Sequential Sampling for Disease Incidence (W. W. Turechek and D. H. Gent), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ Excel workbook สองไฟล์ที่มี macro (Sequential Estimation.xlsm, Sequential Classification.xlsm)
+     เล่มนี้เขียนฟังก์ชัน R ทำงานเดียวกัน สูตรทั้งหมด (สมการ 17.1–17.5 และตาราง 17.2) ตรวจกับตัวอย่างในรูป 17.1 และ 17.2 ของต้นฉบับแล้ว
+     ข้อมูลทั้งหมดในบทเป็นข้อมูลจำลองจาก beta-binomial distribution -->
+
+## การเตรียมตัว {.unnumbered}
+
+ผู้อ่านควรเข้าใจแนวคิดการสุ่มตัวอย่างพื้นฐาน ควรอ่าน @sec-patterns-distributions-sampling ก่อน โดยเฉพาะ beta-binomial distribution และ binary power law ซึ่งบทนี้ใช้เป็นฐาน และอ่านเพิ่มได้จากบทที่ 10–11 ของ @madden2007study ต้นฉบับใช้ Excel workbook ที่มี macro สองไฟล์ เล่มนี้เขียนเป็นฟังก์ชัน R ทั้งหมด ใช้เพียง `tidyverse` การทำแบบฝึกหัดใช้เวลาราว 2–3 ชั่วโมง
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายความต่างระหว่าง sequential estimation กับ sequential classification
+- แปลงพารามิเตอร์ของ binary power law ระหว่างรูปแบบต่าง ๆ และเชื่อมกับพารามิเตอร์ของ beta-binomial
+- สร้าง stop line ของ sequential estimation และของ sequential probability ratio test (SPRT)
+- ประเมินแผนการสุ่มด้วย operating characteristic (OC) curve และ average sample number (ASN) curve จากการจำลอง
+
+## บทนำ
+
+**sequential sampling** คือการเก็บ (หรือสังเกต) หน่วยตัวอย่างทีละหน่วย แล้วนับจำนวนส่วนที่เป็นโรคสะสมไปเรื่อย ๆ จนมีข้อมูลพอจะตัดสินสถานะของโรคในแปลงหรือหน่วยจัดการได้ บทนี้ครอบคลุม sequential sampling สำหรับข้อมูล incidence สองแบบ คือ **sequential estimation** และ **sequential classification** (ไม่ครอบคลุมข้อมูลแบบนับ ซึ่งดูได้จาก @binns2000)
+
+sequential estimation มีเป้าหมายเก็บหน่วยตัวอย่างให้น้อยที่สุดที่ยังประมาณ incidence ได้ตามระดับความแม่นที่กำหนด ซึ่งในบทนี้วัดด้วย coefficient of variation ของค่าเฉลี่ย ($C$) sequential classification มีเป้าหมายเก็บหน่วยตัวอย่างให้น้อยที่สุดที่ยังบอกได้ว่า incidence สูงหรือต่ำกว่าเกณฑ์ที่กำหนด เช่น economic threshold ของการพ่นสาร เพราะไม่ต้องประมาณระดับโรคจริง การจำแนกจึงมักใช้หน่วยตัวอย่างน้อยกว่าการประมาณมาก ตัวอย่างในนาข้าวคือการตัดสินว่าจะพ่นสารป้องกันโรคไหม้คอรวงหรือไม่ จากสัดส่วนกอที่พบแผลบนใบธง
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## Binary power law และ beta-binomial {#sec-bpl-seq}
+
+ข้อมูลรูปแบบเชิงพื้นที่ของโรคเป็นสิ่งจำเป็นก่อนออกแบบแผนการสุ่มใด ๆ ควรมีข้อมูลเฉพาะของระบบที่ศึกษา แต่ถ้าไม่มี อาจสมมติจากความรู้เดิมหรือข้อมูลเบื้องต้น ข้อมูล incidence มักเก็บเป็น **cluster sample** [@hughes1996cluster] คือเก็บ $N$ หน่วยตัวอย่าง แต่ละหน่วยมี $n$ ส่วน (element) เช่น นับใบที่เป็นโรค $x$ จาก $n = 10$ ใบ บนต้นข้าว $N = 50$ ต้น incidence เฉลี่ยคือ $\hat{p} = \frac{1}{N}\sum_i (x_i/n)$
+
+การแจกแจงของ $x$ มักบรรยายด้วย binomial distribution (เมื่อส่วนที่เป็นโรคกระจายแบบสุ่ม) หรือ beta-binomial distribution ที่มีพารามิเตอร์ $p$ และ $\theta$ (เมื่อเกาะกลุ่ม) $\theta$ บอกความแปรผันของ $p$ ระหว่างหน่วยตัวอย่าง ยิ่ง $\theta$ สูงยิ่งเกาะกลุ่มมาก เมื่อ $\theta = 0$ beta-binomial เท่ากับ binomial
+
+บทนี้ใช้ **binary power law** บรรยายรูปแบบเชิงพื้นที่ (ดู @sec-binary-power-law)
+
+$$
+\text{Var}_{obs} = \alpha\,(\text{Var}_{bin})^{b}, \qquad \ln(\text{Var}_{obs}) = \ln(\alpha) + b\ln(\text{Var}_{bin})
+$$ {#eq-bpl-seq}
+
+เมื่อ $\text{Var}_{obs}$ คือความแปรปรวนที่สังเกตได้ของส่วนที่เป็นโรค และ $\text{Var}_{bin}$ คือความแปรปรวนที่คาดถ้าส่วนที่เป็นโรคกระจายแบบสุ่ม (binomial) binary power law เขียนได้สี่แบบตามว่าใช้ความแปรปรวนของจำนวน ($np(1-p)$) หรือของสัดส่วน ($p(1-p)/n$) และใส่ $n$ ไว้ในความแปรปรวนหรือรวมไว้ในจุดตัดแกน (@tbl-bpl-forms) ความชัน $b$ เท่ากันทุกแบบ แต่จุดตัดแกนต่างกัน ทุกแบบแปลงเป็นค่ากลาง $a$ ได้ ซึ่งบทนี้ใช้ในทุกสมการ ในเอกสารหลายฉบับ $A_x$ หมายถึงรูปที่ใช้จำนวน และ $A_p$ หมายถึงรูปที่ใช้สัดส่วน [@turechek2011bpl]
+
+| Form | Power law | Value when random | Convert to $a$ |
+|---|---|---|---|
+| (a) | $\text{Var}(x/n) = a\,[p(1-p)]^b$ | $a = 1/n$, $b = 1$ | $a$ |
+| (b) | $\text{Var}(x/n) = A_p\,[p(1-p)/n]^b$ | $A_p = 1$, $b = 1$ | $A_p\,n^{-b}$ |
+| (c) | $\text{Var}(x) = a_x\,[p(1-p)]^b$ | $a_x = n$, $b = 1$ | $a_x\,n^{-2}$ |
+| (d) | $\text{Var}(x) = A_x\,[np(1-p)]^b$ | $A_x = 1$, $b = 1$ | $A_x\,n^{b-2}$ |
+
+: Four common forms of the binary power law, the parameter values for a random pattern, and the transformation of each intercept to the common parameter a. {#tbl-bpl-forms}
+
+เมื่อกระจายแบบสุ่ม $b = 1$ และจุดตัดแกนเท่ากับค่าที่ระบุในตาราง เมื่อเกาะกลุ่มด้วยระดับคงที่ทุกระดับ incidence จุดตัดแกนสูงกว่าค่านั้นแต่ $b = 1$ ถ้าระดับการเกาะกลุ่มเปลี่ยนตาม incidence จะได้ $b > 1$ ในบทนี้ใช้ $A_x$ เป็นตัวกำหนด เพราะตีความง่ายที่สุด ($A_x = 1$ คือสุ่ม)
+
+ความแปรปรวนของ beta-binomial บนสเกลสัดส่วนคือ $\frac{p(1-p)}{n}\cdot\frac{1 + n\theta}{1 + \theta}$ เมื่อตั้งให้เท่ากับ $a[p(1-p)]^b$ แล้วแก้หา $\theta$ จะได้
+
+$$
+\theta = \frac{a - f(p)/n}{f(p) - a}, \qquad f(p) = [p(1-p)]^{1-b}
+$$ {#eq-theta-bpl}
+
+สมการนี้ใช้สร้างข้อมูลจำลองที่มีรูปแบบเชิงพื้นที่ตาม binary power law ถ้า $\theta \le 0$ (ซึ่งเกิดเมื่อ $A_x \le 1$ ที่ $p$ บางค่า) ให้ใช้ binomial แทน
+
+```{r}
+#| label: bpl-functions
+# Common parameter a from Ax (form d)
+a_from_Ax <- function(Ax, b, n) Ax * n^(b - 2)
+
+# Beta-binomial theta implied by the binary power law (equation above)
+theta_bpl <- function(p, a, b, n) {
+  f <- (p * (1 - p))^(1 - b)
+  pmax((a - f / n) / (f - a), 0)
+}
+
+# Draw N sampling units of size n with mean incidence p
+r_units <- function(N, n, p, a, b, aggregated = TRUE) {
+  theta <- if (aggregated) theta_bpl(p, a, b, n) else 0
+  if (theta <= 0) return(rbinom(N, n, p))
+  rbinom(N, n, rbeta(N, p / theta, (1 - p) / theta))
+}
+
+a_from_Ax(2.5, 1.2, 15)    # 0.2865, as in the original example
+```
+
+---
+
+## Sequential estimation {#sec-seq-estimation}
+
+ข้อดีหลักของ sequential estimation คือไม่ต้องรู้ incidence ล่วงหน้า ซึ่งแผนการสุ่มแบบกำหนดจำนวนตายตัว (fixed sampling plan) ต้องใช้ [@madden2007study] ความแม่นวัดด้วย $C$ คือ standard error ของ $\hat{p}$ หารด้วย $\hat{p}$ เมื่อข้อมูลเป็นไปตาม binary power law
+
+$$
+C = \frac{\sqrt{a\,[\hat{p}(1-\hat{p})]^b / N}}{\hat{p}}
+$$ {#eq-cv-seq}
+
+เมื่อเก็บหน่วยตัวอย่างทีละหน่วย ให้ $T_N = \sum_{i=1}^{N} x_i$ คือจำนวนส่วนที่เป็นโรคสะสมถึงหน่วยที่ $N$ เมื่อ $T_N$ เกินค่าวิกฤตที่เรียกว่า **stop limit** ให้หยุดและประมาณ $\hat{p} = T_N/(nN)$ แทน $\hat{p}$ ใน @eq-cv-seq ด้วย $T_N/(nN)$ แล้วจัดรูป จะได้เงื่อนไขของ stop limit [@madden1996inverse]
+
+$$
+T_N^{\,b-2}\,(nN - T_N)^{b} = \frac{C^2}{a}\, n^{2b-2}\, N^{2b-1}
+$$ {#eq-seq-stop}
+
+สมการนี้แก้หา $T_N$ ในรูปปิดไม่ได้ แต่แก้เชิงตัวเลขได้ทีละค่า $N$ เพราะด้านซ้ายลดลงเรื่อย ๆ เมื่อ $T_N$ เพิ่มจาก 0 ถึง $nN$ จึงมีคำตอบเดียวเสมอ (เมื่อ $b < 2$)
+
+```{r}
+#| label: seq-estimation-functions
+stop_limit_est <- function(N, n, a, b, C) {
+  rhs <- C^2 / a * n^(2 * b - 2) * N^(2 * b - 1)
+  map_dbl(seq_along(N), \(i) {
+    f <- \(T) T^(b - 2) * (n * N[i] - T)^b - rhs[i]
+    uniroot(f, c(1e-9, n * N[i] - 1e-9))$root
+  })
+}
+# Number of units needed to achieve C at true incidence p (from the CV equation)
+n_units_needed <- function(p, n, a, b, C) a * (p * (1 - p))^b / (C * p)^2
+```
+
+ลองดูตัวอย่างของต้นฉบับ (@fig-seq-est-example) $C = 0.1$, $n = 15$, $b = 1.2$, $A_x = 2.5$ (ได้ $a = 0.2865$) ข้อมูลจำลองจาก beta-binomial ที่ $p = 0.7$ หน่วยตัวอย่าง 10 หน่วยแรกมีส่วนที่เป็นโรค 12, 10, 12, 13, 10, 10, 13, 10, 9 และ 11 ส่วน
+
+```{r}
+#| label: fig-seq-est-example
+#| fig-cap: "Sequential estimation: (A) stop line for C = 0.1, n = 15, b = 1.2 and a = 0.2865 (Ax = 2.5) with the cumulative number of diseased elements from the example data (points); (B) incidence that would be estimated if sampling stopped on the line at each N."
+#| fig-width: 7
+#| fig-height: 6.5
+pars <- list(n = 15, b = 1.2, a = a_from_Ax(2.5, 1.2, 15), C = 0.1)
+stop_tbl <- tibble(N = 1:1000) |>
+  mutate(T_stop = stop_limit_est(N, pars$n, pars$a, pars$b, pars$C),
+         p_stop = T_stop / (pars$n * N))
+example <- tibble(N = 1:10, x = c(12, 10, 12, 13, 10, 10, 13, 10, 9, 11)) |>
+  mutate(T_N = cumsum(x))
+stop_N <- example |> left_join(stop_tbl, by = "N") |> filter(T_N >= T_stop) |> slice_min(N)
+
+pA <- ggplot(stop_tbl, aes(N, T_stop)) + geom_line() +
+  geom_point(data = example, aes(N, T_N), shape = 1) +
+  scale_x_log10() + coord_cartesian(ylim = c(0, 300)) +
+  labs(x = NULL, y = "Cumulative diseased elements", tag = "A")
+pB <- ggplot(stop_tbl, aes(N, p_stop)) + geom_line() +
+  geom_vline(xintercept = stop_N$N, linetype = "dotted") +
+  scale_x_log10() + labs(x = "Sampling unit (N)", y = "Incidence at stop", tag = "B")
+patchwork::wrap_plots(pA, pB, ncol = 1)
+```
+
+```{r}
+#| label: seq-est-example-result
+p_hat <- stop_N$T_N / (pars$n * stop_N$N)
+C_achieved <- sqrt(pars$a * (p_hat * (1 - p_hat))^pars$b / stop_N$N) / p_hat
+c(stop_at_unit = stop_N$N, T_N = stop_N$T_N, p_hat = p_hat, C_achieved = C_achieved)
+```
+
+$T_N$ ข้าม stop line ที่หน่วยที่ `r stop_N$N` incidence ที่ประมาณได้คือ `r stop_N$T_N`/(15 × `r stop_N$N`) = `r round(p_hat, 2)` และ $C$ ที่ได้จริงคือ `r round(C_achieved, 3)` ซึ่งต่ำกว่า 0.1 ที่กำหนด ส่วนที่หน่วยที่ 6 ($T_N$ = 67) $C$ ยังเป็นราว 0.109 จึงยังไม่หยุด ต้นฉบับรายงานว่าหยุดที่หน่วยที่ 9 ($\hat{p}$ = 0.73) และคำนวณ $C$ ที่ได้จริงเป็น 0.067 ซึ่งต่ำกว่าที่กำหนดมาก แปลว่าเก็บเกินไปสองหน่วย เมื่อตรวจด้วยสูตร $C$ ของต้นฉบับเอง หน่วยที่ 7 ก็ผ่านเกณฑ์แล้ว ความต่างนี้น่าจะมาจาก stop line ในรูปของต้นฉบับ เราจึงยึดผลจากการคำนวณ stop line ใน @fig-seq-est-example A สูงขึ้นแล้วลดลง เพราะเมื่อ incidence สูงมาก ความแปรปรวน $p(1-p)$ ลดลง และ $C$ ซึ่งหารด้วย $p$ ก็ต่ำลงตามไปด้วย
+
+---
+
+## Sequential classification ด้วย SPRT {#sec-sprt}
+
+แรงจูงใจของ sequential classification มีอย่างน้อยสองข้อ ข้อแรก ไม่ต้องรู้ incidence ก่อนเก็บตัวอย่างเช่นเดียวกับ sequential estimation ข้อสอง มักใช้หน่วยตัวอย่างน้อยมากก็ตัดสินได้ แผนที่ใช้บ่อยที่สุดคือของ @iwao1975 และของ @wald1947 บทนี้ใช้แผนของ Wald ซึ่งเรียกว่า **sequential probability ratio test (SPRT)** เพราะนิยมในการเกษตร
+
+SPRT ตั้งสมมติฐานต่างจาก sequential estimation สมมติฐานว่างคือ $H_0: p \le p_t$ เทียบกับ $H_1: p > p_t$ เมื่อ $p_t$ คือ incidence วิกฤตที่ผู้ใช้กำหนด ซึ่งมักผูกกับการตัดสินใจจัดการ เช่น พ่นสาร แผนแบบ SPRT ประกอบด้วยเส้นขนานสองเส้นเป็นขอบบนและขอบล่างของ stop limit ซึ่งพล็อตเทียบกับจำนวนหน่วยตัวอย่าง พื้นที่ระหว่างเส้นเรียกว่า sampling band
+
+$$
+i_0 + s\,n\,N < T_N < i_1 + s\,n\,N
+$$ {#eq-sprt-limits}
+
+ถ้า $T_N$ ต่ำกว่าเส้นล่าง ยอมรับ $H_0$ (incidence ต่ำกว่าเกณฑ์) และหยุด ถ้าสูงกว่าเส้นบน ปฏิเสธ $H_0$ (incidence สูงกว่าเกณฑ์) และหยุด ถ้ายังอยู่ระหว่างเส้นให้เก็บต่อ เพราะเส้นขนานกัน เมื่อ $p$ ใกล้ $p_t$ มากอาจไม่ข้ามเส้นเลย จึงกำหนดจำนวนหน่วยสูงสุด ถ้าครบแล้วยังไม่ข้ามให้ถือว่า $p \approx p_t$ และกำหนดจำนวนขั้นต่ำ (มัก 3–5 หน่วย) เพื่อไม่ให้ออกจาก band เร็วเกินและให้ตัวอย่างเป็นตัวแทน
+
+ความชัน $s$ และจุดตัดแกน $i_0$, $i_1$ ขึ้นกับความคลาดเคลื่อนแบบที่ I ($\alpha$, ปฏิเสธ $H_0$ ทั้งที่จริง คือบอกว่า $p > p_t$ ทั้งที่ไม่ใช่) แบบที่ II ($\beta$, ยอมรับ $H_0$ ทั้งที่ไม่จริง) ค่าคงที่ $p_0 < p_1$ ซึ่งกำหนดให้ $p_t = (p_0 + p_1)/2$ และควบคุมความกว้างของ band และระดับการเกาะกลุ่ม (@tbl-sprt-formulas)
+
+| Parameter | Binomial | Beta-binomial |
+|---|---|---|
+| $s$ | $\dfrac{\ln[(1-p_0)/(1-p_1)]}{\ln\{p_1(1-p_0)/[p_0(1-p_1)]\}}$ | $p_t$ |
+| $i_0$ | $\dfrac{\ln[\beta/(1-\alpha)]}{\ln\{p_1(1-p_0)/[p_0(1-p_1)]\}}$ | $\dfrac{\ln[\beta/(1-\alpha)]\; a\,n\,[p_t(1-p_t)]^b}{p_1 - p_0}$ |
+| $i_1$ | $\dfrac{\ln[(1-\beta)/\alpha]}{\ln\{p_1(1-p_0)/[p_0(1-p_1)]\}}$ | $\dfrac{\ln[(1-\beta)/\alpha]\; a\,n\,[p_t(1-p_t)]^b}{p_1 - p_0}$ |
+
+: Slope (s) and intercepts (i0, i1) of SPRT stop lines for the binomial and beta-binomial distributions. {#tbl-sprt-formulas}
+
+```{r}
+#| label: sprt-functions
+sprt_lines <- function(p0, p1, alpha, beta, n, a, b, type = c("betabinomial", "binomial")) {
+  type <- match.arg(type)
+  pt <- (p0 + p1) / 2
+  if (type == "binomial") {
+    k <- log(p1 * (1 - p0) / (p0 * (1 - p1)))
+    list(s = log((1 - p0) / (1 - p1)) / k,
+         i0 = log(beta / (1 - alpha)) / k, i1 = log((1 - beta) / alpha) / k)
+  } else {
+    v <- a * n * (pt * (1 - pt))^b
+    list(s = pt, i0 = log(beta / (1 - alpha)) * v / (p1 - p0),
+         i1 = log((1 - beta) / alpha) * v / (p1 - p0))
+  }
+}
+
+# One sampling bout: returns decision (1 = accept H0) and number of units used
+sprt_bout <- function(lines, n, p, a, b, aggregated, min_N = 5, max_N = 100) {
+  x <- r_units(max_N, n, p, a, b, aggregated)
+  T_N <- cumsum(x); N <- seq_len(max_N)
+  lower <- lines$i0 + lines$s * n * N
+  upper <- lines$i1 + lines$s * n * N
+  out <- which(N >= min_N & (T_N <= lower | T_N >= upper))
+  if (length(out) == 0) return(c(accept_H0 = NA, units = max_N))
+  k <- out[1]
+  c(accept_H0 = as.numeric(T_N[k] <= lower[k]), units = k)
+}
+
+# OC and ASN curves by simulation
+oc_asn <- function(p_grid, p0, p1, alpha, beta, n, Ax, b, nsim = 200,
+                   lines_type = "betabinomial", data_aggregated = TRUE) {
+  a <- a_from_Ax(Ax, b, n)
+  lines <- sprt_lines(p0, p1, alpha, beta, n, a, b, lines_type)
+  map(p_grid, \(p) {
+    res <- replicate(nsim, sprt_bout(lines, n, p, a, b, data_aggregated))
+    tibble(p = p, OC = mean(res["accept_H0", ], na.rm = TRUE), ASN = mean(res["units", ]))
+  }) |> bind_rows()
+}
+```
+
+ตัวอย่างของต้นฉบับ (@fig-sprt-example) ใช้ $n = 10$, $p_0 = 0.05$, $p_1 = 0.15$ ($p_t = 0.10$), $\alpha = \beta = 0.10$, $A_x = 2.5$ และ $b = 1.2$ ข้อมูลจำลองจาก beta-binomial ที่ $p = 0.075$ หน่วยตัวอย่าง 15 หน่วยแรกมีส่วนที่เป็นโรค 1, 0, 2, 2, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1 และ 0 ส่วน
+
+```{r}
+#| label: fig-sprt-example
+#| fig-cap: "SPRT stop lines (beta-binomial formulas) for n = 10, p0 = 0.05, p1 = 0.15 (pt = 0.10), type I and II error rates of 0.10, Ax = 2.5 and b = 1.2, with the cumulative number of diseased elements from the example data. Sampling stops when the points leave the band between the lines."
+#| fig-width: 6.5
+#| fig-height: 4.5
+ex_lines <- sprt_lines(0.05, 0.15, 0.10, 0.10, n = 10, a = a_from_Ax(2.5, 1.2, 10), b = 1.2)
+ex_data <- tibble(N = 1:15, x = c(1, 0, 2, 2, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0)) |>
+  mutate(T_N = cumsum(x))
+tibble(N = 0:40) |>
+  mutate(lower = ex_lines$i0 + ex_lines$s * 10 * N, upper = ex_lines$i1 + ex_lines$s * 10 * N) |>
+  ggplot(aes(N)) +
+  geom_line(aes(y = lower)) + geom_line(aes(y = upper)) +
+  geom_point(data = ex_data, aes(y = T_N), shape = 1, size = 2) +
+  annotate("text", x = 8, y = 30, label = "Stop: accept H1") +
+  annotate("text", x = 32, y = 8, label = "Stop: accept H0") +
+  annotate("text", x = 22, y = 22, label = "Continue sampling", angle = 35) +
+  coord_cartesian(ylim = c(0, 40)) +
+  labs(x = "Sampling unit (N)", y = expression("Cumulative diseased elements (" * T[N] * ")"))
+```
+
+ที่หน่วยที่ 15 จำนวนสะสม (10) ต่ำกว่าเส้นล่าง จึงหยุดและสรุปว่า incidence ต่ำกว่าเกณฑ์ $p_t = 0.10$ ซึ่งเป็นการตัดสินที่ถูก เพราะ $p = 0.075$
+
+### OC และ ASN curve
+
+การประเมินแผนต้องดูว่าความคลาดเคลื่อนแบบที่ I และ II เกิดบ่อยแค่ไหนตลอดช่วงของ incidence ซึ่งสรุปด้วย **operating characteristic (OC) curve** คือความน่าจะเป็นที่จะยอมรับ $H_0$ ที่ค่า $p$ จริงแต่ละค่า เมื่อ $p < p_t$ OC คือความน่าจะเป็นที่ตัดสินถูก (1 − ความคลาดเคลื่อนแบบที่ I) เมื่อ $p > p_t$ OC คือความน่าจะเป็นที่ตัดสินผิด (ความคลาดเคลื่อนแบบที่ II) แผนที่สมบูรณ์มี OC เท่ากับ 1 เมื่อ $p \le p_t$ และ 0 เมื่อ $p > p_t$ ซึ่งเป็นไปไม่ได้ในทางปฏิบัติ OC ที่ชันกว่าจึงถือว่าดีกว่า **average sample number (ASN) curve** คือจำนวนหน่วยตัวอย่างเฉลี่ยที่ใช้จนตัดสินได้ ที่ $p$ จริงแต่ละค่า ซึ่งมักสูงสุดใกล้ $p_t$ แผนที่ดีมี OC ชันและ ASN ต่ำ ทั้งสองหาได้จากการจำลองการสุ่มซ้ำหลายครั้งที่ $p$ แต่ละค่า
+
+```{r}
+#| label: fig-oc-asn-example
+#| fig-cap: "Operating characteristic (A) and average sample number (B) curves from 200 simulated sampling bouts per incidence level, for SPRT plans with n = 15, Ax = 2.5, b = 1.2, p0 = 0.08 and p1 = 0.12, and type I and II error rates of 0.05 (plan 1) or 0.10 (plan 2). Data simulated from the beta-binomial distribution."
+#| fig-width: 7
+#| fig-height: 6
+#| cache: true
+set.seed(1701)
+p_grid <- seq(0.01, 0.20, by = 0.01)
+plans <- bind_rows(
+  oc_asn(p_grid, 0.08, 0.12, 0.05, 0.05, n = 15, Ax = 2.5, b = 1.2) |> mutate(Plan = "Plan 1: errors 0.05"),
+  oc_asn(p_grid, 0.08, 0.12, 0.10, 0.10, n = 15, Ax = 2.5, b = 1.2) |> mutate(Plan = "Plan 2: errors 0.10")
+)
+plot_oc_asn <- function(d, group) {
+  pA <- ggplot(d, aes(p, OC, linetype = .data[[group]])) + geom_line() +
+    geom_vline(xintercept = 0.10, colour = "grey60", linetype = "dotted") +
+    labs(x = NULL, y = "Operating characteristic", tag = "A", linetype = NULL)
+  pB <- ggplot(d, aes(p, ASN, linetype = .data[[group]])) + geom_line() +
+    labs(x = "Disease incidence (p)", y = "Average sample number", tag = "B", linetype = NULL)
+  patchwork::wrap_plots(pA, pB, ncol = 1, guides = "collect")
+}
+plot_oc_asn(plans, "Plan")
+```
+
+แผนที่ 1 ซึ่งกำหนดความคลาดเคลื่อนต่ำกว่าให้ OC ชันกว่าเล็กน้อย แต่ต้องแลกด้วย ASN ที่สูงกว่า ซึ่งเป็นข้อแลกเปลี่ยนที่พบเสมอระหว่างความแม่นของการตัดสินกับต้นทุนการเก็บตัวอย่าง
+
+---
+
+## แบบฝึกหัดที่ 1–2: sequential estimation {#sec-seq-est-exercises}
+
+### แบบฝึกหัดที่ 1: เทียบกับแผนจำนวนตายตัว
+
+แผนจำนวนตายตัวต้องเดา incidence ไว้ก่อน แล้วคำนวณจำนวนหน่วยที่ต้องเก็บเพื่อให้ได้ $C$ ตามต้องการจาก @eq-cv-seq ถ้าการเดาผิด ความแม่นที่ได้จริงจะต่างจากที่ตั้งไว้ ส่วน sequential estimation ปรับจำนวนหน่วยตาม incidence จริงโดยอัตโนมัติ ตั้ง $C = 0.2$, $n = 15$ และ $A_x = b = 1$ (binomial) แล้วสมมติว่าเดาไว้ที่ 0.10
+
+```{r}
+#| label: tbl-fixed-vs-seq
+#| tbl-cap: "Fixed sampling plan designed for an assumed incidence of 0.10 compared with sequential estimation when the actual incidence is 0.25 or 0.05 (C = 0.2, n = 15, Ax = b = 1)."
+fixed_compare <- function(p_assumed, p_actual, n, Ax, b, C) {
+  a <- a_from_Ax(Ax, b, n)
+  N_fixed <- ceiling(n_units_needed(p_assumed, n, a, b, C))
+  tibble(`Actual incidence` = p_actual,
+         `Units, fixed plan` = N_fixed,
+         `C achieved, fixed plan` = sqrt(a * (p_actual * (1 - p_actual))^b / N_fixed) / p_actual,
+         `Units, sequential` = ceiling(n_units_needed(p_actual, n, a, b, C)),
+         `C achieved, sequential` = C)
+}
+bind_rows(fixed_compare(0.10, 0.25, 15, 1, 1, 0.2),
+          fixed_compare(0.10, 0.05, 15, 1, 1, 0.2)) |>
+  knitr::kable(digits = 3)
+```
+
+ถ้า incidence จริง (0.25) สูงกว่าที่เดา แผนจำนวนตายตัวเก็บหน่วยมากเกินจำเป็น และได้ $C$ ต่ำกว่าที่ต้องการ (แม่นเกินจำเป็น) ถ้า incidence จริง (0.05) ต่ำกว่าที่เดา แผนจำนวนตายตัวเก็บน้อยเกิน และ $C$ ที่ได้สูงกว่าที่ต้องการ (แม่นไม่พอ) sequential estimation หลีกเลี่ยงปัญหาทั้งสองได้
+
+### แบบฝึกหัดที่ 2: ผลของการเกาะกลุ่ม
+
+```{r}
+#| label: tbl-seq-aggregation
+#| tbl-cap: "Number of sampling units needed to reach C = 0.1 with sequential estimation (n = 15) for six incidence levels under four binary power law parameterizations."
+expand_grid(Incidence = c(0.01, 0.05, 0.1, 0.3, 0.5, 0.75),
+            sim = c("Ax = 1, b = 1", "Ax = 2.5, b = 1", "Ax = 1, b = 1.4", "Ax = 2.5, b = 1.4")) |>
+  mutate(Ax = if_else(str_detect(sim, "Ax = 2.5"), 2.5, 1),
+         b = if_else(str_detect(sim, "b = 1.4"), 1.4, 1),
+         units = ceiling(n_units_needed(Incidence, 15, a_from_Ax(Ax, b, 15), b, 0.1))) |>
+  select(Incidence, sim, units) |>
+  pivot_wider(names_from = sim, values_from = units) |>
+  knitr::kable()
+```
+
+การเกาะกลุ่ม ($A_x = 2.5$) เพิ่มจำนวนหน่วยที่ต้องเก็บทุกระดับ incidence ราว 2.5 เท่าเมื่อ $b = 1$ ส่วนเมื่อ $b > 1$ ที่ $A_x$ เท่ากัน จำนวนหน่วยที่ต้องเก็บที่ incidence ต่ำ**ลดลง** เพราะเมื่อ $b > 1$ ระดับการเกาะกลุ่ม (อัตราส่วนระหว่างความแปรปรวนที่สังเกตกับแบบ binomial) ขึ้นกับ $p(1-p)$ ที่ incidence ต่ำ $p(1-p)$ เล็กมาก ข้อมูลจึงใกล้แบบสุ่มกว่าที่ incidence ปานกลาง ความแปรปรวนจึงต่ำลงและต้องการตัวอย่างน้อยลง ในทางชีววิทยา เมื่อโรคเพิ่งเริ่ม ส่วนที่เป็นโรคมีน้อยและกระจายห่างกัน การเกาะกลุ่มยังไม่ชัด
+
+---
+
+## แบบฝึกหัดที่ 3–7: sequential classification {#sec-sprt-exercises}
+
+แต่ละแบบฝึกหัดจำลอง 200 รอบต่อระดับ incidence (ต้นฉบับใช้ 25–50 รอบเพื่อประหยัดเวลาใน Excel) หน่วยตัวอย่างสูงสุด 100 หน่วยและขั้นต่ำ 5 หน่วย
+
+```{r}
+#| label: sprt-exercises
+#| cache: true
+set.seed(1703)
+# Exercise 3: effect of pt
+ex3 <- map(c(0.05, 0.10, 0.15, 0.20), \(pt)
+  oc_asn(seq(0.01, 0.30, by = 0.01), pt - 0.02, pt + 0.02, 0.05, 0.05, n = 10, Ax = 2.5, b = 1.2) |>
+    mutate(Series = paste("pt =", pt))) |> bind_rows()
+# Exercise 4: effect of p0 and p1 (pt = 0.10)
+ex4 <- map(list(c(0.03, 0.17), c(0.05, 0.15), c(0.08, 0.12), c(0.09, 0.11)), \(pp)
+  oc_asn(p_grid, pp[1], pp[2], 0.05, 0.05, n = 15, Ax = 1.1, b = 1) |>
+    mutate(Series = sprintf("p0 = %.2f, p1 = %.2f", pp[1], pp[2]))) |> bind_rows()
+# Exercise 5: effect of error rates
+ex5 <- map(c(0.05, 0.10, 0.25, 0.50), \(e)
+  oc_asn(p_grid, 0.08, 0.12, e, e, n = 15, Ax = 1.1, b = 1) |>
+    mutate(Series = paste("alpha = beta =", e))) |> bind_rows()
+# Exercise 6: effect of aggregation
+ex6 <- bind_rows(
+  oc_asn(p_grid, 0.08, 0.12, 0.05, 0.05, n = 15, Ax = 1.5, b = 1, lines_type = "binomial",
+         data_aggregated = FALSE) |> mutate(Series = "Binomial data and lines"),
+  map(c(1.5, 2.5, 5), \(Ax) oc_asn(p_grid, 0.08, 0.12, 0.05, 0.05, n = 15, Ax = Ax, b = 1) |>
+        mutate(Series = paste("Beta-binomial, Ax =", Ax))) |> bind_rows())
+# Exercise 7: mismatched stop lines and data
+ex7 <- bind_rows(
+  oc_asn(p_grid, 0.05, 0.15, 0.05, 0.05, 15, 2.5, 1.4, lines_type = "binomial", data_aggregated = FALSE) |>
+    mutate(Series = "1: binomial lines, binomial data"),
+  oc_asn(p_grid, 0.05, 0.15, 0.05, 0.05, 15, 2.5, 1.4, lines_type = "betabinomial", data_aggregated = TRUE) |>
+    mutate(Series = "2: beta-binomial lines, beta-binomial data"),
+  oc_asn(p_grid, 0.05, 0.15, 0.05, 0.05, 15, 2.5, 1.4, lines_type = "betabinomial", data_aggregated = FALSE) |>
+    mutate(Series = "3: beta-binomial lines, binomial data"),
+  oc_asn(p_grid, 0.05, 0.15, 0.05, 0.05, 15, 2.5, 1.4, lines_type = "binomial", data_aggregated = TRUE) |>
+    mutate(Series = "4: binomial lines, beta-binomial data"))
+```
+
+### แบบฝึกหัดที่ 3: ผลของ $p_t$
+
+ตั้ง $A_x = 2.5$, $b = 1.2$, $n = 10$, ความคลาดเคลื่อนทั้งสองแบบ 0.05 และให้ $p_1 - p_0 = 0.04$ คงที่ แล้วเปลี่ยน $p_t$ เป็น 0.05, 0.10, 0.15 และ 0.20
+
+```{r}
+#| label: fig-ex3
+#| fig-cap: "OC and ASN curves for SPRT plans with thresholds pt = 0.05-0.20 (p1 - p0 = 0.04, n = 10, Ax = 2.5, b = 1.2, error rates 0.05)."
+#| fig-width: 7
+#| fig-height: 6
+plot_oc_asn(ex3, "Series")
+```
+
+### แบบฝึกหัดที่ 4: ผลของ $p_0$ และ $p_1$
+
+ตั้ง $A_x = 1.1$, $b = 1$, $n = 15$, ความคลาดเคลื่อน 0.05 และ $p_t = 0.10$ แล้วเปลี่ยนความห่างระหว่าง $p_0$ กับ $p_1$
+
+```{r}
+#| label: fig-ex4
+#| fig-cap: "OC and ASN curves for SPRT plans with pt = 0.10 and different p0 and p1 (n = 15, Ax = 1.1, b = 1, error rates 0.05)."
+#| fig-width: 7
+#| fig-height: 6
+plot_oc_asn(ex4, "Series")
+```
+
+### แบบฝึกหัดที่ 5: ผลของอัตราความคลาดเคลื่อน
+
+```{r}
+#| label: fig-ex5
+#| fig-cap: "OC and ASN curves for SPRT plans with type I and II error rates of 0.05-0.50 (p0 = 0.08, p1 = 0.12, n = 15, Ax = 1.1, b = 1)."
+#| fig-width: 7
+#| fig-height: 6
+plot_oc_asn(ex5, "Series")
+```
+
+### แบบฝึกหัดที่ 6: ผลของการเกาะกลุ่ม
+
+```{r}
+#| label: fig-ex6
+#| fig-cap: "OC and ASN curves when disease is random (binomial data and stop lines) and aggregated with Ax = 1.5, 2.5 and 5 (beta-binomial data and stop lines); p0 = 0.08, p1 = 0.12, n = 15, b = 1, error rates 0.05."
+#| fig-width: 7
+#| fig-height: 6
+plot_oc_asn(ex6, "Series")
+```
+
+### แบบฝึกหัดที่ 7: stop line ไม่ตรงกับข้อมูล
+
+ชุดที่ 1 และ 2 ใช้ stop line ที่ตรงกับการแจกแจงของข้อมูล ชุดที่ 3 ใช้ stop line แบบ beta-binomial กับข้อมูลที่สุ่มแบบ binomial และชุดที่ 4 ใช้ stop line แบบ binomial กับข้อมูลที่เกาะกลุ่ม ($A_x = 2.5$, $b = 1.4$, $n = 15$, $p_0 = 0.05$, $p_1 = 0.15$)
+
+```{r}
+#| label: fig-ex7
+#| fig-cap: "OC and ASN curves when SPRT stop lines match or mismatch the distribution of the data (Ax = 2.5, b = 1.4, n = 15, p0 = 0.05, p1 = 0.15, error rates 0.05)."
+#| fig-width: 7
+#| fig-height: 6
+plot_oc_asn(ex7, "Series")
+```
+
+```{r}
+#| label: ex7-summary
+#| include: false
+ex7_err <- ex7 |>
+  mutate(error = if_else(p <= 0.10, 1 - OC, OC)) |>
+  group_by(Series) |>
+  summarise(mean_error = mean(error, na.rm = TRUE), mean_ASN = mean(ASN))
+```
+
+เมื่อ stop line แบบ binomial ถูกใช้กับข้อมูลที่เกาะกลุ่ม (ชุดที่ 4) แผนใช้หน่วยตัวอย่างน้อยที่สุด (ASN เฉลี่ย `r round(ex7_err$mean_ASN[4], 1)`) แต่ OC ลาดลง ความผิดพลาดในการจำแนกเฉลี่ยตลอดช่วง $p$ สูงถึง `r round(100 * ex7_err$mean_error[4])`% เทียบกับ `r round(100 * ex7_err$mean_error[2])`% เมื่อ stop line ตรงกับข้อมูล (ชุดที่ 2) เพราะ band แคบเกินไปสำหรับความแปรปรวนของข้อมูลที่เกาะกลุ่ม การข้ามเส้นโดยบังเอิญจึงเกิดบ่อย ส่วน stop line แบบ beta-binomial ที่ใช้กับข้อมูลแบบสุ่ม (ชุดที่ 3) ระมัดระวังเกิน คือ OC ดี แต่ใช้หน่วยตัวอย่างมากกว่าที่จำเป็น ในสองความผิดพลาดนี้ แบบแรกอันตรายกว่า เพราะนำไปสู่การตัดสินใจผิดโดยไม่รู้ตัว
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch17-exercises}
+
+1. **sequential estimation เทียบกับแผนจำนวนตายตัว:** ข้อดีและข้อควรระวังของ sequential estimation เมื่อเทียบกับแผนจำนวนตายตัวคืออะไร ใช้ @tbl-fixed-vs-seq ประกอบ และอธิบายว่าทำไมการเดา incidence ผิดจึงกระทบแผนจำนวนตายตัวทั้งสองทิศ
+2. **จำลอง sequential estimation:** เขียนฟังก์ชันที่สร้างหน่วยตัวอย่างทีละหน่วยด้วย `r_units()` แล้วหยุดเมื่อ $T_N$ ข้าม stop line ใน @fig-seq-est-example จำลอง 500 รอบที่ $p = 0.1$ และ $p = 0.7$ ค่าเฉลี่ยของ $\hat{p}$ และของ $C$ ที่ได้ตรงกับที่กำหนดหรือไม่ มีความลำเอียงหรือไม่ (sequential estimation มักลำเอียงเล็กน้อย เพราะกฎการหยุดขึ้นกับข้อมูลเอง)
+3. **ผลของการเกาะกลุ่มต่อ sequential estimation:** จาก @tbl-seq-aggregation อธิบายด้วย stop line ว่าทำไมเมื่อ $b > 1$ จึงต้องเก็บน้อยลงที่ incidence ต่ำสำหรับ $A_x$ เดียวกัน และให้คำอธิบายเชิงสัญชาตญาณ
+4. **$p_t$, $p_0/p_1$ และอัตราความคลาดเคลื่อน:** จาก @fig-ex3 ถึง @fig-ex5 การเปลี่ยน $p_t$ ทำให้ความชันของ OC เปลี่ยนหรือไม่ เพราะอะไร การเปลี่ยน $p_0/p_1$ และอัตราความคลาดเคลื่อนมีผลต่อความกว้างของ band, OC และ ASN อย่างไร พารามิเตอร์ใดมีผลต่อ OC และ ASN มากที่สุด
+5. **เลือก stop line:** ถ้าต้องสร้าง stop line โดยไม่รู้การแจกแจงจริงของข้อมูล แต่สงสัยว่ามีการเกาะกลุ่ม จะเลือก stop line แบบ binomial หรือ beta-binomial เพราะอะไร (ใช้ผลของแบบฝึกหัดที่ 6 และ 7)
+6. **โรคข้าว:** ออกแบบแผน SPRT สำหรับตัดสินใจพ่นสารป้องกันโรคไหม้คอรวง โดยหน่วยตัวอย่างคือกอข้าว และส่วนคือรวง ($n$ = 10 รวงต่อกอ) สมมติเกณฑ์ $p_t = 0.05$ และพารามิเตอร์ binary power law $A_x = 2$, $b = 1.2$ (ค่าสมมติ) เลือก $p_0$, $p_1$ และอัตราความคลาดเคลื่อน แล้วประเมิน OC และ ASN ถ้าเกษตรกรรับได้ที่จะตรวจไม่เกิน 30 กอ แผนใดเหมาะที่สุด
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@madden1999sampling และ @madden2007study ทบทวนการสุ่มตัวอย่างสำหรับ incidence ของโรคพืช @turechek2011bpl อธิบายรูปแบบต่าง ๆ ของ binary power law อย่างละเอียด @madden1996inverse อธิบาย sequential estimation และ inverse sampling @gent2007hop เป็นตัวอย่างการพัฒนาแผน sequential sampling สำหรับโรคราแป้งของ hop และ @binns2000 เป็นตำราหลักของการสุ่มตัวอย่างในการอารักขาพืช รวมถึงข้อมูลแบบนับ

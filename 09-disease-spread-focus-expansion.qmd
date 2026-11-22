@@ -1,0 +1,532 @@
+# Simulation of Disease Spread and Focus Expansion {#sec-focus-expansion}
+
+<!-- เรียบเรียงจาก Chapter 9: Simulation of Disease Spread and Focus Expansion (M. W. Shaw), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้โปรแกรม disp_projectpublic.exe บน Windows เล่มนี้เขียน individual-based simulation ใหม่ใน R ตามข้อตกลง R ก่อนเสมอ
+     พี่ต้นข้าว (22 พ.ย. 2026): กติกาว่าการติดเชื้อใหม่เกิดใกล้ตัวเดิมไม่ได้ภายในระยะ 1 หน่วย เล่มนี้ทำเป็นตารางเซลล์ขนาด 1 × 1 หน่วย
+     เซลล์ละหนึ่งต้น และต้นที่ตายแล้วไม่ติดเชื้อซ้ำ ซึ่งอาจต่างจากโปรแกรมต้นฉบับในรายละเอียด -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` เท่านั้น ต้นฉบับใช้โปรแกรมจำลองบน Windows เล่มนี้เขียนแบบจำลองเดียวกันเป็นฟังก์ชัน R สั้น ๆ ที่ผู้อ่านอ่านได้ทุกบรรทัด แบบฝึกหัดทั้งหมดใช้เวลาราว 8 ชั่วโมง ส่วนที่ให้ความเข้าใจเชิงคุณภาพใช้เวลาราว 2 ชั่วโมง แบบฝึกหัดขั้นสูงทำเครื่องหมาย (ขั้นสูง) ไว้
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายความต่างระหว่าง dispersal kernel แบบ exponential และแบบ power law (fat-tailed)
+- จำลองการขยายของ focus จากการติดเชื้อครั้งแรกเพียงหนึ่งจุด และวัดความเร็วของแนวหน้าการระบาด
+- อธิบายว่าทำไม kernel แบบ exponential ให้ travelling wave ที่ความเร็วคงที่ แต่ kernel แบบ fat-tailed ให้ dispersive wave ที่เร่งขึ้นเรื่อย ๆ
+- ใช้ conditional incidence วิเคราะห์รูปแบบเชิงพื้นที่ที่หลายระดับขนาด
+
+## บทนำ
+
+เมื่อเชื้อโรคปรากฏในแปลงครั้งแรก มันจะสร้างหน่วยขยายพันธุ์ (propagule) เช่น สปอร์ของราส่วนใหญ่ หรือแมลงพาหะที่มีเชื้อของไวรัสหลายชนิด ซึ่งไปทำให้ต้นอื่นติดเชื้อ หน่วยขยายพันธุ์ถูกพาจากต้นเหล่านั้นไปยังต้นอื่นต่อไป จนเกิดรูปแบบเชิงพื้นที่ของโรค กระบวนการนี้สร้างเป็นแบบจำลองเชิงวิเคราะห์หรือจำลองด้วยคอมพิวเตอร์ได้ แต่ต้องระบุสามเรื่อง คือ หน่วยขยายพันธุ์เดินทางไกลเท่าใด เชื้อหนึ่งหน่วยสร้างหน่วยขยายพันธุ์ที่ทำให้เกิดการติดเชื้อสำเร็จได้กี่หน่วย และสร้างออกมาในช่วงเวลาใด
+
+### การแพร่ของหน่วยขยายพันธุ์
+
+ลมและฝนเป็นตัวพาหน่วยขยายพันธุ์ที่พบบ่อยที่สุด ถ้าวัดสัดส่วนของหน่วยขยายพันธุ์ที่ตกที่ระยะต่าง ๆ จากแหล่ง จะพบหน่วยขยายพันธุ์ใกล้แหล่งมากกว่าเสมอ ความน่าจะเป็นที่หน่วยขยายพันธุ์ตกระหว่างระยะ $x$ ถึง $x + \delta x$ เมื่อ $\delta x$ เล็กมาก แปรตาม $\delta x$ ด้วยค่าคงที่ที่ขึ้นกับ $x$ ซึ่งเขียนเป็น $p(x)$ และเรียกว่า probability density ที่ $x$ ฟังก์ชันที่บอกว่า $p(x)$ เปลี่ยนตามระยะอย่างไรคือ probability density function ในระบาดวิทยาเรียกว่า **dispersal kernel**
+
+kernel ที่ใช้แสดงสมบัติทั่วไปได้ดีมีสองกลุ่ม กลุ่มแรกคือ exponential และญาติของมัน
+
+$$
+p(x) = c\, e^{-f(x)}
+$$ {#eq-kernel-exp-family}
+
+เมื่อ $f(x)$ เป็นฟังก์ชันง่าย ๆ ของ $x$ เช่น $x/\alpha$ หรือ $x^2/\beta$ ($\alpha$ และ $\beta$ เป็นพารามิเตอร์) กลุ่มที่สองคือ power law
+
+$$
+p(x) = \frac{c}{G_m(x)}
+$$ {#eq-kernel-power}
+
+เมื่อ $G_m(x)$ เป็นผลรวมของพจน์ยกกำลังของ $x$ ที่ยกกำลังสูงสุดเท่ากับ $m$ เช่น $(a + bx)^m$ ทั้งสองกรณีปรับค่าคงที่ $c$ ให้ความน่าจะเป็นรวมที่หน่วยขยายพันธุ์ตกที่ใดที่หนึ่งเท่ากับ 1 สมการเหล่านี้ไม่สนทิศทาง ถ้ากำหนดตำแหน่งด้วยระยะและทิศ การสมมติให้ระยะและทิศเป็นอิสระต่อกันก็ช่วยให้เข้าใจได้มากแล้ว
+
+ฟังก์ชัน exponential แบบง่ายมักฟิตข้อมูลระยะเดินทางของเชื้อที่แพร่ด้วยฝนได้ดี ส่วนเชื้อที่แพร่ด้วยลม ทั้งทางทฤษฎีและข้อมูลจริงฟิตกับรูป power law ได้ดีกว่า รูปที่แท้จริงของ kernel สำหรับการแพร่ด้วยลมคำนวณได้จากหลักฟิสิกส์ [@ferrandino1993; @reynolds2011kernel] และถ้าการแพร่เป็น exponential บางช่วงและเป็น power law บางช่วง พฤติกรรมที่ระยะไกลในระยะยาวจะคล้าย power law ความต่างที่สำคัญของสองกลุ่มอยู่ที่ "หาง" ของ kernel หางของ exponential ลดลงเร็วมาก ส่วนหางของ power law ลดลงช้า เราจึงเรียก kernel กลุ่มหลังว่า **fat-tailed**
+
+### วงจรชีวิตในแบบจำลอง
+
+ในแบบจำลองของบทนี้ เชื้อแต่ละหน่วยมีระยะแฝง (latent period) $L$ ช่วงเวลา แล้วแพร่เชื้อได้ (infectious period) $I$ ช่วงเวลา จากนั้นตายและออกจากประชากร ระหว่างแพร่เชื้อได้ แต่ละหน่วยสร้างการติดเชื้อใหม่เฉลี่ย 1 ครั้งต่อช่วงเวลา (จำนวนจริงสุ่มจาก Poisson distribution ที่ค่าเฉลี่ย 1) ระยะที่หน่วยขยายพันธุ์เดินทางสุ่มจาก kernel ที่เลือก ทิศสุ่มสม่ำเสมอรอบตัว การติดเชื้อใหม่เกิดได้เฉพาะที่ต้นที่ยังไม่เคยติดเชื้อ ซึ่งเล่มนี้แทนด้วยตารางเซลล์ขนาด 1 × 1 หน่วย เซลล์ละหนึ่งต้น หน่วยขยายพันธุ์ที่ตกในเซลล์ที่มีการติดเชื้ออยู่แล้วหรือเคยติดเชื้อจึงสูญเปล่า แนวทางนี้หยาบ แต่จับสาระสำคัญที่ต้องใช้เพื่อเข้าใจว่ารูปแบบเชิงพื้นที่เกิดขึ้นได้อย่างไร
+
+แบบจำลองยังใส่การกลายพันธุ์แบบสุ่มได้ด้วย ลูกแต่ละหน่วยมีโอกาส 1 ใน 100 ที่จะเป็นจีโนไทป์ใหม่ ซึ่งสูงเกินจริงมาก แต่ทำให้เห็นผลได้ชัด พื้นที่จำลองจำกัดไว้ที่ $10^9$ หน่วยจากจุดเริ่มต้น ถ้าต้นสองต้นอยู่ใกล้กันที่สุด 1 cm ระยะ $10^9$ cm เท่ากับ 10,000 km หรือราวระยะจากขั้วโลกถึงเส้นศูนย์สูตร ซึ่งเป็นช่วงระดับขนาดที่ใหญ่ที่สุดที่รูปแบบจะมีความหมาย
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## แบบจำลองใน R {#sec-spread-model}
+
+kernel สามแบบที่ใช้ในบทนี้ ได้แก่
+
+$$
+\begin{aligned}
+\text{Exponential:} \quad & p(x) = \frac{1}{\mu}\, e^{-x/\mu} \\
+\text{Dual exponential:} \quad & p(x) = \theta\,\frac{1}{\alpha}\,e^{-x/\alpha} + (1 - \theta)\,\frac{1}{\gamma}\,e^{-x/\gamma} \\
+\text{Cauchy:} \quad & p(x) = \frac{2}{\pi a}\,\frac{1}{1 + (x/a)^2}
+\end{aligned}
+$$ {#eq-three-kernels}
+
+kernel แบบ exponential มีระยะเฉลี่ย $\mu$ และค่ามัธยฐาน $\mu \ln 2 \approx 0.69\mu$ kernel แบบ dual exponential [@zawolek1992] แทนสถานการณ์ที่หน่วยขยายพันธุ์ส่วนใหญ่ (สัดส่วน $\theta$) ตกใกล้ที่ระยะเฉลี่ย $\alpha$ แต่ส่วนน้อย ($1 - \theta$) ไปไกลที่ระยะเฉลี่ย $\gamma$ และตั้ง focus ใหม่^[ต้นฉบับเขียนพจน์ของ dual exponential เป็น $\alpha e^{-x/\alpha}$ และ $\gamma e^{-x/\gamma}$ ซึ่งอินทิเกรตแล้วไม่เท่ากับ 1 ที่ถูกคือ $(1/\alpha)e^{-x/\alpha}$ และ $(1/\gamma)e^{-x/\gamma}$ ตาม @eq-three-kernels] kernel แบบ Cauchy เป็น power law ที่ง่ายมาก ($m = 2$) สุ่มค่าได้เร็ว และใช้ได้กับการแพร่จริงของสิ่งมีชีวิตหลายชนิด [@paradis2002; @shaw2006landscape] $a$ คือระยะมัธยฐาน ส่วนค่าเฉลี่ยของ Cauchy distribution นิยามไม่ได้ เพราะหางหนาจนอินทิเกรตไม่ลู่เข้า
+
+```{r}
+#| label: fig-kernels
+#| fig-cap: "Exponential (mean 1) and Cauchy (median 0.69, the same median) dispersal kernels on natural (left) and log-log (right) scales. The Cauchy kernel has a much heavier tail."
+#| fig-width: 8
+#| fig-height: 3.5
+kern <- tibble(x = 10^seq(-2, 3, length.out = 400)) |>
+  mutate(
+    Exponential = dexp(x, 1),
+    Cauchy = 2 / (pi * log(2)) / (1 + (x / log(2))^2)
+  ) |>
+  pivot_longer(-x, names_to = "Kernel", values_to = "p")
+p1 <- kern |>
+  filter(x <= 5) |>
+  ggplot(aes(x, p, linetype = Kernel)) +
+  geom_line() +
+  labs(x = "Distance x", y = "Probability density p(x)")
+p2 <- ggplot(kern, aes(x, p, linetype = Kernel)) +
+  geom_line() +
+  scale_x_log10() +
+  scale_y_log10(limits = c(1e-8, NA)) +
+  labs(x = "Distance x (log scale)", y = "p(x) (log scale)")
+if (requireNamespace("patchwork", quietly = TRUE)) {
+  patchwork::wrap_plots(p1, p2, guides = "collect")
+} else {
+  p2
+}
+```
+
+บนสเกลปกติสอง kernel ดูคล้ายกัน แต่บนสเกล log–log ต่างกันมาก ที่ระยะ 20 เท่าของค่ามัธยฐาน ความหนาแน่นของ exponential ต่ำกว่า Cauchy หลายล้านเท่า ความต่างที่ดูเล็กน้อยนี้กำหนดรูปแบบการระบาดทั้งหมดในหัวข้อต่อไป
+
+ฟังก์ชันจำลองด้านล่างทำงานทีละช่วงเวลา ในแต่ละช่วงเวลา หาหน่วยที่อยู่ในช่วงแพร่เชื้อ สุ่มจำนวนลูก สุ่มระยะและทิศของลูกแต่ละตัว ตัดลูกที่ตกในเซลล์ที่มีการติดเชื้ออยู่แล้วหรือออกนอกพื้นที่จำลองทิ้ง แล้วบันทึกจำนวนประชากรที่ยังมีชีวิตและรัศมีที่ประชากร 75%, 95% และ 99% อยู่ภายใน (quantile ของระยะจากจุดเริ่มต้น)
+
+```{r}
+#| label: spread-model
+draw_distance <- function(
+  n,
+  kernel,
+  mu = 1,
+  theta = 0.99,
+  gamma = 100,
+  a = log(2)
+) {
+  switch(
+    kernel,
+    exponential = rexp(n, 1 / mu),
+    dual = ifelse(runif(n) < theta, rexp(n, 1 / mu), rexp(n, 1 / gamma)),
+    cauchy = abs(rcauchy(n, 0, a))
+  )
+}
+
+# Kernel parameters (mu, theta, gamma, a) go through "..."; arguments after
+# "..." must be named in full, so "a" cannot be mistaken for "arena"
+simulate_spread <- function(
+  kernel = "exponential",
+  latent = 2,
+  infectious = 5,
+  steps = 60,
+  ...,
+  max_alive = 3e4,
+  arena = 1e9,
+  mutation = 0.01
+) {
+  x <- 0
+  y <- 0
+  age <- 0L
+  geno <- 1L
+  occupied <- "0_0" # 1 x 1 cells already infected
+  history <- vector("list", steps)
+  for (t in seq_len(steps)) {
+    inf <- which(age >= latent & age < latent + infectious)
+    parent <- rep(inf, rpois(length(inf), 1))
+    if (length(parent) > 0) {
+      d <- draw_distance(length(parent), kernel, ...)
+      b <- runif(length(parent), 0, 2 * pi)
+      nx <- x[parent] + d * cos(b)
+      ny <- y[parent] + d * sin(b)
+      key <- paste(round(nx), round(ny), sep = "_")
+      ok <- !(key %in% occupied) & !duplicated(key) & sqrt(nx^2 + ny^2) < arena
+      new_geno <- geno[parent][ok]
+      mutant <- runif(length(new_geno)) < mutation
+      new_geno[mutant] <- max(geno) + seq_len(sum(mutant))
+      x <- c(x, nx[ok])
+      y <- c(y, ny[ok])
+      age <- c(age, rep(-1L, sum(ok)))
+      geno <- c(geno, new_geno)
+      occupied <- c(occupied, key[ok])
+    }
+    age <- age + 1L
+    alive <- age < latent + infectious
+    r <- sqrt(x[alive]^2 + y[alive]^2)
+    q <- if (any(alive)) {
+      quantile(r, c(0.75, 0.95, 0.99), names = FALSE)
+    } else {
+      rep(NA, 3)
+    }
+    history[[t]] <- tibble(
+      time = t,
+      alive = sum(alive),
+      total = length(x),
+      q75 = q[1],
+      q95 = q[2],
+      q99 = q[3]
+    )
+    if (!any(alive) || sum(alive) > max_alive) break
+  }
+  list(
+    history = bind_rows(history),
+    pts = tibble(x, y, geno, alive = age < latent + infectious)
+  )
+}
+```
+
+---
+
+## 1. การเกิดคลื่นของการระบาด (wave formation) {#sec-wave-formation}
+
+### ระยะแพร่เชื้อสั้นเกินไป
+
+เริ่มจาก kernel แบบ exponential ที่ระยะเฉลี่ย $\mu = 1$ ซึ่งเป็น kernel ที่ง่ายมาก ตั้งระยะแฝง 2 ช่วงเวลาและระยะแพร่เชื้อ 2 ช่วงเวลา แล้วจำลองซ้ำ 200 ครั้ง
+
+```{r}
+#| label: short-infectious
+#| cache: true
+set.seed(901)
+short_runs <- map(1:200, \(i) {
+  simulate_spread(
+    "exponential",
+    latent = 2,
+    infectious = 2,
+    steps = 60,
+    mu = 1
+  )$history |>
+    slice_tail(n = 1)
+})
+short_end <- bind_rows(short_runs)
+p_extinct <- mean(short_end$alive == 0)
+```
+
+ใน 200 ครั้ง ประชากรสูญพันธุ์ไป `r round(100 * p_extinct)`% ส่วนที่เหลือก็มีขนาดเพียง `r round(median(short_end$total[short_end$alive > 0]))` ต้นติดเชื้อ (ค่ามัธยฐาน) หลังจาก 60 ช่วงเวลา แม้โดยเฉลี่ยแต่ละหน่วยสร้างลูกได้ 2 ตัวตลอดชีวิต แต่ลูกจำนวนมากตกในเซลล์ที่มีการติดเชื้ออยู่แล้วเพราะระยะแพร่สั้น จำนวนลูกที่สำเร็จจริงต่อหน่วยจึงใกล้ 1 หรือต่ำกว่า ประกอบกับความผันแปรของ Poisson ทำให้ประชากรเล็ก ๆ สูญพันธุ์ได้ง่าย ผลนี้บอกว่า**ความแออัดเฉพาะที่**จำกัดการระบาดได้ แม้ในทางทฤษฎีโรคควรเพิ่มขึ้น
+
+### ระยะแพร่เชื้อยาวขึ้น: คลื่นเดินทาง
+
+เพิ่มระยะแพร่เชื้อเป็น 5 ช่วงเวลา (คงระยะแฝง 2) แล้วจำลอง 100 ช่วงเวลา
+
+```{r}
+#| label: exp-wave
+#| cache: true
+set.seed(902)
+exp_run <- simulate_spread(
+  "exponential",
+  latent = 2,
+  infectious = 5,
+  steps = 100,
+  mu = 1
+)
+```
+
+```{r}
+#| label: fig-exp-pattern
+#| fig-cap: "Population expanding from a single infection at the origin with exponential dispersal (mean 1), latent period 2 and infectious period 5, after 100 time steps. Left: whole population; right: close-up of the front. Filled points: alive (latent or infectious); open points: dead."
+#| fig-width: 8
+#| fig-height: 4.2
+pts <- exp_run$pts |> mutate(State = if_else(alive, "Alive", "Dead"))
+lim <- max(abs(c(pts$x, pts$y)))
+pA <- ggplot(pts, aes(x, y, shape = State)) +
+  geom_point(size = 0.6) +
+  scale_shape_manual(values = c(16, 1)) +
+  coord_fixed(xlim = c(-lim, lim), ylim = c(-lim, lim)) +
+  labs(shape = NULL)
+pB <- pts |>
+  filter(abs(x - lim * 0.6) < 6, abs(y) < 6) |>
+  ggplot(aes(x, y, shape = State)) +
+  geom_point(size = 0.6) +
+  scale_shape_manual(values = c(16, 1)) +
+  coord_fixed() +
+  labs(shape = NULL)
+if (requireNamespace("patchwork", quietly = TRUE)) {
+  patchwork::wrap_plots(pA, pB, guides = "collect")
+} else {
+  pA
+}
+```
+
+ที่ระดับขนาดใหญ่ ประชากรเป็นวงกลมที่ขยายออก ภายในวงเป็นต้นที่ตายแล้ว ประชากรที่ยังมีชีวิตอยู่เป็นวงแหวนที่ขอบ ที่ระดับขนาดเล็ก ต้นที่ยังมีชีวิตอยู่กันหนาแน่นที่แนวหน้าเพราะลูกส่วนใหญ่ตกใกล้แม่ ด้านหลังแนวหน้าไม่มีต้นปกติให้ติดเชื้อเหลือแล้ว และด้านหน้ายังไม่มีเชื้อไปถึง
+
+@fig-exp-quantiles แสดงรัศมีที่ประชากร 75%, 95% และ 99% อยู่ภายในตามเวลา หลังช่วงเริ่มต้น ทุก quantile เพิ่มเป็นเส้นตรง แปลว่าแนวหน้าเคลื่อนด้วย**ความเร็วคงที่** รูปแบบนี้เรียกว่า **travelling wave** ความชันของเส้นคือความเร็วของคลื่น
+
+```{r}
+#| label: fig-exp-quantiles
+#| fig-cap: "Radius containing 75%, 95% and 99% of the living population against time for the simulation in the previous figure. Straight lines indicate a travelling wave of constant speed."
+#| fig-width: 7
+#| fig-height: 3.8
+exp_run$history |>
+  pivot_longer(c(q75, q95, q99), names_to = "Quantile", values_to = "radius") |>
+  mutate(Quantile = recode(Quantile, q75 = "75%", q95 = "95%", q99 = "99%")) |>
+  ggplot(aes(time, radius, linetype = Quantile)) +
+  geom_line() +
+  labs(x = "Time step", y = "Radius from origin")
+```
+
+### ความเร็วของคลื่นกับระยะแพร่
+
+จำลองซ้ำที่ระยะเฉลี่ย $\mu$ ต่าง ๆ แล้วประมาณความเร็วจากความชันของ quantile 95% ในช่วงหลัง (ตัดช่วงเริ่มต้นที่ประชากรยังเล็กทิ้ง)
+
+```{r}
+#| label: wave-speed
+#| cache: true
+wave_speed <- function(history, from_frac = 0.4) {
+  h <- history |> filter(time > max(time) * from_frac, !is.na(q95))
+  unname(coef(lm(q95 ~ time, data = h))[2])
+}
+set.seed(903)
+speed_mu <- expand_grid(mu = c(1, 2, 4, 8), rep = 1:3) |>
+  mutate(
+    speed = map_dbl(mu, \(m) {
+      wave_speed(
+        simulate_spread("exponential", 2, 5, steps = 80, mu = m)$history
+      )
+    })
+  )
+```
+
+```{r}
+#| label: fig-speed-mu
+#| fig-cap: "Wave speed (slope of the 95% quantile radius against time) against the mean dispersal distance of an exponential kernel; latent period 2, infectious period 5; three replicate simulations per distance."
+#| fig-width: 6
+#| fig-height: 3.8
+ggplot(speed_mu, aes(mu, speed)) +
+  geom_point() +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    se = FALSE,
+    colour = "black",
+    linewidth = 0.5
+  ) +
+  labs(
+    x = expression("Mean dispersal distance " * mu),
+    y = "Wave speed (distance per time step)"
+  )
+```
+
+ความเร็วของคลื่นเพิ่มเกือบเป็นสัดส่วนกับระยะแพร่เฉลี่ย คือถ้าหน่วยขยายพันธุ์ไปได้ไกลเป็นสองเท่า แนวหน้าก็เคลื่อนเร็วเกือบสองเท่า
+
+### (ขั้นสูง) ความเร็วของคลื่นกับอัตราการเพิ่ม
+
+ความเร็วของคลื่นไม่ได้ขึ้นกับระยะแพร่อย่างเดียว แต่ขึ้นกับอัตราการเพิ่มต่อหัวของประชากร (per capita rate of increase, $r$) ด้วย เราหา $r$ ได้จากการจำลองที่ระยะแพร่ไกลมาก ($\mu = 1000$) จนแทบไม่มีความแออัด ประชากรจึงเพิ่มแบบเอกซ์โพเนนเชียล และ $\ln(\text{ประชากร})$ เทียบกับเวลาเป็นเส้นตรงที่มีความชันเท่ากับ $r$
+
+ในแบบจำลองนี้ $r$ คำนวณจากทฤษฎีได้ด้วย ลูกที่เกิดในช่วงเวลา $t$ จะสร้างลูกของตัวเองในช่วงเวลา $t + L + 1$ ถึง $t + L + I$ ช่วงละ 1 ตัวโดยเฉลี่ย สมการ Euler–Lotka ของแบบจำลองจึงเป็น
+
+$$
+\sum_{k = L + 1}^{L + I} e^{-rk} = 1
+$$ {#eq-euler-lotka}
+
+ค่า $r$ ที่ทำให้สมการนี้เป็นจริงคืออัตราการเพิ่มของประชากรเมื่อไม่มีข้อจำกัดเรื่องพื้นที่
+
+```{r}
+#| label: growth-rate
+#| cache: true
+r_theory <- function(L, I) {
+  uniroot(\(r) sum(exp(-r * ((L + 1):(L + I)))) - 1, c(1e-6, 5))$root
+}
+r_sim <- function(L, I) {
+  repeat {
+    # re-run if the population dies out early
+    h <- simulate_spread(
+      "exponential",
+      L,
+      I,
+      steps = 150,
+      mu = 1000,
+      max_alive = 2e4
+    )$history
+    if (max(h$alive) > 2000) break
+  }
+  h <- h |> filter(alive > 200)
+  unname(coef(lm(log(alive) ~ time, data = h))[2])
+}
+set.seed(904)
+growth <- tribble(
+  ~L , ~I , 1 , 3 , 2 , 3 , 2 , 5 , 4 , 5 , 2 , 10
+) |>
+  mutate(
+    r_theory = map2_dbl(L, I, r_theory),
+    r_simulated = map2_dbl(L, I, r_sim),
+    speed_mu2 = map2_dbl(L, I, \(l, i) {
+      mean(replicate(
+        3,
+        wave_speed(
+          simulate_spread("exponential", l, i, steps = 80, mu = 2)$history
+        )
+      ))
+    })
+  )
+growth |>
+  knitr::kable(
+    digits = 3,
+    col.names = c(
+      "Latent period",
+      "Infectious period",
+      "r (Euler-Lotka)",
+      "r (simulated)",
+      "Wave speed (mu = 2)"
+    )
+  )
+```
+
+ค่า $r$ จากการจำลองใกล้ค่าทางทฤษฎี ซึ่งยืนยันว่าแบบจำลองทำงานถูกต้อง ระยะแฝงยาวทำให้ $r$ ต่ำ ระยะแพร่เชื้อยาวทำให้ $r$ สูง ความเร็วของคลื่นที่ระยะแพร่คงที่ ($\mu = 2$) โดยรวมเพิ่มตาม $r$ แต่ไม่ได้ขึ้นกับ $r$ อย่างเดียว วงจรชีวิตแบบ (1, 3) และ (2, 10) มี $r$ ใกล้กันแต่ความเร็วต่างกันชัดเจน เพราะความเร็วของแนวหน้าขึ้นกับว่าลูกแต่ละรุ่นตกห่างจากแม่ไกลแค่ไหน และตกในพื้นที่ที่ยังว่างได้มากเพียงใด ซึ่งขึ้นกับรูปแบบการสร้างลูกตลอดช่วงชีวิตด้วย ทฤษฎีของ travelling wave บอกว่าเมื่อ kernel มีหางลดลงแบบเอกซ์โพเนนเชียลหรือเร็วกว่า ความเร็วของคลื่นเป็นค่าคงที่ที่ขึ้นกับทั้ง $r$ และรูปของ kernel [@zadoks1994foci] แบบฝึกหัดข้อ 3 ให้ผู้อ่านหาความสัมพันธ์โดยประมาณเอง
+
+ข้อสังเกตเชิงจัดการโรคข้าวคือ ความเร็วที่ focus ของโรคขยายในนามาจากสองส่วนที่จัดการได้ต่างกัน พันธุ์ต้านทานแบบ partial resistance ซึ่งยืดระยะแฝงและลดการสร้างสปอร์ ลดความเร็วผ่าน $r$ ส่วนการเว้นระยะปลูกหรือแนวกันลมลดความเร็วผ่าน kernel
+
+---
+
+## (ขั้นสูง) Dual exponential: focus ทุติยภูมิ {#sec-dual-exponential}
+
+เปลี่ยน kernel เป็น dual exponential โดยให้หน่วยขยายพันธุ์ 99% ตกใกล้ที่ระยะเฉลี่ย 1 และ 1% ไปไกลที่ระยะเฉลี่ย 100 ซึ่งแทนสถานการณ์ที่หน่วยขยายพันธุ์ส่วนใหญ่ตกในแปลงเดิม แต่บางส่วนถูกลมพัดไปไกลแล้วตั้ง focus ใหม่
+
+```{r}
+#| label: dual-run
+#| cache: true
+set.seed(905)
+dual_run <- simulate_spread(
+  "dual",
+  2,
+  5,
+  steps = 120,
+  mu = 1,
+  theta = 0.99,
+  gamma = 100,
+  max_alive = 3e4
+)
+```
+
+```{r}
+#| label: fig-dual
+#| fig-cap: "Spread with a dual exponential kernel (99% of propagules with mean distance 1, 1% with mean distance 100). Left: all infected plants at the end of the run; right: radius quantiles of the living population against time. Hypothetical parameters."
+#| fig-width: 8.5
+#| fig-height: 4
+pD1 <- ggplot(dual_run$pts, aes(x, y)) + geom_point(size = 0.15) + coord_fixed()
+pD2 <- dual_run$history |>
+  pivot_longer(c(q75, q95, q99), names_to = "Quantile", values_to = "radius") |>
+  ggplot(aes(time, radius, linetype = Quantile)) +
+  geom_line() +
+  labs(x = "Time step", y = "Radius from origin")
+if (requireNamespace("patchwork", quietly = TRUE)) {
+  patchwork::wrap_plots(pD1, pD2)
+} else {
+  pD1
+}
+```
+
+ประชากรไม่ได้ขยายเป็นวงกลมเดียวอีกต่อไป แต่เป็น focus หลักกับ focus ทุติยภูมิจำนวนมากรอบ ๆ แต่ละ focus ขยายเป็นวงกลมของตัวเองด้วยความเร็วตาม kernel ส่วนใกล้ และส่งหน่วยขยายพันธุ์ไปตั้ง focus รุ่นถัดไปอีก quantile ของรัศมีจึงกระโดดเป็นช่วง ๆ เมื่อ focus ใหม่เกิดขึ้นไกลจากเดิม ภาพรวมของประชากรขนาดใหญ่ดูเหมือนแปลงที่มีโรคเป็นหย่อมกระจายทั่วไป ซึ่งคล้ายโรคไหม้ในนาที่พบหย่อมโรคหลายหย่อมพร้อมกัน
+
+---
+
+## 2. Power-law dispersal {#sec-power-law-dispersal}
+
+เปลี่ยน kernel เป็น Cauchy ที่มีค่ามัธยฐานเท่ากับ exponential ในหัวข้อแรก ($a = 0.69$) และใช้วงจรชีวิตเดิม (ระยะแฝง 2 ระยะแพร่เชื้อ 5) จำลองซ้ำสามครั้งเพื่อดูว่าผลต่างกันแค่ไหน
+
+```{r}
+#| label: cauchy-runs
+#| cache: true
+set.seed(906)
+cauchy_runs <- map(1:3, \(i) {
+  simulate_spread("cauchy", 2, 5, steps = 80, a = log(2), max_alive = 3e4)
+})
+```
+
+```{r}
+#| label: fig-cauchy
+#| fig-cap: "Spread with a Cauchy kernel (median 0.69) from three replicate simulations. Left: infected plants in replicate 1 within 200 units of the origin; right: 95% quantile radius of the living population against time (log scale) for each replicate, compared with the exponential kernel of the same median."
+#| fig-width: 8.5
+#| fig-height: 4
+pC1 <- cauchy_runs[[1]]$pts |>
+  filter(abs(x) < 200, abs(y) < 200) |>
+  ggplot(aes(x, y)) +
+  geom_point(size = 0.15) +
+  coord_fixed()
+q_all <- bind_rows(
+  imap(cauchy_runs, \(s, i) s$history |> mutate(Run = paste("Cauchy", i))),
+  exp_run$history |> filter(time <= 80) |> mutate(Run = "Exponential")
+)
+pC2 <- ggplot(q_all, aes(time, q95, linetype = Run)) +
+  geom_line() +
+  scale_y_log10() +
+  labs(x = "Time step", y = "95% quantile radius (log scale)", linetype = NULL)
+if (requireNamespace("patchwork", quietly = TRUE)) {
+  patchwork::wrap_plots(pC1, pC2)
+} else {
+  pC2
+}
+```
+
+```{r}
+#| label: cauchy-summary
+#| include: false
+cauchy_far <- map_dbl(cauchy_runs, \(s) max(sqrt(s$pts$x^2 + s$pts$y^2)))
+```
+
+รูปแบบต่างจาก exponential โดยสิ้นเชิง ไม่มีคลื่นที่ความเร็วคงที่ รัศมีของประชากรเพิ่มเร็วขึ้นเรื่อย ๆ (บนสเกล log ยังเป็นเส้นที่ชันขึ้น ไม่แบนลงเหมือนเส้นของ exponential) ต้นติดเชื้อที่ไกลที่สุดในสามรอบการจำลองอยู่ห่างจุดเริ่มต้น `r paste(format(round(cauchy_far), big.mark = ","), collapse = ", ")` หน่วย ทั้งที่ระยะมัธยฐานเท่ากับ exponential การแพร่แบบนี้เรียกว่า **dispersive wave** ความน่าจะเป็นที่ power law ให้ที่ระยะไกล แม้จะเล็กมาก แต่ใหญ่พอให้เกิดการเดินทางไกลเป็นครั้งคราว ส่วน kernel แบบ exponential ให้ความน่าจะเป็นที่ระยะไกลเล็กจนแทบเป็นศูนย์
+
+สามรอบการจำลองที่ใช้พารามิเตอร์เดียวกันยังให้ผลต่างกันมาก เพราะเหตุการณ์ช่วงแรกของการระบาดสำคัญมาก ถ้าหน่วยขยายพันธุ์ตัวหนึ่งในช่วงแรกบังเอิญไปไกล มันจะตั้ง focus ที่ห่างไกลและขยายต่อเป็นอิสระ ซึ่งเปลี่ยนรูปของการระบาดทั้งหมด สำหรับ exponential ความผันแปรเช่นนี้เฉลี่ยหายไปเมื่อประชากรใหญ่ขึ้น @shaw1995simulation อภิปรายผลนี้และผลต่อการทำนายการแพร่ของโรคข้ามทวีป
+
+---
+
+## 3. (ขั้นสูง) การวิเคราะห์รูปแบบด้วย conditional incidence {#sec-conditional-incidence}
+
+รูปแบบจากแต่ละ kernel ต่างกันชัดเจนด้วยตา วิธีวัดความต่างเชิงปริมาณวิธีหนึ่งคือดูว่า **conditional incidence** เปลี่ยนตามระดับขนาดอย่างไร conditional incidence คือ incidence ของโรคในหน่วยย่อยของหน่วยใหญ่ที่มีโรคแน่นอน วิธีทำด้วยมือในต้นฉบับคือ พิมพ์ภาพรูปแบบออกมา แบ่งเป็นสี่ช่อง นับว่ามีกี่ช่องที่มีจุด แบ่งช่องที่มีจุดออกเป็นสี่ช่องย่อยอีก นับว่าช่องย่อยกี่ช่องที่มีจุด สัดส่วนของช่องย่อยที่มีจุดคือ conditional incidence ที่ระดับขนาดนั้น
+
+ให้ $N(s)$ คือจำนวนช่องขนาด $s$ ที่มีจุดอย่างน้อยหนึ่งจุด conditional incidence เมื่อแบ่งช่องขนาด $s$ เป็นสี่ช่องขนาด $s/2$ คือ
+
+$$
+CI(s) = \frac{N(s/2)}{4\,N(s)}
+$$ {#eq-conditional-incidence}
+
+ถ้ารูปแบบเป็น fractal ที่มีมิติ $D$ คือ $N(s) \propto s^{-D}$ จะได้ $CI = 2^{D}/4 = 2^{D - 2}$ คงที่ทุกระดับขนาด รูปแบบที่เต็มพื้นที่ ($D = 2$) ให้ $CI = 1$ รูปแบบที่เป็นจุดเดี่ยว ($D = 0$) ให้ $CI = 0.25$ [@shaw1995simulation]
+
+```{r}
+#| label: fig-conditional-incidence
+#| fig-cap: "Conditional incidence (proportion of occupied sub-squares within occupied squares) against square size for patterns generated with exponential, dual exponential and Cauchy kernels. Square sizes halve from 1024 to 2 units."
+#| fig-width: 7
+#| fig-height: 4
+cond_incidence <- function(pts, sizes = 2^(10:1)) {
+  n_occ <- map_dbl(sizes, \(s) n_distinct(floor(pts$x / s), floor(pts$y / s)))
+  tibble(
+    size = sizes[-length(sizes)],
+    CI = n_occ[-1] / (4 * n_occ[-length(n_occ)])
+  )
+}
+bind_rows(
+  cond_incidence(exp_run$pts) |> mutate(Kernel = "Exponential"),
+  cond_incidence(dual_run$pts) |> mutate(Kernel = "Dual exponential"),
+  cond_incidence(cauchy_runs[[1]]$pts) |> mutate(Kernel = "Cauchy")
+) |>
+  ggplot(aes(size, CI, linetype = Kernel, shape = Kernel)) +
+  geom_line() +
+  geom_point() +
+  scale_x_log10(breaks = 2^(1:10)) +
+  geom_hline(yintercept = c(0.25, 1), colour = "grey60", linetype = "dotted") +
+  labs(x = "Square size (log scale)", y = "Conditional incidence")
+```
+
+รูปแบบจาก exponential ให้ conditional incidence สูง (ราว 0.8) ที่ช่องขนาดเล็ก เพราะภายใน focus เดียวต้นติดเชื้อเกือบเต็มพื้นที่ แต่ลดลงอย่างแรงที่ช่องใหญ่กว่าขนาด focus ทั้งหมด เพราะช่องส่วนใหญ่ว่าง รูปแบบจาก Cauchy มี conditional incidence ค่อนข้างคงที่ในช่วงกว้างของระดับขนาด ซึ่งเป็นลักษณะของ fractal ไม่มีระดับขนาดใดที่เป็นขนาด "ธรรมชาติ" ของกลุ่ม ส่วน dual exponential อยู่ระหว่างสองแบบ คือมีขนาดลักษณะสองระดับ ตามระยะเฉลี่ยใกล้และไกล
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch9-exercises}
+
+1. **kernel แบบ exponential:** วาดกราฟของ $p(x) = e^{-x}$ ด้วยมือบนกระดาษกราฟ (การวาดด้วยมือช่วยให้เข้าใจรูปของฟังก์ชันจริง ๆ) แล้วจำลอง 3 ช่วงเวลาด้วย `steps = 3` ด้วยระยะแพร่เชื้อ 2 ช่วงเวลา แบบจำลองทำงานอย่างไร เพราะอะไร
+2. **คลื่นเดินทาง:** ใช้ระยะแพร่เชื้อ 5 ช่วงเวลาขึ้นไป ดูรูปแบบที่ระดับขนาดเล็กและใหญ่ แล้วพล็อต quantile 95% เทียบกับเวลา เห็นอะไร ทำซ้ำที่ $\mu$ ต่าง ๆ แล้วพล็อตความเร็วเทียบกับ $\mu$
+3. **(ขั้นสูง) ความเร็วกับอัตราการเพิ่ม:** เปลี่ยนระยะแฝงและระยะแพร่เชื้อโดยคง $\mu = 2$ แล้วทำซ้ำที่ $\mu = 1000$ พล็อต $\ln(\text{ประชากร})$ เทียบกับเวลาของแต่ละกรณี ทำไมจึงเป็นเส้นตรง คำนวณ $r$ แล้วพล็อตความเร็วของคลื่นที่ $\mu = 2$ เทียบกับ $r$ หาความสัมพันธ์โดยประมาณระหว่างระยะแพร่เฉลี่ย อัตราการเพิ่ม และความเร็วของคลื่น (แนะ: ลองพล็อตความเร็ว/$\mu$ เทียบกับ $\sqrt{r}$ และ $r$)
+4. **(ขั้นสูง) Dual exponential:** ใช้ $\gamma/\alpha$ = 100 และ 1000 และ $\theta$ = 0.9 และ 0.99 จำลองจนประชากรใหญ่ แล้วพล็อต quantile เทียบกับเวลา เกิดอะไรขึ้น ภาพรวมของประชากรดูเป็นอย่างไร มีค่า $\theta$ ที่ทำให้การขยายเร็วที่สุดหรือไม่ [@zawolek1992]
+5. **Cauchy:** จำลองซ้ำ 10 ครั้งด้วยพารามิเตอร์เดียวกัน แล้วเทียบความผันแปรระหว่างรอบของรัศมี 95% ที่ช่วงเวลา 60 กับ kernel แบบ exponential เหตุการณ์ช่วงแรกของการระบาดสำคัญแค่ไหนในแต่ละกรณี
+6. **จีโนไทป์:** แบบจำลองบันทึกจีโนไทป์ของทุกต้นใน `pts$geno` พล็อตตำแหน่งของจีโนไทป์ที่พบบ่อยที่สุด 5 จีโนไทป์ สำหรับ exponential และ Cauchy จีโนไทป์ใหม่ที่เกิดในต้นที่อยู่ในพื้นที่ว่างมีโอกาสแพร่กว้างมากกว่าจีโนไทป์ที่เกิดกลาง focus หรือไม่ เพราะอะไร ผลนี้เกี่ยวกับการกระจายของสายพันธุ์ (race) ใหม่ของเชื้อโรคไหม้หรือโรคราสนิมอย่างไร [@wingen2007]
+7. **(ขั้นสูง) conditional incidence:** คำนวณ @eq-conditional-incidence ที่หลายช่วงเวลาของการจำลองเดียวกัน ความสัมพันธ์กับระดับขนาดเปลี่ยนตามการเพิ่มของประชากรหรือไม่ และ kernel แต่ละแบบให้ความสัมพันธ์ต่างกันอย่างไร
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@shaw1995simulation แสดงผลของ kernel ที่ไม่ลดลงแบบเอกซ์โพเนนเชียลต่อการขยายของประชากรและรูปแบบเชิงพื้นที่ ซึ่งเป็นพื้นฐานของบทนี้ @zadoks1994foci ทบทวนทฤษฎีการขยายของ focus @brown2002aerial ทบทวนการแพร่ของเชื้อโรคพืชทางอากาศในระดับทวีปและระดับโลก ส่วน @wingen2007 ศึกษาผลของรูป kernel ต่อโครงสร้างพันธุกรรมของประชากรเชื้อที่สืบพันธุ์แบบไม่อาศัยเพศ

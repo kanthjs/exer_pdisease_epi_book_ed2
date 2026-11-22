@@ -1,0 +1,427 @@
+# Distance-Based Statistics for Analyzing Spatial Point Pattern Data {#sec-point-patterns}
+
+<!-- เรียบเรียงจาก Chapter 8: Distance-Based Statistics for Analyzing Spatial Point Pattern Data (X. Xu and X. Hu), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้โปรแกรม Programita บน Windows กับไฟล์ข้อมูลจำลอง 7 ไฟล์ เล่มนี้ใช้ spatstat ใน R แทนตามข้อตกลง R ก่อนเสมอ
+     ไฟล์ข้อมูลของต้นฉบับไม่มี จึงจำลองรูปแบบจุดที่มีคุณสมบัติตามโจทย์ขึ้นใหม่ ทุกชุดเป็นข้อมูลสมมติ -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` และ `spatstat` ต้นฉบับใช้โปรแกรม Programita ซึ่งทำงานบน Windows เท่านั้น `spatstat` ทำได้ครบทุกอย่างที่บทนี้ต้องการ ทั้ง nearest neighbor distance, K-function, L-function, pair correlation function (O-ring) แบบตัวแปรเดียวและสองตัวแปร และการสร้าง simulation envelope ผู้อ่านควรเข้าใจทฤษฎีความน่าจะเป็นเบื้องต้นและ Poisson distribution (@sec-key-distributions) การทำแบบฝึกหัดใช้เวลา 2–4 ชั่วโมงขึ้นกับพื้นฐานเดิม
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายความต่างระหว่างการวิเคราะห์แบบ quadrat กับการวิเคราะห์จากระยะห่างระหว่างจุด
+- คำนวณและตีความ $G(w)$, $F(x)$, $L(r)$ และ pair correlation function $g(r)$
+- ทดสอบสมมติฐาน complete spatial randomness (CSR) ด้วย Monte Carlo simulation envelope
+- ใช้สถิติสองตัวแปรทดสอบว่าต้นที่เป็นโรครุ่นหลังอยู่ใกล้ต้นที่เป็นโรครุ่นก่อนมากกว่าที่คาดหรือไม่
+
+## บทนำ
+
+หลายครั้งเราสนใจตำแหน่งที่พบโรคจริง ๆ ไม่ใช่แค่ระดับโรคในแต่ละพื้นที่ ข้อมูลที่เป็นชุดของตำแหน่งที่บันทึกไว้ในพื้นที่ศึกษาเรียกว่า **spatial point pattern** แต่ละจุดเรียกว่า "event" เช่น ต้นที่เป็นโรค เป้าหมายหลักของการวิเคราะห์คือดูว่า event มีความสัมพันธ์เชิงพื้นที่กันหรือไม่ และถ้ามี สัมพันธ์กันอย่างไร ตัวอย่างเช่น ข้อมูลการพบ *Phytophthora ramorum* ในศูนย์จำหน่ายต้นไม้และเรือนเพาะชำในสหราชอาณาจักรที่บันทึกไว้หลายปี [@xu2009ramorum] ทำให้ตั้งคำถามได้สี่ข้อ
+
+1. แหล่งที่พบเชื้อมีความสัมพันธ์เชิงพื้นที่กันหรือไม่
+2. ถ้ามี ความสัมพันธ์นั้นอยู่ที่ระยะเท่าใด
+3. มีหลักฐานของความสัมพันธ์ข้ามเวลาระหว่างแหล่งที่พบเชื้อหรือไม่
+4. ถ้ามี อยู่ที่ระยะเท่าใด
+
+วิธีใน @sec-spatial-patterns และ @sec-patterns-distributions-sampling นับต้นเป็นโรคใน quadrat แล้วดูการแจกแจงของค่าที่นับได้ บทนี้ใช้ข้อมูลอีกแบบ คือระยะห่างระหว่าง event (interevent distance) ซึ่งตอบคำถามเรื่องระยะได้โดยตรง และไม่ขึ้นกับการเลือกขนาด quadrat
+
+บทนี้ตั้งข้อสมมติเพื่อให้เรียบง่ายไว้สี่ข้อ ข้อแรก ความเข้ม (intensity) ของ event คงที่ทั่วพื้นที่ศึกษา จึงละสถิติลำดับที่หนึ่ง (first-order statistics) ได้ ข้อสอง กระบวนการที่สร้างรูปแบบไม่ขึ้นกับทิศทาง (isotropic) ข้อสาม event เกิดได้ทุกตำแหน่งในพื้นที่ ซึ่งใกล้ความจริงในแปลงพืชไร่ แต่ไม่จริงสำหรับพืชในพื้นที่ธรรมชาติที่ต้นพืชกระจายไม่สม่ำเสมอ กรณีนั้นต้องวิเคราะห์โดยมีเงื่อนไขอยู่บนตำแหน่งที่เกิด event ได้เท่านั้น ข้อสี่ พื้นที่ศึกษาเป็นสี่เหลี่ยมผืนผ้า ต้นฉบับละการปรับแก้ผลของขอบ (edge correction) แต่ `spatstat` ปรับแก้ให้อัตโนมัติ
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(spatstat)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+
+# Convert a spatstat envelope / fv object to a tibble for ggplot
+fv_tbl <- function(x) as_tibble(as.data.frame(x))
+```
+
+---
+
+## ข้อมูลจำลอง {#sec-pp-data}
+
+ข้อมูลของต้นฉบับเป็นไฟล์จำลองที่ไม่ได้แนบมากับเล่มนี้ เราจึงจำลองรูปแบบจุดสี่ชุดในแปลงขนาด 100 × 100 m ให้มีคุณสมบัติตามโจทย์ของต้นฉบับ ทุกชุดเป็นข้อมูลสมมติ
+
+- `pp_random`: รูปแบบสุ่ม (CSR) จาก Poisson process
+- `pp_cluster`: รูปแบบเกาะกลุ่ม จาก Thomas process ซึ่งสุ่มจุดแม่ (เทียบได้กับ focus ของโรค) แล้ววางจุดลูกรอบจุดแม่ตาม normal distribution สองมิติ
+- `pp_regular`: รูปแบบสม่ำเสมอ จาก simple sequential inhibition คือวางจุดทีละจุดโดยห้ามใกล้จุดเดิมเกินระยะที่กำหนด
+- `pp_mixed`: รูปแบบที่ผลักกันที่ระยะสั้นแต่เกาะกลุ่มที่ระยะยาว สร้างจากรูปแบบเกาะกลุ่มแล้วตัดจุดที่ห่างจากจุดที่เก็บไว้ไม่ถึง 3 m ออก รูปแบบนี้คล้ายตัวอย่างในต้นฉบับ และเกิดได้จริงเมื่อต้นที่เป็นโรคอยู่เป็นหย่อม แต่ต้นพืชปลูกห่างกันอย่างน้อยเท่าระยะปลูก
+
+```{r}
+#| label: simulate-patterns
+set.seed(808)
+field <- owin(c(0, 100), c(0, 100))
+
+pp_random <- rpoispp(0.02, win = field)
+pp_cluster <- rThomas(kappa = 0.0015, scale = 3, mu = 13, win = field)
+pp_regular <- rSSI(r = 5, n = 200, win = field)
+
+# Clustered pattern thinned so that no two kept points are closer than 3 m
+hardcore_thin <- function(X, d) {
+  X <- X[sample(npoints(X))]
+  keep <- logical(npoints(X))
+  for (i in seq_len(npoints(X))) {
+    kept <- X[keep]
+    keep[i] <- npoints(kept) == 0 ||
+      min(crossdist(X[i], kept)) >= d
+  }
+  X[keep]
+}
+pp_mixed <- hardcore_thin(
+  rThomas(kappa = 0.003, scale = 6, mu = 25, win = field),
+  d = 3
+)
+
+patterns <- list(
+  Random = pp_random,
+  Clustered = pp_cluster,
+  Regular = pp_regular,
+  `Inhibition + clustering` = pp_mixed
+)
+sapply(patterns, npoints)
+```
+
+```{r}
+#| label: fig-pp-maps
+#| fig-cap: "Four simulated spatial point patterns of diseased plants in a 100 x 100 m field. Hypothetical data."
+#| fig-width: 8
+#| fig-height: 8
+imap(patterns, \(X, nm) tibble(x = X$x, y = X$y, Pattern = nm)) |>
+  bind_rows() |>
+  mutate(Pattern = fct_inorder(Pattern)) |>
+  ggplot(aes(x, y)) +
+  geom_point(size = 0.8) +
+  coord_fixed(expand = FALSE, xlim = c(0, 100), ylim = c(0, 100)) +
+  facet_wrap(~Pattern) +
+  labs(x = "x (m)", y = "y (m)")
+```
+
+---
+
+## Nearest neighbor distance {#sec-nearest-neighbor}
+
+สถิติที่ง่ายที่สุดคือระยะถึงเพื่อนบ้านที่ใกล้ที่สุด ซึ่งมีสองแบบ แบบแรกคือระยะจาก event ที่สุ่มเลือกไปยัง event ที่ใกล้ที่สุด (event–event distance) เขียนแทนด้วย $W$ แบบที่สองคือระยะจากจุดที่สุ่มเลือกในพื้นที่ (ไม่จำเป็นต้องเป็น event) ไปยัง event ที่ใกล้ที่สุด (point–event distance) เขียนแทนด้วย $X$ วิธีสรุปที่นิยมคือประมาณ cumulative distribution function ของทั้งสอง
+
+$$
+\hat{G}(w) = \frac{\#(w_i \le w)}{n}, \qquad \hat{F}(x) = \frac{\#(x_i \le x)}{m}
+$$ {#eq-G-F}
+
+เมื่อ $\#$ คือ "จำนวนของ" $w_i$ และ $x_i$ คือระยะที่วัดได้ $n$ คือจำนวน event ในพื้นที่ศึกษา และ $m$ คือจำนวนจุดสุ่มที่ใช้วัด $X$
+
+### การกระจายของระยะภายใต้ CSR
+
+ภายใต้ CSR event เป็นอิสระต่อกัน และจำนวน event ในพื้นที่ใด ๆ มี Poisson distribution ด้วยค่าเฉลี่ยเท่ากับ $\lambda$ คูณพื้นที่ เมื่อ $\lambda$ คือ intensity (จำนวน event เฉลี่ยต่อหน่วยพื้นที่) ความน่าจะเป็นที่ไม่มี event เลยในวงกลมรัศมี $x$ รอบจุดใดจุดหนึ่งจึงเท่ากับ $e^{-\lambda \pi x^2}$ และได้
+
+$$
+F(x) = \Pr(X \le x) = 1 - e^{-\lambda \pi x^2}
+$$ {#eq-F-csr}
+
+นั่นคือ $\lambda \pi X^2$ มี exponential distribution ที่ค่าเฉลี่ยเท่ากับ 1 จากผลนี้ได้ค่าเฉลี่ยและความแปรปรวนของ $X$
+
+$$
+E(X) = \frac{1}{2\sqrt{\lambda}}, \qquad \mathrm{Var}(X) = \frac{4 - \pi}{4 \pi \lambda}
+$$ {#eq-nn-moments}
+
+เหตุผลเดียวกันใช้กับ $W$ ภายใต้ CSR ด้วย ภายใต้ CSR $G(w)$ และ $F(x)$ จึงเป็นฟังก์ชันเดียวกัน ถ้า event เกาะกลุ่ม event จะมีเพื่อนบ้านอยู่ใกล้ $\hat{G}$ จึงขึ้นเร็วกว่า CSR ขณะที่จุดสุ่มจำนวนมากตกในช่องว่างระหว่างกลุ่ม $\hat{F}$ จึงขึ้นช้ากว่า CSR ถ้า event อยู่สม่ำเสมอจะได้ผลตรงข้าม
+
+### Clark–Evans test
+
+การทดสอบอย่างง่ายคือ Clark–Evans test ซึ่งเทียบค่าเฉลี่ยของระยะ $W$ จาก $m$ event กับ normal distribution ที่มีค่าเฉลี่ยและความแปรปรวนตาม @eq-nn-moments คือ $\bar{W} \sim N\!\left(\frac{1}{2\sqrt{\lambda}},\, \frac{4 - \pi}{4 \pi \lambda m}\right)$ อัตราส่วน $R = \bar{W}/E(W)$ เท่ากับ 1 ภายใต้ CSR น้อยกว่า 1 เมื่อเกาะกลุ่ม และมากกว่า 1 เมื่อสม่ำเสมอ
+
+ข้อควรระวังมีสองข้อ ข้อแรก การทดสอบนี้บอกแค่ว่ารูปแบบเบี่ยงจาก CSR แต่ไม่บอกว่าเบี่ยงอย่างไรที่ระยะใด ข้อสอง ทฤษฎีการแจกแจงข้างต้นสมมติว่าระยะที่ใช้เป็นอิสระต่อกัน แต่ระยะ nearest neighbor ของ event ทุกตัวไม่อิสระ (event สองตัวที่เป็นเพื่อนบ้านใกล้สุดของกันและกันนับระยะเดียวกันสองครั้ง) ต้นฉบับจึงแนะนำให้ใช้เฉพาะชุดย่อยของ event ที่ไม่มีจุดร่วมกัน `clarkevans.test()` ใน `spatstat` แก้ปัญหานี้อีกทางด้วยการปรับแก้ผลของขอบ หรือใช้ Monte Carlo test แทน normal approximation
+
+```{r}
+#| label: clark-evans
+map(patterns, \(X) clarkevans.test(X, correction = "Donnelly")) |>
+  imap(\(t, nm) {
+    tibble(Pattern = nm, R = unname(t$statistic), p_value = t$p.value)
+  }) |>
+  bind_rows() |>
+  knitr::kable(digits = 3, col.names = c("Pattern", "R", "p-value (two-sided)"))
+```
+
+รูปแบบเกาะกลุ่มได้ $R < 1$ รูปแบบสม่ำเสมอได้ $R > 1$ ส่วนรูปแบบสุ่มได้ค่าใกล้ 1 ตามคาด รูปแบบที่สี่น่าสนใจกว่า แม้จะเกาะกลุ่มที่ระยะยาว แต่ Clark–Evans test ซึ่งดูแค่ระยะถึงเพื่อนบ้านที่ใกล้ที่สุด เห็นเฉพาะการผลักกันที่ระยะสั้น ตัวเลขเดียวจึงอาจให้ภาพที่ไม่ครบ
+
+### Simulation envelope
+
+สำหรับรูปแบบที่บันทึกตำแหน่งครบทุกจุด เราดู $\hat{G}$ หรือ $\hat{F}$ ทั้งฟังก์ชันได้ แทนที่จะดูตัวเลขเดียว วิธีที่นิยมคือ Monte Carlo simulation จำลองรูปแบบภายใต้สมมติฐานว่าง (null hypothesis) $k$ ครั้ง เช่น ภายใต้ CSR สุ่มวาง $n$ event ในพื้นที่ศึกษา แล้วคำนวณ $G_i(w)$ ของแต่ละรูปแบบจำลอง ขอบบนและขอบล่าง (simulation envelope) ที่ระยะ $w$ คือ
+
+$$
+U(w) = \max_{i = 1, \ldots, k} G_i(w), \qquad L(w) = \min_{i = 1, \ldots, k} G_i(w)
+$$ {#eq-envelope}
+
+ถ้า $\hat{G}(w)$ ของข้อมูลอยู่นอก envelope ที่ระยะ $w$ ใด สรุปได้ว่ารูปแบบเบี่ยงจาก CSR ที่ระยะนั้น โดยมีความน่าจะเป็นภายใต้สมมติฐานว่าง
+
+$$
+\Pr\left(\hat{G}(w) > U(w)\right) = \Pr\left(\hat{G}(w) < L(w)\right) = \frac{1}{k + 1}
+$$ {#eq-envelope-p}
+
+เมื่อ $k = 99$ แต่ละด้านจึงมีระดับนัยสำคัญ 0.01 สิ่งสำคัญที่สุดคือ **สมมติฐานว่างกำหนดวิธีจำลองรูปแบบ** การเลือกสมมติฐานว่างจึงเป็นหัวใจของการวิเคราะห์และการตีความ
+
+```{r}
+#| label: fig-G-F-envelope
+#| fig-cap: "Nearest neighbor distance distributions G(w) (event-to-event) and F(x) (point-to-event) of the clustered pattern (solid) with envelopes from 99 CSR simulations (shaded) and the theoretical CSR curve (dashed). Hypothetical data."
+#| fig-width: 8
+#| fig-height: 3.8
+set.seed(81)
+env_G <- envelope(pp_cluster, Gest, nsim = 99, verbose = FALSE)
+env_F <- envelope(pp_cluster, Fest, nsim = 99, verbose = FALSE)
+bind_rows(
+        fv_tbl(env_G) |> mutate(Function = "G(w): event to event"),
+        fv_tbl(env_F) |> mutate(Function = "F(x): point to event")
+) |>
+        ggplot(aes(r)) +
+        geom_ribbon(aes(ymin = lo, ymax = hi), fill = "grey80") +
+        geom_line(aes(y = theo), linetype = "dashed") +
+        geom_line(aes(y = obs)) +
+        facet_wrap(~Function, scales = "free_x") +
+        labs(x = "Distance (m)", y = "Cumulative probability")
+```
+
+สำหรับรูปแบบเกาะกลุ่ม $\hat{G}$ อยู่เหนือ envelope เพราะ event ส่วนใหญ่มีเพื่อนบ้านอยู่ใกล้มาก ส่วน $\hat{F}$ อยู่ใต้ envelope เพราะจุดสุ่มจำนวนมากตกในพื้นที่ว่างระหว่างกลุ่ม ซึ่งต้องไปไกลกว่าจะเจอ event
+
+---
+
+## K-function และ L-function {#sec-k-function}
+
+nearest neighbor distance ใช้เฉพาะระยะถึง event ที่ใกล้ที่สุด จึงเห็นแค่รูปแบบที่ระยะเล็กที่สุด แต่สำหรับโรคพืช หน่วยเชื้ออาจมาจากแหล่งหลายระยะ แม้ต้นเป็นโรคที่ใกล้ที่สุดจะมีโอกาสเป็นแหล่งเชื้อสูงสุดก็ตาม การสรุปความสัมพันธ์ระหว่าง event ที่หลายระยะทำได้ด้วย **Ripley's K-function** ซึ่งนิยามว่า
+
+$$
+K(r) = \lambda^{-1} E\left[\#(\text{events within distance } r \text{ of an arbitrary event})\right]
+$$ {#eq-K}
+
+เมื่อ $\lambda$ คือ intensity ภายใต้ CSR จำนวน event ในวงกลมรัศมี $r$ มี Poisson distribution ด้วยค่าเฉลี่ยเท่ากับ $\lambda \pi r^2$ จึงได้ $K(r) = \pi r^2$ ค่า $K(r)$ ดูด้วยตายาก จึงนิยมแปลงเป็น **L-function**
+
+$$
+L(r) = \sqrt{\frac{K(r)}{\pi}} - r
+$$ {#eq-L}
+
+การแปลงนี้ทำให้ $L(r) = 0$ ภายใต้ CSR ทุกระยะ และช่วยให้ความแปรปรวนคงที่ขึ้น $L(r) > 0$ แปลว่าโดยเฉลี่ยมี event อยู่ในรัศมี $r$ รอบ event มากกว่าที่คาดภายใต้ CSR คือเกาะกลุ่มที่ระยะไม่เกิน $r$ ส่วน $L(r) < 0$ แปลว่าผลักกัน (repulsion)^[`spatstat::Lest()` คืนค่า $\sqrt{K(r)/\pi}$ โดยไม่ลบ $r$ บทนี้ลบ $r$ เองเพื่อให้ตรงกับ @eq-L] K-function ใช้ event ทุกคู่ จึงมีอำนาจในการปฏิเสธสมมติฐานว่างสูงกว่า nearest neighbor distance แต่เพราะเป็นฟังก์ชันสะสม ผลที่ระยะยาวจึงปนกับผลที่ระยะสั้น
+
+```{r}
+#| label: fig-L-envelopes
+#| fig-cap: "L(r) = sqrt(K(r)/pi) - r of four simulated patterns (solid line) with pointwise envelopes from 99 CSR simulations (shaded). Values above the envelope indicate aggregation and values below indicate regularity up to distance r. Hypothetical data."
+#| fig-width: 8
+#| fig-height: 6.5
+set.seed(82)
+L_env <- imap(patterns, \(X, nm) {
+  envelope(X, Lest, nsim = 99, rmax = 25, verbose = FALSE) |>
+    fv_tbl() |>
+    mutate(across(c(obs, theo, lo, hi), \(v) v - r), Pattern = nm)
+}) |>
+  bind_rows() |>
+  mutate(Pattern = fct_inorder(Pattern))
+ggplot(L_env, aes(r)) +
+  geom_ribbon(aes(ymin = lo, ymax = hi), fill = "grey80") +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_line(aes(y = obs)) +
+  facet_wrap(~Pattern, scales = "free_y") +
+  labs(x = "Distance r (m)", y = "L(r)")
+```
+
+รูปแบบสุ่มมี $L(r)$ อยู่ใน envelope ตลอด รูปแบบเกาะกลุ่มอยู่เหนือ envelope ทุกระยะ รูปแบบสม่ำเสมออยู่ใต้ envelope ที่ระยะสั้น ส่วนรูปแบบที่สี่อยู่ใต้ envelope ที่ระยะไม่เกินราว 3 m แล้วข้ามขึ้นเหนือ envelope ที่ระยะยาวกว่า ตรงกับวิธีที่เราสร้างข้อมูล ผลแบบนี้ตรงกับตัวอย่างในต้นฉบับที่พบการผลักกันที่ระยะน้อยกว่า 3 และการเกาะกลุ่มที่ระยะมากกว่า 3
+
+---
+
+## Pair correlation function (O-ring) {#sec-pcf}
+
+K-function บอกได้ว่ามีการเกาะกลุ่มหรือการผลักกัน "ภายในระยะ $r$" ซึ่งเหมาะเมื่อกระบวนการที่สนใจทำงานได้ไม่เกินระยะหนึ่ง แต่ไม่บอกว่าเกิดการเกาะกลุ่ม "ที่ระยะ $r$" พอดี สถิติที่ตอบคำถามหลังคือ neighborhood density function (NDF) ซึ่งเป็นค่าที่ไม่สะสม จึงไม่ปนผลที่ระยะยาวกับระยะสั้น ใน Programita เรียกว่า **O-ring statistic** $O(r)$ ซึ่งนับ event ในวงแหวนรอบ event แทนการนับในวงกลม และมีความสัมพันธ์ใกล้ชิดกับ **pair correlation function** $g(r)$
+
+$$
+g(r) = \frac{1}{2\pi r}\,\frac{dK(r)}{dr}, \qquad O(r) = \lambda\, g(r)
+$$ {#eq-pcf}
+
+ภายใต้ CSR $g(r) = 1$ หรือ $O(r) = \lambda$ ทุกระยะ $g(r) > 1$ แปลว่ามี event ที่ระยะ $r$ มากกว่าที่คาด (ดึงดูดกัน) และ $g(r) < 1$ แปลว่าน้อยกว่าที่คาด (ผลักกัน)^[ต้นฉบับเขียน $O(r) = g(r)$ ซึ่งคลาดเคลื่อน ที่ถูกคือ $O(r) = \lambda g(r)$ ตามที่ต้นฉบับเองใช้ในประโยคถัดมาว่า $O(r) = \lambda$ ภายใต้ความเป็นอิสระ ดู @wiegand2004rings]
+
+```{r}
+#| label: fig-pcf-mixed
+#| fig-cap: "Pair correlation function g(r) of the inhibition + clustering pattern with pointwise envelopes from 99 CSR simulations. The dashed line g(r) = 1 is the expectation under CSR. Hypothetical data."
+#| fig-width: 7
+#| fig-height: 3.8
+set.seed(83)
+env_g <- envelope(
+  pp_mixed,
+  pcf,
+  nsim = 99,
+  rmax = 25,
+  verbose = FALSE,
+  divisor = "d"
+)
+fv_tbl(env_g) |>
+  filter(r > 0.5) |>
+  ggplot(aes(r)) +
+  geom_ribbon(aes(ymin = lo, ymax = hi), fill = "grey80") +
+  geom_hline(yintercept = 1, linetype = "dashed") +
+  geom_line(aes(y = obs)) +
+  labs(x = "Distance r (m)", y = "g(r)")
+```
+
+$g(r)$ ของรูปแบบที่สี่เป็นศูนย์ที่ระยะไม่ถึง 3 m เพราะไม่มีคู่ใดอยู่ใกล้กันกว่านั้นเลย จากนั้นพุ่งเหนือ 1 ที่ระยะไม่กี่เมตร แล้วค่อย ๆ ลดลงจนเข้า envelope ระยะที่ $g(r)$ กลับมาใกล้ 1 บอกขนาดโดยประมาณของกลุ่ม ซึ่ง $L(r)$ บอกไม่ได้ชัดเพราะเป็นค่าสะสม
+
+---
+
+## รูปแบบสองตัวแปร: โรคแพร่จากต้นเดิมหรือไม่ {#sec-bivariate}
+
+ในระบาดวิทยาโรคพืช เรามักอยากรู้ว่าต้นที่เป็นโรคใหม่ ณ เวลา $t$ ติดเชื้อจากต้นที่เป็นโรคอยู่แล้ว ณ เวลา $t-1$ หรือไม่ คำถามนี้เกี่ยวกับความสัมพันธ์ระหว่างรูปแบบสองชนิด จึงใช้สถิติสองตัวแปร (bivariate) ของ nearest neighbor distance, K-function และ NDF ได้ ในการวิเคราะห์สองตัวแปร $K_{ij}(r)$ คือจำนวน event ชนิด $j$ (เช่น ต้นเป็นโรคใหม่ ณ เวลา $t$) ในรัศมี $r$ รอบ event ชนิด $i$ (ต้นที่เป็นโรค ณ เวลา $t-1$) หารด้วย intensity ของชนิด $j$ ส่วน $g_{ij}(r)$ คือรูปไม่สะสมของมัน สองชนิดอาจเป็นตัวแปรอื่นที่เวลาเดียวกันก็ได้ เช่น ต้นไม้เป็นโรคสองชนิด
+
+สมมติฐานว่างของรูปแบบสองตัวแปรต่างจากแบบตัวแปรเดียว เราไม่ได้สนใจว่าแต่ละรูปแบบสุ่มหรือไม่ แต่สนใจว่าสองรูปแบบ**เป็นอิสระต่อกัน**หรือไม่ ในโจทย์นี้ รูปแบบที่ 1 (ต้นเป็นโรคเดิม) อาจมีผลต่อรูปแบบที่ 2 (ต้นเป็นโรคใหม่) แต่รูปแบบที่ 2 ไม่มีผลย้อนกลับไปที่รูปแบบที่ 1 สมมติฐานว่างที่เหมาะจึงตรึงรูปแบบที่ 1 ไว้ที่เดิม แล้วสุ่มตำแหน่งของรูปแบบที่ 2 ใหม่ทุกครั้ง (Programita เรียกว่า "pattern 1 fix, pattern 2 random")
+
+จำลองข้อมูลสองชุด ทั้งสองชุดใช้ต้นเป็นโรค ณ เวลาที่ 1 ชุดเดียวกันซึ่งเกาะกลุ่ม ชุด A ต้นเป็นโรคใหม่ ณ เวลาที่ 2 อยู่ห่างจากต้นเดิม 4–7 m (เช่น สปอร์ปลิวตกที่ระยะนี้มากที่สุด) ชุด B ต้นเป็นโรคใหม่เกิดแบบสุ่มไม่ขึ้นกับต้นเดิม (เช่น เชื้อมาจากนอกแปลง)
+
+```{r}
+#| label: simulate-bivariate
+set.seed(808)
+time1 <- rThomas(kappa = 0.001, scale = 3, mu = 8, win = field)
+
+# New infections 4-7 m from a randomly chosen plant diseased at time 1
+spread_from <- function(src, n, rmin, rmax) {
+  i <- sample(npoints(src), n, replace = TRUE)
+  dist <- runif(n, rmin, rmax)
+  ang <- runif(n, 0, 2 * pi)
+  pts <- ppp(
+    src$x[i] + dist * cos(ang),
+    src$y[i] + dist * sin(ang),
+    window = owin(c(-20, 120), c(-20, 120))
+  )
+  pts[field]
+}
+time2_dep <- spread_from(time1, 140, 4, 7)
+time2_ind <- runifpoint(npoints(time2_dep), win = field)
+
+make_marked <- function(p1, p2) {
+  superimpose(`Time 1` = p1, `Time 2 (new)` = p2)
+}
+bivar <- list(
+  `A: dependent` = make_marked(time1, time2_dep),
+  `B: independent` = make_marked(time1, time2_ind)
+)
+```
+
+```{r}
+#| label: fig-bivariate-maps
+#| fig-cap: "Plants diseased at time 1 (filled circles) and newly diseased plants at time 2 (open triangles) in two simulated datasets: new infections 4-7 m from existing ones (A) and new infections independent of existing ones (B). Hypothetical data."
+#| fig-width: 8
+#| fig-height: 4.3
+imap(bivar, \(X, nm) as_tibble(as.data.frame(X)) |> mutate(Dataset = nm)) |>
+  bind_rows() |>
+  ggplot(aes(x, y, shape = marks)) +
+  geom_point(size = 1.2) +
+  scale_shape_manual(values = c(16, 2)) +
+  coord_fixed(expand = FALSE, xlim = c(0, 100), ylim = c(0, 100)) +
+  facet_wrap(~Dataset) +
+  labs(x = "x (m)", y = "y (m)", shape = NULL) +
+  theme(legend.position = "bottom")
+```
+
+ใน `spatstat` คำนวณ $g_{12}(r)$ ด้วย `pcfcross()` และกำหนดสมมติฐานว่างเองผ่านอาร์กิวเมนต์ `simulate` ฟังก์ชัน `null_fix1()` ด้านล่างตรึงต้นเป็นโรค ณ เวลาที่ 1 แล้วสุ่มตำแหน่งต้นเป็นโรคใหม่จำนวนเท่าเดิมทั่วแปลง 99 ครั้ง แล้วส่งรายการรูปแบบจำลองให้ `envelope()`
+
+```{r}
+#| label: fig-pcfcross
+#| fig-cap: "Bivariate pair correlation function g12(r) between plants diseased at time 1 and newly diseased plants at time 2, with envelopes from 99 simulations in which time-1 plants are fixed and time-2 plants are relocated at random. Hypothetical data."
+#| fig-width: 8
+#| fig-height: 3.8
+# Null model: time-1 plants fixed, new plants relocated at random (returns 99 patterns)
+null_fix1 <- function(X, nsim = 99) {
+  p1 <- split(X)[["Time 1"]]
+  n2 <- sum(marks(X) == "Time 2 (new)")
+  replicate(
+    nsim,
+    make_marked(p1, runifpoint(n2, win = field)),
+    simplify = FALSE
+  )
+}
+set.seed(84)
+g12 <- imap(bivar, \(X, nm) {
+  envelope(
+    X,
+    pcfcross,
+    i = "Time 1",
+    j = "Time 2 (new)",
+    nsim = 99,
+    rmax = 25,
+    divisor = "d",
+    verbose = FALSE,
+    simulate = null_fix1(X)
+  ) |>
+    fv_tbl() |>
+    mutate(Dataset = nm)
+}) |>
+  bind_rows()
+
+g12 |>
+  filter(r > 0.5) |>
+  ggplot(aes(r)) +
+  geom_ribbon(aes(ymin = lo, ymax = hi), fill = "grey80") +
+  geom_hline(yintercept = 1, linetype = "dashed") +
+  geom_line(aes(y = obs)) +
+  facet_wrap(~Dataset) +
+  labs(x = "Distance r (m)", y = expression(g[12](r)))
+```
+
+```{r}
+#| label: pcfcross-summary
+#| include: false
+above_A <- g12 |>
+  filter(Dataset == "A: dependent", obs > hi, r > 0.5) |>
+  pull(r)
+above_B <- g12 |>
+  filter(Dataset == "B: independent", obs > hi | obs < lo, r > 0.5) |>
+  pull(r)
+peak_A <- g12 |>
+  filter(Dataset == "A: dependent", r > 0.5) |>
+  slice_max(obs) |>
+  pull(r)
+n_r_B <- g12 |> filter(Dataset == "B: independent", r > 0.5) |> nrow()
+```
+
+ในชุด A $g_{12}(r)$ สูงสุดที่ระยะราว `r round(peak_A, 1)` m ซึ่งอยู่ในช่วง 4–7 m ที่ใช้สร้างข้อมูล และอยู่เหนือ envelope ตั้งแต่ราว `r round(min(above_A), 1)` ถึง `r round(max(above_A), 1)` m แปลว่ามีต้นเป็นโรคใหม่ในวงแหวนระยะเหล่านี้รอบต้นเป็นโรคเดิมมากกว่าที่คาดหากต้นเป็นโรคใหม่เกิดแบบสุ่ม ช่วงที่หลุดออกนอก envelope กว้างกว่า 4–7 m มาก เพราะต้นเป็นโรคเดิมเองเกาะกลุ่มกัน ต้นเป็นโรคใหม่ที่อยู่ 5 m จากต้นหนึ่งจึงอาจอยู่ 1 m หรือ 9 m จากต้นอื่นในกลุ่มเดียวกัน ระยะที่ $g_{12}(r)$ สูงสุดจึงบอกระยะการแพร่ได้ดีกว่าช่วงที่หลุดออกนอก envelope ส่วนชุด B $g_{12}(r)$ หลุดออกนอก envelope `r length(above_B)` ระยะจาก `r n_r_B` ระยะที่ประเมิน ซึ่งเข้ากันได้กับความเป็นอิสระของสองรูปแบบ
+
+::: {.callout-important}
+### envelope แบบ pointwise ไม่ใช่การทดสอบรวม
+
+ระดับนัยสำคัญใน @eq-envelope-p ใช้ได้ที่ระยะ $r$ ที่กำหนดไว้ล่วงหน้า**หนึ่งระยะ**เท่านั้น ถ้าเราดูกราฟแล้วหาว่าระยะไหนหลุด envelope เรากำลังทดสอบหลายระยะพร้อมกัน โอกาสที่จะพบระยะที่หลุดโดยบังเอิญจึงสูงกว่า 0.01 มาก ในการจำลองชุดอื่นที่สองรูปแบบเป็นอิสระต่อกันจริง ก็พบได้บ่อยว่ามีบางระยะหลุดออกนอก envelope ผู้อ่านลองเปลี่ยน `set.seed()` ของชุด B ดูได้ ถ้าต้องการการทดสอบรวมทุกระยะในครั้งเดียว ใช้ global envelope (`envelope(..., global = TRUE)`) หรือ `dclf.test()` และ `mad.test()` ใน `spatstat`
+:::
+
+```{r}
+#| label: global-tests
+set.seed(85)
+map(bivar, \(X) {
+  dclf.test(
+    X,
+    Lcross,
+    i = "Time 1",
+    j = "Time 2 (new)",
+    nsim = 99,
+    rinterval = c(0, 25),
+    verbose = FALSE,
+    simulate = null_fix1(X)
+  )$p.value
+}) |>
+  unlist() |>
+  enframe(name = "Dataset", value = "DCLF test p-value") |>
+  knitr::kable(digits = 3)
+```
+
+### เลือกสมมติฐานว่างให้ตรงกับคำถาม
+
+ในแปลงพืชไร่ ต้นพืชอยู่ในตำแหน่งที่แน่นอนตามแถวปลูก ต้นเป็นโรคใหม่จึงเกิดได้เฉพาะที่ตำแหน่งของต้นที่ยังไม่เป็นโรค ไม่ใช่ที่ใดก็ได้ในแปลง ถ้าบันทึกตำแหน่งต้นปกติไว้ด้วย สมมติฐานว่างที่ตรงกว่าคือ **random labelling** ตรึงตำแหน่งต้นทั้งหมดไว้ แล้วสุ่มว่าต้นไหนเป็นโรคใหม่จากต้นที่ยังปกติ ใน `spatstat` ทำได้ด้วย `rlabel()` การสุ่มตำแหน่งใหม่แบบต่อเนื่องอย่างที่ใช้ข้างต้นจะคลาดเคลื่อนเมื่อต้นพืชปลูกห่างกันมากเมื่อเทียบกับระยะที่สนใจ
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch8-exercises}
+
+1. **ทดสอบ CSR:** ใช้ `pp_random`, `pp_cluster` และ `pp_regular` ทดสอบว่าแต่ละรูปแบบเป็น CSR หรือไม่ และถ้าไม่ใช่ เบี่ยงไปอย่างไร ใช้ทั้ง $G$, $F$, $L$ และ $g$ แล้วเทียบว่าฟังก์ชันใดเห็นการเบี่ยงเบนได้ชัดที่สุดสำหรับแต่ละรูปแบบ
+2. **Clark–Evans ด้วยมือ:** สำหรับ `pp_cluster` คำนวณ $\hat{\lambda} = n/A$ ระยะ nearest neighbor เฉลี่ย (ใช้ `nndist()`) ค่าคาดหมาย $E(W)$ และความแปรปรวนจาก @eq-nn-moments แล้วคำนวณ $Z$ เทียบกับผลของ `clarkevans.test()` ทำซ้ำโดยใช้เฉพาะชุดย่อยของ event ที่ไม่มีคู่ nearest neighbor ร่วมกัน ผลต่างกันหรือไม่
+3. **ขนาดกลุ่ม:** สร้าง Thomas process ที่ `scale` = 2, 5 และ 10 m (คงจำนวนจุดรวมไว้ใกล้เคียงกัน) แล้วดูว่าระยะที่ $g(r)$ กลับมาใกล้ 1 เปลี่ยนไปอย่างไร ระยะนี้สัมพันธ์กับ `scale` อย่างไร
+4. **สองรูปแบบ:** เปลี่ยนระยะการแพร่ใน `spread_from()` เป็น 0–3 m และ 10–15 m แล้ววิเคราะห์ $g_{12}(r)$ ซ้ำ ผลบอกอะไรเกี่ยวกับ dispersal kernel ของโรค และทำไม $L_{12}(r)$ จึงบอกระยะการแพร่ได้ไม่ชัดเท่า $g_{12}(r)$
+5. **random labelling:** สร้างแปลงจำลองที่มีต้นพืชปลูกเป็นตาราง 1 × 1 m (ใช้ `gridcentres()` หรือ `expand_grid()`) กำหนดต้นเป็นโรค ณ เวลาที่ 1 และเวลาที่ 2 แล้วทดสอบความเป็นอิสระด้วย random labelling เทียบกับวิธีสุ่มตำแหน่งต่อเนื่อง ผลต่างกันอย่างไร
+6. **คิดเชิงโรคข้าว:** ถ้าบันทึกตำแหน่งกอข้าวที่เป็นโรคขอบใบแห้งในนาดำสองครั้งห่างกัน 2 สัปดาห์ จะใช้สมมติฐานว่างแบบใด และระยะใดของ $g_{12}(r)$ ที่น่าจะสะท้อนการแพร่ผ่านน้ำในแปลงหรือผ่านการสัมผัสระหว่างกอ
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@wiegand2004rings อธิบาย O-ring statistic และการเลือกสมมติฐานว่างในรายละเอียด ซึ่งเป็นพื้นฐานของโปรแกรม Programita @perry2006spatial เปรียบเทียบวิธีวิเคราะห์ spatial point pattern ที่ใช้ในนิเวศวิทยาพืช @baddeley2015spatstat เป็นคู่มือฉบับสมบูรณ์ของการวิเคราะห์ด้วย `spatstat` รวมทั้งรูปแบบที่ intensity ไม่คงที่และการปรับแก้ผลของขอบ ส่วน @xu2009ramorum เป็นตัวอย่างการวิเคราะห์ spatio-temporal ของ *P. ramorum* ด้วยวิธีในบทนี้

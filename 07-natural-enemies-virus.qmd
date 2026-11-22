@@ -1,0 +1,347 @@
+# Comparing the Effects of Natural Enemies on Plant Virus Epidemiology {#sec-natural-enemies-virus}
+
+<!-- เรียบเรียงจาก Chapter 7: Comparing the Effects of Natural Enemies on Plant Virus Epidemiology (Z. Chen and M. J. Jeger), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับให้โค้ด R ในไฟล์ Model1A.txt, Model1B.txt, Model2.txt ซึ่งเล่มนี้ไม่มี จึงเขียนแบบจำลองใหม่จากสมการในต้นฉบับ
+     พี่ต้นข้าว (22 พ.ย. 2026): ค่าพารามิเตอร์ที่ต้นฉบับไม่ได้ระบุ และรูปของฟังก์ชัน a, r, c ใน Model 2 เป็นค่าสมมติของเล่มนี้
+     ต้นฉบับบอกให้ดูรูปฟังก์ชันจริงใน Jeger et al. (2012) น้องกันต์ควรเทียบอีกครั้งถ้าเข้าถึงบทความได้ -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` และ `deSolve` ต้นฉบับแจกโค้ด R สามไฟล์สำหรับแบบจำลองสามแบบ เล่มนี้เขียนแบบจำลองทั้งหมดเป็นฟังก์ชันเดียวที่เปิดปิดส่วนต่าง ๆ ได้ด้วยพารามิเตอร์ ผู้อ่านไม่จำเป็นต้องรู้ที่มาของสมการเพื่อทำแบบฝึกหัด แต่ควรอ่านความหมายของแต่ละพจน์ให้เข้าใจ การทำแบบฝึกหัดใช้เวลาราว 1 ชั่วโมง
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายโครงสร้างของแบบจำลองพืช–ไวรัส–แมลงพาหะ–ศัตรูธรรมชาติแบบ compartment
+- จำลองผลของศัตรูธรรมชาติต่อประชากรแมลงพาหะและ incidence ของโรคไวรัส
+- อธิบายว่า alarm response และ cry for help อาจทำให้ศัตรูธรรมชาติเพิ่มการแพร่ของไวรัสได้อย่างไร
+- ตรวจว่ารูปของพจน์การถ่ายทอดเชื้อ (frequency-dependent หรือ density-dependent) เปลี่ยนข้อสรุปของแบบจำลองได้อย่างไร
+
+## บทนำ
+
+การใช้ศัตรูธรรมชาติควบคุมแมลงศัตรูพืชมีมานานหลายทศวรรษ และเป็นแกนหลักของการจัดการศัตรูพืชแบบผสมผสาน (integrated pest management) และเกษตรอินทรีย์ ในนาข้าว แมงมุมและมวนเขียวดูดไข่ (*Cyrtorhinus lividipennis*) เป็นตัวอย่างของศัตรูธรรมชาติที่ช่วยกดประชากรเพลี้ยกระโดดสีน้ำตาล
+
+นอกจากลดความเสียหายโดยตรงจากแมลงแล้ว ศัตรูธรรมชาติอาจช่วยควบคุมโรคที่มีแมลงเป็นพาหะได้ด้วย โดยเฉพาะโรคไวรัสที่ถ่ายทอดโดยแมลงในอันดับ Hemiptera เช่น เพลี้ยจักจั่น เพลี้ยกระโดด และเพลี้ยอ่อน แนวคิดตรงไปตรงมาคือ แมลงพาหะน้อยลงก็น่าจะแพร่ไวรัสได้น้อยลง
+
+แต่มีหลักฐานว่าการมีตัวห้ำหรือตัวเบียนกลับเพิ่ม incidence ของโรคไวรัสได้ [@smyrnioudis2001; @hodge2008] คำอธิบายหลักคือพฤติกรรมหนีของแมลงพาหะ เมื่อเพลี้ยอ่อนถูกตัวเบียนโจมตี มันจะปล่อยฟีโรโมนเตือนภัย (alarm pheromone) เพลี้ยอ่อนตัวอื่นจึงกระจายหนีออกจากกลุ่มไปยังต้นอื่น การหนีนี้เรียกว่า **alarm response** ซึ่งพาไวรัสไปยังต้นใหม่มากขึ้น อีกกลไกหนึ่งมาจากพืช ต้นที่ถูกแมลงดูดกินจะปล่อยสารระเหยที่ดึงดูดศัตรูธรรมชาติให้มายังจุดที่มีแมลง เรียกว่า **cry for help** ซึ่งเพิ่มความถี่ของการโจมตี และจึงเพิ่มการหนีของแมลงพาหะไปด้วย ความเชื่อมโยงของปรากฏการณ์เหล่านี้ทบทวนไว้ใน @jeger2012tritrophic
+
+บทนี้ใช้ระบบข้าวบาร์เลย์–*Barley yellow dwarf virus* (BYDV)–เพลี้ยอ่อน–แตนเบียนเป็นกรณีศึกษา เพลี้ยอ่อนเป็นพาหะของ BYDV ส่วนแตนเบียนถูกปล่อยเพื่อลดประชากรเพลี้ยอ่อน ระบบนี้คล้ายโรคไวรัสของข้าวที่มีเพลี้ยกระโดดหรือเพลี้ยจักจั่นเป็นพาหะ
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(deSolve)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## แบบจำลองพืช–แมลงพาหะ {#sec-model-1a}
+
+แบบจำลองนี้ต่อยอดจากแบบจำลอง SIR (susceptible, infectious, recovered) ที่ใช้กันแพร่หลายในระบาดวิทยา [@jeger2011parasitoid] และเป็นแบบจำลองต่อเนื่อง (continuous model) คือทุกการเปลี่ยนสถานะเกิดขึ้นพร้อมกันตลอดเวลา ต้นพืชมีสองสถานะ คือ ต้นปกติ ($Z$) และต้นติดไวรัส ($Z_i$) แบบจำลองสมมติว่าต้นที่ติดไวรัสไม่หายจากโรค เพลี้ยอ่อนมีสองสถานะ คือ เพลี้ยปกติ ($X$) และเพลี้ยที่มีไวรัส (viruliferous, $X_i$) การเปลี่ยนสถานะแสดงใน @fig-model1-diagram
+
+```{mermaid}
+%%| label: fig-model1-diagram
+%%| fig-cap: "Compartments and flows of the plant-aphid-virus model (Model 1A). Solid arrows: births and transitions; dashed arrows: virus acquisition and inoculation."
+flowchart LR
+  Z["Z: healthy plants"] -->|"inoculation (psi)"| Zi["Zi: infected plants"]
+  X["X: healthy aphids"] -->|"acquisition (phi)"| Xi["Xi: viruliferous aphids"]
+  Zi -.->|"virus source"| X
+  Xi -.->|"virus source"| Z
+  Z -->|"death (delta_Z)"| D1(( ))
+  Zi -->|"death (delta_Zi + gamma)"| D2(( ))
+  X -->|"death (delta_X)"| D3(( ))
+  Xi -->|"death (delta_Xi)"| D4(( ))
+```
+
+จากแผนภาพได้ระบบสมการ
+
+$$
+\begin{aligned}
+\frac{dX}{dt} &= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - (X + X_i)}{K_X} - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X \\
+\frac{dX_i}{dt} &= \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_{X_i} X_i \\
+\frac{dZ}{dt} &= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} - \psi\,\frac{X_i}{X + X_i}\,Z - \delta_Z Z \\
+\frac{dZ_i}{dt} &= \psi\,\frac{X_i}{X + X_i}\,Z - \delta_{Z_i} Z_i - \gamma Z_i
+\end{aligned}
+$$ {#eq-model1a}
+
+ประชากรเพลี้ยอ่อนและพืชเพิ่มตามพลวัตแบบ logistic เมื่อ $\lambda_X$ และ $\lambda_Z$ คืออัตราการเกิด และ $K_X$ และ $K_Z$ คือ carrying capacity ของเพลี้ยอ่อนและพืชตามลำดับ การเกิดของเพลี้ยอ่อนขึ้นกับปริมาณพืชที่มีให้กินด้วย ผ่านพจน์ $h(Z + Z_i)$ เมื่อ $h$ คืออัตราการกินพืช (herbivory rate) ลูกเพลี้ยที่เกิดใหม่ทุกตัวเป็นเพลี้ยปกติ เพราะแบบจำลองสมมติว่าไม่มีการถ่ายทอดไวรัสผ่านไข่ (transovarial transmission) และสมมติว่าการดูดกินของเพลี้ยไม่ทำให้พืชตาย
+
+$\phi$ คืออัตราการรับไวรัส (acquisition rate) ของเพลี้ยปกติ ซึ่งคูณกับสัดส่วนต้นติดไวรัส $Z_i/(Z + Z_i)$ และ $\psi$ คืออัตราการปลูกเชื้อ (inoculation rate) ซึ่งคูณกับสัดส่วนเพลี้ยที่มีไวรัส $X_i/(X + X_i)$ $\delta$ คืออัตราการตายตามธรรมชาติของแต่ละสถานะ และ $\gamma$ คืออัตราการตายที่เพิ่มขึ้นเพราะติดไวรัส
+
+### การเพิ่มแตนเบียน
+
+ขั้นต่อไปเพิ่มแตนเบียน ($Y$) เข้าไป ตอนนี้เพลี้ยอ่อนมีสี่สถานะ คือ ปกติ ($X$) ถูกเบียนแต่ไม่มีไวรัส ($X_p$) มีไวรัสแต่ไม่ถูกเบียน ($X_i$) และถูกเบียนและมีไวรัส ($X_{pi}$) เพลี้ยที่ถูกเบียนจะตายเมื่อแตนตัวเต็มวัยออกจากตัว แบบจำลองจึงสมมติว่าเพลี้ยที่ถูกเบียนไม่ได้อยู่นานพอจะสืบพันธุ์ แต่ยังรับและถ่ายทอดไวรัสได้ ให้ $a$ คือสัดส่วนของเพลี้ยที่ถูกเบียนต่อหน่วยเวลา (คล้ายอัตราการโจมตี) และ $d$ คือจำนวนแตนตัวใหม่ที่ออกจากเพลี้ยที่ถูกเบียนหนึ่งตัว
+
+$$
+\begin{aligned}
+\frac{dX}{dt} &= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - N}{K_X} - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X - aX \\
+\frac{dX_i}{dt} &= \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_{X_i} X_i - aX_i \\
+\frac{dX_p}{dt} &= aX - \phi\,\frac{Z_i}{Z + Z_i}\,X_p - \delta_{X_p} X_p - dX_p \\
+\frac{dX_{pi}}{dt} &= aX_i + \phi\,\frac{Z_i}{Z + Z_i}\,X_p - \delta_{X_{pi}} X_{pi} - dX_{pi} \\
+\frac{dY}{dt} &= d(X_p + X_{pi})\,\frac{K_Y - Y}{K_Y} - \delta_Y Y \\
+\frac{dZ}{dt} &= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} - \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_Z Z \\
+\frac{dZ_i}{dt} &= \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_{Z_i} Z_i - \gamma Z_i
+\end{aligned}
+$$ {#eq-model1b}
+
+เมื่อ $N = X + X_i + X_p + X_{pi}$ คือจำนวนเพลี้ยอ่อนทั้งหมด และ $K_Y$ คือ carrying capacity ของแตนเบียน แบบจำลองที่ไม่มีแตนเบียน (Model 1A) คือกรณีพิเศษของ @eq-model1b ที่ $a = 0$ และ $Y = X_p = X_{pi} = 0$
+
+### alarm response และ cry for help
+
+ขั้นสุดท้ายเพิ่ม alarm response และ cry for help ต้นฉบับเขียนปรากฏการณ์ทั้งสองเป็นฟังก์ชันสามตัว ฟังก์ชัน $a$ เปลี่ยนอัตราการโจมตีให้ขึ้นกับจำนวนแตน ฟังก์ชัน $r$ แทน alarm response และ $c$ แทน cry for help ทั้ง $r$ และ $c$ ขึ้นกับความหนาแน่นของเพลี้ยอ่อนและระดับการเกาะกลุ่มของเพลี้ย ($\alpha$) ยิ่งเพลี้ยเกาะกลุ่มมาก สัญญาณ cry for help ยิ่งแรงและโอกาสถูกโจมตียิ่งสูง ในสมการ อัตราการเบียน $aX$ ของ @eq-model1b ถูกแทนด้วย $[a\,c\,(1 - r)]\,Y X$ (และ $aX_i$ ด้วย $[a\,c\,(1 - r)]\,Y X_i$) พจน์ $(1 - r)$ คือสัดส่วนของการโจมตีที่เพลี้ยหนีไม่พ้น
+
+ต้นฉบับไม่ได้ให้รูปของฟังก์ชันทั้งสาม (อ้างไปที่ @jeger2012tritrophic) เล่มนี้จึงใช้รูปอย่างง่ายที่มีพฤติกรรมตามที่ต้นฉบับบรรยาย
+
+$$
+r = \alpha\,\frac{N}{N + N_{1/2}}, \qquad
+c = 1 + \alpha\,\frac{N}{N + N_{1/2}}, \qquad
+a(Y) = \frac{a_0}{Y + Y_{1/2}}
+$$ {#eq-model2-functions}
+
+เมื่อ $N_{1/2}$ คือจำนวนเพลี้ยที่ทำให้ $r$ และส่วนเพิ่มของ $c$ ขึ้นถึงครึ่งหนึ่งของค่าสูงสุด และ $a_0$ คืออัตราการโจมตีสูงสุดต่อเพลี้ยหนึ่งตัวเมื่อแตนมีมาก ($a\,Y \to a_0$ เมื่อ $Y \gg Y_{1/2}$) ทั้ง $r$ และ $c$ เพิ่มตามความหนาแน่นของเพลี้ยและตาม $\alpha$ ส่วน $a(Y)\,Y$ อิ่มตัวเมื่อแตนมาก ซึ่งแทนการแย่งเหยื่อกันเองของแตน
+
+::: {.callout-warning}
+### ช่องว่างในสมการของต้นฉบับ
+
+ต้นฉบับบรรยายว่าเมื่อ alarm response แรง เพลี้ยอ่อนจะกระจายตัวมากขึ้น และการรับและการปลูกเชื้อไวรัสจะเพิ่มขึ้น แต่ในสมการของ Model 2 ที่พิมพ์ไว้ $r$ ปรากฏเฉพาะในพจน์ $(1 - r)$ ซึ่ง**ลด**การเบียนเท่านั้น ไม่มีพจน์ใดที่ทำให้การหนีเพิ่ม $\phi$ หรือ $\psi$ เล่มนี้จึงเพิ่มตัวคูณ $(1 + \varepsilon r)$ ให้ $\phi$ และ $\psi$ ใน Model 2 โดย $\varepsilon$ คือความแรงของผลการหนีต่อการถ่ายทอดไวรัส ถ้า $\varepsilon = 0$ จะได้สมการตามที่ต้นฉบับพิมพ์ทุกประการ
+:::
+
+### การเขียนแบบจำลองใน R
+
+ฟังก์ชันเดียวด้านล่างครอบคลุมทั้งสามแบบจำลอง `model2 = 0` ให้สมการตาม @eq-model1b ส่วน `model2 = 1` ใช้ฟังก์ชันใน @eq-model2-functions อาร์กิวเมนต์ `density_dep` ใช้ในหัวข้อ @sec-transmission-form
+
+```{r}
+#| label: vector-model
+vector_rhs <- function(t, y, p) {
+  with(as.list(c(y, p)), {
+    N <- X + Xi + Xp + Xpi
+    pZ <- Zi / (Z + Zi) # proportion of infected plants
+    # proportion (frequency-dependent) or density of viruliferous aphids
+    pX <- if (density_dep == 1) (Xi + Xpi) / KX else (Xi + Xpi) / N
+    if (model2 == 1) {
+      r <- alpha * N / (N + N_half) # alarm response
+      cc <- 1 + alpha * N / (N + N_half) # cry for help
+      att <- a * cc * (1 - r) * Y / (Y + Y_half)
+      boost <- 1 + escape * r # escape raises transmission
+    } else {
+      att <- a
+      boost <- 1
+    }
+    acq <- phi * boost * pZ # per-aphid acquisition rate
+    ino <- psi * boost * pX # per-plant inoculation rate
+    list(c(
+      X = h *
+        (Z + Zi) *
+        lamX *
+        (X + Xi) *
+        (KX - N) /
+        KX -
+        acq * X -
+        dX * X -
+        att * X,
+      Xi = acq * X - dXi * Xi - att * Xi,
+      Xp = att * X - acq * Xp - dXp * Xp - d * Xp,
+      Xpi = att * Xi + acq * Xp - dXpi * Xpi - d * Xpi,
+      Y = d * (Xp + Xpi) * (KY - Y) / KY - dY * Y,
+      Z = lamZ * (Z + Zi) * (KZ - (Z + Zi)) / KZ - ino * Z - dZ * Z,
+      Zi = ino * Z - dZi * Zi - gam * Zi
+    ))
+  })
+}
+
+run_vector <- function(p, y0, times = seq(0, 120, by = 0.5)) {
+  ode(y0, times, vector_rhs, p) |>
+    as.data.frame() |>
+    as_tibble() |>
+    mutate(incidence = Zi / (Z + Zi), aphids = X + Xi + Xp + Xpi)
+}
+```
+
+### ค่าพารามิเตอร์
+
+ต้นฉบับระบุค่าเริ่มต้นไว้บางส่วน คือ เพลี้ยปกติ 100 ตัวในแปลงที่มีพืช 500 ต้น เป็นต้นติดไวรัส 100 ต้น อัตราการรับและการปลูกเชื้อ 0.5 ใน Model 1B ปล่อยแตนเบียน 10 ตัว อัตราการโจมตี 0.8 และแตนออกจากเพลี้ยที่ถูกเบียน 90% ($d = 0.9$) ส่วนใน Model 2 ระดับการเกาะกลุ่ม $\alpha = 0.5$ ค่าอื่นอยู่ในไฟล์โค้ดที่เล่มนี้ไม่มี จึงตั้งเป็นค่าสมมติ (@tbl-vector-params) หน่วยเวลาเป็นวัน
+
+```{r}
+#| label: tbl-vector-params
+#| tbl-cap: "Parameter values used in this chapter. Values marked 'Original' follow the APS exercise; all others are hypothetical values chosen for illustration. Time unit: day."
+params_1a <- c(
+  h = 0.002,
+  lamX = 0.3,
+  KX = 5000,
+  phi = 0.5,
+  psi = 0.5,
+  dX = 0.05,
+  dXi = 0.05,
+  dXp = 0.05,
+  dXpi = 0.05,
+  a = 0,
+  d = 0.9,
+  KY = 1000,
+  dY = 0.1,
+  lamZ = 0.05,
+  KZ = 500,
+  dZ = 0.01,
+  dZi = 0.01,
+  gam = 0.02,
+  model2 = 0,
+  alpha = 0.5,
+  N_half = 500,
+  Y_half = 50,
+  escape = 1,
+  density_dep = 0
+)
+original <- c("phi", "psi", "a", "d", "alpha")
+tibble(Parameter = names(params_1a), Value = unname(params_1a)) |>
+  filter(!Parameter %in% c("model2", "density_dep")) |>
+  mutate(
+    Value = if_else(Parameter == "a", 0.8, Value),
+    Source = if_else(Parameter %in% original, "Original", "Hypothetical")
+  ) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: scenarios
+y0_1a <- c(X = 100, Xi = 0, Xp = 0, Xpi = 0, Y = 0, Z = 400, Zi = 100)
+y0_1b <- replace(y0_1a, "Y", 10)
+params_1b <- replace(params_1a, "a", 0.8)
+params_2 <- replace(params_1b, "model2", 1)
+
+sims <- bind_rows(
+  run_vector(params_1a, y0_1a) |> mutate(Model = "1A: no parasitoid"),
+  run_vector(params_1b, y0_1b) |> mutate(Model = "1B: parasitoid"),
+  run_vector(params_2, y0_1b) |> mutate(Model = "2: alarm + cry for help")
+)
+```
+
+---
+
+## แบบฝึกหัดที่ 1: มีและไม่มีศัตรูธรรมชาติ {#sec-with-without-enemies}
+
+@fig-vector-sims แสดงผลของสามแบบจำลอง แผงซ้ายบนเป็นเพลี้ยอ่อนทั้งหมด แผงขวาบนเป็นแตนเบียน แผงซ้ายล่างเป็นสัดส่วนของเพลี้ยที่มีไวรัส และแผงขวาล่างเป็น incidence ของต้นติดไวรัส
+
+```{r}
+#| label: fig-vector-sims
+#| fig-cap: "Aphids, parasitoids, proportion of viruliferous aphids and plant disease incidence over 120 days in Model 1A (no parasitoid), Model 1B (parasitoid) and Model 2 (alarm response and cry for help). Aphid and parasitoid numbers on a log10(1 + x) scale. Hypothetical parameters except those in the original exercise."
+#| fig-width: 8.5
+#| fig-height: 6
+sims |>
+       mutate(prop_viruliferous = (Xi + Xpi) / aphids) |>
+       select(
+              time,
+              Model,
+              Aphids = aphids,
+              Parasitoids = Y,
+              `Viruliferous aphids (proportion)` = prop_viruliferous,
+              `Disease incidence` = incidence
+       ) |>
+       pivot_longer(-c(time, Model)) |>
+       mutate(
+              value = if_else(
+                     name %in% c("Aphids", "Parasitoids"),
+                     log10(1 + value),
+                     value
+              ),
+              name = fct_inorder(name)
+       ) |>
+       ggplot(aes(time, value, linetype = Model)) +
+       geom_line() +
+       facet_wrap(~name, scales = "free_y") +
+       labs(x = "Day", y = NULL, linetype = NULL) +
+       theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: vector-summary
+#| include: false
+first_time <- function(time, x, level) time[which(x >= level)[1]]
+vec_sum <- sims |>
+  group_by(Model) |>
+  summarise(
+    t50 = first_time(time, incidence, 0.5),
+    t80 = first_time(time, incidence, 0.8),
+    inc_end = last(incidence),
+    aphid_min = min(aphids),
+    aphid_end = last(aphids),
+    Y_peak = max(Y),
+    Y_end = last(Y)
+  )
+s1a <- vec_sum[1, ]
+s1b <- vec_sum[2, ]
+s2 <- vec_sum[3, ]
+```
+
+เมื่อไม่มีแตนเบียน (Model 1A) เพลี้ยอ่อนเพิ่มจาก 100 ตัวจนใกล้ carrying capacity และเกือบทั้งหมดกลายเป็นเพลี้ยที่มีไวรัส incidence ของโรคขึ้นถึง 50% ในวันที่ `r s1a$t50` และถึง 80% ในวันที่ `r s1a$t80` ผลนี้เป็นไปตามคาด เพราะเริ่มต้นมีต้นติดไวรัสถึง 20% และอัตราการรับและการปลูกเชื้อสูง
+
+เมื่อปล่อยแตนเบียน 10 ตัว (Model 1B) แตนเพิ่มจำนวนอย่างรวดเร็วจนสูงสุดราว `r round(s1b$Y_peak)` ตัว และกดเพลี้ยอ่อนลงจนเหลือต่ำกว่า 1 ตัว จากนั้นแตนก็ลดลงตามเพราะไม่มีเหยื่อ แต่ incidence ของโรคกลับเพิ่ม**เร็วขึ้น**เล็กน้อย คือถึง 80% ในวันที่ `r s1b$t80` เทียบกับวันที่ `r s1a$t80` ของ Model 1A และจบที่ระดับใกล้กัน ทั้งที่เพลี้ยอ่อนเกือบหมดไปตั้งแต่ราววันที่ 10 ที่เป็นเช่นนี้เพราะลูกเพลี้ยที่เกิดใหม่ทุกตัวเป็นเพลี้ยปกติ ใน Model 1A ลูกเพลี้ยจำนวนมากจึงเจือจางสัดส่วนของเพลี้ยที่มีไวรัส เมื่อแตนกดการเกิดของเพลี้ยรุ่นใหม่ สัดส่วนเพลี้ยที่มีไวรัสจึงสูงขึ้นเร็วกว่า (ในวันที่ 6 ราว 0.50 เทียบกับ 0.41 ใน Model 1A) และอัตราการปลูกเชื้อในสมการขึ้นกับสัดส่วนนี้
+
+---
+
+## แบบฝึกหัดที่ 2: alarm response และ cry for help {#sec-alarm-cry}
+
+ใน Model 2 ทุกค่าเหมือน Model 1B ยกเว้นเพิ่มฟังก์ชัน $a$, $r$ และ $c$ ด้วยระดับการเกาะกลุ่ม $\alpha = 0.5$ ผลใน @fig-vector-sims ต่างจาก Model 1B ชัดที่ตอนท้าย ใน Model 1B ทั้งเพลี้ยอ่อนและแตนหายไปจากระบบ แต่ใน Model 2 เพลี้ยอ่อนลดลงต่ำสุดราว `r signif(s2$aphid_min, 2)` ตัวแล้วฟื้นกลับขึ้นมาเป็น `r round(s2$aphid_end)` ตัวในวันที่ 120 ขณะที่แตนเหลือ `r signif(s2$Y_end, 2)` ตัว เหตุผลคือการโจมตีใน Model 2 ขึ้นกับจำนวนแตน ($a(Y)\,Y$) เมื่อแตนลดลงการเบียนก็ลดตาม และพจน์ $(1 - r)$ ยังให้เพลี้ยบางส่วนหนีพ้น เพลี้ยที่เหลือจึงฟื้นตัวได้ ส่วนใน Model 1B อัตราการเบียน $a = 0.8$ ต่อวันคงที่**ไม่ว่าจะมีแตนกี่ตัว** เพลี้ยจึงถูกกดต่อไปแม้แตนเหลือน้อยมาก ซึ่งเป็นสมมติฐานที่ไม่สมจริงของ Model 1B
+
+ในด้านโรค Model 2 ถึง incidence 80% ในวันที่ `r s2$t80` เร็วที่สุดในสามแบบจำลอง ส่วนใหญ่เป็นผลของตัวคูณ $(1 + \varepsilon r)$ ที่เพิ่มอัตราการถ่ายทอดไวรัสในช่วงที่เพลี้ยยังมีมาก ถ้าตั้ง $\varepsilon = 0$ (สมการตามที่ต้นฉบับพิมพ์) จะถึง 80% ช้าลงเป็นราววันที่ 9.5 ข้อสรุปตามผิวของแบบจำลองนี้คือ ศัตรูธรรมชาติไม่ได้ลดการแพร่ของไวรัส และเมื่อรวม alarm response ยังเร่งให้โรคตั้งตัวเร็วขึ้น ซึ่งสอดคล้องกับผลทดลองของ @smyrnioudis2001 แต่ก่อนจะเชื่อข้อสรุปนี้ ต้องดูหัวข้อถัดไป
+
+---
+
+## รูปของพจน์การถ่ายทอดเชื้อเปลี่ยนข้อสรุป {#sec-transmission-form}
+
+ผลของ Model 1B มีจุดที่ควรสงสัย เพลี้ยอ่อนเหลือไม่ถึงหนึ่งตัวตั้งแต่ราววันที่ 10 แต่โรคยังเพิ่มเร็วเท่าเดิม สาเหตุอยู่ที่พจน์การปลูกเชื้อ $\psi\,(X_i + X_{pi})/N$ ซึ่งขึ้นกับ**สัดส่วน**ของเพลี้ยที่มีไวรัส ไม่ใช่**จำนวน** ถ้ามีเพลี้ยเหลือ 0.1 ตัวและทั้งหมดมีไวรัส สัดส่วนก็ยังเป็น 1 และอัตราการปลูกเชื้อต่อต้นก็เท่ากับเมื่อมีเพลี้ย 3,000 ตัว รูปแบบนี้เรียกว่าการถ่ายทอดแบบ **frequency-dependent** เหมาะกับระบบที่จำนวนครั้งที่แมลงหนึ่งตัวลงกินพืชคงที่ และจำนวนแมลงต่อต้นไม่เปลี่ยนมาก แต่ไม่เหมาะกับการศึกษาผลของการลดจำนวนแมลงพาหะ เพราะรูปของสมการตัดผลนั้นทิ้งไปตั้งแต่ต้น
+
+อีกทางเลือกคือการถ่ายทอดแบบ **density-dependent** ซึ่งให้อัตราการปลูกเชื้อต่อต้นแปรตามจำนวนเพลี้ยที่มีไวรัส เล่มนี้เขียนเป็น $\psi\,(X_i + X_{pi})/K_X$ เพื่อให้มีหน่วยเดียวกับแบบเดิม และให้ค่าเท่ากันเมื่อเพลี้ยเต็ม carrying capacity ใน R เปลี่ยนแค่ `density_dep = 1`
+
+```{r}
+#| label: fig-transmission-form
+#| fig-cap: "Disease incidence in Models 1A, 1B and 2 with frequency-dependent inoculation (as printed in the original exercise) and density-dependent inoculation. Hypothetical parameters except those in the original exercise."
+#| fig-width: 8
+#| fig-height: 3.8
+sims_dd <- bind_rows(
+  run_vector(replace(params_1a, "density_dep", 1), y0_1a) |>
+    mutate(Model = "1A: no parasitoid"),
+  run_vector(replace(params_1b, "density_dep", 1), y0_1b) |>
+    mutate(Model = "1B: parasitoid"),
+  run_vector(replace(params_2, "density_dep", 1), y0_1b) |>
+    mutate(Model = "2: alarm + cry for help")
+)
+bind_rows(
+  sims |> mutate(Transmission = "Frequency-dependent"),
+  sims_dd |> mutate(Transmission = "Density-dependent")
+) |>
+  mutate(Transmission = fct_inorder(Transmission)) |>
+  ggplot(aes(time, incidence, linetype = Model)) +
+  geom_line() +
+  facet_wrap(~Transmission) +
+  labs(x = "Day", y = "Disease incidence", linetype = NULL) +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: dd-summary
+#| include: false
+dd_end <- sims_dd |>
+  group_by(Model) |>
+  summarise(inc30 = incidence[time == 30], inc_end = last(incidence))
+```
+
+เมื่อการถ่ายทอดขึ้นกับจำนวนเพลี้ย ข้อสรุปกลับด้านทั้งหมด ไม่มีแตนเบียน โรคยังระบาดจนเกือบทุกต้น แต่ช้าลง เพราะต้องรอให้เพลี้ยเพิ่มจำนวนก่อน เมื่อมีแตนเบียน incidence ในวันที่ 30 เหลือเพียง `r round(dd_end$inc30[2], 2)` (Model 1B) และ `r round(dd_end$inc30[3], 2)` (Model 2) แล้วลดลงต่อเพราะต้นติดไวรัสตายเร็วกว่าต้นปกติ ศัตรูธรรมชาติจึงเป็นมาตรการควบคุมโรคที่ได้ผลมาก ผลของ alarm response ในกรณีนี้มีอยู่แต่เล็ก เพราะเมื่อเพลี้ยถูกกดลงแล้ว $r$ ก็ลดลงตามความหนาแน่นของเพลี้ย
+
+บทเรียนของหัวข้อนี้ไม่ได้อยู่ที่ว่าแบบไหนถูก ระบบจริงอาจอยู่ระหว่างสองแบบ และขึ้นกับพฤติกรรมการลงกินของแมลงแต่ละชนิด ประเด็นคือ ข้อสรุปเชิงนโยบาย ("ศัตรูธรรมชาติช่วยหรือไม่ช่วยลดโรคไวรัส") อาจเป็นผลของรูปสมการที่ผู้สร้างแบบจำลองเลือก มากกว่าเป็นผลของชีววิทยา ก่อนใช้ผลของแบบจำลองใด ๆ จึงต้องถามเสมอว่าข้อสมมติในแต่ละพจน์สมเหตุสมผลกับระบบที่สนใจหรือไม่ @jeger2011parasitoid อภิปรายผลของแบบจำลองนี้กับรูปแบบการถ่ายทอดต่าง ๆ ไว้อย่างละเอียด
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch7-exercises}
+
+1. **Model 1A:** จาก @fig-vector-sims โรคแพร่อย่างไรเมื่อไม่มีศัตรูธรรมชาติ เป็นไปตามที่คาดหรือไม่ ลองลดจำนวนต้นติดไวรัสเริ่มต้นเหลือ 5 ต้น (`Z = 495, Zi = 5`) แล้วดูว่าเส้นการพัฒนาของโรคเปลี่ยนรูปอย่างไร
+2. **Model 1B:** เมื่อปล่อยแตนเบียนจำนวนน้อย ประชากรเพลี้ยอ่อนเปลี่ยนไปอย่างไร และการแพร่ของไวรัสเพิ่มขึ้น ลดลง หรือเท่าเดิม อธิบายด้วยพจน์ในสมการว่าทำไม
+3. **อัตราการโจมตีใน Model 1B:** ลอง $a$ = 0.05, 0.1, 0.2 และ 0.4 ทั้งแบบ frequency-dependent และ density-dependent แล้วทำตาราง incidence ในวันที่ 30 และ 60 อัตราการโจมตีต่ำสุดที่ยังควบคุมโรคได้ในแต่ละแบบคือเท่าใด
+4. **Model 2 เทียบ Model 1B:** ประชากรเพลี้ยอ่อนและแตนเบียนเมื่อสิ้นการจำลองต่างกันอย่างไร เพราะอะไร ลองเปลี่ยน $\alpha$ เป็น 0, 0.25 และ 0.9 แล้วดูผลต่อเพลี้ยอ่อน แตน และ incidence
+5. **การตั้งตัวของโรค:** เมื่อรวม alarm response และ cry for help อัตราการตั้งตัวของโรคเปลี่ยนไปอย่างไร ลองเพิ่ม `escape` ($\varepsilon$) เป็น 2, 5 และ 10 ภายใต้การถ่ายทอดทั้งสองแบบ ผลการหนีของเพลี้ยต้องแรงแค่ไหนจึงจะทำให้การปล่อยแตนเบียน "เพิ่ม" โรคเมื่อเทียบกับ Model 1A ภายใต้แบบ density-dependent
+6. **ความหมายต่อการจัดการ:** จากผลการจำลองทั้งหมด ถ้าจะใช้ศัตรูธรรมชาติในแปลงข้าวบาร์เลย์ที่มี BYDV หรือในนาข้าวที่มีโรคไวรัสซึ่งเพลี้ยกระโดดหรือเพลี้ยจักจั่นเป็นพาหะ ควรวัดอะไรในแปลงก่อน เพื่อตัดสินว่าแบบจำลองแบบใดใกล้ความจริงกว่า
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+แบบจำลองในบทนี้มาจาก @jeger2011parasitoid ซึ่งรายงานผลกับรูปแบบการถ่ายทอดและพฤติกรรมของพาหะที่หลากหลายกว่าในบทนี้ @jeger2012tritrophic ทบทวนปฏิสัมพันธ์ระหว่างพืช ไวรัส แมลงพาหะ และศัตรูธรรมชาติ รวมถึงรูปของฟังก์ชัน alarm response และ cry for help ส่วนผลทดลองที่พบว่าศัตรูธรรมชาติเพิ่มการแพร่ของ BYDV อยู่ใน @smyrnioudis2001 และ @hodge2008
