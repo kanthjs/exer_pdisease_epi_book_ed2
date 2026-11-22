@@ -47,86 +47,10 @@ book:
 bibliography: references.bib
 # csl: phytopathology.csl   # ค่าเริ่มต้นคือ Chicago author-date
 
-# ---------- เลย์เอาต์แบบขอบกว้าง (Tufte / socviz) ใช้ทั้งเว็บและ PDF ----------
-reference-location: margin   # เชิงอรรถไปอยู่ขอบขวา
-citation-location: margin    # การอ้างอิงแสดงที่ขอบขวาด้วย (ยังมีรายการท้ายเล่มตามเดิม)
-fig-cap-location: margin     # คำบรรยายรูปอยู่ขอบขวา
-# ตาราง: \sidecaption ใช้ใน longtable ของ PDF ไม่ได้ (Misplaced \noalign) จึงวางคำบรรยายไว้ด้านบน
-tbl-cap-location: top
-
-crossref:
-  fig-title: "รูปที่"
-  tbl-title: "ตารางที่"
-  eq-prefix: "สมการ"
-  fig-prefix: "รูปที่"
-  tbl-prefix: "ตารางที่"
-  sec-prefix: "หัวข้อ"
-  chapters: true
-
-# ใช้ ragg วาดกราฟ: device png ปกติของ Windows หา Google Sans ไม่เจอ (เตือน font family not found) แต่ ragg/systemfonts เจอ
-knitr:
-  opts_chunk:
-    dev: "ragg_png"
-
-# ---------- ฟอนต์และรูปแบบ: คัดลอกจากโปรเจกต์ Plant_Epi_Thai_book (22 พ.ย. 2026) ----------
+# ---------- รูปแบบเล่ม: มาจาก extension _extensions/thai-book/ ----------
+# ฟอนต์ Google Sans, XeLaTeX + scrbook A4 ขอบกว้าง, ป้าย crossref ภาษาไทย,
+# เชิงอรรถ/การอ้างอิงที่ขอบ, ragg_png อยู่ใน _extensions/thai-book/_extension.yml
+# ค่าที่ใส่ใต้ format ด้านล่างจะทับค่าใน extension เฉพาะเล่มนี้
 format:
-  # ---------- ฉบับออนไลน์ ----------
-  html:
-    theme:
-      light: [cosmo, custom.scss]
-      dark:  [cosmo, custom.scss, custom-dark.scss]
-    mainfont: "Google Sans"
-    toc: true
-    toc-location: right
-    toc-title: "ในบทนี้"
-    number-sections: true
-    code-link: true          # ชื่อฟังก์ชัน R ในโค้ดลิงก์ไปหน้าคู่มือ
-    code-copy: true
-    reader-mode: true
-    html-math-method: mathjax
-    grid:
-      sidebar-width: 260px
-      body-width: 760px
-      margin-width: 300px
-
-  # ---------- ฉบับพิมพ์ (XeLaTeX) ----------
-  pdf:
-    pdf-engine: xelatex
-    documentclass: scrbook
-    classoption: [twoside, openright]
-    papersize: a4
-    geometry:
-      - inner=25mm
-      - top=25mm
-      - bottom=25mm
-      - textwidth=115mm
-      - marginparsep=7mm
-      - marginparwidth=48mm
-    fontsize: 11pt
-    linestretch: 1.45
-    # ฟอนต์ไทยอ่านจากไฟล์ใน fonts/
-    mainfont: "GoogleSans"
-    mainfontoptions: &googlesans
-      - Path=./fonts/
-      - Extension=.ttf
-      - UprightFont=*-Regular
-      - BoldFont=*-Bold
-      - ItalicFont=*-Italic
-      - BoldItalicFont=*-Bold
-    sansfont: "GoogleSans"
-    sansfontoptions: *googlesans
-    # DejaVu Sans Mono และ Latin Modern Math มากับ TinyTeX (tlmgr: dejavu, lm-math)
-    monofont: "DejaVuSansMono"
-    monofontoptions:
-      - Extension=.ttf
-      - BoldFont=*-Bold
-      - ItalicFont=*-Oblique
-      - BoldItalicFont=*-BoldOblique
-      - Scale=MatchLowercase
-    mathfont: "latinmodern-math.otf"
-    toc: true
-    toc-depth: 2
-    number-sections: true
-    colorlinks: true
-    include-in-header: preamble.tex
-    keep-tex: true
+  thai-book-html: default
+  thai-book-pdf: default
