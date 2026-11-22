@@ -69,11 +69,11 @@ contributes:
       fontsize: 11pt
       linestretch: 1.45
       # fontspec ใช้ชื่อนี้เป็นชื่อไฟล์เมื่อมี Path= จึงต้องเป็น "GoogleSans" (ไม่มีวรรค)
-      # Path= นับจากรากโปรเจกต์ (ที่ XeLaTeX รัน) ถ้าติดตั้งแบบ _extensions/<org>/thai-book/ ให้แก้ path ตาม
+      # Path= นับจากรากโปรเจกต์ (ที่ XeLaTeX รัน) (quarto add / use template ติดตั้งไว้ที่ _extensions/kanthjs/thai-book/)
       mainfont: "GoogleSans"
       mainfontoptions: &googlesans
         # raw LaTeX: ไม่อย่างนั้น Pandoc จะ escape "_" เป็น "\_" แล้ว fontspec หา path ไม่เจอ
-        - "`Path=./_extensions/thai-book/fonts/`{=latex}"
+        - "`Path=./_extensions/kanthjs/thai-book/fonts/`{=latex}"
         - Extension=.ttf
         - UprightFont=*-Regular
         - BoldFont=*-Bold

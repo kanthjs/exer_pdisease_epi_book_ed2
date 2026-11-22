@@ -47,9 +47,9 @@ book:
 bibliography: references.bib
 # csl: phytopathology.csl   # ค่าเริ่มต้นคือ Chicago author-date
 
-# ---------- รูปแบบเล่ม: มาจาก extension _extensions/thai-book/ ----------
+# ---------- รูปแบบเล่ม: มาจาก extension _extensions/kanthjs/thai-book/ ----------
 # ฟอนต์ Google Sans, XeLaTeX + scrbook A4 ขอบกว้าง, ป้าย crossref ภาษาไทย,
-# เชิงอรรถ/การอ้างอิงที่ขอบ, ragg_png อยู่ใน _extensions/thai-book/_extension.yml
+# เชิงอรรถ/การอ้างอิงที่ขอบ, ragg_png อยู่ใน _extensions/kanthjs/thai-book/_extension.yml
 # ค่าที่ใส่ใต้ format ด้านล่างจะทับค่าใน extension เฉพาะเล่มนี้
 format:
   thai-book-html: default

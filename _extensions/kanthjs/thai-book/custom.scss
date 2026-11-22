@@ -2,19 +2,19 @@
 
 @font-face {
   font-family: 'Google Sans';
-  src: url('_extensions/thai-book/fonts/GoogleSans-Regular.ttf') format('truetype');
+  src: url('_extensions/kanthjs/thai-book/fonts/GoogleSans-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('_extensions/thai-book/fonts/GoogleSans-Bold.ttf') format('truetype');
+  src: url('_extensions/kanthjs/thai-book/fonts/GoogleSans-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('_extensions/thai-book/fonts/GoogleSans-Italic.ttf') format('truetype');
+  src: url('_extensions/kanthjs/thai-book/fonts/GoogleSans-Italic.ttf') format('truetype');
   font-weight: 400;
   font-style: italic;
 }
@@ -22,7 +22,7 @@
 $font-family-sans-serif: "Google Sans", system-ui, sans-serif;
 $font-size-root: 18px;          // ตัวไทยต้องใหญ่กว่าตัวอังกฤษเล็กน้อยจึงอ่านสบาย
 $line-height-base: 1.75;        // เผื่อที่ให้สระบน-ล่างและวรรณยุกต์
-$link-color: #2E6B3F;           // เขียวใบข้าว เปลี่ยนตามชอบ
+$link-color: #2E6B3F;           // เปลี่ยนตามชอบ
 
 /*-- scss:rules --*/
 h1, h2, h3 { font-weight: 700; line-height: 1.4; }

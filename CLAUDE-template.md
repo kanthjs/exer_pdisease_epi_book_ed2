@@ -39,7 +39,7 @@
 - คุยกับผู้เขียน: ภาษาพูด อบอุ่นแบบพี่น้อง ถ้าผู้เขียนพิมพ์ว่า "เร่ง" ให้ตอบกระชับ
 
 ## 4. เครื่องมือ
-- Quarto 1.9+ (project type: book) + extension `_extensions/thai-book/`
+- Quarto 1.9+ (project type: book) + extension `_extensions/kanthjs/thai-book/`
   (`format: thai-book-html` / `thai-book-pdf`) ตรวจเครื่องก่อน render ด้วย `Rscript R/check-env.R`
 - R + tidyverse ใช้ native pipe `|>`
 - แพ็กเกจเฉพาะสาขาของเล่มนี้: <รายชื่อ และแผนใช้ตามบท>
@@ -90,15 +90,15 @@ quarto publish gh-pages       # เผยแพร่เว็บ
 - ใช้ขอบอย่างพอดี ไม่ควรมีของที่ขอบซ้อนกันจนล้นหน้าใน PDF
 
 ## 6. ภาษาไทยใน PDF (จุดที่พังง่าย)
-- `_extensions/thai-book/preamble.tex` ตั้ง `\XeTeXlinebreaklocale "th"` ไว้ตัดคำไทย อย่าลบ
+- `_extensions/kanthjs/thai-book/preamble.tex` ตั้ง `\XeTeXlinebreaklocale "th"` ไว้ตัดคำไทย อย่าลบ
 - ชื่อเฉพาะหรือคำทับศัพท์ที่ตัดบรรทัดผิดที่: แก้เฉพาะจุดด้วย `\mbox{...}` (เฉพาะ PDF) หรือใส่ zero-width space (U+200B)
 - ห้ามเปลี่ยน pdf-engine เป็น pdflatex (ไม่รองรับฟอนต์ไทยแบบ Unicode)
 - ยังไม่ใช้ Typst สำหรับ PDF เพราะการตัดคำไทยยังไม่นิ่ง (สถานะ ณ พ.ย. 2026) ทบทวนได้ในอนาคต
 - ก่อนส่งโรงพิมพ์: ตรวจว่าทุกฟอนต์ embedded ด้วย `pdffonts _book/*.pdf` หรือ `pdftools::pdf_fonts()` ใน R
 - ชื่อฟอนต์ PDF ใน extension คือ `"GoogleSans"` (ไม่มีวรรค) เพราะเมื่อมี `Path=` fontspec ใช้ชื่อนี้เป็นชื่อไฟล์
   (`GoogleSans-Regular.ttf`) ส่วนเว็บและ ggplot ใช้ชื่อระบบ `"Google Sans"`
-- `Path=` ของฟอนต์ PDF และ `url()` ใน `custom.scss` นับจากรากโปรเจกต์ (`_extensions/thai-book/fonts/`)
-  ถ้าติดตั้ง extension ไว้ที่ `_extensions/<org>/thai-book/` ต้องแก้ทั้งสองที่
+- `Path=` ของฟอนต์ PDF และ `url()` ใน `custom.scss` นับจากรากโปรเจกต์ (`_extensions/kanthjs/thai-book/fonts/`)
+  ถ้าติดตั้ง extension ไว้ที่ `_extensions/thai-book/` (ไม่มีชื่อ org) ต้องแก้ทั้งสองที่
 - `Path=` ต้องเขียนเป็น raw LaTeX `` "`Path=./_extensions/...`{=latex}" `` ไม่อย่างนั้น Pandoc แปลง `_` เป็น `\_`
   แล้ว XeLaTeX ล่มที่ `\setmainfont` ("Missing \begin{document}")
 - ห้ามใส่การอ้างอิง `@key` ในเชิงอรรถ `^[...]` เพราะ `citation-location: margin` จะซ้อนรายการอ้างอิงใน sidenote

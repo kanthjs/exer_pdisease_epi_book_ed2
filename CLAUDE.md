@@ -51,8 +51,11 @@
 - ฟอนต์: ใช้ Google Sans ทั้งหมด (ไม่ใช้ Sarabun ตามตกลง 9 พ.ย. 2026) ทั้งใน PDF, Web และกราฟ ggplot
 - PDF: XeLaTeX + KOMA-Script `scrbook` + ฟอนต์ Google Sans + Latin Modern Math, กระดาษ A4
 - เว็บ: theme cosmo + `custom.scss` (+ `custom-dark.scss`) ฟอนต์ Google Sans
-- (22 พ.ย. 2026) รูปแบบ PDF/เว็บร่วมย้ายไปอยู่ใน extension `_extensions/thai-book/` (preamble.tex, scss, fonts/)
+- (22 พ.ย. 2026) รูปแบบ PDF/เว็บร่วมย้ายไปอยู่ใน extension `_extensions/kanthjs/thai-book/` (preamble.tex, scss, fonts/)
   `_quarto.yml` ใช้ `format: thai-book-html` / `thai-book-pdf` เก็บแค่ค่าเฉพาะเล่ม ตรวจเครื่องด้วย `Rscript R/check-env.R`
+  extension ติดตั้งจาก repo แม่แบบ https://github.com/kanthjs/thai-academic-quarto-template ด้วย `quarto add` (22 พ.ย. 2026)
+  อย่าแก้ไฟล์ใน `_extensions/kanthjs/thai-book/` ตรง ๆ ให้แก้ที่ repo แม่แบบ (`D:\Github\thai-academic-quarto-template`) แล้วรัน
+  `quarto update kanthjs/thai-academic-quarto-template` ในเล่ม ไฟล์ variable font ของ Google Sans และ Sarabun (ไม่ได้ใช้) อยู่ที่ `fonts/`
 - Editor ของผู้เขียน: Positron / VS Code บน Windows (repo อยู่ที่ `D:\Github\Plant_Epi_Thai_book`)
 
 คำสั่ง:
@@ -99,20 +102,20 @@ quarto publish gh-pages       # เผยแพร่เว็บ
 - ใช้ขอบอย่างพอดี ไม่ควรมีของที่ขอบซ้อนกันจนล้นหน้าใน PDF
 
 ## 6. ภาษาไทยใน PDF (จุดที่พังง่าย)
-- `_extensions/thai-book/preamble.tex` ตั้ง `\XeTeXlinebreaklocale "th"` ไว้ตัดคำไทย อย่าลบ
+- `_extensions/kanthjs/thai-book/preamble.tex` ตั้ง `\XeTeXlinebreaklocale "th"` ไว้ตัดคำไทย อย่าลบ
 - ชื่อเฉพาะหรือคำทับศัพท์ที่ตัดบรรทัดผิดที่: แก้เฉพาะจุดด้วย `\mbox{...}` (เฉพาะ PDF)
   หรือใส่ zero-width space (U+200B)
 - ห้ามเปลี่ยน pdf-engine เป็น pdflatex (ไม่รองรับฟอนต์ไทยแบบ Unicode)
 - ยังไม่ใช้ Typst สำหรับ PDF เพราะการตัดคำไทยยังไม่นิ่ง (สถานะ ณ พ.ย. 2026) ทบทวนได้ในอนาคต
 - ก่อนส่งโรงพิมพ์: ตรวจ `pdffonts _book/*.pdf` ว่าทุกฟอนต์ embedded
   (เครื่องผู้เขียนไม่มี `pdffonts` ใช้ `pdftools::pdf_fonts()` ใน R แทน)
-- ชื่อฟอนต์ PDF ใน `_extensions/thai-book/_extension.yml` คือ `"GoogleSans"` (ไม่มีวรรค) เพราะเมื่อมี `Path=./_extensions/thai-book/fonts/` fontspec จะใช้ชื่อนี้เป็นชื่อไฟล์
+- ชื่อฟอนต์ PDF ใน `_extensions/kanthjs/thai-book/_extension.yml` คือ `"GoogleSans"` (ไม่มีวรรค) เพราะเมื่อมี `Path=./_extensions/kanthjs/thai-book/fonts/` fontspec จะใช้ชื่อนี้เป็นชื่อไฟล์
   (`GoogleSans-Regular.ttf`) ส่วนเว็บและ ggplot ใช้ชื่อระบบ `"Google Sans"` ไม่ต้องแก้ให้ตรงกัน
-- `Path=` ใน extension เขียนเป็น raw LaTeX `` "`Path=./_extensions/thai-book/fonts/`{=latex}" `` (22 พ.ย. 2026)
+- `Path=` ใน extension เขียนเป็น raw LaTeX `` "`Path=./_extensions/kanthjs/thai-book/fonts/`{=latex}" `` (22 พ.ย. 2026)
   ไม่อย่างนั้น Pandoc แปลง `_` เป็น `\_` แล้ว XeLaTeX ล่มที่ `\setmainfont`
 - ห้ามใส่การอ้างอิง `@key` ในเชิงอรรถ `^[...]` เพราะ `citation-location: margin` จะซ้อนรายการอ้างอิงใน sidenote
   แล้ว LaTeX ล่ม ("There's no line here to end") ให้วาง `[@key]` ไว้ในประโยคหลักแทน
-- ไฟล์ `_extensions/thai-book/fonts/GoogleSans-Regular.ttf` และ `-Bold.ttf` มี PostScript name ซ้ำกัน (`GoogleSans-Regular`, แตกจาก variable font)
+- ไฟล์ `_extensions/kanthjs/thai-book/fonts/GoogleSans-Regular.ttf` และ `-Bold.ttf` มี PostScript name ซ้ำกัน (`GoogleSans-Regular`, แตกจาก variable font)
   ตัวหนาแสดงถูก แต่ก่อนส่งโรงพิมพ์ควรเปลี่ยนเป็นไฟล์ static ที่ตั้งชื่อถูก
 - TinyTeX ต้องเป็น TeX Live ปีเดียวกับ CTAN ไม่งั้น `tlmgr install` ล้ม แก้ด้วย `tinytex::reinstall_tinytex(packages = TRUE)`
   ฟอนต์ที่ต้องมี: แพ็กเกจ `dejavu` และ `lm-math` (ตรวจด้วย `kpsewhich DejaVuSansMono.ttf`)
