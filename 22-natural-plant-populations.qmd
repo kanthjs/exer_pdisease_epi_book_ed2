@@ -1,0 +1,310 @@
+# Disease Influence on the Growth and Structure of Natural Plant Populations {#sec-natural-plant-populations}
+
+<!-- เรียบเรียงจาก Chapter 22: Disease Influence on the Growth and Structure of Natural Plant Populations (Anita Davelos Baines, Erin E. South, and Andrew M. Jarosz), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ Add-in PopTools ใน Excel กับไฟล์ matrices.xlsx ในเล่มนี้วิเคราะห์ด้วยพีชคณิตเมทริกซ์ใน base R (eigen)
+     พี่ต้นข้าว (22 พ.ย. 2026): เมทริกซ์ T และ R พิมพ์ตาม Table 22.1 และ 22.2 ของต้นฉบับ (T + R ตรงกับ Table 22.3)
+     ไฟล์ matrices.xlsx ซึ่งมีเมทริกซ์ ±15% และ ±30% ไม่มี จึงนิยามการเปลี่ยนอัตราการถ่ายทอดโรคเอง (ดูหัวข้อ sec-transmission-scenarios)
+     ผลจึงอาจต่างจากเฉลยของต้นฉบับ ร่างก่อนหน้าสรุปว่า λ < 1 เมื่อการถ่ายทอดเพิ่ม 15-20% ซึ่งไม่ตรงกับผลคำนวณ -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` และฟังก์ชันพีชคณิตเมทริกซ์ (matrix algebra) ของ R พื้นฐาน เช่น `eigen()` ต้นฉบับแนะนำให้ใช้โปรแกรมเสริม PopTools ใน Excel แต่ในบทนี้เราวิเคราะห์โครงสร้างประชากรพืชในธรรมชาติด้วย R โดยตรง ซึ่งทำให้คำนวณ reproductive value และ elasticity ได้ในขั้นตอนเดียวกัน
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- สร้างเมทริกซ์ประชากรแบบจำแนกตามระยะ (เมทริกซ์เลฟโควิชต์; Lefkovitch matrix) ที่รวมสถานะการเป็นโรค จากเมทริกซ์การรอดชีวิตและการเติบโตกับเมทริกซ์การสืบพันธุ์
+- คำนวณอัตราการเพิ่มของประชากร ($\lambda$) การแจกแจงระยะที่เสถียร (stable stage distribution) และ reproductive value จากค่าไอเกน (eigenvalue) และเวกเตอร์ไอเกน (eigenvector)
+- ประเมินผลของการเปลี่ยนอัตราการถ่ายทอดโรค (disease transmission rate) ต่ออัตราการเพิ่มและโครงสร้างของประชากรพืช
+- เปรียบเทียบผลของโรคราสนิมในพืชล้มลุก (*Arisaema triphyllum*) กับโรคแคงเกอร์ของเกาลัดอเมริกัน (*Castanea dentata*)
+
+## บทนำ
+
+ในระบบการเกษตร เรามักสนใจความสูญเสียผลผลิตจากโรคพืชในพืชฤดูเดียว แต่ในระบบนิเวศธรรมชาติ โรคพืชลดการเจริญเติบโต การรอดชีวิต และการสืบพันธุ์ของพืชที่เป็นโรค และสร้างแรงคัดเลือกที่เอื้อต่อความต้านทานในพืชอาศัย [@burdon1987] สิ่งที่ยังเข้าใจน้อยกว่าคือการระบาดส่งผลต่ออัตราการเพิ่มและโครงสร้างขนาดของประชากรพืชอย่างไร ตัวอย่างที่เห็นชัดที่สุดคือโรคแคงเกอร์ของเกาลัด (chestnut blight) ที่เกิดจากเชื้อรา *Cryphonectria parasitica* ซึ่งเข้าสู่อเมริกาเหนือต้นคริสต์ศตวรรษที่ 20 และภายในทศวรรษ 1950 ได้ทำลายเกาลัดอเมริกัน (*Castanea dentata*) ทั่วทั้งเขตการกระจายพันธุ์ ต้นเกาลัดหายไปจากเรือนยอดของป่าไม้ผลัดใบทางตะวันออกของสหรัฐอเมริกา เหลือเพียงต้นขนาดเล็กใต้เรือนยอด [@davelos2004chestnut]
+
+เพื่อศึกษาผลระยะยาวของโรคต่อประชากรพืช นักนิเวศวิทยาประชากรนิยมใช้เมทริกซ์เลฟโควิชต์ [@lefkovitch1965; @caswell2001] ซึ่งจัดกลุ่มพืชตามระยะหรือขนาดร่วมกับสถานะการเป็นโรค แทนการจัดตามอายุ จำนวนพืชในปีถัดไปคำนวณได้จาก
+
+$$
+\mathbf{n}(t + 1) = \mathbf{A} \, \mathbf{n}(t)
+$$ {#eq-lefkovitch}
+
+โดย $\mathbf{n}(t)$ คือเวกเตอร์จำนวนพืชในแต่ละระยะ ณ ปีที่ $t$ และ $\mathbf{A}$ คือเมทริกซ์การเปลี่ยนระยะ (transition matrix) ขนาด $k \times k$ ซึ่งเป็นผลรวมของเมทริกซ์การรอดชีวิตและการเติบโต ($\mathbf{T}$) กับเมทริกซ์การสืบพันธุ์ ($\mathbf{R}$)
+
+$$
+\mathbf{A} = \mathbf{T} + \mathbf{R}
+$$ {#eq-matrix-decomp}
+
+สมาชิก $a_{ij}$ ของ $\mathbf{A}$ คือจำนวนเฉลี่ยของพืชในระยะ $i$ ปีหน้าที่เกิดจากพืชหนึ่งต้นในระยะ $j$ ปีนี้ แต่ละคอลัมน์จึงอธิบายชะตาของพืชระยะหนึ่ง
+
+ในบทนี้เราศึกษาพืชล้มลุกในป่า *Arisaema triphyllum* (jack-in-the-pulpit) กับเชื้อราสนิมที่เป็นระบบ (systemic) *Uromyces ari-triphylli* พืชชนิดนี้เปลี่ยนเพศตามขนาด (sequential hermaphrodite) ต้นเล็กไม่ออกดอก ต้นขนาดกลางออกดอกเพศผู้ และต้นขนาดใหญ่ออกดอกเพศเมียและติดเมล็ด [@bierzychudek1984] ต้นที่เป็นโรคทุกขนาดมีอัตราการตายสูงกว่าต้นปกติขนาดเดียวกัน และผลนี้เด่นชัดขึ้นในต้นขนาดใหญ่
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+## การสร้างและวิเคราะห์เมทริกซ์ประชากร {#sec-matrix-construction}
+
+ประชากร *A. triphyllum* แบ่งออกเป็น 8 ระยะตามความกว้างของใบหลัก สถานะโรค และการพักตัว
+
+1. **1H:** ต้นกล้าจากเมล็ด ซึ่งปลอดโรคเสมอ
+2. **2H / 2D:** ต้นขนาดเล็ก (ใบกว้าง $\le 7$ ซม.) ที่ปกติ (H) หรือเป็นโรค (D)
+3. **3H / 3D:** ต้นขนาดกลาง (ใบกว้าง $> 7$ ถึง $14$ ซม.)
+4. **4H / 4D:** ต้นขนาดใหญ่ (ใบกว้าง $> 14$ ซม.)
+5. **Dorm:** หัวใต้ดินที่พักตัวและไม่สร้างใบในปีนั้น
+
+ต้นฉบับระบุว่าเมทริกซ์ชุดนี้สร้างขึ้นแบบหลวม ๆ จากข้อมูลประชากรในรัฐมิชิแกนที่ยังไม่ได้ตีพิมพ์ของ E. E. South และ A. M. Jarosz [@baines2015] ไม่ใช่ข้อมูลที่ตีพิมพ์แล้ว พฤติกรรมของหัวพักตัวเป็นค่าเฉลี่ยจากหลายประชากรเพื่อไม่ให้เมทริกซ์ใหญ่เกินไป
+
+ในเมทริกซ์ $\mathbf{T}$ (Table 22.1 ของต้นฉบับ) อ่านลงตามคอลัมน์ได้ เช่น ต้น 3H มีโอกาส 0.432 ที่จะยังเป็น 3H ในปีหน้า มีโอกาส 0.061 ที่จะเล็กลงเป็น 2H และติดโรคใหม่ไปเป็น 2D, 3D และ 4D ด้วยโอกาส 0.028, 0.085 และ 0.015 ตามลำดับ ต้นที่เป็นโรคบางส่วนหายจากโรคได้ เช่น คอลัมน์ 3D มีการเปลี่ยนไปเป็น 2H, 3H และ 4H ที่ 0.019, 0.129 และ 0.020 ส่วนเมทริกซ์ $\mathbf{R}$ (Table 22.2) แถวแรกคือต้นกล้าจากเมล็ด ซึ่งเกิดจากต้นระยะ 4 เท่านั้น แถวอื่นคือต้นใหม่จากหัวย่อย (cormlet) ซึ่งเป็นทางขยายพันธุ์หลัก และหัวย่อยจำนวนมากเป็นโรคตั้งแต่เกิด เพราะได้รับเชื้อจากต้นแม่หรือติดเชื้อเมื่อใบโผล่พ้นดินครั้งแรก
+
+```{r}
+#| label: base-matrix
+stage_names <- c("1H", "2H", "2D", "3H", "3D", "4H", "4D", "Dorm")
+
+# Survival and growth matrix T (Table 22.1 of the original exercise)
+T_mat <- matrix(c(
+  0,     0,      0,     0,     0,     0,     0,     0,
+  0.212, 0.337,  0.120, 0.061, 0.019, 0.005, 0.002, 0.285,
+  0,     0.048,  0.114, 0.028, 0.060, 0.013, 0.009, 0.095,
+  0.013, 0.155,  0.060, 0.432, 0.129, 0.083, 0.048, 0.353,
+  0.013, 0.032,  0.060, 0.085, 0.260, 0.073, 0.134, 0.138,
+  0,     0.006,  0,     0.122, 0.020, 0.586, 0.108, 0.064,
+  0,     0.001,  0.008, 0.015, 0.047, 0.062, 0.243, 0.065,
+  0.143, 0.0072, 0.078, 0.065, 0.067, 0.052, 0.140, 0
+), nrow = 8, byrow = TRUE, dimnames = list(stage_names, stage_names))
+
+# Reproduction matrix R (Table 22.2): seedlings from seed (row 1) and cormlets (rows 2-5)
+R_mat <- matrix(0, 8, 8, dimnames = list(stage_names, stage_names))
+R_mat["1H", ] <- c(0, 0,     0,     0,     0,     4,     0.2,   0)
+R_mat["2H", ] <- c(0, 0.029, 0.006, 0.151, 0.111, 0.330, 0.233, 0)
+R_mat["2D", ] <- c(0, 0.007, 0.005, 0.035, 0.082, 0.043, 0.032, 0)
+R_mat["3H", ] <- c(0, 0,     0,     0.048, 0.082, 0.216, 0.250, 0)
+R_mat["3D", ] <- c(0, 0,     0,     0.015, 0.015, 0.068, 0.087, 0)
+
+A_baseline <- T_mat + R_mat
+```
+
+```{r}
+#| label: tbl-transition-matrix
+#| tbl-cap: "Complete transition matrix A = T + R for Arisaema triphyllum in Michigan (Table 22.3 of the original exercise). Columns are stages at year t; rows are stages at year t + 1."
+knitr::kable(A_baseline, digits = 3)
+```
+
+### การวิเคราะห์ค่าไอเกน
+
+ตามทฤษฎีบทของ Perron–Frobenius สำหรับเมทริกซ์ประชากรที่ irreducible และ primitive
+
+1. **อัตราการเพิ่มของประชากร (finite rate of increase; $\lambda$):** คือค่าไอเกนเด่น (dominant eigenvalue) ถ้า $\lambda > 1$ ประชากรเพิ่มขึ้น ถ้า $\lambda < 1$ ประชากรลดลง และถ้า $\lambda = 1$ ประชากรคงที่
+2. **การแจกแจงระยะที่เสถียร ($\mathbf{w}$):** คือเวกเตอร์ไอเกนขวาของ $\lambda$ ซึ่งบอกสัดส่วนของพืชในแต่ละระยะเมื่อโครงสร้างประชากรคงที่แล้ว
+3. **Reproductive value ($\mathbf{v}$):** คือเวกเตอร์ไอเกนซ้ายของ $\lambda$ ซึ่งบอกว่าพืชหนึ่งต้นในแต่ละระยะมีส่วนต่อจำนวนประชากรในอนาคตมากน้อยเพียงใด
+
+```{r}
+#| label: eigen-analysis
+analyze_matrix <- function(mat) {
+  ev <- eigen(mat)
+  lambda <- Re(ev$values[1])
+
+  # Right eigenvector: stable stage distribution w
+  w <- Re(ev$vectors[, 1])
+  w <- w / sum(w)
+
+  # Left eigenvector: reproductive value v, scaled so that v'w = 1
+  v <- Re(eigen(t(mat))$vectors[, 1])
+  v <- v / sum(v * w)
+
+  # Sensitivity (v w') and elasticity matrices
+  S <- v %*% t(w)
+  E <- (mat / lambda) * S
+  dimnames(E) <- dimnames(mat)
+
+  list(
+    lambda = lambda,
+    stable_stage = setNames(w, colnames(mat)),
+    reproductive_value = setNames(v / v[1], colnames(mat)), # relative to seedlings (1H)
+    elasticity = E
+  )
+}
+
+res_base <- analyze_matrix(A_baseline)
+```
+
+เมทริกซ์นี้มี $\lambda = `r sprintf("%.3f", res_base$lambda)`$ ซึ่งตรงกับค่าที่ PopTools ให้ในต้นฉบับ (1.047) ประชากรจึงเพิ่มขึ้นประมาณ `r round(100 * (res_base$lambda - 1), 1)`% ต่อปีแม้จะมีโรคอยู่ในระดับปัจจุบัน
+
+## การแจกแจงระยะที่เสถียรและ reproductive value {#sec-stable-stages}
+
+```{r}
+#| label: fig-demography-summary
+#| fig-cap: "Stable stage distribution (A) and reproductive value relative to seedlings (B) of Arisaema triphyllum computed from the transition matrix of the original exercise. Dark bars are diseased stages."
+#| fig-width: 9
+#| fig-height: 4
+demo_df <- tibble(
+  stage = factor(stage_names, levels = stage_names),
+  stable_prop = res_base$stable_stage,
+  reprod_val = res_base$reproductive_value,
+  status = if_else(str_detect(stage_names, "D$"), "Diseased", "Healthy or dormant")
+)
+
+p1 <- ggplot(demo_df, aes(stage, stable_prop, fill = status)) +
+  geom_col(width = 0.6, colour = "black") +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_fill_manual(values = c("Diseased" = "grey25", "Healthy or dormant" = "grey85")) +
+  labs(x = "Stage", y = "Proportion at stable stage", fill = NULL, title = "A") +
+  theme(legend.position = "none")
+
+p2 <- ggplot(demo_df, aes(stage, reprod_val, fill = status)) +
+  geom_col(width = 0.6, colour = "black") +
+  scale_fill_manual(values = c("Diseased" = "grey25", "Healthy or dormant" = "grey85")) +
+  labs(x = "Stage", y = "Reproductive value (1H = 1)", fill = NULL, title = "B")
+
+p1 + p2
+```
+
+```{r}
+#| label: demography-values
+#| include: false
+w0 <- res_base$stable_stage
+v0 <- res_base$reproductive_value
+pct <- function(x) sprintf("%.1f", 100 * x)
+```
+
+จาก @fig-demography-summary เมื่อโครงสร้างประชากรเสถียรแล้ว พืชที่เป็นโรค (2D, 3D และ 4D) มีสัดส่วนรวมกัน `r pct(w0["2D"])` + `r pct(w0["3D"])` + `r pct(w0["4D"])` = `r pct(sum(w0[c("2D", "3D", "4D")]))`% ของประชากร ระยะที่มีสัดส่วนมากที่สุดคือต้นกล้า (`r pct(w0["1H"])`%) และต้นเล็กที่ปกติ (`r pct(w0["2H"])`%)
+
+ต้นขนาดใหญ่ที่ปกติ (4H) มี reproductive value สูงถึง `r sprintf("%.2f", v0["4H"])` เท่าของต้นกล้า เพราะเป็นระยะที่ติดเมล็ดได้มากที่สุดและยังสร้างหัวย่อยด้วย ส่วนต้นขนาดใหญ่ที่เป็นโรค (4D) มี reproductive value เพียง `r sprintf("%.2f", v0["4D"])` หรือต่ำกว่า 4H ราว `r round(100 * (1 - v0["4D"] / v0["4H"]))`% เหตุผลเห็นได้จากเมทริกซ์เอง ต้น 4D สร้างต้นกล้าจากเมล็ดเพียง 0.2 ต้นเทียบกับ 4 ต้นของ 4H และมีโอกาสคงอยู่ในระยะ 4 น้อยกว่ามาก (0.108 + 0.243 เทียบกับ 0.586 + 0.062 ใน $\mathbf{T}$)
+
+## ผลของการเปลี่ยนอัตราการถ่ายทอดโรค {#sec-transmission-scenarios}
+
+ต้นฉบับให้เปรียบเทียบเมทริกซ์ 5 ชุดที่อัตราการถ่ายทอดโรค (disease transmission rate) ลดลง 30% และ 15% คงเดิม และเพิ่มขึ้น 15% และ 30% แต่ไฟล์ `matrices.xlsx` ที่เก็บเมทริกซ์เหล่านั้นไม่มี และต้นฉบับไม่ได้บอกว่าปรับสมาชิกตัวใดอย่างไร ในบทนี้จึงนิยามการเปลี่ยนอัตราการถ่ายทอดโรคเอง ผลที่ได้จึงอาจต่างจากเฉลยของต้นฉบับ
+
+ให้ $\delta$ คือสัดส่วนการเปลี่ยนแปลง (เช่น $\delta = 0.15$ คือเพิ่มขึ้น 15%) สำหรับขนาด $k = 2, 3, 4$ เราปรับเฉพาะการเปลี่ยนจากสถานะปกติไปเป็นสถานะเป็นโรค
+
+1. ใน $\mathbf{T}$ การติดเชื้อใหม่คือสมาชิกจากคอลัมน์ที่ยังไม่เป็นโรค (1H, 2H, 3H, 4H และ Dorm) ไปยังแถว $k$D ให้คูณสมาชิกเหล่านี้ด้วย $(1 + \delta)$
+2. ใน $\mathbf{R}$ หัวย่อยที่เป็นโรคตั้งแต่เกิดคือแถว $k$D ของทุกคอลัมน์ ให้คูณด้วย $(1 + \delta)$ เช่นกัน
+3. ส่วนที่เพิ่มขึ้นในแถว $k$D ให้หักออกจากแถว $k$H ในคอลัมน์เดียวกัน
+
+ข้อ 3 ทำให้ผลรวมของแต่ละคอลัมน์ (การรอดชีวิตและการสร้างต้นใหม่) และการเปลี่ยนขนาดเท่าเดิมทุกประการ สิ่งที่เปลี่ยนมีเพียงสัดส่วนของพืชที่จะเป็นโรคในปีหน้า ผลของโรคที่เห็นจึงมาจากความแตกต่างระหว่างชะตาของต้นปกติกับต้นเป็นโรคที่มีอยู่แล้วในเมทริกซ์ วิธีนี้มีขีดจำกัด คือเพิ่ม $\delta$ ได้จนสมาชิกในแถว $k$H ตัวใดตัวหนึ่งเหลือศูนย์เท่านั้น
+
+```{r}
+#| label: transmission-sim
+perturb_transmission <- function(T_mat, R_mat, delta) {
+  pairs <- list(c("2H", "2D"), c("3H", "3D"), c("4H", "4D"))
+  healthy_cols <- c("1H", "2H", "3H", "4H", "Dorm")
+  T_new <- T_mat
+  R_new <- R_mat
+  for (p in pairs) {
+    h <- p[1]; d <- p[2]
+    # New infections during the year: healthy columns into diseased rows
+    shift_T <- T_mat[d, healthy_cols] * delta
+    T_new[d, healthy_cols] <- T_mat[d, healthy_cols] + shift_T
+    T_new[h, healthy_cols] <- T_mat[h, healthy_cols] - shift_T
+    # Infected cormlets: all parent columns
+    shift_R <- R_mat[d, ] * delta
+    R_new[d, ] <- R_mat[d, ] + shift_R
+    R_new[h, ] <- R_mat[h, ] - shift_R
+  }
+  if (any(T_new < -1e-12) || any(R_new < -1e-12)) return(NULL) # delta not feasible
+  T_new + R_new
+}
+
+scenarios <- tibble(change_pct = c(-30, -15, 0, 15, 30)) |>
+  mutate(
+    matrix = map(change_pct, \(x) perturb_transmission(T_mat, R_mat, x / 100)),
+    analysis = map(matrix, analyze_matrix),
+    lambda = map_dbl(analysis, "lambda"),
+    stage_dist = map(analysis, "stable_stage"),
+    pct_diseased = map_dbl(stage_dist, \(w) 100 * sum(w[c("2D", "3D", "4D")]))
+  )
+
+# Largest feasible increase in transmission
+delta_grid <- seq(0, 2, by = 0.005)
+feasible <- map_lgl(delta_grid, \(x) !is.null(perturb_transmission(T_mat, R_mat, x)))
+delta_max <- max(delta_grid[feasible])
+lambda_max <- analyze_matrix(perturb_transmission(T_mat, R_mat, delta_max))$lambda
+```
+
+```{r}
+#| label: tbl-transmission
+#| tbl-cap: "Finite rate of population increase (lambda) and percentage of diseased plants at the stable stage distribution under five disease transmission scenarios defined in this chapter."
+scenarios |>
+  select(`Change in transmission (%)` = change_pct,
+         `Lambda` = lambda,
+         `Diseased plants (%)` = pct_diseased) |>
+  knitr::kable(digits = 3)
+```
+
+```{r}
+#| label: fig-transmission-response
+#| fig-cap: "Finite rate of population increase (A) and percentage of diseased plants at the stable stage distribution (B) of Arisaema triphyllum as functions of the change in disease transmission rate. The dashed line in A marks lambda = 1."
+#| fig-width: 9
+#| fig-height: 4
+p_lam <- ggplot(scenarios, aes(change_pct, lambda)) +
+  geom_hline(yintercept = 1, linetype = "dashed", colour = "grey40") +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 2.5) +
+  scale_x_continuous(breaks = c(-30, -15, 0, 15, 30)) +
+  scale_y_continuous(limits = c(0.98, NA)) +
+  labs(x = "Change in transmission rate (%)", y = "Lambda", title = "A")
+
+p_dis <- ggplot(scenarios, aes(change_pct, pct_diseased)) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 2.5, shape = 17) +
+  scale_x_continuous(breaks = c(-30, -15, 0, 15, 30)) +
+  labs(x = "Change in transmission rate (%)", y = "Diseased plants (%)", title = "B")
+
+p_lam + p_dis
+```
+
+```{r}
+#| label: fig-stage-scenarios
+#| fig-cap: "Stable stage distributions of Arisaema triphyllum under five disease transmission scenarios defined in this chapter."
+#| fig-width: 8
+#| fig-height: 4
+scenarios |>
+  mutate(stage_df = map(stage_dist, \(w) tibble(stage = names(w), prop = w))) |>
+  select(change_pct, stage_df) |>
+  unnest(stage_df) |>
+  mutate(stage = factor(stage, levels = stage_names),
+         scenario = factor(sprintf("%+d%%", change_pct), levels = sprintf("%+d%%", c(-30, -15, 0, 15, 30)))) |>
+  ggplot(aes(stage, prop, fill = scenario)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.75, colour = "black", linewidth = 0.2) +
+  scale_fill_grey(start = 0.95, end = 0.15) +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  labs(x = "Stage", y = "Proportion at stable stage", fill = "Change in\ntransmission")
+```
+
+```{r}
+#| label: transmission-values
+#| include: false
+sc <- function(x) filter(scenarios, change_pct == x)
+w_lo <- sc(-30)$stage_dist[[1]]
+w_hi <- sc(30)$stage_dist[[1]]
+lam_slope <- coef(lm(lambda ~ change_pct, data = scenarios))[2]
+```
+
+ภายใต้นิยามนี้ (@tbl-transmission และ @fig-transmission-response) ค่า $\lambda$ ลดลงเกือบเป็นเส้นตรง จาก `r sprintf("%.3f", sc(-30)$lambda)` เมื่อการถ่ายทอดโรคลดลง 30% เหลือ `r sprintf("%.3f", sc(30)$lambda)` เมื่อเพิ่มขึ้น 30% หรือลดลงราว `r sprintf("%.4f", -10 * lam_slope)` ต่อการถ่ายทอดที่เพิ่มขึ้นทุก 10% ประชากรจึงยังเพิ่มขึ้นในทุกสถานการณ์ แม้จะเพิ่มการถ่ายทอดจนถึงขีดจำกัดของวิธีนี้ (`r round(100 * delta_max)`%) ก็ยังได้ $\lambda = `r sprintf("%.3f", lambda_max)`$ คำถามของต้นฉบับที่ว่าโรคเริ่มทำให้ประชากรลดลงเมื่อใด จึงตอบไม่ได้จากเมทริกซ์นี้ การจะทำให้ $\lambda < 1$ ต้องให้โรคมีผลรุนแรงกว่าที่เมทริกซ์นี้มี เช่น เพิ่มอัตราการตายของต้นที่เป็นโรค (ดูแบบฝึกหัดข้อ 3)
+
+ผลที่เห็นชัดกว่าอยู่ที่โครงสร้างประชากร สัดส่วนพืชที่เป็นโรคเพิ่มจาก `r sprintf("%.1f", sc(-30)$pct_diseased)`% เป็น `r sprintf("%.1f", sc(30)$pct_diseased)`% หรือเกือบเท่าตัว ขณะที่ $\lambda$ เปลี่ยนไปเพียงราว `r round(100 * (1 - sc(30)$lambda / sc(-30)$lambda), 1)`% และใน @fig-stage-scenarios สัดส่วนของต้นใหญ่ที่ปกติ (4H) ลดลงจาก `r pct(w_lo["4H"])`% เหลือ `r pct(w_hi["4H"])`% ซึ่งเป็นระยะที่มี reproductive value สูงสุด อย่างไรก็ตามการตอบสนองที่ได้เกือบเป็นเส้นตรง ไม่ได้พุ่งขึ้นอย่างฉับพลันที่อัตราการถ่ายทอดสูงตามที่คำถามของต้นฉบับชี้นำ ความต่างนี้น่าจะมาจากวิธีปรับเมทริกซ์ที่ต่างกัน ผู้อ่านที่มีไฟล์ `matrices.xlsx` ควรเทียบผลทั้งสองแบบ
+
+## เปรียบเทียบกับโรคแคงเกอร์ของเกาลัดอเมริกัน {#sec-chestnut-comparison}
+
+@davelos2004chestnut วิเคราะห์ประชากรศาสตร์ของเกาลัดอเมริกันที่เป็นโรคด้วยวิธีเดียวกัน และพบภาพที่ต่างจากโรคราสนิมของ *A. triphyllum* อย่างชัดเจน
+
+- โรคแคงเกอร์ของเกาลัดเข้าทำลายเฉพาะต้นขนาดใหญ่ โดยเฉพาะต้นที่มีเส้นผ่านศูนย์กลางเพียงอกมากกว่า 10 ซม. ส่วนบนดินทั้งหมดอาจแห้งตายได้ภายใน 5 ปี แต่ระบบรากมักไม่ตายและยังแตกหน่อใหม่ที่ปลอดโรคได้จนกว่าหน่อนั้นจะโตพอที่จะติดเชื้อ
+- อัตราการเพิ่มของประชากรจึงแทบไม่ต่างกัน คือ $\lambda = 1.009$ ในประชากรที่ไม่มีโรค และ $0.997$ ในประชากรที่เป็นโรค
+- แต่การแจกแจงระยะที่เสถียรต่างกันมาก ประชากรที่ไม่มีโรคมีต้นเล็กที่เกิดจากเมล็ดเป็นส่วนใหญ่ เพราะต้นใหญ่ระยะ 7 และ 8 ติดเมล็ดมาก ส่วนประชากรที่เป็นโรคมีต้นระยะ 6 (เส้นผ่านศูนย์กลาง 1–10 ซม.) เป็นส่วนใหญ่ ซึ่งเล็กกว่าขนาดที่มักติดโรคเล็กน้อย ต้นระยะนี้ติดเมล็ดได้น้อยกว่าต้นระยะ 8 ที่ปลอดโรคราว 100 เท่า
+
+ในทางตรงกันข้าม โรคราสนิมของ *A. triphyllum* ติดได้ทุกระยะยกเว้นต้นกล้า และเพิ่มอัตราการตายของต้นที่เป็นโรคโดยตรง แต่ผลจากเมทริกซ์ในบทนี้แสดงว่า ในระดับการถ่ายทอดโรคที่พิจารณา ผลหลักของโรคทั้งสองชนิดอยู่ที่โครงสร้างประชากรมากกว่าอัตราการเพิ่ม
+
+## แบบฝึกหัดท้ายบท {#sec-ch22-exercises}
+
+1. **การจำลองประชากร 50 ปี:** ใช้ @eq-lefkovitch จำลองประชากรจาก $\mathbf{n}(0) = [100, 50, 10, 30, 5, 20, 2, 10]^\top$ ไปข้างหน้า 50 ปี ด้วยเมทริกซ์เดิมและเมทริกซ์ที่การถ่ายทอดโรคเพิ่มขึ้น 30% พล็อต $\log N(t)$ เมื่อ $N(t) = \sum_i n_i(t)$ เทียบกับเวลา เมื่อเข้าสู่ระยะเสถียรแล้ว ความชันของเส้นเท่ากับ $\log \lambda$ หรือไม่ (ต้นฉบับเขียนว่าความชันคือ $\lambda$ ซึ่งคลาดเคลื่อน)
+2. **Elasticity:** elasticity ของสมาชิก $a_{ij}$ คือ $e_{ij} = \dfrac{a_{ij}}{\lambda} \dfrac{v_i w_j}{\mathbf{v}^\top \mathbf{w}}$ ซึ่งคำนวณไว้แล้วใน `res_base$elasticity` สมาชิกใดมี elasticity สูงที่สุด ระหว่างการคงอยู่ของต้นใหญ่ (4H $\to$ 4H) กับการสร้างต้นกล้าจากเมล็ด (4H $\to$ 1H) อันไหนมีผลต่อ $\lambda$ มากกว่า และผลนี้บอกอะไรเกี่ยวกับการอนุรักษ์ประชากรพืชหายาก
+3. **ผลของการตายจากโรค:** ลดสมาชิกทุกตัวในคอลัมน์ 2D, 3D และ 4D ของ $\mathbf{T}$ ลงทีละ 10% (เท่ากับเพิ่มอัตราการตายของต้นที่เป็นโรค) แล้วหาว่าต้องลดเท่าใด $\lambda$ จึงต่ำกว่า 1 เปรียบเทียบกับผลของการเพิ่มอัตราการถ่ายทอดโรคใน @sec-transmission-scenarios
+4. **การหายจากโรค:** ใน $\mathbf{T}$ ต้น 3D มีโอกาสหายจากโรคและเปลี่ยนเป็น 3H ได้ 0.129 (ใน $\mathbf{A}$ สมาชิกตำแหน่งนี้เท่ากับ 0.211 เพราะรวมหัวย่อยปกติที่ต้น 3D สร้างด้วย) ถ้าสภาพอากาศเปลี่ยนจนต้นที่เป็นโรคไม่หายอีกเลย คือย้ายการเปลี่ยนจาก $k$D ไป $k'$H ทั้งหมดใน $\mathbf{T}$ ไปเป็น $k$D ไป $k'$D แทน ค่า $\lambda$ และสัดส่วนพืชที่เป็นโรคจะเปลี่ยนไปอย่างไร
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@baines2015 เป็นต้นฉบับของแบบฝึกหัดในบทนี้ @lefkovitch1965 เป็นบทความต้นแบบที่เสนอการจัดกลุ่มประชากรตามระยะแทนอายุ @caswell2001 เป็นตำรามาตรฐานด้านแบบจำลองเมทริกซ์ประชากร รวมถึงการวิเคราะห์ sensitivity และ elasticity @davelos2004chestnut วิเคราะห์ประชากรศาสตร์ของเกาลัดอเมริกันภายใต้เชื้อโรคและไวรัสที่ลดความรุนแรงของเชื้อ (hyperparasite) @bierzychudek1984 ศึกษาปัจจัยที่กำหนดเพศของ jack-in-the-pulpit และ @burdon1987 เป็นหนังสือพื้นฐานด้านชีววิทยาประชากรของโรคพืชในระบบนิเวศธรรมชาติ

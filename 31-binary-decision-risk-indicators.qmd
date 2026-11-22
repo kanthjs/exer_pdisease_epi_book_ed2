@@ -1,0 +1,300 @@
+# Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators {#sec-binary-decision-risk-indicators}
+
+<!-- เรียบเรียงจาก Chapter 31: Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators (Odile Carisse, Tito Caffi, and Vittorio Rossi), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ไฟล์ Excel หลายแผ่นงาน (CH31_Weather.xls, CH31_EPI.xls, CH31_UCSC.xls) เพื่อประเมินตัวชี้วัดความเสี่ยง 3 แบบของโรคราน้ำค้างองุ่น (Plasmopara viticola)
+     ในเล่มนี้เขียนการคำนวณใหม่ด้วย R
+     พี่ต้นข้าว (22 พ.ย. 2026): ตารางวันที่ (tbl-sardinia-dates) มาจาก Table 31.3 และ 31.5 ของต้นฉบับ
+     ส่วนจำนวน TP/FP/FN/TN ของตัวชี้วัดทั้งสามเป็นข้อมูลสมมติ เพราะไม่มีไฟล์ข้อมูลอากาศรายชั่วโมงของต้นฉบับ
+     (ร่างก่อนหน้าอ้างผิดว่าเป็นข้อมูลจริงจาก Carisse et al. 2015) ตัวอย่าง 2×2 (26/14/16/12) มาจาก Table 31.2 ของต้นฉบับ
+     ต้นฉบับเขียนว่า LR+ = 1.15 "increases the odds ... by 115%" ซึ่งผิด ที่ถูกคือเพิ่มขึ้น 15% เนื้อหาในบทนี้ใช้ค่าที่ถูก -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` ในการคำนวณและประเมินประสิทธิภาพของระบบพยากรณ์และเตือนภัยโรคพืชที่ให้ผลการตัดสินใจแบบทวิภาค (binary decision) เช่น พ่นสารหรือไม่พ่น ต้นฉบับใช้ Microsoft Excel แต่ในบทนี้เราเขียนฟังก์ชันคำนวณตาราง $2 \times 2$ (confusion matrix), sensitivity, specificity, likelihood ratio และพื้นที่ใต้เส้นโค้ง ROC (AUC) ด้วย R ทั้งหมด
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- สร้างและแปลผลตาราง $2 \times 2$ สำหรับการตัดสินใจจัดการโรคพืช
+- คำนวณและอธิบายความหมายของ sensitivity, specificity, สัดส่วนผลบวกเท็จ, สัดส่วนผลลบเท็จ, ค่าทำนายผลบวก (PPV) และค่าทำนายผลลบ (NPV)
+- ใช้ทฤษฎีบทของเบส์ (Bayes' theorem) และอัตราส่วนภาวะน่าจะเป็น ($LR+$, $LR-$) คำนวณความน่าจะเป็นภายหลัง (posterior probability) ของการเกิดโรค
+- คำนวณ AUC ของตัวชี้วัดแบบทวิภาคด้วยวิธีสี่เหลี่ยมคางหมู และหาความคลาดเคลื่อนมาตรฐานตามสูตรของ Hanley–McNeil
+- ทดสอบว่า AUC ต่างจาก 0.5 หรือไม่ และเปรียบเทียบ AUC ของตัวชี้วัดสองตัวด้วย $Z$-test พร้อมเข้าใจข้อจำกัดของการทดสอบนี้
+
+## บทนำ
+
+การตัดสินใจพ่นสารป้องกันกำจัดโรคพืชเป็นกระบวนการที่มีความซับซ้อนและมีเดิมพันสูง หากพ่นสารโดยไม่จำเป็น (ผลบวกเท็จ; false positive) เกษตรกรจะเสียค่าสาร ค่าแรงงาน และสร้างผลกระทบต่อสิ่งแวดล้อม แต่หากไม่พ่นในเวลาที่โรคกำลังจะระบาด (ผลลบเท็จ; false negative) ผลผลิตอาจเสียหายรุนแรง [@madden2007; @carisse2015]
+
+เพื่อช่วยการตัดสินใจ นักระบาดวิทยาพืชได้พัฒนา**ตัวชี้วัดความเสี่ยงของโรค (disease risk indicators)** หรือระบบพยากรณ์โรค ซึ่งแบ่งได้ 3 ระดับความซับซ้อน ดังตัวอย่างของโรคราน้ำค้างองุ่น (*Plasmopara viticola*) ในอิตาลี
+
+1. **ตัวชี้วัดแบบกฎเกณฑ์ (rule-based indicators):** ใช้กฎเงื่อนไขอย่างง่ายแบบ if-then เช่น **กฎ 3-10 ของ Baldacci (3-10 rule)** ซึ่งถือว่าเสี่ยงต่อการติดเชื้อครั้งแรกเมื่อเกิดพร้อมกันสามเงื่อนไข คือ (1) อุณหภูมิอากาศ $> 10^\circ\text{C}$ (2) ยอดเถาองุ่นยาวเฉลี่ยอย่างน้อย 10 ซม. และ (3) มีฝนตกอย่างน้อย 10 มม. ใน 24–48 ชั่วโมงที่ผ่านมา
+2. **ตัวชี้วัดเชิงประจักษ์ (empirical indicators):** ใช้สมการเชื่อมโยงสภาพอากาศกับองค์ประกอบของวงจรชีวิตเชื้อ เช่น แบบจำลอง EPI (*État Potentiel d'Infection*)
+3. **ตัวชี้วัดจากแบบจำลองพลวัต (dynamic simulation models):** จำลองวงจรชีวิตของเชื้ออย่างละเอียด ตั้งแต่การพักตัวของโอโอสปอร์ การงอก การสร้างสปอแรนเจียม จนถึงการปลดปล่อยซูโอสปอร์ เช่น แบบจำลอง UCSC
+
+คำถามสำคัญคือ เราจะประเมินความน่าเชื่อถือ (reliability) และ accuracy ของตัวชี้วัดเหล่านี้ได้อย่างไร
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+## ตาราง $2 \times 2$ และดัชนีวินิจฉัย {#sec-confusion-matrix}
+
+การประเมินตัวชี้วัดเปรียบเทียบ "ผลการพยากรณ์" ($P+$, $P-$) กับ "สภาพจริงในแปลง" ($O+$, $O-$) โดย $O+$ (cases) คือกรณีที่โรคเกินระดับความเสียหาย (damage threshold) และ $O-$ (controls) คือกรณีที่โรคต่ำกว่าระดับนั้น (@tbl-confusion-layout)
+
+| | Observed $O+$ (case) | Observed $O-$ (control) | Total |
+|---|---|---|---|
+| **Predicted $P+$** | $a$ (true positive; TP) | $b$ (false positive; FP) | $a + b$ |
+| **Predicted $P-$** | $c$ (false negative; FN) | $d$ (true negative; TN) | $c + d$ |
+| **Total** | $a + c$ | $b + d$ | $N$ |
+
+: Layout of the 2 × 2 contingency table used to evaluate a binary disease risk indicator. {#tbl-confusion-layout}
+
+ดัชนีที่คำนวณได้จากตารางนี้ ได้แก่
+
+- **Sensitivity ($Se$; ความไว):** สัดส่วนของกรณีที่โรคเกินระดับความเสียหายซึ่งตัวชี้วัดพยากรณ์ถูก $= a / (a + c)$
+- **Specificity ($Sp$; ความจำเพาะ):** สัดส่วนของกรณีที่โรคไม่เกินระดับความเสียหายซึ่งตัวชี้วัดพยากรณ์ถูก $= d / (b + d)$
+- **สัดส่วนผลบวกเท็จ:** $1 - Sp = b / (b + d)$
+- **สัดส่วนผลลบเท็จ:** $1 - Se = c / (a + c)$
+- **Accuracy (สัดส่วนการจำแนกถูกทั้งหมด):** $(a + d) / N$
+- **ค่าทำนายผลบวก (positive predictive value; PPV):** $a / (a + b)$
+- **ค่าทำนายผลลบ (negative predictive value; NPV):** $d / (c + d)$
+- **Youden's index ($J$):** $Se + Sp - 1$ มีค่าตั้งแต่ $-1$ ถึง $+1$ ยิ่งใกล้ 1 ยิ่งแยกกรณีได้ดี
+
+```{r}
+#| label: r-diagnostic-function
+calc_diagnostic_metrics <- function(a, b, c, d, name = "Indicator") {
+  n <- a + b + c + d
+  se <- a / (a + c)
+  sp <- d / (b + d)
+  tibble(
+    Indicator = name,
+    TP = a, FP = b, FN = c, TN = d,
+    Prevalence = (a + c) / n,
+    Sensitivity = se,
+    Specificity = sp,
+    Accuracy = (a + d) / n,
+    PPV = a / (a + b),
+    NPV = d / (c + d),
+    LR_plus = se / (1 - sp),
+    LR_minus = (1 - se) / sp,
+    Youden_J = se + sp - 1
+  )
+}
+```
+
+## Bayes' theorem และอัตราส่วนภาวะน่าจะเป็น {#sec-bayesian-framework}
+
+PPV และ NPV ขึ้นกับว่าโรคเกิดบ่อยเพียงใด หรือ prevalence (ความชุก) ซึ่งในกรอบของเบส์คือความน่าจะเป็นก่อน (prior probability) $\Pr(O+)$ เมื่อโรคเกิดน้อยลง PPV จะลดลงและ NPV จะสูงขึ้น ตัวชี้วัดจึงมีประโยชน์จำกัดสำหรับโรคที่เกิดบ่อยมากหรือน้อยมาก ส่วนอัตราส่วนภาวะน่าจะเป็น (likelihood ratio) คำนวณจาก $Se$ และ $Sp$ เท่านั้น จึงไม่ขึ้นกับ prevalence
+
+$$
+LR+ = \frac{Se}{1 - Sp}, \qquad LR- = \frac{1 - Se}{Sp}
+$$ {#eq-lr-formulas}
+
+ทฤษฎีบทของเบส์เขียนในรูปออดส์ (odds) ได้ว่า ออดส์ภายหลังเท่ากับออดส์ก่อนคูณด้วย likelihood ratio
+
+$$
+\text{Odds}_{\text{posterior}} = \text{Odds}_{\text{prior}} \times LR, \qquad \text{Odds} = \frac{\Pr(O+)}{1 - \Pr(O+)}
+$$ {#eq-bayes-odds}
+
+โดยใช้ $LR+$ เมื่อตัวชี้วัดให้ผลบวก และ $LR-$ เมื่อให้ผลลบ แล้วแปลงกลับเป็นความน่าจะเป็นด้วย $\Pr = \text{Odds} / (1 + \text{Odds})$
+
+### ตัวอย่างจากต้นฉบับ
+
+ต้นฉบับยกตัวอย่างตารางที่มี $a = 26$, $b = 14$, $c = 16$ และ $d = 12$ (Table 31.2 ใน @carisse2015)
+
+```{r}
+#| label: tbl-example-metrics
+#| tbl-cap: "Diagnostic metrics for the worked example contingency table of the original exercise (a = 26, b = 14, c = 16, d = 12)."
+ex <- calc_diagnostic_metrics(26, 14, 16, 12, "Worked example")
+
+# Posterior probability of disease after a positive prediction
+prior_ex <- ex$Prevalence
+post_odds_ex <- prior_ex / (1 - prior_ex) * ex$LR_plus
+post_ex <- post_odds_ex / (1 + post_odds_ex)
+
+ex |>
+  select(Sensitivity, Specificity, Accuracy, PPV, NPV, LR_plus, LR_minus) |>
+  knitr::kable(digits = 3)
+```
+
+ตัวชี้วัดนี้มี accuracy `r round(ex$Accuracy, 2)` คือตัดสินใจถูก `r round(100 * ex$Accuracy)`% ของครั้งทั้งหมด ในการตัดสินใจที่ผิดราว `r round(100 * (1 - ex$Accuracy))`% นั้น เป็นผลลบเท็จ `r ex$FN` ครั้งจาก `r ex$FP + ex$FN` ครั้ง หรือราวครึ่งหนึ่ง ซึ่งจากมุมของเกษตรกรเป็นความผิดพลาดที่แพงที่สุด เพราะควรพ่นแต่ระบบไม่แนะนำ
+
+$LR+ = `r round(ex$LR_plus, 2)`$ หมายความว่าผลพยากรณ์บวกเพิ่มออดส์ของการเกิดโรคเพียง `r round(100 * (ex$LR_plus - 1))`% (ต้นฉบับเขียนว่า 115% ซึ่งคลาดเคลื่อน) และ $LR- = `r round(ex$LR_minus, 2)`$ หมายความว่าผลพยากรณ์ลบลดออดส์ลงราว `r round(100 * (1 - ex$LR_minus))`% เมื่อใช้ prevalence ของตารางนี้ (`r round(prior_ex, 3)`) เป็นความน่าจะเป็นก่อน ความน่าจะเป็นภายหลังเมื่อพยากรณ์บวกเท่ากับ `r round(post_ex, 3)` ซึ่งก็คือ PPV นั่นเอง ตัวชี้วัดนี้จึงแทบไม่ได้เพิ่มข้อมูลจากที่รู้อยู่แล้ว
+
+## กรณีศึกษา: ตัวชี้วัด 3 แบบในแปลงองุ่นที่ Siniscola เกาะซาร์ดิเนีย {#sec-sardinia-case}
+
+ต้นฉบับให้นักศึกษารันตัวชี้วัดทั้งสามกับข้อมูลอากาศรายชั่วโมงของแปลงองุ่นที่ Siniscola เกาะซาร์ดิเนีย ประเทศอิตาลี ระหว่างปี 1998–2000 แล้วเทียบวันที่พยากรณ์การติดเชื้อครั้งแรก (primary infection) กับวันที่น่าจะติดเชื้อจริง ซึ่งคำนวณย้อนจากวันที่พบอาการครั้งแรกด้วยระยะฟักตัว @tbl-sardinia-dates สรุปข้อมูลวันที่จาก Table 31.3 และ 31.5 ของ @carisse2015
+
+```{r}
+#| label: tbl-sardinia-dates
+#| tbl-cap: "Grapevine phenology, first downy mildew symptoms, back-calculated probable infection dates, and primary infection dates predicted by three indicators at Siniscola, Sardinia, 1998-2000. Source: Tables 31.3 and 31.5 of the original exercise. A dash means no infection was predicted."
+sardinia_dates <- tribble(
+  ~Year, ~`Bud break`, ~`Host susceptible`, ~`First symptoms`, ~`Probable infection`,
+  ~`3-10 rule`, ~`EPI model`, ~`UCSC model`,
+  1998, "17 Apr", "30 Apr", "18-25 May", "15 May", "3 May", "-", "4 and 15 May",
+  1999, "14 Apr", "2 May", "11-18 May", "3 and 10 May", "3 May", "24 and 27 Apr, 18 May", "4 and 10 May",
+  2000, "7 Apr", "24 Apr", "11-18 May", "6 and 11 May", "-", "11 May", "11, 13, and 14 May"
+)
+knitr::kable(sardinia_dates)
+```
+
+เมื่อเทียบด้วยตาจาก @tbl-sardinia-dates แบบจำลอง UCSC พยากรณ์การติดเชื้อได้ตรงหรือใกล้วันที่น่าจะติดเชื้อจริงทุกปี (15 พ.ค. 1998, 4 และ 10 พ.ค. 1999 และ 11 พ.ค. 2000) กฎ 3-10 พยากรณ์ตรงในปี 1999 แต่ในปี 1998 ให้วันเร็วกว่าวันติดเชื้อจริงราว 12 วัน และไม่พยากรณ์อะไรเลยในปี 2000 ส่วน EPI ไม่พยากรณ์ในปี 1998 และในปี 1999 ให้วันที่ 24 และ 27 เม.ย. ซึ่งเป็นช่วงก่อนที่ต้นองุ่นจะเริ่มอ่อนแอต่อโรค (2 พ.ค.)
+
+การประเมินอย่างเป็นทางการต้องจำแนกวันฝนตกทุกวันหลังแตกตาว่าเป็น $O+$ หรือ $O-$ และ $P+$ หรือ $P-$ แล้วนับลงตาราง $2 \times 2$ ของแต่ละตัวชี้วัด ขั้นตอนนี้ต้องใช้ข้อมูลอากาศรายชั่วโมงในไฟล์เสริมของต้นฉบับ ซึ่งเราไม่มี ในบทนี้จึงใช้**ข้อมูลสมมติ** ที่ตั้งให้มี 22 กรณี ($O+$) และ 30 กรณีควบคุม ($O-$) และให้ลำดับความดีของตัวชี้วัดสอดคล้องกับภาพรวมของ @tbl-sardinia-dates ตัวเลขชุดนี้ไม่ใช่ผลจากต้นฉบับ (@tbl-three-indicators)
+
+```{r}
+#| label: tbl-three-indicators
+#| tbl-cap: "Diagnostic metrics for three grape downy mildew risk indicators computed from hypothetical 2 × 2 counts (22 cases, 30 controls); the counts are illustrative and not from the original exercise."
+# Hypothetical counts (a = TP, b = FP, c = FN, d = TN)
+comparison_df <- bind_rows(
+  calc_diagnostic_metrics(18, 14, 4, 16, "3-10 rule"),
+  calc_diagnostic_metrics(15,  8, 7, 22, "EPI model"),
+  calc_diagnostic_metrics(20,  5, 2, 25, "UCSC model")
+)
+
+comparison_df |>
+  select(Indicator, Sensitivity, Specificity, Accuracy, PPV, NPV, LR_plus, LR_minus, Youden_J) |>
+  knitr::kable(digits = 3)
+```
+
+```{r}
+#| label: three-indicator-values
+#| include: false
+get_row <- function(name) filter(comparison_df, Indicator == name)
+r310 <- get_row("3-10 rule")
+repi <- get_row("EPI model")
+rucsc <- get_row("UCSC model")
+```
+
+ในข้อมูลสมมติชุดนี้ กฎ 3-10 มี sensitivity สูง (`r round(r310$Sensitivity, 3)`) แต่ specificity ต่ำ (`r round(r310$Specificity, 3)`) จึงมีผลบวกเท็จมาก (`r r310$FP` ครั้ง) ซึ่งหมายถึงการพ่นสารเกินจำเป็น แบบจำลอง EPI มี specificity สูงกว่า (`r round(repi$Specificity, 3)`) แต่ sensitivity ลดลงเหลือ `r round(repi$Sensitivity, 3)` จึงพลาดการระบาดมากกว่า (`r repi$FN` ครั้ง) ส่วนแบบจำลอง UCSC มีทั้ง sensitivity (`r round(rucsc$Sensitivity, 3)`) และ specificity (`r round(rucsc$Specificity, 3)`) สูงที่สุด Youden's index เท่ากับ `r round(rucsc$Youden_J, 3)` และ $LR+ = `r round(rucsc$LR_plus, 2)`$ แต่ตัวเลขชุดนี้เป็นข้อมูลสมมติ จึงยังสรุปไม่ได้ว่าแบบจำลองเชิงกลไกดีกว่าเสมอ ต้องทดสอบทางสถิติและทดสอบกับข้อมูลจริงหลายแหล่งก่อน
+
+## เส้นโค้ง ROC ของตัวชี้วัดแบบทวิภาค {#sec-roc-analysis}
+
+เส้นโค้ง ROC (receiver operating characteristic) คือกราฟของ $Se$ บนแกนตั้งเทียบกับ $1 - Sp$ บนแกนนอน ตัวชี้วัดที่ให้ค่าต่อเนื่องจะได้จุดหนึ่งจุดต่อเกณฑ์ตัดสินใจหนึ่งค่า จึงได้เป็นเส้นโค้ง (ดู @sec-roc-action-thresholds) แต่ตัวชี้วัดในบทนี้ให้ผลแบบทวิภาค จึงมีจุดเดียวคือ $(1 - Sp, Se)$ เส้นโค้ง ROC ของมันจึงเป็นเส้นตรงสองท่อนที่ลากจาก $(0, 0)$ ผ่านจุดนั้นไปยัง $(1, 1)$
+
+พื้นที่ใต้เส้นโค้ง (AUC) คำนวณด้วยวิธีสี่เหลี่ยมคางหมู โดยให้ $x_i$ คือ $1 - Sp$ และ $y_i$ คือ $Se$ ของจุดที่ $i$ บนเส้นโค้ง เรียงจาก $x$ น้อยไปมาก
+
+$$
+\text{AUC} = \sum_{i=1}^{k-1} \left(\frac{y_i + y_{i+1}}{2}\right) (x_{i+1} - x_i)
+$$ {#eq-auc-trapezoid}
+
+เมื่อมีเพียงจุดเดียวระหว่าง $(0, 0)$ กับ $(1, 1)$ สมการนี้ลดรูปเหลือ
+
+$$
+\text{AUC} = \frac{(1 - Sp) \, Se}{2} + \frac{Sp \, (Se + 1)}{2} = \frac{Se + Sp}{2}
+$$ {#eq-auc-binary}
+
+ตัวชี้วัดที่แยกกรณีไม่ได้เลยมีเส้น ROC ทับเส้นทแยง (no-information line) และ AUC $= 0.5$ ส่วนตัวชี้วัดที่แยกได้สมบูรณ์มี AUC $= 1$ ความคลาดเคลื่อนมาตรฐานของ AUC ตามสูตรของ @hanley1982 คือ
+
+$$
+SE_{\text{AUC}} = \sqrt{\frac{\text{AUC}(1 - \text{AUC}) + (N_+ - 1)(Q_1 - \text{AUC}^2) + (N_- - 1)(Q_2 - \text{AUC}^2)}{N_+ N_-}}
+$$ {#eq-hanley-mcneil}
+
+โดย $Q_1 = \text{AUC} / (2 - \text{AUC})$, $Q_2 = 2\,\text{AUC}^2 / (1 + \text{AUC})$, $N_+ = a + c$ คือจำนวนกรณี และ $N_- = b + d$ คือจำนวนกรณีควบคุม การทดสอบ $H_0: \text{AUC} = 0.5$ ใช้ $Z = (\text{AUC} - 0.5) / SE_{\text{AUC}}$ และการเปรียบเทียบตัวชี้วัดสองตัวใช้
+
+$$
+Z = \frac{\text{AUC}_1 - \text{AUC}_2}{\sqrt{SE_1^2 + SE_2^2}}
+$$ {#eq-auc-z}
+
+```{r}
+#| label: auc-calculation
+calc_hanley_se <- function(auc, n_pos, n_neg) {
+  q1 <- auc / (2 - auc)
+  q2 <- (2 * auc^2) / (1 + auc)
+  num <- auc * (1 - auc) + (n_pos - 1) * (q1 - auc^2) + (n_neg - 1) * (q2 - auc^2)
+  sqrt(num / (n_pos * n_neg))
+}
+
+auc_df <- comparison_df |>
+  mutate(
+    AUC = (Sensitivity + Specificity) / 2,
+    SE_AUC = calc_hanley_se(AUC, TP + FN, FP + TN),
+    Z_vs_0.5 = (AUC - 0.5) / SE_AUC,
+    P_vs_0.5 = 2 * pnorm(-abs(Z_vs_0.5))
+  )
+
+compare_auc <- function(df, ind1, ind2) {
+  x <- filter(df, Indicator == ind1)
+  y <- filter(df, Indicator == ind2)
+  z <- (x$AUC - y$AUC) / sqrt(x$SE_AUC^2 + y$SE_AUC^2)
+  tibble(Comparison = paste(ind1, "vs", ind2), Difference = x$AUC - y$AUC,
+         Z = z, P_value = 2 * pnorm(-abs(z)))
+}
+
+pairwise_auc <- bind_rows(
+  compare_auc(auc_df, "UCSC model", "3-10 rule"),
+  compare_auc(auc_df, "UCSC model", "EPI model"),
+  compare_auc(auc_df, "EPI model", "3-10 rule")
+)
+
+# Worked example from the original exercise
+ex_auc <- (ex$Sensitivity + ex$Specificity) / 2
+ex_se <- calc_hanley_se(ex_auc, ex$TP + ex$FN, ex$FP + ex$TN)
+ex_p <- 2 * pnorm(-abs((ex_auc - 0.5) / ex_se))
+```
+
+```{r}
+#| label: tbl-auc
+#| tbl-cap: "Area under the ROC curve (AUC) of three binary risk indicators (hypothetical counts), Hanley-McNeil standard errors, and Z-tests of AUC = 0.5."
+auc_df |>
+  select(Indicator, AUC, SE_AUC, Z_vs_0.5, P_vs_0.5) |>
+  knitr::kable(digits = 3)
+```
+
+```{r}
+#| label: tbl-auc-pairwise
+#| tbl-cap: "Pairwise Z-tests comparing AUCs of the three indicators (hypothetical counts), treating the AUCs as independent as in the original exercise."
+knitr::kable(pairwise_auc, digits = 3)
+```
+
+```{r}
+#| label: fig-roc-curves
+#| fig-cap: "ROC curves of three binary grape downy mildew risk indicators computed from hypothetical counts. Each indicator has a single operating point (symbol); the dashed line is the no-information line (AUC = 0.5)."
+#| fig-width: 6
+#| fig-height: 5
+roc_points <- auc_df |>
+  mutate(Indicator = sprintf("%s (AUC = %.3f)", Indicator, AUC)) |>
+  reframe(
+    fpr = c(0, 1 - Specificity, 1),
+    tpr = c(0, Sensitivity, 1),
+    .by = Indicator
+  )
+
+ggplot(roc_points, aes(fpr, tpr, linetype = Indicator, shape = Indicator)) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dashed", colour = "grey60") +
+  geom_line(linewidth = 0.8) +
+  geom_point(data = filter(roc_points, fpr > 0, fpr < 1), size = 3) +
+  coord_equal() +
+  labs(x = "1 - Specificity (false positive proportion)",
+       y = "Sensitivity (true positive proportion)",
+       linetype = NULL, shape = NULL) +
+  theme(legend.position = "bottom", legend.direction = "vertical")
+```
+
+```{r}
+#| label: auc-values
+#| include: false
+a_of <- function(name) filter(auc_df, Indicator == name)
+p_of <- function(comp) filter(pairwise_auc, Comparison == comp)
+```
+
+จาก @tbl-auc ตัวชี้วัดทั้งสามมี AUC มากกว่า 0.5 อย่างมีนัยสำคัญ (กฎ 3-10: AUC $= `r round(a_of("3-10 rule")$AUC, 3)`$, $P = `r signif(a_of("3-10 rule")$P_vs_0.5, 2)`$; EPI: AUC $= `r round(a_of("EPI model")$AUC, 3)`$, $P = `r signif(a_of("EPI model")$P_vs_0.5, 2)`$; UCSC: AUC $= `r round(a_of("UCSC model")$AUC, 3)`$, $P < 0.001$) ต่างจากตัวอย่างของต้นฉบับใน @tbl-example-metrics ซึ่งมี AUC เพียง `r round(ex_auc, 3)` และไม่ต่างจาก 0.5 ($P = `r round(ex_p, 2)`$)
+
+เมื่อเปรียบเทียบเป็นคู่ (@tbl-auc-pairwise) UCSC มี AUC สูงกว่ากฎ 3-10 อย่างมีนัยสำคัญ ($Z = `r round(p_of("UCSC model vs 3-10 rule")$Z, 2)`$, $P = `r round(p_of("UCSC model vs 3-10 rule")$P_value, 3)`$) แต่ความต่างระหว่าง UCSC กับ EPI ยังไม่มีนัยสำคัญที่ระดับ 0.05 ($Z = `r round(p_of("UCSC model vs EPI model")$Z, 2)`$, $P = `r round(p_of("UCSC model vs EPI model")$P_value, 3)`$) และ EPI กับกฎ 3-10 แทบไม่ต่างกัน ($P = `r round(p_of("EPI model vs 3-10 rule")$P_value, 2)`$) แม้ UCSC จะดูดีกว่าทุกดัชนีใน @tbl-three-indicators แต่ด้วยกรณีเพียง 52 กรณี ความต่างที่เห็นยังอาจเกิดจากความแปรผันของการสุ่มได้
+
+การทดสอบใน @eq-auc-z สมมติว่า AUC ทั้งสองเป็นอิสระต่อกัน ซึ่งต้นฉบับก็สมมติเช่นนี้ แต่ในความจริงตัวชี้วัดทั้งสามประเมินกับวันฝนตกชุดเดียวกัน AUC จึงมีสหสัมพันธ์กัน การทดสอบที่ถูกต้องควรใช้วิธีสำหรับ AUC แบบจับคู่ (paired) เช่น วิธีของ DeLong ซึ่งใช้ได้ใน `pROC::roc.test()` เมื่อมีข้อมูลรายกรณี
+
+## แบบฝึกหัดท้ายบท {#sec-ch31-exercises}
+
+1. **การปรับความน่าจะเป็นก่อน:** ใช้ $LR+$ และ $LR-$ ของแบบจำลอง UCSC จาก @tbl-three-indicators คำนวณความน่าจะเป็นภายหลังของการเกิดโรคเมื่อตัวชี้วัดแจ้งเตือน ($P+$) และเมื่อไม่แจ้งเตือน ($P-$) ในพื้นที่แห้งแล้งที่มีประวัติการเกิดโรคน้อย ($\Pr(O+) = 0.05$) เปรียบเทียบกับพื้นที่ชื้นที่มี $\Pr(O+) = 0.40$ แล้วอธิบายว่าทำไมตัวชี้วัดเดียวกันจึงมีประโยชน์ต่างกันในสองพื้นที่
+2. **Sensitivity หรือ specificity:** สำหรับโรคที่สร้างความเสียหายสูงและรักษาไม่ได้หลังแสดงอาการ (เช่น โรคไวรัสที่มีแมลงเป็นพาหะ) ท่านจะเลือกตัวชี้วัดที่เน้น sensitivity หรือ specificity สูง เพราะเหตุใด และการเลือกนี้มีต้นทุนอย่างไร (ดู @sec-roc-action-thresholds)
+3. **AUC ของตัวชี้วัดแบบทวิภาค:** แสดงว่าตัวชี้วัดสองตัวที่มี $(Se, Sp) = (0.90, 0.60)$ และ $(0.60, 0.90)$ มี AUC เท่ากัน แล้วอภิปรายว่า AUC เพียงค่าเดียวเพียงพอสำหรับเลือกตัวชี้วัดหรือไม่ เมื่อต้นทุนของผลบวกเท็จและผลลบเท็จไม่เท่ากัน
+4. **การออกแบบการประเมินระบบเตือนภัยโรคไหม้ข้าว:** สมมติว่าศูนย์วิจัยข้าวมีระบบเตือนภัยโรคไหม้ที่ใช้ชั่วโมงใบเปียกและอุณหภูมิ ท่านจะกำหนด "กรณี" ($O+$) และ "กรณีควบคุม" ($O-$) อย่างไร ควรเก็บข้อมูลอะไรในแปลงบ้าง และหน่วยของการประเมิน (วัน แปลง หรือฤดูปลูก) ควรเป็นอะไร เพื่อสร้างตาราง $2 \times 2$ ที่เชื่อถือได้
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@carisse2015 อธิบายตัวชี้วัดโรคราน้ำค้างองุ่นทั้งสามแบบและขั้นตอนการประเมินอย่างละเอียด @hanley1982 เป็นบทความคลาสสิกที่อธิบายความหมายของ AUC และวิธีคำนวณความคลาดเคลื่อนมาตรฐาน @madden2007 บทที่ 11 สรุปการตัดสินใจจัดการโรคพืชและการประเมินระบบพยากรณ์ และ @krause1975 พัฒนาระบบเตือนภัย BLITECAST สำหรับโรคใบไหม้มันฝรั่ง ซึ่งเป็นตัวอย่างแรก ๆ ของระบบพยากรณ์โรคที่ใช้คอมพิวเตอร์

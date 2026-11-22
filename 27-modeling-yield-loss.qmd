@@ -1,0 +1,295 @@
+# Modeling Yield Loss {#sec-modeling-yield-loss}
+
+<!-- เรียบเรียงจาก Chapter 27: Modeling Yield Loss (Katherine L. Stevenson and Kira L. Bowen), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ SAS 9.3 กับไฟล์ yieldloss.xlsx (pecan scab บนผลพีแคน 50 ผล ประเมิน 7 ครั้ง) ซึ่งไม่มีในมือ
+     ในเล่มนี้จำลองข้อมูลที่มีโครงสร้างเดียวกัน (วันประเมินตามต้นฉบับ) แล้ววิเคราะห์ด้วย lm() ใน R
+     พี่ต้นข้าว (22 พ.ย. 2026): แก้วันประเมินให้ตรงต้นฉบับ ใช้ multiple-point model แบบผลต่าง (dy) กับ backward selection ตามต้นฉบับ
+     และให้ตัวเลขทุกตัวคำนวณจากโค้ด (ร่างก่อนหน้าพิมพ์ R2, AIC, VIF ที่ไม่ตรงกับผลรัน) -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` และ `broom` สร้างและเปรียบเทียบแบบจำลองความสัมพันธ์ระหว่างโรคกับผลผลิต ต้นฉบับใช้ SAS กับข้อมูลจริงของโรคสะแคบของพีแคน (pecan scab) ซึ่งเราไม่มีไฟล์ข้อมูล จึงจำลองข้อมูลที่มีโครงสร้างเดียวกัน ผู้อ่านควรมีพื้นฐานการถดถอยเชิงเส้น
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- สร้างและแปลผล single-point (critical-point) model ของความสูญเสียผลผลิต
+- สร้าง multiple-point model และอธิบายปัญหาภาวะร่วมเส้นตรงพหุ (multicollinearity) ของการวัดโรคต่อเนื่องกัน
+- สร้าง integral model จากพื้นที่ใต้เส้นการพัฒนาของโรค (AUDPC)
+- เปรียบเทียบแบบจำลองด้วย $R^2$, สัมประสิทธิ์ความแปรผัน (CV), AIC และการตรวจส่วนเหลือ
+
+## บทนำ
+
+โรคพืชเป็นสาขาวิชาได้ก็เพราะโรคทำให้ผลผลิตสูญเสีย การลดความสูญเสียให้อยู่ในระดับที่ยอมรับได้ต้องรู้ก่อนว่าสูญเสียเท่าใด และการระบาดสัมพันธ์กับผลผลิตอย่างไร ความรู้นี้ใช้ประเมินวิธีจัดการโรค จัดลำดับความสำคัญของงานวิจัย และเป็นข้อมูลประกอบการตัดสินใจเชิงนโยบาย [@gaunt1995; @madden2007] วิธีสร้างแบบจำลองความสูญเสียผลผลิตมีหลายแบบ ได้แก่ single-point model, multiple-point model, integral model (เช่น จาก AUDPC), แบบจำลองจำลองสถานการณ์เชิงกลไก (simulation model) และ synoptic model แต่ละแบบมีข้อดีข้อเสีย และยังไม่มีแบบใดดีกว่าแบบอื่นอย่างสม่ำเสมอ [@stevenson2015]
+
+1. **Single-point (critical-point) model:** ใช้ปริมาณโรคที่วัดครั้งเดียว มักเป็นช่วงปลายฤดูหรือระยะการเจริญที่สำคัญ แบบจำลองนี้ใช้ง่ายและอธิบายความสูญเสียได้ดีอย่างน่าประหลาดใจในหลายพืช แต่ปริมาณโรค ณ วันเดียวอาจสัมพันธ์กับผลผลิตไม่คงที่ข้ามปีหรือข้ามสภาพแวดล้อม (ดู @sec-disease-measurement)
+2. **Multiple-point model:** ใช้ปริมาณโรคหลายช่วงเวลา จึงเหมาะกับพืชที่สะสมผลผลิตนาน แต่ปริมาณโรคต่างวันมักมีสหสัมพันธ์กันสูง ทำให้แยกผลของแต่ละช่วงได้ยาก
+3. **Integral model:** รวมปริมาณโรคตลอดฤดูเป็นค่าเดียว เช่น AUDPC ซึ่งใช้ได้ดีเป็นพิเศษกับการระบาดช่วงปลายฤดูที่สั้น แต่แยกผลของโรคระยะต้นกับระยะปลายออกจากกันไม่ได้ เว้นแต่จะถ่วงน้ำหนักการประเมินแต่ละครั้ง
+
+โรคสะแคบของพีแคน (pecan scab) เกิดจากเชื้อรา *Fusicladium effusum* เป็นโรคทางใบที่สำคัญของพีแคน เชื้อเข้าทำลายส่วนที่เจริญในฤดูนั้น สร้างแผลสีเข้มค่อนข้างกลมบนใบ ก้านใบ และเปลือกนอกของผล (shuck) แผลบนเปลือกผลมีผลต่อผลผลิตมากที่สุด การติดเชื้อตั้งแต่ผลยังเล็กทำให้ผลร่วงก่อนกำหนด ส่วนการติดเชื้อภายหลังทำให้ผลเล็ก น้ำหนักและคุณภาพลดลง [@stevenson2015]
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(broom)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+## ข้อมูลจำลองโรคสะแคบกับน้ำหนักผล {#sec-pecan-data}
+
+ในต้นฉบับ ผลพีแคน 50 ผลถูกติดป้ายเมื่อวันที่ 1 มิถุนายนก่อนเห็นอาการ แล้วประเมิน severity บนเปลือกผล 7 ครั้ง ห่างกันประมาณสองสัปดาห์ ในวันที่ 14 มิถุนายน 29 มิถุนายน 13 กรกฎาคม 2 สิงหาคม 17 สิงหาคม 5 กันยายน และ 4 ตุลาคม ($y_1$ ถึง $y_7$) จากนั้นเก็บเกี่ยวผลแยกทีละผลในวันที่ 4 ตุลาคม ผึ่งให้ความชื้นเท่ากัน แล้วชั่งน้ำหนัก ($W$; กรัม)
+
+เราจำลองข้อมูลที่มีโครงสร้างเดียวกันนี้ โดยให้ severity ของแต่ละผลเพิ่มขึ้นแบบลอจิสติกที่มีอัตราและระดับเริ่มต้นต่างกัน และให้น้ำหนักผลลดลงตาม severity ใน $y_3$, $y_5$ และ $y_7$ ตามสมการในโค้ด ข้อมูลชุดนี้เป็นข้อมูลสมมติ ข้อดีคือเรารู้ความสัมพันธ์ที่แท้จริง จึงตรวจได้ว่าแบบจำลองแต่ละแบบจับความสัมพันธ์นั้นได้ดีเพียงใด
+
+```{r}
+#| label: sim-pecan-dataset
+set.seed(2701)
+n_nuts <- 50
+assessment_dates <- c("14 Jun", "29 Jun", "13 Jul", "2 Aug", "17 Aug", "5 Sep", "4 Oct")
+assessment_days <- c(13, 28, 42, 62, 77, 96, 125) # days after 1 June
+
+# Logistic disease progress with nut-to-nut variation in rate and initial severity
+r_rates <- rnorm(n_nuts, 0.045, 0.012)
+y0_vals <- rbeta(n_nuts, 0.5, 10) * 2
+dis_mat <- matrix(0, nrow = n_nuts, ncol = 7)
+for (i in 1:n_nuts) {
+  dis_mat[i, ] <- 100 / (1 + ((100 - y0_vals[i]) / pmax(0.1, y0_vals[i])) * exp(-r_rates[i] * assessment_days))
+  dis_mat[i, ] <- pmax(0, pmin(100, round(dis_mat[i, ] + rnorm(7, 0, 1.5), 1)))
+}
+
+# True nut weight (g): W = 12.5 - 0.05 y3 - 0.04 y5 - 0.015 y7 + error
+true_beta <- c(y3 = 0.05, y5 = 0.04, y7 = 0.015)
+nut_weight <- 12.5 - true_beta["y3"] * dis_mat[, 3] - true_beta["y5"] * dis_mat[, 5] -
+  true_beta["y7"] * dis_mat[, 7] + rnorm(n_nuts, 0, 0.6)
+nut_weight <- pmax(1, round(nut_weight, 2))
+
+# Trapezoidal AUDPC (%-days); severity is 0 on 1 June
+calc_audpc <- function(y, days) sum(diff(days) * (head(y, -1) + tail(y, -1)) / 2)
+
+pecan_df <- as_tibble(dis_mat, .name_repair = ~ paste0("y", 1:7)) |>
+  mutate(nut = 1:n_nuts, W = nut_weight,
+         audpc = apply(dis_mat, 1, \(y) calc_audpc(c(0, y), c(0, assessment_days)))) |>
+  select(nut, W, everything())
+
+# Change in severity between successive assessments (dy1 = y1 - 0)
+dy_mat <- t(apply(dis_mat, 1, \(y) diff(c(0, y))))
+colnames(dy_mat) <- paste0("dy", 1:7)
+pecan_df <- bind_cols(pecan_df, as_tibble(dy_mat))
+```
+
+```{r}
+#| label: tbl-pecan-sample
+#| tbl-cap: "First five of 50 simulated (hypothetical) pecan nuts: nut weight W (g), scab severity (% shuck area) on seven assessment dates, and AUDPC (%-days)."
+pecan_df |> select(nut, W, y1:y7, audpc) |> head(5) |> knitr::kable(digits = 1)
+```
+
+AUDPC ในที่นี้คำนวณด้วยวิธีสี่เหลี่ยมคางหมู (@eq-audpc-pecan) โดยถือว่าวันที่ 1 มิถุนายนมี severity เป็นศูนย์ ตามที่ต้นฉบับกำหนด หน่วยจึงเป็น %-วัน
+
+$$
+\text{AUDPC} = \sum_{i=1}^{n-1} \frac{y_i + y_{i+1}}{2} (t_{i+1} - t_i)
+$$ {#eq-audpc-pecan}
+
+โดย $y_i$ คือ severity ในการประเมินครั้งที่ $i$, $t_i$ คือเวลาของการประเมินครั้งนั้น และ $n$ คือจำนวนครั้งของการประเมิน (นับวันที่ 1 มิถุนายนด้วย)
+
+## Single-point models {#sec-single-point}
+
+$$
+W = \beta_0 + \beta_1 y_k + \varepsilon
+$$ {#eq-single-point}
+
+$W$ คือน้ำหนักผล $y_k$ คือ severity ในการประเมินครั้งที่ $k$, $\beta_0$ คือน้ำหนักผลเมื่อไม่มีโรค และ $\beta_1$ คือการเปลี่ยนแปลงของน้ำหนักต่อ severity 1% ซึ่งควรเป็นลบ ต้นฉบับเปรียบเทียบแบบจำลองด้วยผลของ F-test, $R^2$ และสัมประสิทธิ์ความแปรผัน $CV = 100 \sqrt{MSE} / \bar{W}$ ซึ่งยิ่งต่ำยิ่งดี
+
+```{r}
+#| label: single-point-fits
+sp_models <- map_dfr(1:7, \(k) {
+  mod <- lm(reformulate(paste0("y", k), "W"), data = pecan_df)
+  s <- summary(mod)
+  tibble(
+    Assessment = paste0("y", k),
+    Date = assessment_dates[k],
+    Intercept = coef(mod)[1],
+    Slope = coef(mod)[2],
+    P = coef(s)[2, 4],
+    R2 = s$r.squared,
+    CV = 100 * s$sigma / mean(pecan_df$W),
+    AIC = AIC(mod)
+  )
+})
+best_sp <- slice_max(sp_models, R2, n = 1)
+```
+
+```{r}
+#| label: tbl-single-point
+#| tbl-cap: "Single-point models of nut weight on scab severity at each of seven assessment dates (simulated data). P tests the slope; CV is 100 times the root mean square error divided by mean nut weight."
+knitr::kable(sp_models, digits = 3)
+```
+
+```{r}
+#| label: fig-sp-models
+#| fig-cap: "Nut weight against scab severity at each of seven assessment dates (simulated data). Lines are least-squares fits; all panels share the same axes."
+#| fig-width: 9
+#| fig-height: 5
+pecan_df |>
+  pivot_longer(y1:y7, names_to = "Assessment", values_to = "Severity") |>
+  mutate(Assessment = factor(Assessment, levels = paste0("y", 1:7),
+                             labels = paste0("y", 1:7, " (", assessment_dates, ")"))) |>
+  ggplot(aes(Severity, W)) +
+  geom_point(size = 1.2, alpha = 0.7) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "black", linewidth = 0.6) +
+  facet_wrap(~Assessment, nrow = 2) +
+  labs(x = "Scab severity (% shuck area)", y = "Nut weight (g)")
+```
+
+จาก @tbl-single-point และ @fig-sp-models การประเมินสามครั้งแรก ($y_1$ ถึง $y_3$) แทบไม่สัมพันธ์กับน้ำหนักผล ($R^2$ ไม่เกิน `r sprintf("%.2f", max(sp_models$R2[1:3]))`) แม้ $y_3$ จะอยู่ในสมการที่ใช้สร้างข้อมูล เหตุผลคือในช่วงนั้นโรคยังน้อยมากและต่างกันระหว่างผลน้อย (severity เฉลี่ยของ $y_3$ เท่ากับ `r sprintf("%.1f", mean(pecan_df$y3))`%) ความแปรผันของ $y_3$ จึงถูกกลบด้วยความคลาดเคลื่อน ตั้งแต่ $y_4$ เป็นต้นไป ความสัมพันธ์มีนัยสำคัญชัดเจน และ single-point model ที่ดีที่สุดตาม $R^2$ คือ `r best_sp$Assessment` (`r best_sp$Date`; $R^2 = `r sprintf("%.3f", best_sp$R2)`$, $CV = `r sprintf("%.2f", best_sp$CV)`$%) ซึ่งเป็นสมการ
+
+$$
+W = `r sprintf("%.2f", best_sp$Intercept)` `r sprintf("%+.4f", best_sp$Slope)` \, y_{`r str_remove(best_sp$Assessment, "y")`}
+$$
+
+แต่ $R^2$ ของ $y_5$ ถึง $y_7$ ต่างกันน้อยมาก (`r sprintf("%.3f", min(sp_models$R2[5:7]))` ถึง `r sprintf("%.3f", max(sp_models$R2[5:7]))`) การเลือกวันประเมินจึงควรพิจารณาความสะดวกในทางปฏิบัติด้วย ไม่ใช่ดูเฉพาะตัวเลข
+
+## Multiple-point models {#sec-multiple-point}
+
+### แบบจำลองจากระดับโรคแต่ละครั้ง
+
+$$
+W = \beta_0 + \sum_{k=1}^{7} \beta_k y_k + \varepsilon
+$$ {#eq-multiple-point}
+
+$\beta_k$ เปรียบเสมือนน้ำหนักที่บอกอิทธิพลของโรค ณ เวลาที่ $k$ ต่อผลผลิต ค่าสัมบูรณ์ยิ่งมาก อิทธิพลยิ่งมาก แต่ severity ต่างวันของผลเดียวกันสัมพันธ์กันสูง เราจึงตรวจด้วย variance inflation factor (VIF) ซึ่งคำนวณเป็น $1 / (1 - R_k^2)$ โดย $R_k^2$ มาจากการถดถอย $y_k$ บนตัวแปรอิสระที่เหลือ ค่า VIF เกิน 10 มักถือว่ามี multicollinearity รุนแรง
+
+```{r}
+#| label: multi-point-fit
+mod_multi_y <- lm(W ~ y1 + y2 + y3 + y4 + y5 + y6 + y7, data = pecan_df)
+
+calc_vif <- function(mod) {
+  X <- model.matrix(mod)[, -1]
+  vifs <- sapply(seq_len(ncol(X)), \(j) 1 / (1 - summary(lm(X[, j] ~ X[, -j]))$r.squared))
+  setNames(vifs, colnames(X))
+}
+vif_y <- calc_vif(mod_multi_y)
+coef_y <- coef(mod_multi_y)[-1]
+```
+
+```{r}
+#| label: tbl-multi-y
+#| tbl-cap: "Multiple-point regression of nut weight on scab severity at all seven assessment dates (simulated data), with variance inflation factors (VIF)."
+tidy(mod_multi_y) |>
+  mutate(VIF = c(NA, vif_y)) |>
+  knitr::kable(digits = 3)
+```
+
+ใน @tbl-multi-y VIF ของ `r paste(names(vif_y)[vif_y > 10], collapse = ", ")` สูงกว่า 10 (สูงสุด `r sprintf("%.1f", max(vif_y))` ที่ `r names(which.max(vif_y))`) และสัมประสิทธิ์ของ `r paste(names(coef_y)[coef_y > 0], collapse = " และ ")` เป็นบวก ซึ่งหมายความว่าโรคเพิ่มน้ำหนักผล ทั้งที่ในข้อมูลนี้เรารู้ว่าไม่จริง สัมประสิทธิ์ของแบบจำลองนี้จึงแปลผลทีละตัวไม่ได้
+
+### แบบจำลองจากผลต่างของโรค
+
+ต้นฉบับจึงใช้ผลต่างของ severity ระหว่างการประเมินครั้งที่ต่อกัน $\Delta y_k = y_k - y_{k-1}$ (โดย $y_0 = 0$ ในวันที่ 1 มิถุนายน) แทนระดับโรค
+
+$$
+W = \beta_0 + \sum_{k=1}^{7} \beta_k \, \Delta y_k + \varepsilon
+$$ {#eq-multiple-point-diff}
+
+แล้วตัดตัวแปรที่ไม่มีนัยสำคัญออกทีละตัว เริ่มจากตัวที่มีค่า P สูงที่สุด จนเหลือแต่ตัวแปรที่มี $P \le 0.05$ (backward selection เหมือน `selection=backward` ใน SAS) $\beta_k$ ในแบบจำลองนี้คือผลของโรคที่เพิ่มขึ้นในช่วงที่ $k$ ถ้าผลผลิตเป็นฟังก์ชันเชิงเส้นของระดับโรคตามสมการที่ใช้สร้างข้อมูล $\beta_k$ จริงจะเท่ากับผลรวมของสัมประสิทธิ์ของระดับโรคตั้งแต่ครั้งที่ $k$ เป็นต้นไป คือ $-(0.05 + 0.04 + 0.015) = -0.105$ สำหรับ $\Delta y_1$ ถึง $\Delta y_3$, $-0.055$ สำหรับ $\Delta y_4$ และ $\Delta y_5$ และ $-0.015$ สำหรับ $\Delta y_6$ และ $\Delta y_7$ โรคที่เกิดเร็วจึงมีผลมากกว่าโรคที่เกิดช้า
+
+```{r}
+#| label: multi-point-diff
+mod_diff_full <- lm(W ~ dy1 + dy2 + dy3 + dy4 + dy5 + dy6 + dy7, data = pecan_df)
+
+backward_select <- function(mod, alpha = 0.05) {
+  repeat {
+    ct <- coef(summary(mod))[-1, , drop = FALSE]
+    if (nrow(ct) == 0 || max(ct[, 4]) <= alpha) return(mod)
+    worst <- rownames(ct)[which.max(ct[, 4])]
+    mod <- update(mod, as.formula(paste(". ~ . -", worst)))
+  }
+}
+mod_diff_red <- backward_select(mod_diff_full)
+red_terms <- tidy(mod_diff_red) |> filter(term != "(Intercept)")
+vif_dy <- calc_vif(mod_diff_full)
+```
+
+```{r}
+#| label: tbl-multi-dy
+#| tbl-cap: "Full and reduced (backward selection, P <= 0.05) multiple-point models of nut weight on the change in scab severity between successive assessments (simulated data)."
+bind_rows(
+  tidy(mod_diff_full) |> mutate(Model = "Full", VIF = c(NA, vif_dy)),
+  tidy(mod_diff_red) |> mutate(Model = "Reduced", VIF = NA)
+) |>
+  select(Model, term, estimate, std.error, p.value, VIF) |>
+  knitr::kable(digits = 4)
+```
+
+VIF ของแบบจำลองผลต่างสูงสุดเพียง `r sprintf("%.1f", max(vif_dy))` ปัญหา multicollinearity จึงลดลงมาก backward selection เหลือตัวแปร `r paste(red_terms$term, collapse = ", ")` (@tbl-multi-dy) สมการที่ได้คือ
+
+$$
+W = `r sprintf("%.3f", coef(mod_diff_red)[1])` `r paste(sprintf("%+.4f \\, \\Delta y_{%s}", red_terms$estimate, str_remove(red_terms$term, "dy")), collapse = " ")`
+$$
+
+ค่าสัมประสิทธิ์ของผลต่างในช่วงต้นถึงกลางฤดูมีขนาดใหญ่กว่าช่วงปลายฤดู ซึ่งสอดคล้องกับความสัมพันธ์ที่ใช้สร้างข้อมูล แต่ตัวแปรที่ถูกตัดออกไม่ได้แปลว่าไม่มีผล เช่น $\Delta y_1$ และ $\Delta y_2$ มีผลจริง $-0.105$ แต่ถูกตัด เพราะโรคช่วงนั้นต่างกันระหว่างผลน้อยเกินกว่าจะประมาณผลได้แม่น แบบจำลองนี้มี $R^2 = `r sprintf("%.3f", summary(mod_diff_red)$r.squared)`$
+
+## Integral model {#sec-integral-model}
+
+$$
+W = \beta_0 + \beta_1 \, \text{AUDPC} + \varepsilon
+$$ {#eq-audpc-pecan-model}
+
+```{r}
+#| label: audpc-model
+mod_audpc <- lm(W ~ audpc, data = pecan_df)
+```
+
+```{r}
+#| label: fig-audpc-yield
+#| fig-cap: "Nut weight against area under the disease progress curve (AUDPC) for 50 simulated pecan nuts. The line is the least-squares fit with its 95% confidence band."
+#| fig-width: 6.5
+#| fig-height: 4.5
+ggplot(pecan_df, aes(audpc, W)) +
+  geom_smooth(method = "lm", formula = y ~ x, colour = "black", fill = "grey80", linewidth = 0.8) +
+  geom_point(size = 2) +
+  labs(x = "AUDPC (%-days)", y = "Nut weight (g)")
+```
+
+Integral model ให้สมการ $W = `r sprintf("%.2f", coef(mod_audpc)[1])` `r sprintf("%+.5f", coef(mod_audpc)[2])` \, \text{AUDPC}$ ($R^2 = `r sprintf("%.3f", summary(mod_audpc)$r.squared)`$) ใน @fig-audpc-yield ความสัมพันธ์ดูเป็นเส้นตรง แต่ผลที่ AUDPC สูงกระจายมากกว่า ซึ่งควรตรวจด้วยกราฟส่วนเหลือ (แบบฝึกหัดข้อ 1)
+
+## เปรียบเทียบแบบจำลอง {#sec-model-comparison}
+
+```{r}
+#| label: model-comparison
+mod_best_sp <- lm(reformulate(best_sp$Assessment, "W"), data = pecan_df)
+model_list <- list(
+  "Single-point (best date)" = mod_best_sp,
+  "Multiple-point, severity y1-y7" = mod_multi_y,
+  "Multiple-point, dy reduced" = mod_diff_red,
+  "Integral (AUDPC)" = mod_audpc
+)
+models_summary <- imap_dfr(model_list, \(m, nm) tibble(
+  Model = nm,
+  Parameters = length(coef(m)),
+  R2 = summary(m)$r.squared,
+  Adj_R2 = summary(m)$adj.r.squared,
+  CV = 100 * summary(m)$sigma / mean(pecan_df$W),
+  AIC = AIC(m)
+))
+best_aic <- slice_min(models_summary, AIC, n = 1)
+```
+
+```{r}
+#| label: tbl-model-comparison
+#| tbl-cap: "Comparison of yield loss models fitted to the simulated pecan scab data."
+knitr::kable(models_summary, digits = 3)
+```
+
+ใน @tbl-model-comparison แบบจำลองที่มี AIC ต่ำสุดคือ `r best_aic$Model` (AIC = `r sprintf("%.1f", best_aic$AIC)`) แต่แบบจำลองที่ไม่ใช้ระดับโรคทั้งเจ็ดครั้งพร้อมกันมี AIC ต่างจากแบบที่ดีที่สุดไม่เกิน `r sprintf("%.1f", max(models_summary$AIC[-2]) - best_aic$AIC)` หน่วย และ CV ของทุกแบบใกล้เคียงกันมาก (`r sprintf("%.2f", min(models_summary$CV))` ถึง `r sprintf("%.2f", max(models_summary$CV))`%) ในข้อมูลชุดนี้ AUDPC ซึ่งมีพารามิเตอร์เพียงสองตัวจึงอธิบายน้ำหนักผลได้ดีพอ ๆ กับแบบจำลองที่ซับซ้อนกว่า ส่วน multiple-point model แบบผลต่างให้ข้อมูลเพิ่มว่าโรคช่วงใดสำคัญ ซึ่ง AUDPC ให้ไม่ได้ การเลือกแบบจำลองจึงขึ้นกับจุดประสงค์ ถ้าต้องการทำนายผลผลิต แบบที่ง่ายและเสถียรกว่าก็พอ ถ้าต้องการรู้ว่าควรป้องกันโรคช่วงใด multiple-point model ให้ข้อมูลมากกว่า แต่ทั้งหมดนี้มาจากข้อมูลชุดเดียว ต้องทดสอบกับข้อมูลปีอื่นก่อนนำไปใช้
+
+## แบบฝึกหัดท้ายบท {#sec-ch27-exercises}
+
+1. **การตรวจส่วนเหลือ:** พล็อตส่วนเหลือเทียบกับค่าทำนายของ single-point model ที่ดีที่สุดและของ integral model มีแนวโน้มหรือความแปรปรวนไม่คงที่หรือไม่ ถ้ามี ลองแปลง $W$ หรือตัวแปรโรค (เช่น $\sqrt{y}$ หรือ $\log W$) แล้วเปรียบเทียบอีกครั้ง
+2. **ความไม่แน่นอนของการเลือกตัวแปร:** จำลองข้อมูลใหม่ด้วย seed อื่นหลาย ๆ ครั้ง แล้วรัน backward selection ใน @sec-multiple-point ซ้ำ ตัวแปรที่เหลือในแบบจำลองเหมือนเดิมทุกครั้งหรือไม่ ผลนี้บอกอะไรเกี่ยวกับการแปลผลแบบจำลองที่ได้จาก backward selection
+3. **AUDPC แบบถ่วงน้ำหนัก:** สร้าง AUDPC ที่ถ่วงน้ำหนักโรคช่วงต้นฤดูให้มากกว่าช่วงปลาย (เช่น คูณพื้นที่สี่เหลี่ยมคางหมูแต่ละช่วงด้วยน้ำหนักที่ลดลงตามเวลา) แล้วเปรียบเทียบ $R^2$ กับ AUDPC ธรรมดา
+4. **โรคไหม้คอรวงของข้าว:** โรคไหม้คอรวง (neck blast) มักเกิดในช่วงสั้น ๆ หลังออกรวง ท่านคิดว่า single-point model หรือ integral model เหมาะกว่ากันสำหรับประเมินความสูญเสียจากโรคนี้ จงให้เหตุผลทั้งทางสรีรวิทยาของข้าวและทางระบาดวิทยา
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@stevenson2015 เป็นต้นฉบับของแบบฝึกหัดในบทนี้ @gaunt1995 ทบทวนความสัมพันธ์ระหว่าง severity กับผลผลิตและข้อจำกัดของแบบจำลองเชิงประจักษ์ และ @madden2007 บทที่ 12 สรุปทฤษฎีการสร้างแบบจำลอง yield loss

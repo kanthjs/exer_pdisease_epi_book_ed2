@@ -1,0 +1,245 @@
+# Disease Severity Assessment Training Using DiseasePro {#sec-disease-severity-assessment}
+
+<!-- เรียบเรียงจาก Chapter 24: Disease Severity Assessment Training Using DiseasePro (Forrest W. Nutter, Jr., Sharon K. Eggenberger, and Alan J. Streit), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้โปรแกรม DiseasePro v3.0 (Java) ให้ผู้เรียนประเมินภาพใบถั่วลิสงก่อนและหลังฝึก
+     ในเล่มนี้จำลองผลการประเมินของผู้ประเมินสมมติหนึ่งคนด้วย R แล้ววิเคราะห์ constant bias, systematic bias และ Lin's CCC
+     พี่ต้นข้าว (22 พ.ย. 2026): ตัวเลขทุกตัวในเนื้อหาคำนวณจากโค้ด (ร่างก่อนหน้าพิมพ์ตัวเลขที่ไม่ตรงกับผลรัน) -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` วิเคราะห์ข้อมูลการประเมิน severity (ความรุนแรงของโรค) ด้วยสายตา ต้นฉบับใช้โปรแกรมฝึกประเมินโรค DiseasePro ซึ่งแสดงภาพใบถั่วลิสงที่รู้ค่า severity จริงจากการนับพิกเซล แล้วให้ผู้เรียนประเมินก่อนฝึก (pretest) ฝึกโดยเห็นค่าจริงทันทีหลังประเมินแต่ละใบ (immediate feedback) และประเมินหลังฝึก (posttest) ในบทนี้เราจำลองผลการประเมินของผู้ประเมินหนึ่งคนในสองรอบนั้น แล้ววิเคราะห์ด้วยการถดถอยเชิงเส้นและ concordance correlation coefficient
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- แยก incidence (อุบัติการณ์) ออกจาก severity
+- แยก accuracy ออกจาก precision ของการประเมินโรค
+- ระบุ constant bias จากจุดตัดแกน $y$ และ systematic bias จากความชันของสมการถดถอย
+- ประเมินผลของการฝึกผู้ประเมินด้วยการเปรียบเทียบผลก่อนและหลังฝึก
+- คำนวณ Lin's concordance correlation coefficient ($\rho_c$) ซึ่งรวม accuracy และ precision ไว้ในค่าเดียว
+
+## บทนำ
+
+การประเมินปริมาณโรคให้ได้ทั้ง accuracy และ precision เป็นเงื่อนไขพื้นฐานของงานวิจัยที่เกี่ยวกับการอารักขาพืช [@kranz1988] ถ้าข้อมูล severity คลาดเคลื่อน การทดสอบประสิทธิภาพของสารป้องกันกำจัดโรค การคัดพันธุ์ต้านทาน การสร้างแบบจำลองพยากรณ์ และความสัมพันธ์ระหว่างโรคกับผลผลิต ย่อมน่าเชื่อถือน้อยลงตามไปด้วย หลายงานวิจัยแสดงว่าการประมาณ severity ด้วยสายตาอาจคลาดเคลื่อนมาก เพราะผู้ประเมินมีความเอนเอียง (rater bias) [@nutter2006concepts]
+
+ปริมาณโรคที่วัดบ่อยที่สุดมีสองแบบ
+
+1. **Incidence (%):** จำนวนหน่วยตัวอย่าง (ใบ ต้น หรือกอ) ที่เป็นโรค หารด้วยจำนวนหน่วยทั้งหมด คูณ 100 เช่น ร้อยละของกอข้าวที่แสดงอาการโรคขอบใบแห้ง
+2. **Severity (%):** ปริมาณโรคบนหน่วยตัวอย่างหนึ่งหน่วย ในบทนี้นิยามเป็นพื้นที่ใบที่เป็นโรคหารด้วยพื้นที่ใบทั้งหมด คูณ 100 เช่น พื้นที่แผลโรคใบจุดสีน้ำตาลบนใบข้าว
+
+การประเมิน severity เป็นงานแบบสิ่งเร้ากับการตอบสนอง (stimulus-response) ใบที่เป็นโรคคือสิ่งเร้า และค่าที่ผู้ประเมินบอกคือการตอบสนอง ในอุดมคติ เมื่อ severity จริงเพิ่ม 1% ค่าที่ประเมินควรเพิ่ม 1% ด้วย สเกล Horsfall-Barratt ตั้งอยู่บนสมมติฐานจากกฎของ Weber–Fechner ว่าคนแยกความต่างของพื้นที่ได้ยากที่สุดในช่วง severity กลาง ๆ ใกล้ 50% @nutter2006psychophysics ได้ทบทวนสมมติฐานนี้และพบว่าข้อมูลการประเมินจริงไม่สนับสนุนสมมติฐานนั้น จึงควรระวังการใช้สเกลที่มีช่วงกว้างไม่เท่ากันโดยอ้างเหตุผลข้อนี้
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+## นิยามทางสถิติของ accuracy และ precision {#sec-accuracy-precision}
+
+### Accuracy
+
+Accuracy คือความใกล้เคียงระหว่างค่าที่ประเมินได้ ($y$) กับ severity จริง ($x$) เมื่อรู้ค่าจริง (เช่น จากการนับพิกเซลในภาพ) ก็ถดถอยค่าที่ประเมินบนค่าจริงได้
+
+$$
+y = \beta_0 + \beta_1 x + \varepsilon
+$$ {#eq-severity-regression}
+
+โดย $\beta_0$ คือจุดตัดแกน $y$, $\beta_1$ คือความชัน และ $\varepsilon$ คือความคลาดเคลื่อนสุ่ม ความไม่ accurate วัดเป็นความเอนเอียง (bias) สองแบบ
+
+- **Constant bias:** ถ้า $\beta_0$ ต่างจาก 0 อย่างมีนัยสำคัญ ผู้ประเมินให้ค่าสูงกว่าจริง ($\beta_0 > 0$) หรือต่ำกว่าจริง ($\beta_0 < 0$) เป็นปริมาณคงที่ทุกระดับโรค
+- **Systematic bias:** ถ้า $\beta_1$ ต่างจาก 1 อย่างมีนัยสำคัญ ความคลาดเคลื่อนเปลี่ยนไปตามระดับโรค เช่น $\beta_1 = 1.2$ หมายความว่าทุก 1% ของ severity จริงที่เพิ่มขึ้น ผู้ประเมินให้ค่าเพิ่มขึ้น 1.2% จึงประเมินสูงเกินมากขึ้นเรื่อย ๆ เมื่อโรครุนแรงขึ้น
+
+### Precision
+
+Precision คือความสม่ำเสมอของการประเมิน ซึ่งวัดได้จากการถดถอยใน @eq-severity-regression เช่นกัน
+
+- **สัมประสิทธิ์การตัดสินใจ ($R^2$):** สัดส่วนของความผันแปรในค่าที่ประเมินซึ่งอธิบายได้ด้วยค่าจริง $R^2$ ยิ่งสูง precision ยิ่งสูง
+- **ความคลาดเคลื่อนมาตรฐานของการประมาณ ($SEE_y$):** รากที่สองของ mean square error ของการถดถอย บอกความต่างเฉลี่ยของค่าที่ประเมินจากเส้นถดถอย $SEE_y$ ยิ่งต่ำ precision ยิ่งสูง
+
+ผู้ประเมินอาจมี precision สูงแต่ accuracy ต่ำได้ เช่น ให้ค่าสูงเกินจริง 10% ทุกใบอย่างสม่ำเสมอ ซึ่งได้ $R^2$ สูงแต่ $\beta_0$ ห่างจาก 0 มาก
+
+## ข้อมูลจำลองการประเมินก่อนและหลังฝึก {#sec-training-simulation}
+
+เราจำลองการประเมินใบพืช 30 ใบของผู้ประเมินสมมติหนึ่งคน ก่อนฝึก ผู้ประเมินคนนี้มีทั้ง constant bias และ systematic bias เป็นบวก หลังฝึก ความเอนเอียงและความคลาดเคลื่อนสุ่มลดลง ค่าพารามิเตอร์ของการจำลองอยู่ในโค้ด ข้อมูลชุดนี้เป็นข้อมูลสมมติ
+
+```{r}
+#| label: simulate-training-data
+set.seed(2401)
+n_leaves <- 30
+
+# Actual disease severity (% diseased leaf area)
+actual_severity <- sort(runif(n_leaves, 1, 65))
+
+# Pretest: positive constant bias (+6.5) and systematic bias (slope 1.15)
+pretest_ratings <- 6.5 + 1.15 * actual_severity + rnorm(n_leaves, 0, 4.5)
+pretest_ratings <- pmax(0, pmin(100, round(pretest_ratings)))
+
+# Posttest: little bias and smaller random error
+posttest_ratings <- 0.8 + 0.99 * actual_severity + rnorm(n_leaves, 0, 2.0)
+posttest_ratings <- pmax(0, pmin(100, round(posttest_ratings)))
+
+assessment_data <- tibble(
+  leaf_id = 1:n_leaves,
+  actual = actual_severity,
+  pretest = pretest_ratings,
+  posttest = posttest_ratings,
+  error_pre = pretest - actual,
+  error_post = posttest - actual
+)
+```
+
+```{r}
+#| label: tbl-assessment-sample
+#| tbl-cap: "First six leaves of the simulated (hypothetical) severity ratings before (pretest) and after (posttest) training."
+head(assessment_data, 6) |> knitr::kable(digits = 1)
+```
+
+## ความคลาดเคลื่อนและการถดถอย {#sec-error-analysis}
+
+### กราฟความคลาดเคลื่อน
+
+การพล็อตความคลาดเคลื่อน ($y - x$) เทียบกับ severity จริง ($x$) ช่วยให้เห็นรูปแบบความเอนเอียงได้ทันที ซึ่ง DiseasePro ก็แสดงกราฟนี้ให้ผู้เรียนดูเช่นกัน
+
+```{r}
+#| label: fig-error-plots
+#| fig-cap: "Error of severity estimates (estimated minus actual) against actual severity for a hypothetical rater before training (A) and after training (B), using simulated data. Curves are loess smooths."
+#| fig-width: 9
+#| fig-height: 4
+err_lim <- range(c(assessment_data$error_pre, assessment_data$error_post)) + c(-2, 2)
+
+plot_error <- function(df, yvar, title) {
+  ggplot(df, aes(actual, {{ yvar }})) +
+    geom_hline(yintercept = 0, linetype = "dashed", colour = "grey40") +
+    geom_point(size = 2) +
+    geom_smooth(method = "loess", formula = y ~ x, se = FALSE, colour = "black", linewidth = 0.7) +
+    scale_y_continuous(limits = err_lim) +
+    labs(x = "Actual severity (%)", y = "Error (percentage points)", title = title)
+}
+
+plot_error(assessment_data, error_pre, "A. Pretest") +
+  plot_error(assessment_data, error_post, "B. Posttest")
+```
+
+```{r}
+#| label: error-values
+#| include: false
+n_over_pre <- sum(assessment_data$error_pre > 0)
+max_err_pre <- max(assessment_data$error_pre)
+range_err_post <- range(assessment_data$error_post)
+```
+
+ก่อนฝึก (@fig-error-plots A) ผู้ประเมินให้ค่าสูงกว่าจริง `r n_over_pre` ใบจาก `r n_leaves` ใบ และความคลาดเคลื่อนเพิ่มขึ้นตาม severity จริง สูงสุดถึง `r sprintf("%.1f", max_err_pre)` จุดร้อยละ ซึ่งเป็นรูปแบบของ constant bias ร่วมกับ systematic bias หลังฝึก (@fig-error-plots B) ความคลาดเคลื่อนกระจายรอบศูนย์ในช่วง `r sprintf("%.1f", range_err_post[1])` ถึง `r sprintf("%.1f", range_err_post[2])` จุดร้อยละ และไม่มีแนวโน้มตาม severity
+
+### เปรียบเทียบสมการถดถอย
+
+```{r}
+#| label: regression-models
+mod_pre <- lm(pretest ~ actual, data = assessment_data)
+mod_post <- lm(posttest ~ actual, data = assessment_data)
+
+calc_reg_stats <- function(mod, name) {
+  s <- summary(mod)
+  ct <- coef(s)
+  tibble(
+    Session = name,
+    Intercept = ct[1, 1],
+    P_intercept = ct[1, 4],                                   # H0: beta0 = 0
+    Slope = ct[2, 1],
+    P_slope = 2 * pt(-abs((ct[2, 1] - 1) / ct[2, 2]), df = s$df[2]), # H0: beta1 = 1
+    R2 = s$r.squared,
+    SEE = s$sigma
+  )
+}
+
+reg_summary <- bind_rows(
+  calc_reg_stats(mod_pre, "Pretest"),
+  calc_reg_stats(mod_post, "Posttest")
+)
+rs <- function(session) filter(reg_summary, Session == session)
+```
+
+```{r}
+#| label: tbl-regression
+#| tbl-cap: "Regression of estimated on actual severity before and after training (simulated data). P_intercept tests beta0 = 0 and P_slope tests beta1 = 1; SEE is the standard error of the estimate."
+knitr::kable(reg_summary, digits = 3)
+```
+
+```{r}
+#| label: fig-regression-comparison
+#| fig-cap: "Estimated against actual severity for a hypothetical rater before (circles, solid line) and after (triangles, dashed line) training, using simulated data. The dotted line is the 1:1 line of perfect accuracy."
+#| fig-width: 6.5
+#| fig-height: 5.5
+assessment_data |>
+  pivot_longer(c(pretest, posttest), names_to = "Session", values_to = "estimate") |>
+  mutate(Session = factor(str_to_title(Session), levels = c("Pretest", "Posttest"))) |>
+  ggplot(aes(actual, estimate, shape = Session, linetype = Session)) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dotted", colour = "grey40") +
+  geom_point(size = 2, alpha = 0.8) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "black", linewidth = 0.8) +
+  scale_shape_manual(values = c(Pretest = 1, Posttest = 17)) +
+  scale_linetype_manual(values = c(Pretest = "solid", Posttest = "dashed")) +
+  coord_equal(xlim = c(0, 90), ylim = c(0, 90)) +
+  labs(x = "Actual severity (%)", y = "Estimated severity (%)", shape = NULL, linetype = NULL)
+```
+
+จาก @tbl-regression ก่อนฝึก จุดตัดแกนเท่ากับ `r sprintf("%.2f", rs("Pretest")$Intercept)` ($P = `r signif(rs("Pretest")$P_intercept, 2)`$ สำหรับ $H_0: \beta_0 = 0$) และความชันเท่ากับ `r sprintf("%.3f", rs("Pretest")$Slope)` ($P = `r signif(rs("Pretest")$P_slope, 2)`$ สำหรับ $H_0: \beta_1 = 1$) จึงมีทั้ง constant bias และ systematic bias หลังฝึก จุดตัดแกนเหลือ `r sprintf("%.2f", rs("Posttest")$Intercept)` ($P = `r signif(rs("Posttest")$P_intercept, 2)`$) และความชัน `r sprintf("%.3f", rs("Posttest")$Slope)` ($P = `r signif(rs("Posttest")$P_slope, 2)`$) ด้าน precision $R^2$ เพิ่มจาก `r sprintf("%.3f", rs("Pretest")$R2)` เป็น `r sprintf("%.3f", rs("Posttest")$R2)` และ $SEE_y$ ลดจาก `r sprintf("%.2f", rs("Pretest")$SEE)` เป็น `r sprintf("%.2f", rs("Posttest")$SEE)` จุดร้อยละ
+
+## Lin's concordance correlation coefficient {#sec-lin-ccc}
+
+การถดถอยแยก accuracy กับ precision ออกจากกัน แต่บางครั้งเราต้องการค่าเดียวที่สรุปทั้งสองอย่าง @lin1989 เสนอ concordance correlation coefficient ($\rho_c$) ซึ่งวัดว่าคู่ $(x, y)$ อยู่ใกล้เส้น 1:1 เพียงใด และ @nita2003 กับ @madden2007 แนะนำให้ใช้กับการประเมินโรคพืช
+
+$$
+\rho_c = \frac{2 s_{xy}}{s_x^2 + s_y^2 + (\bar{y} - \bar{x})^2} = r \cdot C_b, \qquad C_b = \frac{2}{\nu + 1/\nu + u^2}
+$$ {#eq-lin-ccc}
+
+โดย $\bar{x}$ และ $\bar{y}$ คือค่าเฉลี่ย $s_x^2$ และ $s_y^2$ คือความแปรปรวน และ $s_{xy}$ คือความแปรปรวนร่วม ทั้งหมดใช้ตัวหาร $n$ ตามนิยามของ Lin ส่วน $r$ คือสัมประสิทธิ์สหสัมพันธ์ของ Pearson ซึ่งวัด precision และ $C_b$ คือ bias correction factor ซึ่งวัด accuracy มีค่าระหว่าง 0 ถึง 1 ($C_b = 1$ เมื่อไม่มีความเอนเอียง) $C_b$ คำนวณจาก
+
+- $\nu = s_y / s_x$ ความต่างของสเกล (scale shift)
+- $u = (\bar{y} - \bar{x}) / \sqrt{s_x s_y}$ ความต่างของตำแหน่ง (location shift)
+
+```{r}
+#| label: calc-ccc
+calc_lin_ccc <- function(x, y) {
+  n <- length(x)
+  mx <- mean(x); my <- mean(y)
+  sx2 <- sum((x - mx)^2) / n
+  sy2 <- sum((y - my)^2) / n
+  sxy <- sum((x - mx) * (y - my)) / n
+  r <- sxy / sqrt(sx2 * sy2)
+  v <- sqrt(sy2 / sx2)
+  u <- (my - mx) / (sx2 * sy2)^(1 / 4)
+  cb <- 2 / (v + 1 / v + u^2)
+  c(r = r, C_b = cb, rho_c = 2 * sxy / (sx2 + sy2 + (my - mx)^2))
+}
+
+ccc_pre <- calc_lin_ccc(assessment_data$actual, assessment_data$pretest)
+ccc_post <- calc_lin_ccc(assessment_data$actual, assessment_data$posttest)
+```
+
+```{r}
+#| label: tbl-ccc
+#| tbl-cap: "Lin's concordance correlation coefficient (rho_c) and its components, Pearson's r (precision) and the bias correction factor C_b (accuracy), before and after training (simulated data)."
+bind_rows(
+  as_tibble_row(ccc_pre) |> mutate(Session = "Pretest"),
+  as_tibble_row(ccc_post) |> mutate(Session = "Posttest")
+) |>
+  select(Session, everything()) |>
+  knitr::kable(digits = 3)
+```
+
+จาก @tbl-ccc ก่อนฝึก $r = `r sprintf("%.3f", ccc_pre["r"])`$ แสดงว่า precision สูงพอสมควรแล้ว แต่ $C_b = `r sprintf("%.3f", ccc_pre["C_b"])`$ เพราะมีทั้ง constant bias และ systematic bias ได้ $\rho_c = `r sprintf("%.3f", ccc_pre["rho_c"])`$ หลังฝึก $C_b$ เพิ่มเป็น `r sprintf("%.3f", ccc_post["C_b"])` และ $\rho_c$ เป็น `r sprintf("%.3f", ccc_post["rho_c"])` การฝึกจึงปรับปรุง accuracy มากกว่า precision (ซึ่งตามสมการที่ใช้จำลอง ความเอนเอียงลดลงมาก ส่วนความคลาดเคลื่อนสุ่มลดลงจาก 4.5 เหลือ 2.0 จุดร้อยละ) ต้นฉบับใช้การถดถอยประเมินผลการฝึก $\rho_c$ เป็นวิธีเสริมที่สรุปผลได้ในค่าเดียว แต่ควรรายงาน $r$ และ $C_b$ ประกอบเสมอ เพื่อให้รู้ว่าความไม่สอดคล้องมาจากส่วนใด
+
+## แบบฝึกหัดท้ายบท {#sec-ch24-exercises}
+
+1. **ผลต่อเกณฑ์การพ่นสาร:** สมมติว่าคำแนะนำให้พ่นสารป้องกันกำจัดโรคเมื่อ severity บนใบธงถึง 25% ใช้สมการถดถอยก่อนฝึกใน @tbl-regression คำนวณว่าผู้ประเมินคนนี้จะประเมินใบที่มี severity จริง 16% ได้กี่เปอร์เซ็นต์ เขาจะแนะนำให้พ่นหรือไม่ และความเอนเอียงนี้มีผลทางเศรษฐกิจและสิ่งแวดล้อมอย่างไร
+2. **การทดสอบสมมติฐาน:** ใน `calc_reg_stats()` ค่า P ของความชันคำนวณจาก $t = (\hat{\beta}_1 - 1) / SE(\hat{\beta}_1)$ ไม่ใช่ค่า P ที่ `summary()` พิมพ์ออกมา ค่า P ใน `summary(mod_pre)` ทดสอบสมมติฐานอะไร และทำไมจึงไม่เหมาะกับคำถามเรื่อง systematic bias
+3. **การคงทักษะหลังฝึก:** ต้นฉบับรายงานจากข้อมูลที่ยังไม่ตีพิมพ์ว่าผลของการฝึกด้วย DiseasePro คงอยู่ไม่เกินหนึ่งถึงสองวัน ถ้าท่านเป็นหัวหน้าทีมสำรวจโรคข้าว ท่านจะรักษามาตรฐานการประเมินของทีมตลอดฤดูปลูกอย่างไร เช่น ฝึกซ้ำก่อนออกสำรวจแต่ละครั้ง หรือใช้ standard area diagram
+4. **Accuracy กับ precision:** จำลองผู้ประเมินคนที่สองที่ให้ค่าสูงกว่าจริง 10 จุดร้อยละทุกใบพอดี โดยไม่มีความคลาดเคลื่อนสุ่ม คำนวณ $R^2$, $r$, $C_b$ และ $\rho_c$ แล้วอธิบายว่าทำไม $R^2$ จึงเท่ากับ 1 แต่ $\rho_c$ ไม่เท่ากับ 1
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@nutter2006concepts ทบทวนแนวคิดและความก้าวหน้าในการเพิ่ม accuracy และ precision ของข้อมูลโรคพืช @nutter2006psychophysics ทบทวนกฎ Weber–Fechner ที่เป็นฐานของสเกล Horsfall-Barratt @lin1989 เสนอ concordance correlation coefficient @nita2003 ศึกษาความน่าเชื่อถือและ accuracy ของการประมาณโรคใบไหม้ Phomopsis ของสตรอว์เบอร์รีด้วยสายตา และ @madden2007 บทที่ 2 สรุปหลักการวัดปริมาณโรคพืชและสถิติที่ใช้ประเมินการวัด

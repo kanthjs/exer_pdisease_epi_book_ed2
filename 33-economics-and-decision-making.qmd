@@ -1,0 +1,235 @@
+# Economics and Decision Making {#sec-economics-decision-making}
+
+<!-- เรียบเรียงจาก Chapter 33: Economics and Decision Making (Kira L. Bowen), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้แคลคูลัสและการแก้สมการกำลังสองกับฟังก์ชันการผลิต ในเล่มนี้คำนวณด้วย R
+     พี่ต้นข้าว (22 พ.ย. 2026): ตัวอย่าง 1 และ 2 มาจากต้นฉบับ (ตัวอย่าง 2 ใช้สมการจากข้อมูลถั่วลิสงกับ Sclerotium rolfsii)
+     ตัวอย่างนาข้าว (EIL และตาราง payoff) เป็นข้อมูลสมมติ ตัวเลขทุกตัวคำนวณจากโค้ด -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` คำนวณฟังก์ชันการผลิตและเกณฑ์การตัดสินใจทางเศรษฐศาสตร์ในการจัดการโรคพืช ต้นฉบับให้ทบทวนการหาอนุพันธ์ของฟังก์ชันพหุนามและการแก้สมการกำลังสองก่อน ในบทนี้เราใช้ R ช่วยคำนวณและวาดกราฟ แต่ผู้อ่านควรลองหาอนุพันธ์และแก้สมการด้วยมือคู่กันไป
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- นิยามและคำนวณผลผลิตรวม (total physical product; TP) ผลผลิตเฉลี่ย (average physical product; APP) และผลผลิตส่วนเพิ่ม (marginal physical product; MPP)
+- หาระดับปัจจัยการผลิตที่ให้กำไรสูงสุดจากเงื่อนไข $MPP = P_x / P_y$
+- รวมฟังก์ชันความสูญเสียผลผลิตกับฟังก์ชันของโรคต่อมาตรการควบคุม เพื่อหาจำนวนครั้งการพ่นสารที่ให้กำไรสูงสุด
+- คำนวณระดับความเสียหายทางเศรษฐกิจ (economic injury level; EIL)
+- ตัดสินใจภายใต้ความไม่แน่นอนด้วยค่าคาดหมาย (expected value) และเกณฑ์อื่น เช่น maximin
+
+## บทนำ
+
+เศรษฐศาสตร์เป็นแรงขับเคลื่อนสำคัญของความก้าวหน้าในโรคพืช เทคโนโลยีใหม่จะถูกนำไปใช้ก็ต่อเมื่อทำกำไรได้ แนวคิดสำคัญของการควบคุมโรคคือระดับความเสียหายทางเศรษฐกิจ หรือปริมาณความเสียหายที่พืชรับได้ก่อนที่ต้นทุนการควบคุมจะคุ้มค่า [@zadoks1985; @bowen2015] การกำหนดระดับนี้ต้องเข้าใจการผลิตที่ทำกำไร ซึ่งบรรยายได้ด้วยฟังก์ชันการผลิต ถ้าถือว่ามาตรการควบคุมโรคเป็นปัจจัยการผลิตแปรผัน ก็หาระดับการควบคุมที่ให้กำไรสูงสุดได้ ต้นฉบับละเลยพลวัตของการระบาดเพื่อให้ตัวอย่างง่ายขึ้น บทนี้ก็เช่นกัน
+
+โรคพืชยังมีความไม่แน่นอนสูง ฤดูฝนที่ชื้นผิดปกติซึ่งอาจเกิดสี่ปีครั้งอาจทำให้เกิดโรคเน่าคอดินรุนแรง แต่ในปีอื่นไม่เกิด มาตรการป้องกันทุกปีจึงอาจไม่คุ้มค่า การตัดสินใจเหล่านี้มักต้องทำก่อนรู้ปริมาณโรคในฤดูนั้น จึงต้องใช้ความน่าจะเป็นของการเกิดโรคช่วยตัดสินใจ [@mumford1989]
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+## ฟังก์ชันการผลิตและจุดที่กำไรสูงสุด {#sec-production-functions}
+
+ให้ $x$ คือปริมาณปัจจัยการผลิต (input) เช่น อัตราปุ๋ยหรือปริมาณสาร และ $y$ คือผลผลิต (output)
+
+- **ผลผลิตรวม (TP):** $y = f(x)$
+- **ผลผลิตเฉลี่ย (APP):** $y / x$ ผลผลิตเฉลี่ยต่อหน่วยปัจจัย
+- **ผลผลิตส่วนเพิ่ม (MPP):** $dy / dx$ ผลผลิตที่เพิ่มขึ้นจากปัจจัยที่เพิ่มขึ้นหนึ่งหน่วย
+
+ตัวอย่างที่ 1 ของต้นฉบับใช้ฟังก์ชันพหุนามกำลังสาม [@bowen2015]
+
+$$
+TP: \; y = 23x + 0.9x^2 - 0.008x^3, \qquad APP: \; \frac{y}{x} = 23 + 0.9x - 0.008x^2, \qquad MPP: \; \frac{dy}{dx} = 23 + 1.8x - 0.024x^2
+$$ {#eq-tp-poly}
+
+จากฟังก์ชันทั้งสาม (1) TP สูงสุดเมื่อ $MPP = 0$ ซึ่งเป็นระดับการผลิตที่มีประสิทธิภาพทางเทคนิคสูงสุด (2) APP สูงสุดเมื่อ $APP = MPP$ และ (3) เมื่อ $MPP < APP$ จะเกิดผลได้ลดน้อยถอยลง (diminishing returns) คือปัจจัยที่เพิ่มขึ้นแต่ละหน่วยให้ผลผลิตเพิ่มน้อยกว่าหน่วยก่อน
+
+```{r}
+#| label: production-points
+tp  <- \(x) 23 * x + 0.9 * x^2 - 0.008 * x^3
+app <- \(x) 23 + 0.9 * x - 0.008 * x^2
+mpp <- \(x) 23 + 1.8 * x - 0.024 * x^2
+
+# Largest root of a quadratic a x^2 + b x + c = 0
+quad_roots <- \(a, b, c) sort((-b + c(-1, 1) * sqrt(b^2 - 4 * a * c)) / (2 * a))
+
+x_tp_max <- max(quad_roots(-0.024, 1.8, 23))       # MPP = 0
+x_app_max <- 0.9 / (2 * 0.008)                      # d(APP)/dx = 0, where APP = MPP
+```
+
+TP สูงสุดที่ $x = `r sprintf("%.2f", x_tp_max)`$ (ผลผลิต `r sprintf("%.0f", tp(x_tp_max))` หน่วย) และ APP สูงสุดที่ $x = `r sprintf("%.2f", x_app_max)`$ ซึ่งที่จุดนั้น $APP = MPP = `r sprintf("%.2f", app(x_app_max))`$
+
+### กำไรสูงสุด
+
+กำไรขึ้นกับราคาของปัจจัย ($P_x$ ต่อหน่วย) และราคาของผลผลิต ($P_y$ ต่อหน่วย) มูลค่าของผลผลิตส่วนเพิ่ม (value of the marginal product; VMP) คือ $MPP \times P_y$ กำไรสูงสุดเมื่อ VMP เท่ากับราคาของปัจจัยที่เพิ่มขึ้นหนึ่งหน่วย
+
+$$
+VMP = MPP \cdot P_y = P_x \quad \Longrightarrow \quad MPP = \frac{P_x}{P_y}
+$$ {#eq-profit-max}
+
+เงื่อนไขนี้ใช้ได้เฉพาะเมื่อการผลิตอยู่ในช่วงผลได้ลดน้อยถอยลง ถ้า $P_x = 20$ และ $P_y = 2$ จะได้ $P_x / P_y = 10$ ต้องแก้สมการ $23 + 1.8x - 0.024x^2 = 10$
+
+```{r}
+#| label: solve-profit-max
+price_ratio <- 20 / 2
+x_opt <- max(quad_roots(-0.024, 1.8, 23 - price_ratio))
+```
+
+```{r}
+#| label: fig-production-curves
+#| fig-cap: "Total physical product (A) and average and marginal physical products (B) of the production function in example 1 of the original exercise. The dashed vertical line marks maximum TP (MPP = 0); the dotted line marks maximum profit when Px/Py = 10 (horizontal line in B)."
+#| fig-width: 9
+#| fig-height: 4.5
+prod_df <- tibble(x = seq(0.5, 110, by = 0.5)) |> mutate(TP = tp(x), APP = app(x), MPP = mpp(x))
+
+p_tp <- ggplot(prod_df, aes(x, TP)) +
+  geom_line(linewidth = 0.8) +
+  geom_vline(xintercept = x_tp_max, linetype = "dashed") +
+  geom_vline(xintercept = x_opt, linetype = "dotted") +
+  labs(x = "Input (x)", y = "Total output (y)", title = "A")
+
+p_marg <- prod_df |>
+  pivot_longer(c(APP, MPP), names_to = "Function", values_to = "Value") |>
+  ggplot(aes(x, Value, linetype = Function)) +
+  geom_hline(yintercept = c(0, price_ratio), colour = "grey50", linewidth = 0.3) +
+  geom_line(linewidth = 0.8) +
+  geom_vline(xintercept = x_opt, linetype = "dotted") +
+  labs(x = "Input (x)", y = "Output per unit input", linetype = NULL, title = "B")
+
+p_tp + p_marg
+```
+
+คำตอบที่มีความหมายคือ $x^* = `r sprintf("%.2f", x_opt)`$ หน่วย ซึ่งต่ำกว่าจุดที่ TP สูงสุด ($x = `r sprintf("%.2f", x_tp_max)`$) เกษตรกรจึงไม่ควรใส่ปัจจัยจนได้ผลผลิตสูงสุดทางเทคนิค เพราะผลผลิตที่เพิ่มขึ้นในช่วงท้ายมีมูลค่าน้อยกว่าราคาของปัจจัยที่ใส่เพิ่ม ถ้าราคาปัจจัยสูงขึ้น เส้นแนวนอนใน @fig-production-curves B จะสูงขึ้นและ $x^*$ จะลดลง
+
+ถ้าการผลิตไม่มีผลได้ลดน้อยถอยลง เช่น ฟังก์ชันเป็นเส้นตรงหรือเพิ่มขึ้นเรื่อย ๆ จะใช้ส่วนต่างของผลผลิตจริงแทน MPP คือ $P_x / P_y = (y_n - y_{n-1}) / (x_n - x_{n-1})$ โดย $y_n$ คือผลผลิตที่ระดับปัจจัย $x_n$ ทั้งหมดนี้สมมติว่ามีผลผลิตชนิดเดียวและปัจจัยแปรผันชนิดเดียว
+
+## การประยุกต์กับการควบคุมโรค {#sec-disease-application}
+
+ในการจัดการโรค ผลผลิตคือ output และมาตรการควบคุมโรคคือ input ซึ่งต้องใช้สามความสัมพันธ์ คือ (1) ผลผลิตเป็นฟังก์ชันของโรค (crop loss function) (2) โรคเป็นฟังก์ชันของมาตรการควบคุม เช่น จำนวนครั้งที่พ่นสาร และ (3) ผลผลิตเป็นฟังก์ชันของมาตรการควบคุม ซึ่งได้จากการรวมสองความสัมพันธ์แรก
+
+ตัวอย่างที่ 2 ของต้นฉบับใช้ถั่วลิสงที่ติดเชื้อ *Sclerotium rolfsii* ผลผลิต $y$ (kg/ha) สัมพันธ์กับจำนวนจุดที่เป็นโรค $d$ (ระหว่าง 0 ถึง 40) และจำนวนจุดที่เป็นโรคสัมพันธ์กับจำนวนครั้งที่พ่นสาร tebuconazole $s$ ($0 < s < 5$) ตามสมการ [@bowen2015]
+
+$$
+y = 4505.7 - 43.5 \, d, \qquad d = 18.2 - 11.6 s + 2.7 s^2 - 0.21 s^3
+$$ {#eq-peanut-functions}
+
+แทน $d$ ในสมการแรก จะได้ผลผลิตเป็นฟังก์ชันของจำนวนครั้งที่พ่นสาร และผลผลิตส่วนเพิ่มของการพ่นสาร
+
+$$
+y = 3714 + 504.6 s - 117.45 s^2 + 9.135 s^3, \qquad MPP = \frac{dy}{ds} = 504.6 - 234.9 s + 27.405 s^2
+$$ {#eq-peanut-yield}
+
+```{r}
+#| label: peanut-example
+loss_coef <- c(a = 4505.7, b = 43.5)
+dis_coef <- c(18.2, -11.6, 2.7, -0.21)          # d = c0 + c1 s + c2 s^2 + c3 s^3
+yield_coef <- c(loss_coef["a"] - loss_coef["b"] * dis_coef[1], -loss_coef["b"] * dis_coef[-1])
+mpp_coef <- yield_coef[-1] * 1:3                 # derivative of the cubic
+
+peanut_px <- 44.48 # cost of one fungicide application ($/ha)
+peanut_py <- 0.65  # price received per kg of yield ($)
+peanut_ratio <- peanut_px / peanut_py
+s_roots <- quad_roots(mpp_coef[3], mpp_coef[2], mpp_coef[1] - peanut_ratio)
+s_valid <- s_roots[s_roots > 0 & s_roots < 5]
+
+yield_s <- \(s) yield_coef[1] + yield_coef[2] * s + yield_coef[3] * s^2 + yield_coef[4] * s^3
+net_return <- tibble(sprays = 0:5) |>
+  mutate(yield = yield_s(sprays),
+         net = yield * peanut_py - sprays * peanut_px)
+best_sprays <- slice_max(net_return, net, n = 1)
+```
+
+```{r}
+#| label: tbl-peanut
+#| tbl-cap: "Predicted peanut yield and return net of fungicide cost for 0-5 tebuconazole applications in example 2 of the original exercise (price received USD 0.65 per kg; cost USD 44.48 per application)."
+knitr::kable(net_return, digits = 1)
+```
+
+เมื่อ $P_x = 44.48$ ดอลลาร์ต่อการพ่นหนึ่งครั้งต่อเฮกตาร์ และ $P_y = 0.65$ ดอลลาร์ต่อกิโลกรัม จะได้ $P_x / P_y = `r sprintf("%.2f", peanut_ratio)`$ สมการ $MPP = P_x / P_y$ มีสองราก คือ $s = `r sprintf("%.1f", s_roots[1])`$ และ $`r sprintf("%.1f", s_roots[2])`$ แต่รากที่สองเกินขีดจำกัด 5 ครั้ง และรากแรกคือจุดที่ MPP ลดลงตัดผ่าน $P_x/P_y$ (ช่วงผลได้ลดน้อยถอยลง) เพราะพ่นสารได้เป็นจำนวนเต็มครั้งเท่านั้น ต้นฉบับจึงปัดขึ้นเป็น `r ceiling(s_valid[1])` ครั้ง @tbl-peanut ยืนยันว่าการพ่น `r best_sprays$sprays` ครั้งให้ผลตอบแทนหลังหักค่าสารสูงสุด (`r sprintf("%.1f", best_sprays$net)` ดอลลาร์ต่อเฮกตาร์) ฟังก์ชันจริงเป็นฟังก์ชันไม่ต่อเนื่อง การตรวจผลตอบแทนของจำนวนครั้งที่เป็นจำนวนเต็มโดยตรงจึงปลอดภัยกว่าการปัดเศษรากของสมการ
+
+## ระดับความเสียหายทางเศรษฐกิจ {#sec-eil-concept}
+
+@pedigo1986 นิยาม economic injury level (EIL) ว่าเป็นความหนาแน่นของศัตรูพืชต่ำที่สุดที่ทำให้เกิดความเสียหายเท่ากับต้นทุนการควบคุม สำหรับโรคพืช เขียนในรูปอย่างง่ายได้ว่า
+
+$$
+\text{EIL} = \frac{C}{P \cdot D \cdot K}
+$$ {#eq-eil-formula}
+
+โดย $C$ คือต้นทุนการควบคุมต่อหน่วยพื้นที่ (ค่าสาร ค่าแรง และค่าเครื่องมือ) $P$ คือราคาผลผลิตต่อหน่วย $D$ คือผลผลิตที่สูญเสียต่อปริมาณโรคหนึ่งหน่วย และ $K$ คือสัดส่วนของความเสียหายที่มาตรการนั้นป้องกันได้ ($0 < K \le 1$) ระดับที่ต้องเริ่มดำเนินการ (action threshold; AT) มักกำหนดให้ต่ำกว่า EIL เพื่อเผื่อเวลาที่โรคยังเพิ่มขึ้นก่อนมาตรการจะได้ผล
+
+### ตัวอย่างสมมติในนาข้าว
+
+```{r}
+#| label: eil-example
+eil_inputs <- c(C = 450, P = 12, D = 15, K = 0.85) # hypothetical values
+eil <- eil_inputs["C"] / (eil_inputs["P"] * eil_inputs["D"] * eil_inputs["K"])
+```
+
+สมมติว่าการพ่นสารป้องกันโรคไหม้คอรวงพร้อมค่าจ้างพ่นมีต้นทุน $C = `r eil_inputs["C"]`$ บาทต่อไร่ ราคาข้าวเปลือก $P = `r eil_inputs["P"]`$ บาทต่อกิโลกรัม ผลผลิตลดลง $D = `r eil_inputs["D"]`$ กิโลกรัมต่อไร่ต่อ incidence ของคอรวงที่เป็นโรค 1% และสารป้องกันความเสียหายได้ $K = `r eil_inputs["K"]`$ ค่าทั้งหมดเป็นค่าสมมติเพื่อการคำนวณ จะได้
+
+$$
+\text{EIL} = \frac{`r eil_inputs["C"]`}{`r eil_inputs["P"]` \times `r eil_inputs["D"]` \times `r eil_inputs["K"]`} = `r sprintf("%.2f", eil)`\%
+$$
+
+ถ้าคาดว่า incidence ของคอรวงที่เป็นโรคจะเกิน `r sprintf("%.2f", eil)`% การพ่นสารจะคุ้มค่า ถ้าต่ำกว่านั้นการพ่นจะขาดทุน ในทางปฏิบัติ การพ่นป้องกันโรคไหม้คอรวงต้องตัดสินใจก่อนเห็นอาการ จึงต้องใช้การพยากรณ์และความน่าจะเป็นร่วมด้วย ดังหัวข้อถัดไป
+
+## การตัดสินใจภายใต้ความไม่แน่นอน {#sec-payoff-matrix}
+
+การผลิตพืชและการระบาดขึ้นกับสภาพอากาศมาก ถึงแม้พยากรณ์สภาพอากาศในอนาคตได้ไม่แม่น แต่ความถี่ในอดีตของฤดูที่เอื้อต่อการระบาดนั้นหาได้ จึงคำนวณค่าคาดหมาย (expected value; EV) ของแต่ละการตัดสินใจได้ เป็นผลรวมของผลตอบแทนในแต่ละสภาพการณ์คูณด้วยความน่าจะเป็นของสภาพการณ์นั้น ต้นฉบับยกตัวอย่างผู้ปลูกที่โรคเกิดหนึ่งปีในห้าปี การไม่พ่นสารให้ผลตอบแทนสุทธิสูงสุดในปีที่ไม่มีโรค (124 ดอลลาร์ต่อเฮกตาร์) แต่ขาดทุนในปีที่มีโรค ($-62$) ค่าคาดหมายของการพ่นทุกปี (92.9) จึงสูงกว่าการไม่พ่น (86.8) [@bowen2015]
+
+ตัวอย่างต่อไปนี้ใช้แนวคิดเดียวกันกับนาข้าวสมมติ ที่มีสามสภาพการณ์ และเพื่อความง่ายนับผลตอบแทนเป็นรายได้จากข้าวเปลือกหักค่าพ่นสาร (ยังไม่หักต้นทุนการผลิตอื่นซึ่งเท่ากันทุกทางเลือก)
+
+```{r}
+#| label: payoff-inputs
+payoff_inputs <- tribble(
+  ~State,            ~Probability, ~Yield_spray, ~Yield_no_spray,
+  "Severe epidemic",  0.20,         750,          400,
+  "Moderate epidemic", 0.30,        780,          650,
+  "No epidemic",      0.50,         800,          800
+)
+rice_price <- 12   # THB/kg, hypothetical
+spray_cost <- 450  # THB/rai, hypothetical
+
+payoff_df <- payoff_inputs |>
+  mutate(Spray = Yield_spray * rice_price - spray_cost,
+         `No spray` = Yield_no_spray * rice_price)
+
+decision_df <- payoff_df |>
+  pivot_longer(c(Spray, `No spray`), names_to = "Decision", values_to = "Return") |>
+  summarise(Expected_value = sum(Probability * Return),
+            Worst_case = min(Return),
+            Best_case = max(Return), .by = Decision)
+dv <- function(dec, col) filter(decision_df, Decision == dec)[[col]]
+```
+
+```{r}
+#| label: tbl-payoff
+#| tbl-cap: "Payoff matrix for a hypothetical rice field: yield (kg/rai) and return net of spray cost (THB/rai) for spraying and not spraying under three epidemic states with their probabilities."
+payoff_df |> knitr::kable(digits = 2)
+```
+
+```{r}
+#| label: tbl-decision-criteria
+#| tbl-cap: "Expected value, worst-case (maximin criterion), and best-case (maximax criterion) returns (THB/rai) of the two decisions in the hypothetical rice example."
+decision_df |> knitr::kable(digits = 0)
+```
+
+จาก @tbl-decision-criteria ค่าคาดหมายของการพ่นสารเท่ากับ `r format(dv("Spray", "Expected_value"), big.mark = ",")` บาทต่อไร่ และของการไม่พ่นเท่ากับ `r format(dv("No spray", "Expected_value"), big.mark = ",")` บาทต่อไร่ ในระยะยาว การพ่นจึงให้รายได้เฉลี่ยสูงกว่า `r format(dv("Spray", "Expected_value") - dv("No spray", "Expected_value"), big.mark = ",")` บาทต่อไร่ต่อฤดู ส่วนผู้ที่กลัวความเสี่ยงมากและใช้เกณฑ์ maximin (เลือกทางที่ผลร้ายที่สุดดีที่สุด) ก็เลือกการพ่นเช่นกัน เพราะรับประกันรายได้อย่างน้อย `r format(dv("Spray", "Worst_case"), big.mark = ",")` บาท เทียบกับ `r format(dv("No spray", "Worst_case"), big.mark = ",")` บาทเมื่อไม่พ่น ผู้ที่ใช้เกณฑ์ maximax (เลือกทางที่ผลดีที่สุดดีที่สุด) จะเลือกไม่พ่น เพราะในปีที่ไม่มีโรคได้ `r format(dv("No spray", "Best_case"), big.mark = ",")` บาท ผลของการตัดสินใจจึงขึ้นกับทั้งความน่าจะเป็นของการระบาดและทัศนคติต่อความเสี่ยงของผู้ตัดสินใจ
+
+## แบบฝึกหัดท้ายบท {#sec-ch33-exercises}
+
+1. **ฟังก์ชันการผลิต:** สำหรับฟังก์ชันต่อไปนี้ หา MPP และระดับปัจจัยที่ให้ผลผลิตสูงสุด (ก) $TP = 12 + 8x - 0.4x^2$ เมื่อ $x$ อยู่ระหว่าง 1 ถึง 10 และ (ข) $TP = 12 + 6f^2 - f^3$ เมื่อ $f$ อยู่ระหว่าง 0 ถึง 6
+2. **ราคาที่เปลี่ยน:** ใช้ @eq-peanut-yield อธิบายว่าจำนวนครั้งที่เหมาะสมของการพ่นสารจะเปลี่ยนไปอย่างไร ถ้าค่าสารเพิ่มขึ้น และถ้าราคาถั่วลิสงเพิ่มขึ้น ตรวจคำตอบด้วยการแก้ค่า `peanut_px` และ `peanut_py`
+3. **ราคาข้าวกับ EIL:** ถ้าราคาข้าวเปลือกลดจาก 12 เป็น 8 บาทต่อกิโลกรัม EIL ใน @sec-eil-concept จะเปลี่ยนเป็นเท่าใด เกษตรกรควรยอมให้โรคมากขึ้นหรือน้อยลงก่อนตัดสินใจพ่นสาร
+4. **Minimax regret:** สร้างตารางความเสียดาย (regret) จาก `payoff_df` โดยแต่ละช่องคือผลตอบแทนที่ดีที่สุดในสภาพการณ์นั้นลบด้วยผลตอบแทนของการตัดสินใจนั้น การตัดสินใจใดมีความเสียดายสูงสุดต่ำที่สุด
+5. **ความถี่ของการระบาดที่เปลี่ยน:** ถ้าสภาพอากาศเปลี่ยนจนการระบาดรุนแรงเกิดบ่อยขึ้น ความน่าจะเป็นของการระบาดรุนแรงต้องต่ำเท่าใด การไม่พ่นสารจึงจะมีค่าคาดหมายสูงกว่าการพ่น (สมมติว่าลดความน่าจะเป็นของการระบาดปานกลางลงเท่ากัน)
+6. **พันธุ์ต้านทาน:** ถ้าเมล็ดพันธุ์ข้าวต้านทานโรคไหม้มีราคาสูงกว่าพันธุ์ทั่วไป 80 บาทต่อไร่ และทำให้ผลผลิตในทุกสภาพการณ์เท่ากับกรณีพ่นสารโดยไม่ต้องพ่น ให้เพิ่มทางเลือกนี้ใน `payoff_df` แล้วเปรียบเทียบค่าคาดหมายกับทางเลือกเดิม
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@bowen2015 เป็นต้นฉบับของแบบฝึกหัดในบทนี้ @pedigo1986 อธิบายทฤษฎีและการใช้ economic injury level @headley1972 เป็นงานบุกเบิกเรื่อง economic threshold @mumford1989 อธิบายเศรษฐศาสตร์ของการตัดสินใจจัดการศัตรูพืช และ @zadoks1985 อธิบายแนวคิดพื้นฐานของการประเมินความสูญเสียผลผลิตและทฤษฎีระดับวิกฤต

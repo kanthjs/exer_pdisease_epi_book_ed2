@@ -1,0 +1,294 @@
+# Yield Loss Estimation {#sec-yield-loss-estimation}
+
+<!-- เรียบเรียงจาก Chapter 26: Yield Loss Estimation (Michael W. Shaw), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     พี่ต้นข้าว (22 พ.ย. 2026): ข้อมูลใน tbl-layout-data และ tbl-septoria-data พิมพ์ตาม Table 26.1 และ 26.2 ของต้นฉบับ
+     (ไฟล์ yle1.txt และ yle2.txt มีข้อมูลชุดเดียวกับในตาราง) Table 26.1 เป็นข้อมูลจำลองของผู้เขียนต้นฉบับ
+     Table 26.2 มาจากการทดลองจริงที่ปรับผลผลิตปลอดโรคให้เท่ากันทุกปี
+     AUDPC ใน Table 26.2 คิดช่วงห่างระหว่างการประเมินแต่ละครั้งเป็น 1 หน่วย ค่าของแปลง 4 ปี 1986 ในต้นฉบับ (3) คำนวณได้ 2.5
+     ร่างก่อนหน้าใช้ข้อมูลจำลองแทนตารางของต้นฉบับ และพิมพ์ค่าความชันที่แก้แล้วผิด (-5.15) -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` วิเคราะห์ความสัมพันธ์ระหว่างปริมาณโรคกับผลผลิต ข้อมูลมาจากตาราง 26.1 และ 26.2 ของต้นฉบับ ซึ่งมีให้ในไฟล์ `yle1.txt` และ `yle2.txt` ด้วย ผู้อ่านควรคุ้นเคยกับการถดถอยเชิงเส้นและการถดถอยพหุคูณ ต้นฉบับแนะนำให้ลองพล็อตข้อมูลด้วยมือบนกระดาษกราฟก่อน เพราะทำให้ต้องดูข้อมูลทีละจุด
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- แยกความสูญเสียผลผลิตโดยตรง (direct loss) ออกจากความสูญเสียโดยอ้อม (indirect loss)
+- อธิบายปัญหาความคลาดเคลื่อนในตัวแปรอิสระ (errors-in-variables) และเหตุที่การถดถอยแบบกำลังสองน้อยที่สุด (ordinary least squares; OLS) ประเมินความเสียหายจากโรคต่ำกว่าจริง
+- แก้ความชันด้วย reliability ratio ($\lambda_{rel}$) และเข้าใจราคาที่ต้องจ่ายสำหรับการแก้นี้
+- อธิบายว่าทำไมผังแปลงแบบเป็นระบบ (systematic layout) จึงให้ความสัมพันธ์ระหว่างโรคกับผลผลิตที่ผิดได้
+- เปรียบเทียบการใช้ severity ณ วันเดียวกับ AUDPC เป็นตัวแทนปริมาณโรคตลอดฤดู
+
+## บทนำ
+
+โรคทำให้ผลผลิตสูญเสียได้ทั้งโดยตรงและโดยอ้อม ความสูญเสียโดยอ้อมขึ้นกับปัจจัยทางสังคมและเศรษฐกิจ เช่น รอยตำหนิบนผลไม้อาจไม่มีผลเลยถ้าผลผลิตนั้นส่งโรงงานทำน้ำผลไม้ แต่ทำให้เสียหายมากถ้าส่งขายผ่านห้างค้าปลีก ความสูญเสียโดยตรงมักเกิดจากการที่โรคทำลายเนื้อเยื่อพืชหรือดึงผลผลิตจากการสังเคราะห์แสงไปใช้ ผลผลิตที่เก็บเกี่ยวได้จึงลดลง การรู้ว่าโรคลดผลผลิตเท่าใดช่วยให้ตัดสินใจจัดการโรคได้เหมาะสม เช่น ต้นทุนกับผลตอบแทนของการพ่นสารประเมินไม่ได้ ถ้าไม่รู้ว่าการพ่นสารเพิ่มผลผลิตได้เท่าใด [@shaw2015; @teng1987]
+
+ความสัมพันธ์ระหว่างโรคกับผลผลิตประมาณได้จากการทดลองในกระถาง ในแปลงทดลองขนาดเล็กหรือใหญ่ หรือจากข้อมูลสำรวจ การทดลองในกระถางช่วยให้เข้าใจสรีรวิทยา แต่ผลอาจนำไปใช้กับแปลงปลูกไม่ได้โดยตรงเพราะการชดเชยและการแข่งขันระหว่างต้น ส่วนข้อมูลสำรวจใช้กับการจัดการได้ทันที แต่แปลผลยาก เพราะปัจจัยการจัดการและปัจจัยอื่นจำนวนมากปนกัน บทนี้จึงเน้นการทดลองในแปลงขนาดกลาง
+
+ถ้าใช้สารป้องกันกำจัดเชื้อราสร้างระดับโรคที่ต่างกัน ก็มีปัญหาเรื่องกรรมวิธีควบคุม เพราะสารบางชนิดมีผลทางสรีรวิทยาต่อพืชแม้ไม่มีโรค เช่น ช่วยให้ใบเขียวนานขึ้น หรือมีผลต่อเชื้อราไมคอร์ไรซา เอนโดไฟต์ และจุลินทรีย์บนผิวใบ ผลของสารจึงปนกับผลของโรค ในทางทฤษฎี วิธีที่สอดคล้องที่สุดคือใช้แบบจำลองการเจริญเติบโตของพืชที่รวมผลของเชื้อต่อสรีรวิทยา (ดู @sec-crop-growth-yield-simulator) แต่วิธีนั้นซับซ้อนเกินไปสำหรับงานส่วนใหญ่ บทนี้จึงใช้การถดถอยเชิงประจักษ์ ซึ่ง @pfender2009 เป็นตัวอย่างงานเต็มรูปแบบที่ใช้แนวทางนี้
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+
+source(here::here("R", "prose-helpers.R")) # sig_word(): Thai wording for P values
+```
+
+## ความคลาดเคลื่อนในตัวแปรอิสระ {#sec-errors-in-variables}
+
+การถดถอยเชิงเส้นแบบมาตรฐาน
+
+$$
+Y = \alpha + \beta X + \varepsilon
+$$ {#eq-ols-standard}
+
+สมมติว่าตัวแปรอิสระ $X$ (ปริมาณโรค) วัดได้โดยไม่มีความคลาดเคลื่อน และความคลาดเคลื่อน $\varepsilon$ อยู่ในตัวแปรตาม $Y$ (ผลผลิต) เท่านั้น แต่ปริมาณโรควัดได้ยาก (ดู @sec-disease-severity-assessment และ @sec-intrarater-interrater-agreement) ค่าประมาณโรคในแปลงหนึ่งจากการสุ่มตัวอย่างมักมีสัมประสิทธิ์ความแปรผัน (CV) สูง และความคลาดเคลื่อนมักแปรผันตามค่าเฉลี่ย ขณะที่ผลผลิตจากแปลงที่สม่ำเสมอและเก็บเกี่ยวอย่างดีอาจมี CV เพียงราว 5% [@shaw2015]
+
+ถ้าค่าที่สังเกตได้คือ $X_{obs} = X_{true} + u$ โดย $u$ คือความคลาดเคลื่อนในการวัดโรค ความชันจาก OLS ($b_{OLS}$) จะเข้าใกล้ศูนย์กว่าความชันจริง ($b_{true}$) เกือบเสมอ เรียกว่า attenuation bias หรือ regression dilution
+
+$$
+\operatorname{E}(b_{OLS}) \approx \lambda_{rel} \, b_{true}, \qquad \lambda_{rel} = \frac{\operatorname{Var}(X_{true})}{\operatorname{Var}(X_{obs})} = \frac{\operatorname{Var}(X_{obs}) - \operatorname{Var}(u)}{\operatorname{Var}(X_{obs})}
+$$ {#eq-reliability-ratio}
+
+$\lambda_{rel}$ คือ reliability ratio ซึ่งมีค่าน้อยกว่า 1 เมื่อ $\operatorname{Var}(u) > 0$ การถดถอยแบบธรรมดาจึงประเมินความเสียหายจากโรคต่ำกว่าจริง และอาจต่ำกว่ามาก ถ้ารู้ $\operatorname{Var}(u)$ จากการประเมินซ้ำโดยผู้ประเมินอิสระ ก็แก้ความชันได้ [@shaw2015]
+
+$$
+b_{corrected} = \frac{b_{OLS}}{\lambda_{rel}}
+$$ {#eq-b-corrected}
+
+มีวิธีลัดที่น่าใช้แต่ผิด คือถดถอยโรคบนผลผลิต (เพราะผลผลิตวัดได้แม่นกว่า) แล้วกลับส่วนความชัน วิธีนี้อาจประเมินความเสียหายสูงเกินจริงอย่างมาก (ดูแบบฝึกหัดข้อ 2) ทางที่ถูกต้องเมื่อรู้ความคลาดเคลื่อนของทั้งสองตัวแปรคือใช้วิธีภาวะน่าจะเป็นสูงสุดสำหรับ errors-in-variables models เช่น Deming regression [@deming1943]
+
+## การจำลองผลของการแก้ความชัน {#sec-sim-attenuation}
+
+เพื่อให้เห็นทั้งผลของ attenuation bias และผลของการแก้ เราจำลองการทดลอง 1,000 ครั้งแบบเดียวกับ Fig. 26.2 ของต้นฉบับ แต่ละครั้งมี 20 แปลง ผลผลิตจริงลดลง 0.1 หน่วยต่อโรคทุก 1% (หน่วยสมมติ) ผลผลิตวัดได้ด้วย CV 5% และโรควัดได้จากการแจกแจงแบบ log-normal ที่มีค่าเฉลี่ยเท่ากับค่าจริงและ CV 50% ตามวิธีที่ต้นฉบับใช้สร้างข้อมูล ความแปรปรวนของความคลาดเคลื่อนในแต่ละการทดลองประมาณจาก CV ที่รู้ ข้อมูลทั้งหมดเป็นข้อมูลจำลอง
+
+```{r}
+#| label: sim-attenuation
+set.seed(2601)
+b_true <- -0.1
+cv_x <- 0.5 # coefficient of variation of disease measurement
+cv_y <- 0.05 # coefficient of variation of yield measurement
+
+simulate_experiment <- function(n = 20) {
+  x_true <- runif(n, 5, 60)
+  y_true <- 10 + b_true * x_true
+  y_obs <- rnorm(n, y_true, cv_y * y_true)
+  # Log-normal measurement error with mean x_true and CV = cv_x
+  s2 <- log(1 + cv_x^2)
+  x_obs <- rlnorm(n, log(x_true) - s2 / 2, sqrt(s2))
+  b_ols <- coef(lm(y_obs ~ x_obs))[2]
+  # Error variance from the known CV: E[(cv * x_true)^2], estimated from x_obs
+  var_u <- cv_x^2 * mean(x_obs^2) / (1 + cv_x^2)
+  lambda <- (var(x_obs) - var_u) / var(x_obs)
+  tibble(OLS = b_ols, lambda = lambda,
+         Corrected = if (lambda > 0) b_ols / lambda else NA_real_)
+}
+
+sims <- map_dfr(1:1000, \(i) simulate_experiment())
+sim_summary <- sims |>
+  summarise(
+    med_ols = median(OLS), share_attenuated = mean(abs(OLS) < abs(b_true)),
+    med_corr = median(Corrected, na.rm = TRUE),
+    share_double = mean(Corrected < 2 * b_true, na.rm = TRUE),
+    share_no_corr = mean(is.na(Corrected))
+  )
+```
+
+```{r}
+#| label: fig-attenuation-sims
+#| fig-cap: "Slopes estimated from 1,000 simulated experiments with 20 plots each, in which yield declined by 0.1 units per 1% disease (vertical dashed line) and disease was measured with a coefficient of variation of 50%. A: ordinary least squares; B: corrected with the reliability ratio. Experiments with a non-positive reliability ratio are omitted from B."
+#| fig-width: 9
+#| fig-height: 4
+plot_sims <- function(df, var, title) {
+  ggplot(df, aes({{ var }})) +
+    geom_histogram(bins = 40, fill = "grey70", colour = "black", linewidth = 0.2) +
+    geom_vline(xintercept = b_true, linetype = "dashed") +
+    coord_cartesian(xlim = c(-0.6, 0.02)) +
+    labs(x = "Estimated slope", y = "Number of experiments", title = title)
+}
+plot_sims(sims, OLS, "A. OLS") +
+  plot_sims(filter(sims, !is.na(Corrected)), Corrected, "B. Corrected")
+```
+
+ใน @fig-attenuation-sims A ความชันจาก OLS เข้าใกล้ศูนย์กว่าค่าจริงใน `r round(100 * sim_summary$share_attenuated)`% ของการทดลอง และค่ามัธยฐานเท่ากับ `r sprintf("%.3f", sim_summary$med_ols)` หรือราวครึ่งหนึ่งของความชันจริง เมื่อแก้ด้วย reliability ratio (@fig-attenuation-sims B) ค่ามัธยฐานขยับเป็น `r sprintf("%.3f", sim_summary$med_corr)` ซึ่งใกล้ค่าจริงขึ้นมาก แต่การกระจายกว้างขึ้นมาก ร้อยละ `r round(100 * sim_summary$share_double)` ของการทดลองให้ความชันที่แก้แล้วชันกว่าค่าจริงเกินสองเท่า และอีก `r round(100 * sim_summary$share_no_corr, 1)`% แก้ไม่ได้เลยเพราะ $\lambda_{rel} \le 0$ (ความแปรปรวนที่สังเกตได้น้อยกว่าความแปรปรวนของความคลาดเคลื่อนที่ประมาณไว้) การแก้จึงได้คำตอบที่ถูกโดยเฉลี่ย แต่การทดลองแต่ละครั้งอาจได้ค่าที่สูงเกินจริงมาก ทางแก้ที่ดีกว่าคือลดความคลาดเคลื่อนของการวัดโรค และสร้างช่วงของปริมาณโรคให้กว้าง
+
+## การออกแบบการทดลอง: ผังแปลงแบบเป็นระบบกับแบบสุ่ม {#sec-layout}
+
+เราควบคุมปริมาณโรค ซึ่งเป็นตัวแปรอิสระของการศึกษา ได้ไม่ดีนัก กรรมวิธีพ่นสารเดียวกันไม่ได้ให้ปริมาณโรคเท่ากันเสมอ จุดมุ่งหมายของการทดลองจึงควรเป็นการสร้างปริมาณโรคให้มีช่วงกว้างและมีกรรมวิธีจำนวนมาก แต่ยังต้องรักษาหลักการออกแบบที่ดีไว้ ต้นฉบับสร้างข้อมูลจำลองสองชุดเพื่อแสดงเรื่องนี้ ทั้งสองชุดมีความอุดมสมบูรณ์ของดินเพิ่มขึ้นตามลำดับแปลง และผลผลิตจริงลดลง 2 หน่วยต่อโรคทุก 1 หน่วย ปริมาณโรคที่สังเกตได้มีความคลาดเคลื่อนแบบ log-normal ที่มี CV 50% และผลผลิตมี CV 5% (หน่วยสมมติ)
+
+- **ผังแบบเป็นระบบ:** แปลงเรียงเป็นแถว และเริ่มกรรมวิธีของแต่ละแปลงช้ากว่าแปลงก่อนหน้าหนึ่งสัปดาห์ ผังนี้สะดวกและลดการปนเปื้อนข้ามแปลง เพราะแปลงที่โรคน้อยไม่ได้อยู่ติดแปลงที่โรคมาก
+- **ผังแบบสุ่ม:** ความสัมพันธ์ระหว่างตำแหน่งแปลงกับความอุดมสมบูรณ์ และระหว่างโรคกับผลผลิตเหมือนเดิม แต่สุ่มกรรมวิธีให้แปลง
+
+```{r}
+#| label: layout-data
+layout_df <- bind_rows(
+  tibble(layout = "Systematic", plot = 1:20,
+         disease = c(0.2, 0.3, 1.0, 1.0, 2.7, 1.0, 1.0, 1.6, 3.0, 1.3,
+                     2.8, 3.4, 3.0, 1.7, 2.2, 4.4, 2.2, 3.4, 7.5, 2.5),
+         yield = c(20.5, 21.2, 21.9, 22.3, 22.9, 23.6, 24.2, 24.9, 25.4, 26.0,
+                   26.6, 27.3, 27.8, 28.6, 28.9, 29.6, 30.3, 30.8, 31.4, 32.0)),
+  tibble(layout = "Randomized", plot = 1:20,
+         disease = c(0.8, 0.3, 8.1, 5.2, 1.8, 3.5, 1.2, 1.4, 1.5, 0.9,
+                     7.1, 0.7, 1.8, 1.1, 2.0, 1.8, 2.9, 2.3, 1.3, 2.3),
+         yield = c(18.2, 21.6, 17.1, 16.8, 24.2, 19.2, 21.5, 23.2, 25.1, 28.4,
+                   24.6, 30.1, 29.4, 29.7, 27.4, 33.6, 31.7, 34.8, 37.8, 32.0))
+) |>
+  mutate(layout = factor(layout, levels = c("Systematic", "Randomized")))
+```
+
+```{r}
+#| label: tbl-layout-data
+#| tbl-cap: "Yield and measured disease severity in two simulated experiments with a systematic and a randomized layout (Table 26.1 of the original exercise; arbitrary units)."
+layout_df |>
+  pivot_wider(names_from = layout, values_from = c(disease, yield), names_glue = "{layout} {.value}") |>
+  select(plot, `Systematic disease`, `Systematic yield`, `Randomized disease`, `Randomized yield`) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: layout-models
+layout_fits <- layout_df |>
+  nest(.by = layout) |>
+  mutate(
+    simple = map(data, \(d) coef(summary(lm(yield ~ disease, data = d)))["disease", ]),
+    with_plot = map(data, \(d) coef(summary(lm(yield ~ disease + plot, data = d)))["disease", ]),
+    r_disease_plot = map_dbl(data, \(d) cor(d$disease, d$plot))
+  )
+lf <- function(lay, model, stat) layout_fits |> filter(layout == lay) |> pull({{ model }}) |> pluck(1, stat)
+
+# Approximate reliability ratio for the randomized experiment (question 2c of the original)
+rnd <- filter(layout_df, layout == "Randomized")
+var_obs_rnd <- var(rnd$disease)
+var_u_rnd <- (cv_x * mean(rnd$disease))^2
+lambda_rnd <- (var_obs_rnd - var_u_rnd) / var_obs_rnd
+b_rnd <- lf("Randomized", with_plot, "Estimate")
+b_rnd_corr <- b_rnd / lambda_rnd
+```
+
+```{r}
+#| label: fig-layout
+#| fig-cap: "Yield against measured disease severity in the two simulated experiments of the original exercise (arbitrary units). Point labels are plot numbers; lines are simple least-squares fits."
+#| fig-width: 9
+#| fig-height: 4
+ggplot(layout_df, aes(disease, yield)) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "black", linewidth = 0.6) +
+  geom_text(aes(label = plot), size = 3) +
+  facet_wrap(~layout) +
+  labs(x = "Measured disease severity", y = "Yield")
+```
+
+ในผังแบบเป็นระบบ (@fig-layout ซ้าย) ผลผลิตเพิ่มขึ้นตามปริมาณโรค ความชันจากการถดถอยอย่างง่ายเท่ากับ `r sprintf("%+.2f", lf("Systematic", simple, "Estimate"))` ($P = `r signif(lf("Systematic", simple, "Pr(>|t|)"), 2)`$) ซึ่งเป็นความสัมพันธ์ที่ดีแต่ผิดทิศ สาเหตุคือในผังนี้ทั้งโรคและความอุดมสมบูรณ์เพิ่มขึ้นตามลำดับแปลง (สหสัมพันธ์ระหว่างโรคกับลำดับแปลง $r = `r sprintf("%.2f", layout_fits$r_disease_plot[1])`$) เมื่อใส่ลำดับแปลงในการถดถอยพหุคูณ ความชันของโรคเหลือ `r sprintf("%.3f", lf("Systematic", with_plot, "Estimate"))` ($P = `r sprintf("%.2f", lf("Systematic", with_plot, "Pr(>|t|)"))`$) ผลของโรคกับผลของตำแหน่งแปลงจึงแยกออกจากกันไม่ได้ ผังแบบนี้ดูสะดวก แต่ให้ผลที่หลอกได้มาก
+
+ในผังแบบสุ่ม (@fig-layout ขวา) ความชันจากการถดถอยอย่างง่ายเท่ากับ `r sprintf("%.2f", lf("Randomized", simple, "Estimate"))` และ`r sig_word(lf("Randomized", simple, "Pr(>|t|)"))` ($P = `r sprintf("%.3f", lf("Randomized", simple, "Pr(>|t|)"))`$) เพราะความต่างของความอุดมสมบูรณ์ยังรวมอยู่ในความคลาดเคลื่อน เมื่อใส่ลำดับแปลง ความชันเป็น `r sprintf("%.2f", b_rnd)` และ`r sig_word(lf("Randomized", with_plot, "Pr(>|t|)"))` ($P = `r sprintf("%.3f", lf("Randomized", with_plot, "Pr(>|t|)"))`$) แต่ยังห่างจากความชันจริงที่ใช้สร้างข้อมูล ($-2$) มาก ถ้าประมาณ $\operatorname{Var}(u)$ อย่างหยาบจาก CV 50% กับค่าเฉลี่ยของโรค ($(0.5 \times `r sprintf("%.2f", mean(rnd$disease))`)^2 = `r sprintf("%.2f", var_u_rnd)`$) จะได้ $\lambda_{rel} \approx `r sprintf("%.2f", lambda_rnd)`$ และความชันที่แก้แล้วประมาณ `r sprintf("%.2f", b_rnd_corr)` ซึ่งใกล้ค่าจริงขึ้นแต่ยังไม่ถึง ส่วนหนึ่งเพราะการประมาณนี้หยาบ (ความคลาดเคลื่อนแปรผันตามค่าจริงของแต่ละแปลง ไม่ใช่ตามค่าเฉลี่ย) และส่วนหนึ่งเพราะข้อมูล 20 แปลงให้ความชันที่ไม่แน่นอนสูง ดังที่เห็นใน @fig-attenuation-sims ความเสียหายที่ประเมินต่ำไปเช่นนี้ทำให้การควบคุมโรคดูไม่คุ้มค่า ทั้งที่จริงอาจคุ้มค่า
+
+## การวัดโรค: วันเดียวหรือตลอดฤดู {#sec-disease-measurement}
+
+ปัญหาต่อมาคือ ปริมาณโรคเปลี่ยนไปตลอดฤดู แต่ผลผลิตมีค่าเดียว เราจะใช้ปริมาณโรคแบบใดแทนทั้งฤดู ทางแรกคือใช้การประเมินครั้งเดียว ณ วันหรือระยะการเจริญที่ "เป็นตัวแทน" ซึ่งใช้ได้ถ้ารูปร่างของเส้นการพัฒนาของโรคคงที่มาก หรือระยะนั้นสำคัญทางสรีรวิทยาต่อผลผลิต ทางนี้คือ critical-point model (ดู @sec-modeling-yield-loss) ปัญหาคือ ในปีเดียวกันเส้นการพัฒนาของโรคมักมีรูปร่างคล้ายกัน แต่ต่างกันมากระหว่างปี ข้อมูลปีเดียวจึงมักให้ความสัมพันธ์ที่ดีแต่ทำนายปีอื่นไม่ได้ ทางที่สองคือรวมปริมาณโรคตลอดฤดูเป็นพื้นที่ใต้เส้นการพัฒนาของโรค (AUDPC) ซึ่งเป็นค่าเฉลี่ยถ่วงน้ำหนักของปริมาณโรค
+
+@tbl-septoria-data แสดงผลผลิตข้าวสาลีและ severity ของโรค Septoria tritici blotch บนใบธง (ร้อยละของพื้นที่ใบ) ในสองปี ข้อมูลมาจากการทดลองจริง แต่ต้นฉบับปรับผลผลิตให้ผลผลิตปลอดโรคเท่ากันทุกปี และแก้ความเอนเอียงของการประเมินเท่าที่ทำได้ AUDPC ในต้นฉบับคิดช่วงห่างระหว่างการประเมินแต่ละครั้ง (ราว 2 สัปดาห์) เป็น 1 หน่วย และเว้นค่าของแปลง 5 ปี 1986 กับแปลง 3 และ 8 ปี 1987 ไว้ให้ผู้เรียนคำนวณ
+
+```{r}
+#| label: septoria-data
+septoria <- tribble(
+  ~year, ~plot, ~yield, ~`1 Jun`, ~`15 Jun`, ~`30 Jun`, ~`14 Jul`, ~`28 Jul`, ~audpc_table,
+  1986, 1, 8.6, 0,    0,    1,    5,  5,  8.5,
+  1986, 2, 5.6, 0.01, 0.05, 20,   95, 95, 162.5,
+  1986, 3, 5.7, 0,    0.02, 6,    95, 95, 148.5,
+  1986, 4, 9.0, 0,    0,    0,    1,  3,  3,
+  1986, 5, 5.6, 0.02, 1,    25,   95, 95, NA,
+  1986, 6, 6.8, 0,    0.01, 4,    30, 50, 59,
+  1986, 7, 7.7, 0,    0,    0.05, 10, 25, 22.5,
+  1986, 8, 7.1, 0,    0,    0.05, 25, 30, 40,
+  1987, 1, 9.0, 0,    0,    0,    0,  0,  0,
+  1987, 2, 8.4, 0,    0.01, 1,    2,  15, 10.5,
+  1987, 3, 8.0, 0,    0.08, 3,    5,  30, NA,
+  1987, 4, 8.9, 0,    0,    0,    0,  0,  0,
+  1987, 5, 8.5, 0,    0.01, 2,    4,  10, 11,
+  1987, 6, 7.8, 0,    0.03, 5,    8,  25, 25.5,
+  1987, 7, 9.1, 0,    0,    0,    0,  1,  0.5,
+  1987, 8, 8.8, 0,    0,    1,    1,  5,  NA
+)
+
+# Trapezoidal AUDPC with each sampling interval counted as one unit
+audpc_unit <- function(y) sum((head(y, -1) + tail(y, -1)) / 2)
+
+septoria <- septoria |>
+  rowwise() |>
+  mutate(audpc = audpc_unit(c_across(`1 Jun`:`28 Jul`))) |>
+  ungroup() |>
+  mutate(year = factor(year))
+```
+
+```{r}
+#| label: tbl-septoria-data
+#| tbl-cap: "Wheat yield and severity of Septoria tritici blotch (% flag leaf area) in two years (Table 26.2 of the original exercise), with AUDPC from the original table and recalculated with each sampling interval counted as one unit. Missing values in the original were left for students to calculate."
+septoria |>
+  rename(`AUDPC (table)` = audpc_table, `AUDPC (calculated)` = audpc) |>
+  knitr::kable(digits = 2)
+```
+
+```{r}
+#| label: septoria-models
+septoria_fits <- tibble(measure = c("30 Jun", "14 Jul", "audpc")) |>
+  mutate(
+    pooled = map(measure, \(m) lm(reformulate(sprintf("`%s`", m), "yield"), data = septoria)),
+    with_year = map(measure, \(m) lm(reformulate(c(sprintf("`%s`", m), "year"), "yield"), data = septoria)),
+    R2 = map_dbl(pooled, \(f) summary(f)$r.squared),
+    P_year = map_dbl(with_year, \(f) coef(summary(f))["year1987", 4]),
+    slope_1986 = map_dbl(measure, \(m) coef(lm(reformulate(sprintf("`%s`", m), "yield"), data = filter(septoria, year == "1986")))[2]),
+    slope_1987 = map_dbl(measure, \(m) coef(lm(reformulate(sprintf("`%s`", m), "yield"), data = filter(septoria, year == "1987")))[2])
+  )
+sf <- function(m) filter(septoria_fits, measure == m)
+audpc_missing <- septoria |> filter(is.na(audpc_table)) |> pull(audpc)
+```
+
+```{r}
+#| label: fig-septoria
+#| fig-cap: "Wheat yield against Septoria tritici blotch severity on 30 June (A), on 14 July (B), and against AUDPC (C) in 1986 (circles) and 1987 (triangles); data from Table 26.2 of the original exercise. Lines are least-squares fits for each year."
+#| fig-width: 9
+#| fig-height: 3.6
+plot_sep <- function(xvar, xlab, title) {
+  ggplot(septoria, aes({{ xvar }}, yield, shape = year, linetype = year)) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "black", linewidth = 0.6) +
+    geom_point(size = 2.2) +
+    scale_shape_manual(values = c(`1986` = 1, `1987` = 17)) +
+    labs(x = xlab, y = "Yield", shape = NULL, linetype = NULL, title = title)
+}
+(plot_sep(`30 Jun`, "Severity on 30 June (%)", "A") +
+  plot_sep(`14 Jul`, "Severity on 14 July (%)", "B") +
+  plot_sep(audpc, "AUDPC (% x interval)", "C")) +
+  plot_layout(guides = "collect")
+```
+
+AUDPC ที่หายไปคำนวณได้เป็น `r paste(sprintf("%.1f", audpc_missing), collapse = ", ")` สำหรับแปลง 5 ปี 1986 แปลง 3 ปี 1987 และแปลง 8 ปี 1987 ตามลำดับ (ค่าของแปลง 4 ปี 1986 ในตารางของต้นฉบับคือ 3 แต่คำนวณได้ 2.5)
+
+จาก @fig-septoria ปีทั้งสองต่างกันชัดเจน ปี 1986 โรคพัฒนาเร็วจนใบธงของหลายแปลงเป็นโรค 95% ภายในกลางเดือนกรกฎาคม ส่วนปี 1987 โรคน้อยและมาช้า ความชันระหว่างผลผลิตกับ severity ณ วันที่ 30 มิถุนายนจึงต่างกันมากระหว่างปี (`r sprintf("%.3f", sf("30 Jun")$slope_1986)` ในปี 1986 เทียบกับ `r sprintf("%.3f", sf("30 Jun")$slope_1987)` ในปี 1987) และผลของปีในการถดถอยที่รวมสองปี`r sig_word(sf("30 Jun")$P_year)` ($P = `r sprintf("%.3f", sf("30 Jun")$P_year)`$) เมื่อใช้ severity วันที่ 14 กรกฎาคม หรือ AUDPC $R^2$ ของข้อมูลรวมสองปีเพิ่มเป็น `r sprintf("%.2f", sf("14 Jul")$R2)` และ `r sprintf("%.2f", sf("audpc")$R2)` ตามลำดับ (เทียบกับ `r sprintf("%.2f", sf("30 Jun")$R2)` ของวันที่ 30 มิถุนายน) และผลของปีกลาย`r sig_word(sf("audpc")$P_year)`สำหรับ AUDPC ($P = `r sprintf("%.2f", sf("audpc")$P_year)`$)
+
+AUDPC จึงให้ความสัมพันธ์ที่คงที่ข้ามปีมากกว่า เพราะรวมทั้งเวลาที่โรคเริ่มและความเร็วของการพัฒนาไว้ด้วย ขณะที่การประเมินวันเดียวสะท้อนเพียงจุดเดียวบนเส้นโค้งที่ต่างกันในแต่ละปี อย่างไรก็ตาม ความชันของ AUDPC ในแต่ละปียังต่างกันราว `r sprintf("%.1f", sf("audpc")$slope_1987 / sf("audpc")$slope_1986)` เท่า (`r sprintf("%.4f", sf("audpc")$slope_1986)` เทียบกับ `r sprintf("%.4f", sf("audpc")$slope_1987)`) ข้อมูลสองปีกับ 16 แปลงจึงยังไม่พอสร้างแบบจำลองทำนายที่ใช้ได้ทั่วไป AUDPC ยังสมมติว่าผลของโรคแปรผันตามพื้นที่ใบที่ถูกทำลายเท่ากันทุกช่วงเวลา ซึ่งอาจไม่จริงเสมอ
+
+## หลักการออกแบบแปลงทดลองประเมินความสูญเสียผลผลิต {#sec-plot-design}
+
+จากตัวอย่างในบทนี้ สรุปหลักการออกแบบได้ดังนี้ [@shaw2015]
+
+1. **สร้างช่วงของปริมาณโรคให้กว้าง:** เป้าหมายของงาน yield loss ไม่ใช่การเปรียบเทียบค่าเฉลี่ยของกรรมวิธีด้วย ANOVA แต่คือการได้ปริมาณโรคที่ต่อเนื่องตั้งแต่ไม่มีโรคจนถึงระบาดรุนแรง การใช้สารหลายอัตรา พ่นต่างเวลา หรือปลูกเชื้อต่างปริมาณ ให้ข้อมูลที่ดีกว่าการมีแค่แปลงพ่นกับแปลงไม่พ่น ช่วงที่กว้างยังเพิ่ม $\operatorname{Var}(X_{true})$ จึงเพิ่ม $\lambda_{rel}$ และลด attenuation bias
+2. **สุ่มกรรมวิธีและทำซ้ำเท่าที่ทำได้:** ผังแบบเป็นระบบอาจทำให้ผลของโรคปนกับความแปรผันของดินจนสรุปผิดทิศ (@sec-layout) ถ้าสร้างปริมาณโรคซ้ำได้ ก็ควรทำซ้ำ เพื่อตรวจว่าแบบจำลองเหมาะกับข้อมูลหรือไม่
+3. **วัดความคลาดเคลื่อนของการประเมินโรค:** ให้ผู้ประเมินอิสระประเมินแปลงเดียวกันซ้ำ เพื่อประมาณ $\operatorname{Var}(u)$
+4. **ระวังผลของสารที่ไม่เกี่ยวกับโรค:** สารป้องกันกำจัดเชื้อราบางชนิดช่วยให้ใบเขียวนานขึ้นแม้ไม่มีโรค ผลผลิตที่เพิ่มขึ้นจึงอาจไม่ได้มาจากการควบคุมโรคทั้งหมด
+5. **ทดสอบข้ามปีและข้ามแหล่ง:** ความสัมพันธ์ที่ได้จากที่เดียวปีเดียวต้องทดสอบกับปีอื่น แหล่งอื่น และการจัดการแบบอื่น แบบจำลองที่น่าเชื่อถือที่สุดมาจากการทดลองหลายแหล่งหลายปีที่ใส่ตัวแปรร่วม (covariates) สำหรับความต่างระหว่างแหล่งและปี
+
+## แบบฝึกหัดท้ายบท {#sec-ch26-exercises}
+
+1. **ส่วนเหลือของผังแบบเป็นระบบ:** ถดถอยผลผลิตบนโรคสำหรับผังแบบเป็นระบบใน @tbl-layout-data แล้วพล็อต standardized residuals เทียบกับค่าทำนายและเทียบกับลำดับแปลง ส่วนเหลือกระจายแบบสุ่มหรือไม่ และบอกอะไรเกี่ยวกับตัวแปรที่ขาดไปจากแบบจำลอง
+2. **ทำไมจึงไม่ควรกลับความชัน:** ใช้ข้อมูลผังแบบสุ่มถดถอยโรคบนผลผลิตและลำดับแปลง แล้วคำนวณ $1 / c$ จากความชัน $c$ ของผลผลิต เทียบกับความชันจริง ($-2$) และความชันจาก @sec-layout แล้วอธิบายว่าทำไมวิธีนี้จึงประเมินความเสียหายสูงเกินจริง
+3. **Deming regression:** ให้ $\delta = \operatorname{Var}(\varepsilon_Y) / \operatorname{Var}(u)$ เป็นอัตราส่วนของความแปรปรวนของความคลาดเคลื่อนในผลผลิตกับในโรค ความชันของ Deming regression คือ $b = \left[s_{yy} - \delta s_{xx} + \sqrt{(s_{yy} - \delta s_{xx})^2 + 4 \delta s_{xy}^2}\right] / (2 s_{xy})$ ใช้ส่วนเหลือของโรคและผลผลิตหลังถดถอยบนลำดับแปลงในผังแบบสุ่ม และประมาณ $\delta$ จาก CV 5% ของผลผลิตกับ CV 50% ของโรค แล้วเทียบความชันที่ได้กับ @sec-layout
+4. **การวางแผนประเมินโรคซ้ำ:** ถ้าท่านวางแผนประเมินความเสียหายจากโรคกาบใบแห้งของข้าวใน 30 แปลงย่อย ท่านจะจัดผู้ประเมิน จำนวนครั้ง และจำนวนตัวอย่างต่อแปลงอย่างไร เพื่อประมาณ $\operatorname{Var}(u)$ และ $\lambda_{rel}$ ได้
+5. **การปนเปื้อนข้ามแปลง:** โรคที่แพร่ทางอากาศ เช่น โรคไหม้ข้าว สปอร์จากแปลงที่เป็นโรคมากปลิวไปยังแปลงที่พ่นสารข้างเคียงได้ (interplot interference) ปรากฏการณ์นี้มีผลต่อช่วงของปริมาณโรคและความชันที่ประเมินได้อย่างไร และควรวางผังแปลงอย่างไร
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@shaw2015 เป็นต้นฉบับของแบบฝึกหัดในบทนี้ @gaunt1995 ทบทวนความสัมพันธ์ระหว่าง severity กับผลผลิต @teng1987 เป็นตำราคลาสสิกด้านการประเมินและสร้างแบบจำลองการสูญเสียผลผลิตจากศัตรูพืช @deming1943 เสนอการปรับแก้ข้อมูลเมื่อตัวแปรทั้งสองมีความคลาดเคลื่อน @madden2007 บทที่ 12 สรุปการสร้างแบบจำลอง yield loss และ @pfender2009 สาธิตการสร้าง damage function ของโรคราสนิมลำต้นในหญ้า perennial ryegrass ที่ปลูกเพื่อผลิตเมล็ดพันธุ์จากการทดลองภาคสนาม

@@ -1,0 +1,227 @@
+# Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis {#sec-roc-action-thresholds}
+
+<!-- เรียบเรียงจาก Chapter 32: Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis (David H. Gent and William W. Turechek), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ SAS กับไฟล์ FHB data set.xlsx และ Excel Solver ไฟล์ข้อมูลไม่มีในมือ ในเล่มนี้จำลองข้อมูลและคำนวณด้วย R
+     พี่ต้นข้าว (22 พ.ย. 2026): ใช้ข้อสมมติของต้นฉบับว่า C_TP = C_TN = 0 ทำให้ cost ratio = C_FP / C_FN ตรงตามนิยาม
+     (ร่างก่อนหน้าตั้ง C_TP = ค่าพ่นสาร แต่ยังเรียก cost ratio ว่า 0.25 และ 0.50 ซึ่งไม่ตรงนิยาม) ตัวเลขทุกตัวคำนวณจากโค้ด -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` หาเกณฑ์ความน่าจะเป็นที่เหมาะสม (optimal threshold probability; $p_T$) สำหรับตัดสินใจจากระบบพยากรณ์โรค โดยรวม accuracy ของการพยากรณ์เข้ากับต้นทุนของการตัดสินใจผิด ต้นฉบับใช้ SAS และ Excel Solver กับข้อมูลโรค Fusarium head blight ของข้าวสาลี ซึ่งเราไม่มีไฟล์ จึงจำลองข้อมูลและเขียนการคำนวณทั้งหมดด้วย R
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- ใช้การถดถอยลอจิสติก (logistic regression) เป็นตัวพยากรณ์ความเสี่ยงของโรค และจำแนกกรณีด้วยเกณฑ์ $p_T$
+- อธิบายการแลกเปลี่ยนระหว่าง sensitivity กับ specificity เมื่อเปลี่ยน $p_T$
+- อธิบายว่า Youden's index สมมติว่าผลบวกเท็จกับผลลบเท็จมีต้นทุนเท่ากัน
+- คำนวณต้นทุนเฉลี่ยคาดหมาย $C(p_T)$ จาก cost ratio และ prevalence แล้วหาเกณฑ์ที่ทำให้ต้นทุนต่ำที่สุด
+- เปรียบเทียบการใช้ตัวพยากรณ์กับการพ่นทุกครั้ง (treat all) และการไม่พ่นเลย (treat never)
+
+## บทนำ
+
+ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค ($p$; 0 ถึง 1) ไม่ใช่คำตอบว่าใช่หรือไม่ใช่ ตัวอย่างคือแบบจำลองการถดถอยลอจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู [@dewolf2003] ข้อมูลที่ใช้สร้างแบบจำลองแบบนี้แบ่งเป็น "กรณี" (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ "กรณีควบคุม" (controls) คือกรณีที่ไม่เป็นเช่นนั้น สถานะของแต่ละกรณีรู้แล้วและไม่ขึ้นกับ $p_T$
+
+คำถามในทางปฏิบัติคือ ความน่าจะเป็นเท่าใดจึงควรตัดสินใจพ่นสาร เกณฑ์ $p_T = 0.5$ เป็นเพียงทางเลือกหนึ่ง และมักไม่ใช่ทางเลือกที่ดีที่สุด [@madden2006; @gent2015] ผลลบเท็จ (ไม่พ่นแล้วโรคระบาด) มักมีต้นทุนสูงกว่าผลบวกเท็จ (พ่นโดยไม่จำเป็น) ถ้าเป็นเช่นนั้น เราควรเลือก $p_T$ ที่ให้ sensitivity สูงขึ้น โดยยอมให้ specificity ลดลง ซึ่งหมายถึง $p_T$ ที่ต่ำลง
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+## การถดถอยลอจิสติกและการจำแนกด้วยเกณฑ์ $p_T$ {#sec-logistic-classification}
+
+$$
+\operatorname{logit}(p) = \ln\left(\frac{p}{1 - p}\right) = \beta_0 + \beta_1 x \quad \Longrightarrow \quad p = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x)}}
+$$ {#eq-logistic-risk}
+
+โดย $p = \Pr(Y = 1 \mid x)$ คือความน่าจะเป็นของการระบาดรุนแรงเมื่อตัวแปรสภาพอากาศเท่ากับ $x$ และ $Y$ เป็น 1 สำหรับกรณีและ 0 สำหรับกรณีควบคุม เมื่อกำหนดเกณฑ์ $p_T$ ถ้า $\hat{p} \ge p_T$ จะพยากรณ์ว่าระบาด ($P+$) และแนะนำให้พ่นสาร ถ้า $\hat{p} < p_T$ จะพยากรณ์ว่าไม่ระบาด ($P-$)
+
+เราจำลองข้อมูล 200 แปลง ตัวพยากรณ์คือจำนวนชั่วโมงที่ความชื้นสัมพัทธ์เกิน 90% ในช่วงดอกบาน และความน่าจะเป็นจริงของการระบาดรุนแรงเป็นไปตาม @eq-logistic-risk ด้วย $\beta_0 = -3.5$ และ $\beta_1 = 0.09$ ข้อมูลชุดนี้เป็นข้อมูลสมมติ
+
+```{r}
+#| label: sim-fhb-logistic
+set.seed(3201)
+n_fields <- 200
+
+# Predictor: hours of relative humidity > 90% during anthesis
+rh_hours <- pmax(5, pmin(80, rnorm(n_fields, 36, 14)))
+true_prob <- 1 / (1 + exp(-(-3.5 + 0.09 * rh_hours)))
+status <- rbinom(n_fields, 1, true_prob) # case = 1, control = 0
+
+fhb_df <- tibble(field = 1:n_fields, rh_hours, true_prob, status)
+mod_fhb <- glm(status ~ rh_hours, family = binomial, data = fhb_df)
+fhb_df$p_hat <- fitted(mod_fhb)
+prevalence <- mean(fhb_df$status)
+```
+
+```{r}
+#| label: tbl-logistic
+#| tbl-cap: "Logistic regression predicting a severe epidemic from hours of high relative humidity (simulated data, 200 fields)."
+summary(mod_fhb)$coefficients |> knitr::kable(digits = 4)
+```
+
+ข้อมูลนี้มีกรณี `r sum(fhb_df$status)` แปลงจาก `r n_fields` แปลง prevalence จึงเท่ากับ `r sprintf("%.3f", prevalence)`
+
+```{r}
+#| label: threshold-table
+classify_at <- function(pt, df = fhb_df) {
+  pred <- df$p_hat >= pt
+  tibble(
+    pT = pt,
+    Sensitivity = mean(pred[df$status == 1]),
+    Specificity = mean(!pred[df$status == 0]),
+    FP = sum(pred & df$status == 0),
+    FN = sum(!pred & df$status == 1)
+  ) |>
+    mutate(Youden_J = Sensitivity + Specificity - 1)
+}
+
+pt_grid <- seq(0.01, 0.99, by = 0.01)
+roc_df <- map_dfr(pt_grid, classify_at)
+best_j <- slice_max(roc_df, Youden_J, n = 1, with_ties = FALSE)
+pt_table <- filter(roc_df, round(pT, 2) %in% round(seq(0.1, 0.8, by = 0.1), 2))
+pt_row <- function(x) filter(roc_df, abs(pT - x) < 1e-9)
+```
+
+```{r}
+#| label: tbl-varying-pt
+#| tbl-cap: "Sensitivity, specificity, numbers of false positives (FP) and false negatives (FN), and Youden's index J at different threshold probabilities (simulated data)."
+knitr::kable(pt_table, digits = 3)
+```
+
+```{r}
+#| label: fig-roc-fhb
+#| fig-cap: "ROC curve of the logistic risk model for simulated severe epidemics. The triangle marks the threshold that maximizes Youden's index; the dashed line is the no-information line."
+#| fig-width: 5.5
+#| fig-height: 5
+roc_df |>
+  arrange(desc(pT)) |>
+  ggplot(aes(1 - Specificity, Sensitivity)) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dashed", colour = "grey50") +
+  geom_step(direction = "vh", linewidth = 0.8) +
+  geom_point(data = best_j, shape = 17, size = 3.5) +
+  coord_equal() +
+  labs(x = "1 - Specificity", y = "Sensitivity")
+```
+
+จาก @tbl-varying-pt เมื่อ $p_T$ ต่ำ (0.2) sensitivity สูงถึง `r sprintf("%.3f", pt_row(0.2)$Sensitivity)` และพลาดการระบาดเพียง `r pt_row(0.2)$FN` แปลง แต่มีผลบวกเท็จ `r pt_row(0.2)$FP` แปลง เมื่อ $p_T$ สูง (0.7) specificity สูงถึง `r sprintf("%.3f", pt_row(0.7)$Specificity)` แต่พลาดการระบาดถึง `r pt_row(0.7)$FN` แปลง Youden's index สูงสุดที่ $p_T = `r best_j$pT`$ ($J = `r sprintf("%.3f", best_j$Youden_J)`$; สามเหลี่ยมใน @fig-roc-fhb) ซึ่งเป็นเกณฑ์ที่เหมาะสมเมื่อผลบวกเท็จกับผลลบเท็จมีต้นทุนเท่ากัน
+
+## ต้นทุนคาดหมาย {#sec-expected-cost}
+
+ต้นทุนเฉลี่ยของการตัดสินใจด้วยตัวพยากรณ์สรุปได้ด้วยต้นทุนสี่ค่า คือ $C_{TP}$ (พยากรณ์บวกและเป็นโรคจริง) $C_{FP}$ (พยากรณ์บวกแต่ไม่เป็นโรค ซึ่งคือพ่นสารโดยไม่จำเป็น) $C_{FN}$ (พยากรณ์ลบแต่เป็นโรค ซึ่งคือผลผลิตที่สูญเสียเพราะไม่ได้พ่น) และ $C_{TN}$ (พยากรณ์ลบและไม่เป็นโรค) ต้นทุนคาดหมายที่เกณฑ์ $p_T$ คือ [@gent2015]
+
+$$
+C(p_T) = \text{Prev} \left[ Se \, C_{TP} + (1 - Se) \, C_{FN} \right] + (1 - \text{Prev}) \left[ Sp \, C_{TN} + (1 - Sp) \, C_{FP} \right]
+$$ {#eq-expected-cost-formula}
+
+โดย $Se$ และ $Sp$ เป็นฟังก์ชันของ $p_T$ และ Prev คือ prevalence ต้นฉบับใช้ข้อสมมติอย่างง่ายว่าต้นทุนของการตัดสินใจถูก ($C_{TP}$ และ $C_{TN}$) น้อยมากเมื่อเทียบกับต้นทุนของการตัดสินใจผิด จึงให้เป็นศูนย์ ต้นทุนเปรียบเทียบสรุปได้ด้วย cost ratio
+
+$$
+CR = \frac{C_{FP} - C_{TN}}{C_{FN} - C_{TP}} = \frac{C_{FP}}{C_{FN}} \quad \text{เมื่อ } C_{TP} = C_{TN} = 0
+$$ {#eq-cost-ratio}
+
+เช่น ถ้าการพ่นสารโดยไม่จำเป็นเสียค่าใช้จ่าย \$25 ต่อเฮกตาร์ และการไม่พ่นเมื่อควรพ่นทำให้ผลผลิตเสียหาย \$100 ต่อเฮกตาร์ จะได้ $CR = 0.25$ ถ้าต้นทุนทั้งสองเท่ากัน ($CR = 1$) Youden's index จะให้เกณฑ์เดียวกับเกณฑ์ที่ทำให้ต้นทุนต่ำที่สุด ภายใต้ข้อสมมตินี้ การพ่นทุกครั้งมีต้นทุนเฉลี่ย $(1 - \text{Prev}) C_{FP}$ และการไม่พ่นเลยมีต้นทุนเฉลี่ย $\text{Prev} \cdot C_{FN}$ ตัวพยากรณ์จะมีประโยชน์ก็ต่อเมื่อมี $p_T$ ที่ทำให้ $C(p_T)$ ต่ำกว่าทั้งสองค่านี้
+
+จุดที่ต้นทุนต่ำที่สุดบนเส้นโค้ง ROC คือจุดที่ความชันของเส้นโค้งเท่ากับ
+
+$$
+S_{opt} = \frac{d \, Se}{d (1 - Sp)} = \frac{1 - \text{Prev}}{\text{Prev}} \times CR
+$$ {#eq-roc-optimal-slope}
+
+และถ้าความน่าจะเป็นที่ตัวพยากรณ์ให้ถูกต้องตามจริง (calibrated) การพ่นจะคุ้มเมื่อ $\hat{p} \, C_{FN} > (1 - \hat{p}) \, C_{FP}$ ซึ่งให้เกณฑ์ทางทฤษฎี
+
+$$
+p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
+$$ {#eq-pt-theory}
+
+```{r}
+#| label: cost-minimization
+cost_curve <- function(c_fp, c_fn, prev = prevalence) {
+  roc_df |>
+    mutate(Expected_cost = prev * (1 - Sensitivity) * c_fn + (1 - prev) * (1 - Specificity) * c_fp,
+           CR = c_fp / c_fn)
+}
+
+scenarios <- tibble(c_fp = c(25, 50), c_fn = 100) |>
+  mutate(
+    curve = map2(c_fp, c_fn, cost_curve),
+    best = map(curve, \(d) slice_min(d, Expected_cost, n = 1, with_ties = FALSE)),
+    pT_opt = map_dbl(best, "pT"),
+    cost_opt = map_dbl(best, "Expected_cost"),
+    pT_theory = c_fp / (c_fp + c_fn),
+    cost_treat_all = (1 - prevalence) * c_fp,
+    cost_treat_never = prevalence * c_fn,
+    Scenario = sprintf("CR = %.2f (C_FP = %d, C_FN = %d USD/ha)", c_fp / c_fn, c_fp, c_fn)
+  )
+sc <- function(cfp) filter(scenarios, c_fp == cfp)
+```
+
+```{r}
+#| label: tbl-cost-opt
+#| tbl-cap: "Threshold probability minimizing expected cost (pT_opt), its theoretical value CR / (1 + CR), and expected costs per hectare of using the predictor at pT_opt, treating every field, and never treating (simulated data)."
+scenarios |>
+  select(Scenario, pT_opt, pT_theory, cost_opt, cost_treat_all, cost_treat_never) |>
+  knitr::kable(digits = 3)
+```
+
+```{r}
+#| label: fig-cost-optimization
+#| fig-cap: "Expected disease management cost per hectare as a function of the threshold probability pT for two cost ratios (simulated data). Triangles mark the minimum; horizontal dotted lines mark the cost of treating every field for each cost ratio."
+#| fig-width: 8
+#| fig-height: 4.5
+cost_df <- scenarios |> select(Scenario, curve) |> unnest(curve)
+opt_df <- scenarios |> select(Scenario, best) |> unnest(best)
+ggplot(cost_df, aes(pT, Expected_cost, linetype = Scenario)) +
+  geom_hline(data = scenarios, aes(yintercept = cost_treat_all, linetype = Scenario),
+             colour = "grey50", linewidth = 0.4) +
+  geom_line(linewidth = 0.8) +
+  geom_point(data = opt_df, shape = 17, size = 3) +
+  labs(x = "Threshold probability (pT)", y = "Expected cost ($/ha)", linetype = NULL) +
+  theme(legend.position = "bottom", legend.direction = "vertical")
+```
+
+ใน @tbl-cost-opt และ @fig-cost-optimization เมื่อ $CR = 0.50$ ต้นทุนต่ำที่สุดอยู่ที่ $p_T = `r sc(50)$pT_opt`$ ซึ่งใกล้ค่าทางทฤษฎี (`r sprintf("%.3f", sc(50)$pT_theory)`) ได้ต้นทุน \$`r sprintf("%.2f", sc(50)$cost_opt)` ต่อเฮกตาร์ ต่ำกว่าการพ่นทุกครั้ง (\$`r sprintf("%.2f", sc(50)$cost_treat_all)`) และการไม่พ่นเลย (\$`r sprintf("%.2f", sc(50)$cost_treat_never)`) เกณฑ์นี้ต่ำกว่าเกณฑ์ของ Youden's index (`r best_j$pT`) มาก
+
+เมื่อ $CR = 0.25$ ต้นทุนต่ำที่สุดอยู่ที่ $p_T = `r sc(25)$pT_opt`$ ซึ่งเท่ากับการพ่นทุกแปลง (ต้นทุน \$`r sprintf("%.2f", sc(25)$cost_opt)` เทียบกับ \$`r sprintf("%.2f", sc(25)$cost_treat_all)` ของการพ่นทุกครั้ง) ถ้าการพ่นสารถูกมาก และในข้อมูลนี้โรคระบาดรุนแรงเกือบครึ่งของแปลง ตัวพยากรณ์ที่มีอยู่ก็ไม่ช่วยลดต้นทุน เกณฑ์ทางทฤษฎี (`r sprintf("%.2f", sc(25)$pT_theory)`) ต่ำมากจนตัวพยากรณ์นี้แยกกรณีที่ไม่ต้องพ่นออกได้น้อย
+
+### ตัวพยากรณ์คุ้มค่าเมื่อใด
+
+```{r}
+#| label: fig-value-of-predictor
+#| fig-cap: "Minimum expected cost per hectare of using the predictor compared with the cheaper of treating every field and never treating, across cost ratios with C_FN fixed at $100 (simulated data)."
+#| fig-width: 7
+#| fig-height: 4.5
+value_df <- tibble(CR = exp(seq(log(0.05), log(10), length.out = 200))) |>
+  mutate(
+    predictor = map_dbl(CR, \(cr) min(cost_curve(cr * 100, 100)$Expected_cost)),
+    best_default = pmin((1 - prevalence) * CR * 100, prevalence * 100)
+  )
+cr_useful <- value_df |> filter(predictor < best_default - 0.01) |> pull(CR) |> range()
+
+value_df |>
+  pivot_longer(c(predictor, best_default), names_to = "Strategy", values_to = "Cost") |>
+  mutate(Strategy = recode(Strategy, predictor = "Use predictor at optimal pT",
+                           best_default = "Better of treat all / treat never")) |>
+  ggplot(aes(CR, Cost, linetype = Strategy)) +
+  geom_line(linewidth = 0.8) +
+  scale_x_log10() +
+  labs(x = "Cost ratio (C_FP / C_FN), log scale", y = "Expected cost ($/ha)", linetype = NULL) +
+  theme(legend.position = "bottom")
+```
+
+@fig-value-of-predictor แสดงว่าตัวพยากรณ์ในข้อมูลนี้ช่วยลดต้นทุนได้เมื่อ cost ratio สูงกว่าราว `r sprintf("%.2f", cr_useful[1])` ถ้าต่ำกว่านั้น การพ่นทุกครั้งถูกกว่า เมื่อ cost ratio สูงมาก (สารแพงเมื่อเทียบกับความเสียหาย) ต้นทุนของการใช้ตัวพยากรณ์เข้าใกล้ต้นทุนของการไม่พ่นเลย เพราะเกณฑ์ที่เหมาะสมสูงจนแทบไม่แนะนำให้พ่น ประโยชน์ของตัวพยากรณ์จึงมากที่สุดในช่วง cost ratio กลาง ๆ ช่วงที่ตัวพยากรณ์มีประโยชน์จะกว้างขึ้นเมื่อตัวพยากรณ์แยกกรณีได้ดีขึ้น และขึ้นกับ prevalence ด้วย การประเมินระบบพยากรณ์จึงไม่ควรดูเฉพาะ AUC หรือ Youden's index แต่ต้องดูต้นทุนและ prevalence ในพื้นที่ที่จะใช้
+
+## แบบฝึกหัดท้ายบท {#sec-ch32-exercises}
+
+1. **Prevalence ต่ำ:** ถ้าในพื้นที่หนึ่งการระบาดรุนแรงเกิดเพียง 1 ปีใน 10 ปี ($\text{Prev} = 0.10$) ให้ใช้ `cost_curve(25, 100, prev = 0.10)` คำนวณ $p_T$ ที่เหมาะสม และเปรียบเทียบต้นทุนกับการพ่นทุกครั้งและการไม่พ่นเลย ผลต่างจากกรณี Prev = `r sprintf("%.2f", prevalence)` อย่างไร (สังเกตว่า Se และ Sp ยังมาจากข้อมูลชุดเดิม ซึ่งเป็นข้อสมมติที่ต้องระวัง)
+2. **เกษตรกรที่กลัวความเสี่ยง:** ถ้าเกษตรกรรายย่อยรู้สึกว่าการสูญเสียผลผลิตหนักกว่ามูลค่าเงินจริงสองเท่า ($C_{FN} = \$200$) $p_T$ ที่เหมาะสมจะเปลี่ยนไปอย่างไร คำนวณทั้งจากข้อมูลและจาก @eq-pt-theory
+3. **ต้นทุนของการตัดสินใจถูก:** ถ้าสารป้องกันกำจัดโรคควบคุมโรคได้ไม่สมบูรณ์ แปลงที่พ่นและเป็นโรคยังเสียผลผลิตบางส่วน ($C_{TP} > 0$) และการพ่นมีต้นทุนแม้ในแปลงที่เป็นโรค แก้ `cost_curve()` ให้ใช้ @eq-expected-cost-formula แบบเต็ม แล้วตรวจว่า $p_T$ ที่เหมาะสมเปลี่ยนไปอย่างไร
+4. **ความชันของเส้นโค้ง ROC:** ใช้ @eq-roc-optimal-slope คำนวณความชันที่เหมาะสมเมื่อ $CR = 0.50$ แล้วหาจุดบน @fig-roc-fhb ที่ความชันของเส้นโค้งใกล้ค่านั้น จุดนั้นตรงกับ $p_T$ ใน @tbl-cost-opt หรือไม่
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@gent2015 เป็นต้นฉบับของแบบฝึกหัดในบทนี้ @madden2006 ทบทวนความก้าวหน้าสำคัญของระบาดวิทยาพืช รวมถึงการใช้ ROC และต้นทุนความผิดพลาดในการตัดสินใจจัดการโรค @dewolf2003 เป็นตัวอย่างคลาสสิกของการใช้ logistic regression พยากรณ์โรค Fusarium head blight และ @peirce1884 เสนอดัชนีวัดความสำเร็จของการพยากรณ์ ซึ่งเทียบเท่ากับ Youden's index ในภายหลัง

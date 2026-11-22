@@ -1,0 +1,350 @@
+# Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations {#sec-gene-deployment-evolution}
+
+<!-- เรียบเรียงจาก Chapter 21: Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations (Hans O. Pinnschmidt), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ไฟล์ Excel "Pathogen population evolution model.xls" ที่มีแผ่นงานล็อกสูตร
+     ในเล่มนี้ได้พัฒนาตัวจำลองประชากรพันธุศาสตร์ขึ้นใหม่ด้วยภาษา R ทั้งหมด ทำให้สามารถปรับเปลี่ยนพารามิเตอร์ วิเคราะห์ความไม่สมดุลของการเชื่อมโยง (linkage disequilibrium) และพลวัตของ super race ได้อย่างยืดหยุ่นและทำซ้ำได้สมบูรณ์ -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` ในการจำลองและพล็อตพลวัตประชากรของเชื้อสาเหตุโรคพืชภายใต้แรงคัดเลือกจากการใช้ยีนต้านทานของพืชอาศัย ต้นฉบับใช้โปรแกรม Microsoft Excel แต่ในบทนี้เราเขียนฟังก์ชันจำลองเชิงประชากรศาสตร์ในภาษา R ซึ่งคำนวณและแสดงผลกราฟิกได้แม่นยำ รวดเร็ว และเชื่อมโยงกับการวิเคราะห์ทางสถิติได้ทันที
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายกลไกที่ขับเคลื่อนวิวัฒนาการของโครงสร้างประชากรเชื้อสาเหตุโรคพืชเมื่อเผชิญกับยีนต้านทานจำเพาะ (major $R$ genes) และความต้านทานเชิงปริมาณ (partial resistance)
+- คำนวณค่าความฟิตสัมพัทธ์ ($u_{ij}$), ความถี่ของอัลลีลและจีโนไทป์, ค่าเฉลี่ยความฟิตของประชากร ($\bar{w}$) และค่า linkage disequilibrium ($D_{xy}, D_{xyz}$)
+- วิเคราะห์ผลของการหมุนเวียนพันธุ์ (gene rotation) การรวมยีนต้านทาน (gene pyramiding) และการจัดสัดส่วนแปลงปลูกร่วมกับพันธุ์อ่อนแอ (refugia) และพันธุ์ที่มีความต้านทานบางส่วน
+- ประเมินต้นทุนความฟิตของการกลายพันธุ์เป็นสายพันธุ์เข้าทำลายได้ (fitness cost of virulence) ต่อความยั่งยืนของการใช้ยีนต้านทานโรคพืช
+
+## บทนำ
+
+การใช้พันธุ์พืชต้านทานโรคเป็นหัวใจสำคัญของการจัดการโรคพืชที่เป็นมิตรต่อสิ่งแวดล้อมและคุ้มค่าทางเศรษฐกิจ แต่ประสิทธิภาพของพันธุ์ต้านทานมักถูกบั่นทอนลงด้วยวิวัฒนาการของประชากรเชื้อสาเหตุโรคที่สามารถปรับตัวเอาชนะยีนต้านทาน ($R$ genes) ได้ ปรากฏการณ์ "วงจรบูมและพังทลาย" (boom-and-bust cycle) นี้พบเห็นได้บ่อยในประวัติศาสตร์การปลูกพืช เช่น การพังทลายของยีนต้านทานโรคไหม้ข้าว (*Pyricularia oryzae*) และโรคขอบใบแห้ง (*Xanthomonas oryzae* pv. *oryzae*) หลังปล่อยพันธุ์ปลูกเป็นการค้าเพียงไม่กี่ปี [@leach2001]
+
+วิวัฒนาการของประชากรเชื้อถูกขับเคลื่อนด้วยแรงคัดเลือก (selection pressure) จากพืชอาศัย โดยเชื้อจีโนไทป์ที่สามารถขยายพันธุ์บนพันธุ์พืชที่ปลูกในแปลงได้ดีกว่าจะมีความฟิตสัมพัทธ์สูงกว่าและเพิ่มสัดส่วนขึ้นในประชากร ปัจจัยหลักที่กำหนดกระบวนการนี้ได้แก่
+
+1. คุณสมบัติความสามารถในการเข้าทำลาย (virulence) ตามหลัก Gene-for-Gene [@flor1971]
+2. ต้นทุนความฟิต (fitness costs) ที่เชื้อต้องสูญเสียไปเพื่อแลกกับการมียีน virulence
+3. ความรุนแรงในการก่อโรคที่ไม่จำเพาะ (nonspecific aggressiveness) ของแต่ละจีโนไทป์
+4. รูปแบบการกระจายพันธุ์พืชในเชิงพื้นที่และเวลา (spatial and temporal deployment) เช่น การปลูกพันธุ์เดี่ยว (monoculture), การหมุนเวียนยีน (gene rotation), การรวมยีน (gene pyramiding) หรือการปลูกพันธุ์ผสม (cultivar mixtures)
+
+โมเดลในบทนี้ดัดแปลงมาจากแบบจำลองพันธุศาสตร์ประชากรของ @hovmoller1993 โดยพิจารณาระบบ 3 โลคัสของเชื้อที่มีระยะแฮพลอยด์ ($x, y, z$) แต่ละโลคัสมี 2 อัลลีล คือ อัลลีลไม่เข้าทำลาย ($A$ = avirulent) และอัลลีลเข้าทำลาย ($V$ = virulent) ซึ่งมีปฏิกิริยาจำเพาะกับยีนต้านทานหลัก 3 ยีนในพืชอาศัย ($R_x, R_y, R_z$) ระบบ 3 โลคัสนี้ทำให้เกิดจีโนไทป์ของเชื้อได้ $2^3 = 8$ จีโนไทป์ ตั้งแต่ $A_x A_y A_z$ (triple avirulent) ไปจนถึง $V_x V_y V_z$ (triple-virulent super race)
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+---
+
+## โครงสร้างแบบจำลองและการคำนวณทางคณิตศาสตร์ {#sec-model-structure}
+
+### ความฟิตสัมพัทธ์ของเชื้อบนพันธุ์พืช ($u_{ij}$)
+
+กำหนดให้ $i = 1, \dots, 8$ แทนจีโนไทป์ของเชื้อ และ $j = 1, \dots, m$ แทนพันธุ์พืชอาศัย ค่าความฟิตสัมพัทธ์ของเชื้อจีโนไทป์ $i$ บนพันธุ์ $j$ ($u_{ij}$) ขึ้นอยู่กับปฏิสัมพันธ์ 4 ประการ:
+
+$$
+u_{ij} = a_i \cdot \left[ \prod_{k \in \{x,y,z\}} (1 - c_k)^{v_{ik}} \cdot (1 - e_{jk})^{1 - v_{ik}} \right] \cdot (1 - pR_j)
+$$ {#eq-fitness-uij}
+
+โดยที่:
+
+- $a_i$ คือความรุนแรงพื้นฐานที่ไม่จำเพาะ (aggressiveness) ของเชื้อจีโนไทป์ $i$ ($0 < a_i \le 1$)
+- $v_{ik} \in \{0, 1\}$ คือสถานะของอัลลีลที่โลคัส $k$ ของเชื้อ ($0 = A$ คือ avirulent, $1 = V$ คือ virulent)
+- $c_k$ คือต้นทุนความฟิต (fitness cost) ของการมีอัลลีล virulent ที่โลคัส $k$ ($0 \le c_k < 1$)
+- $e_{jk}$ คือประสิทธิภาพของยีนต้านทาน $R_k$ ในพันธุ์พืช $j$ ($0 \le e_{jk} \le 1$, โดย $1.0$ หมายถึง complete resistance) หากเชื้อเป็น avirulent ($v_{ik} = 0$) ความฟิตจะถูกลดทอนลงเหลือ $(1 - e_{jk})$ แต่ถ้าเชื้อเป็น virulent ($v_{ik} = 1$) เชื้อจะไม่ได้รับผลกระทบจากยีนต้านทานนี้
+- $pR_j$ คือระดับความต้านทานบางส่วนที่ไม่จำเพาะต่อสายพันธุ์ (partial resistance) ของพันธุ์ $j$ ($0 \le pR_j < 1$) ซึ่งลดทอนความฟิตของเชื้อทุกจีโนไทป์ลงอย่างเท่าเทียมกัน
+
+### พลวัตประชากรข้ามฤดูปลูก
+
+กำหนดให้ $f_i$ คือความถี่สัมพัทธ์ของสปอร์เชื้อจีโนไทป์ $i$ ในอากาศเมื่อเริ่มต้นฤดูปลูก ($\sum_{i=1}^8 f_i = 1$) และ $s_j$ คือสัดส่วนพื้นที่ปลูกของพันธุ์พืช $j$ ($\sum_{j=1}^m s_j = 1$) 
+
+ความถี่ของสปอร์ที่เข้าทำลายและตั้งรกรากบนพันธุ์ $j$ ($f_{ij}$) คำนวณได้จาก:
+
+$$
+f_{ij} = \frac{f_i \cdot u_{ij}}{w_j}, \qquad w_j = \sum_{i=1}^8 f_i \cdot u_{ij}
+$$ {#eq-fij}
+
+เมื่อสิ้นสุดฤดูปลูก สปอร์รุ่นใหม่จะถูกปลดปล่อยสู่อากาศตามสัดส่วนพื้นที่ของแต่ละพันธุ์ ความถี่สัมพัทธ์ของจีโนไทป์ $i$ ในประชากรสปอร์สิ้นฤดู ($f_i'$) จึงเป็น:
+
+$$
+f_i' = \frac{f_i \sum_{j=1}^m (u_{ij} \cdot s_j)}{\bar{w}}, \qquad \bar{w} = \sum_{j=1}^m w_j \cdot s_j
+$$ {#eq-fi-prime}
+
+โดย $\bar{w}$ คือค่าเฉลี่ยความฟิตของประชากรเชื้อทั้งระบบ (mean relative fitness of pathogen population) ยิ่งค่า $\bar{w}$ ต่ำ แสดงว่าระบบการใช้พันธุ์ต้านทานสามารถกดการเจริญและขยายพันธุ์ของเชื้อได้ดี
+
+### ความถี่ของอัลลีลและความไม่สมดุลของการเชื่อมโยง (Linkage Disequilibrium)
+
+ความถี่ของอัลลีล virulent แต่ละโลคัสคำนวณจากผลรวมความถี่ของจีโนไทป์ที่มีอัลลีลนั้น เช่น $p(V_x) = \sum_{i: v_{ix}=1} f_i$
+
+ความไม่สมดุลของการเชื่อมโยงระหว่างคู่โลคัส ($D_{xy}$) สะท้อนถึงแรงคัดเลือกร่วม (gametic disequilibrium) ว่าอัลลีล virulent สองโลคัสถูกคัดเลือกให้อยู่ร่วมกันมากกว่าการสุ่มอิสระหรือไม่ [@ostergard1991]:
+
+$$
+D_{xy} = p(V_x V_y) - p(V_x) p(V_y)
+$$ {#eq-ld-pairwise}
+
+สำหรับระบบ 3 โลคัส ความไม่สมดุลของการเชื่อมโยงระดับสาม ($D_{xyz}$) นิยามตาม @robinson1991 ดังนี้:
+
+$$
+D_{xyz} = p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} - p(V_z) D_{xy} - p(V_x) p(V_y) p(V_z)
+$$ {#eq-ld-three}
+
+---
+
+## การสร้างฟังก์ชันจำลองในภาษา R {#sec-r-simulator}
+
+เราเขียนฟังก์ชัน `simulate_gene_deployment()` เพื่อคำนวณและเก็บประวัติของความถี่จีโนไทป์ ความถี่อัลลีล ค่าความฟิตเฉลี่ย และค่าความไม่สมดุลของการเชื่อมโยงตลอด 25 ฤดูปลูก
+
+```{r}
+#| label: r-simulator
+# Lookup table for 8 pathogen genotypes
+geno_lookup <- tibble(
+  genotype = c("AxAyAz", "VxAyAz", "AxVyAz", "AxAyVz", 
+               "VxVyAz", "VxAyVz", "AxVyVz", "VxVyVz"),
+  vx = c(0, 1, 0, 0, 1, 1, 0, 1),
+  vy = c(0, 0, 1, 0, 1, 0, 1, 1),
+  vz = c(0, 0, 0, 1, 0, 1, 1, 1),
+  n_vir = c(0, 1, 1, 1, 2, 2, 2, 3)
+)
+
+simulate_gene_deployment <- function(
+  n_seasons = 25,
+  cultivars = tibble(
+    cultivar = paste0("C", 1:6),
+    rx = c(0, 1, 0, 0, 1, 0),
+    ry = c(0, 0, 1, 0, 1, 0),
+    rz = c(0, 0, 0, 1, 0, 0),
+    pr = c(0, 0, 0, 0, 0, 0.5)
+  ),
+  area_matrix = matrix(0, nrow = n_seasons, ncol = 6),
+  initial_fi = c(0.40, 0.15, 0.15, 0.15, 0.05, 0.05, 0.04, 0.01),
+  virulence_costs = c(x = 0.25, y = 0.25, z = 0.25),
+  aggressiveness = rep(0.5, 8)
+) {
+  fi <- initial_fi / sum(initial_fi)
+  m_cult <- nrow(cultivars)
+  u <- matrix(0, nrow = 8, ncol = m_cult)
+  
+  # Calculate fitness matrix u_ij
+  for (i in 1:8) {
+    vx <- geno_lookup$vx[i]
+    vy <- geno_lookup$vy[i]
+    vz <- geno_lookup$vz[i]
+    cost <- ((1 - virulence_costs["x"])^vx) * 
+            ((1 - virulence_costs["y"])^vy) * 
+            ((1 - virulence_costs["z"])^vz)
+    
+    for (j in 1:m_cult) {
+      eff_x <- if (vx == 1) 1 else (1 - cultivars$rx[j])
+      eff_y <- if (vy == 1) 1 else (1 - cultivars$ry[j])
+      eff_z <- if (vz == 1) 1 else (1 - cultivars$rz[j])
+      eff_pr <- (1 - cultivars$pr[j])
+      u[i, j] <- aggressiveness[i] * cost * eff_x * eff_y * eff_z * eff_pr
+    }
+  }
+  
+  history <- vector("list", n_seasons)
+  curr_fi <- fi
+  
+  for (t in 1:n_seasons) {
+    sj <- area_matrix[t, ]
+    if (sum(sj) > 0) sj <- sj / sum(sj)
+    
+    wj <- colSums(curr_fi * u)
+    w_bar <- sum(wj * sj)
+    u_land <- as.vector(u %*% sj)
+    
+    fi_prime <- if (w_bar > 0) (curr_fi * u_land) / w_bar else curr_fi
+    
+    p_vx <- sum(fi_prime * geno_lookup$vx)
+    p_vy <- sum(fi_prime * geno_lookup$vy)
+    p_vz <- sum(fi_prime * geno_lookup$vz)
+    
+    p_vxy  <- sum(fi_prime * (geno_lookup$vx * geno_lookup$vy))
+    p_vxz  <- sum(fi_prime * (geno_lookup$vx * geno_lookup$vz))
+    p_vyz  <- sum(fi_prime * (geno_lookup$vy * geno_lookup$vz))
+    p_vxyz <- sum(fi_prime * (geno_lookup$vx * geno_lookup$vy * geno_lookup$vz))
+    
+    d_xy  <- p_vxy - (p_vx * p_vy)
+    d_xz  <- p_vxz - (p_vx * p_vz)
+    d_yz  <- p_vyz - (p_vy * p_vz)
+    d_xyz <- p_vxyz - p_vx * d_yz - p_vy * d_xz - p_vz * d_xy - (p_vx * p_vy * p_vz)
+    
+    history[[t]] <- tibble(
+      season = t,
+      w_bar = w_bar,
+      p_vx = p_vx, p_vy = p_vy, p_vz = p_vz,
+      d_xy = d_xy, d_xz = d_xz, d_yz = d_yz, d_xyz = d_xyz,
+      p_super = p_vxyz,
+      p_avir = fi_prime[1],
+      genotypes = list(tibble(genotype = geno_lookup$genotype, freq = fi_prime))
+    )
+    curr_fi <- fi_prime
+  }
+  bind_rows(history)
+}
+```
+
+ค่าเริ่มต้นของฟังก์ชันตั้งตามสมมติฐานของต้นฉบับ คือ ต้นทุนความฟิตของ virulence แต่ละโลคัส $c_k = 0.25$ และความรุนแรงพื้นฐาน $a_i = 0.5$ เท่ากันทุกจีโนไทป์ ส่วนความถี่เริ่มต้น $f_i$ ต้นฉบับใช้ "fi scenario 3" ในไฟล์ Excel ซึ่งเราไม่มี จึงตั้งค่าเองให้เป็นไปตามหลักเดียวกัน คืออัลลีล avirulence พบบ่อยกว่าอัลลีล virulence มาก และจีโนไทป์ยิ่งมี virulence หลายโลคัสยิ่งพบน้อย (`initial_fi` ในโค้ด) ตัวเลขในบทนี้จึงอาจต่างจากเฉลยของต้นฉบับ แต่แนวโน้มเหมือนกัน เช่น ค่าสูงสุดของ $D_{xy}$ ในการรวมสองยีนเกิดในฤดูที่ 3 ตรงกับต้นฉบับ แบบจำลองยังสมมติว่าเชื้อขยายพันธุ์แบบไม่อาศัยเพศเท่านั้น การคัดเลือกเป็นแรงทางวิวัฒนาการเพียงอย่างเดียว และสปอร์กระจายตามสัดส่วนพื้นที่ของแต่ละพันธุ์ ถ้าจีโนไทป์ใดหายไปจากประชากร มันจะไม่กลับมาอีก จึงควรมีพื้นที่พันธุ์ที่ไม่มียีนต้านทานหลักอยู่บ้างทุกปี
+
+---
+
+## การเปรียบเทียบกลยุทธ์การใช้ยีนต้านทาน {#sec-strategies-comparison}
+
+### สถานการณ์ที่ 1: การปลูกพันธุ์ต้านทานยีนเดี่ยว (Single $R$-gene Monoculture)
+
+เมื่อเกษตรกรปลูกพันธุ์ที่มี $R_x$ ในสัดส่วน 75% ของพื้นที่ และมีแปลงพันธุ์อ่อนแอ 25% เป็นแหล่งพักเชื้อ (refuge) ติดต่อกัน 25 ฤดูปลูก
+
+```{r}
+#| label: fig-sim-single-gene
+#| fig-cap: "Mean fitness of the pathogen population and frequencies of virulence alleles under single R-gene deployment (75% Rx cultivar, 25% susceptible cultivar), simulated with assumed initial genotype frequencies."
+#| fig-width: 8
+#| fig-height: 4.5
+areas_ex4 <- matrix(0, nrow = 25, ncol = 6)
+areas_ex4[, 1] <- 0.25 # Susceptible (C1)
+areas_ex4[, 2] <- 0.75 # Rx cultivar (C2)
+
+res_ex4 <- simulate_gene_deployment(area_matrix = areas_ex4)
+
+# Plot allele frequencies and mean fitness
+res_ex4 |>
+  select(season, w_bar, p_vx, p_vy, p_vz) |>
+  pivot_longer(-season, names_to = "metric", values_to = "value") |>
+  mutate(metric = recode(metric, 
+                         w_bar = "Mean fitness (w_bar)",
+                         p_vx = "Virulence p(Vx)",
+                         p_vy = "Virulence p(Vy)",
+                         p_vz = "Virulence p(Vz)")) |>
+  ggplot(aes(season, value, colour = metric, linetype = metric)) +
+  geom_line(linewidth = 1) +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.2)) +
+  labs(x = "Season", y = "Value", colour = NULL, linetype = NULL)
+```
+
+ผลการจำลองใน @fig-sim-single-gene แสดงว่า การใช้ยีนเดี่ยว $R_x$ กดความฟิตเฉลี่ยของประชากรเชื้อลงได้มากในช่วงแรก จากนั้นสายพันธุ์ $V_x A_y A_z$ ถูกคัดเลือกจนความถี่ของ $V_x$ เป็น `r sprintf("%.2f", tail(res_ex4$p_vx, 1))` ในฤดูที่ 25 และความฟิตเฉลี่ยฟื้นตัวขึ้น แต่ตลอด 25 ฤดูยังไม่เกิน `r sprintf("%.2f", max(res_ex4$w_bar))` ซึ่งต่ำกว่า 0.5 ของกรณีที่ไม่ใช้ยีนต้านทานและไม่มีต้นทุนความฟิต ยีน $R_x$ จึงเสื่อมประสิทธิภาพ แต่ผลรวมยังกดความฟิตของเชื้อได้บ้าง เพราะเชื้อที่มี $V_x$ ต้องจ่ายต้นทุนความฟิต
+
+---
+
+### สถานการณ์ที่ 2: การหมุนเวียนยีน (Gene Rotation) ปะทะ การรวมยีน (Gene Pyramiding)
+
+เปรียบเทียบการหมุนเวียนพันธุ์ 2 พันธุ์สลับปีกัน ($R_x$ ในปีคี่ และ $R_y$ ในปีคู่) กับการปลูกพันธุ์รวมยีน ($R_x R_y$) ตลอดเวลา โดยทั้งสองแบบมีพื้นที่ปลูก 75% และมีพันธุ์อ่อนแอ 25%
+
+```{r}
+#| label: fig-sim-rotation-vs-pyramid
+#| fig-cap: "Mean fitness of the pathogen population and linkage disequilibrium between virulence alleles Vx and Vy (Dxy) under two-gene rotation and two-gene pyramiding over 25 seasons, simulated with assumed initial genotype frequencies."
+#| fig-width: 9
+#| fig-height: 4.5
+# Gene rotation (C2 in odd years, C3 in even years)
+areas_rot <- matrix(0, nrow = 25, ncol = 6)
+areas_rot[, 1] <- 0.25
+for (t in 1:25) {
+  if (t %% 2 == 1) areas_rot[t, 2] <- 0.75 else areas_rot[t, 3] <- 0.75
+}
+res_rot <- simulate_gene_deployment(area_matrix = areas_rot) |>
+  mutate(strategy = "Gene Rotation (Rx / Ry)")
+
+# Gene pyramiding (C5 with Rx + Ry continuously)
+cult_pyr2 <- tibble(
+  cultivar = paste0("C", 1:6),
+  rx = c(0, 1, 0, 0, 1, 0),
+  ry = c(0, 0, 1, 0, 1, 0),
+  rz = c(0, 0, 0, 0, 0, 0),
+  pr = rep(0, 6)
+)
+areas_pyr <- matrix(0, nrow = 25, ncol = 6)
+areas_pyr[, 1] <- 0.25
+areas_pyr[, 5] <- 0.75
+res_pyr <- simulate_gene_deployment(cultivars = cult_pyr2, area_matrix = areas_pyr) |>
+  mutate(strategy = "Gene Pyramiding (RxRy)")
+
+# Compare population fitness and double virulence selection
+bind_rows(res_rot, res_pyr) |>
+  select(season, strategy, w_bar, d_xy) |>
+  pivot_longer(c(w_bar, d_xy), names_to = "metric", values_to = "value") |>
+  mutate(metric = recode(metric, 
+                         w_bar = "Mean Population Fitness",
+                         d_xy = "Linkage Disequilibrium (Dxy)")) |>
+  ggplot(aes(season, value, colour = strategy, linetype = strategy)) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~metric, scales = "free_y") +
+  labs(x = "Season", y = "Index Value", colour = NULL, linetype = NULL)
+```
+
+ข้อค้นพบสำคัญจาก @fig-sim-rotation-vs-pyramid:
+
+1. **การคัดเลือกสายพันธุ์เข้าทำลายคู่ ($V_x V_y A_z$):** ทั้งสองกลยุทธ์ลงเอยด้วยการคัดเลือกสายพันธุ์คู่ $V_x V_y A_z$ ขึ้นมาครองประชากรในระยะยาวเหมือนกัน
+2. **ความแตกต่างของ linkage disequilibrium ($D_{xy}$):** ในการหมุนเวียนยีน เชื้อถูกคัดเลือกทีละยีนสลับกันในแต่ละปี $D_{xy}$ จึงอยู่ใกล้ศูนย์ตลอด (ระหว่าง `r sprintf("%.4f", min(res_rot$d_xy))` ถึง `r sprintf("%.4f", max(res_rot$d_xy))`) ซึ่งหมายความว่าไม่มีแรงคัดเลือกภายในฤดูที่เอื้อต่อการมี $V_x$ และ $V_y$ ร่วมกัน ส่วนการรวมยีน ($R_x R_y$) สร้างแรงคัดเลือกร่วม $D_{xy}$ สูงสุดในฤดูที่ `r which.max(res_pyr$d_xy)` ($D_{xy} = `r sprintf("%.3f", max(res_pyr$d_xy))`$) แสดงว่าเชื้อที่มียีน virulence ทั้งสองยีนพร้อมกันได้เปรียบมาก ซึ่งตรงกับผลของต้นฉบับที่ว่า $D_{xy}$ สูงเป็นพิเศษในฤดูที่ 3
+
+---
+
+### สถานการณ์ที่ 3: บทบาทอันทรงพลังของความต้านทานเชิงปริมาณ (Partial Resistance)
+
+หากเรานำพันธุ์ที่มีความต้านทานบางส่วนแบบไม่จำเพาะ ($pR = 50\%$) มาปลูกในสัดส่วนเพียง 25% ร่วมกับพันธุ์รวม 3 ยีน ($R_x R_y R_z$) 50% และพันธุ์อ่อนแอ 25% พลวัตประชากรจะเปลี่ยนไปอย่างไร?
+
+```{r}
+#| label: fig-sim-partial-resistance
+#| fig-cap: "Frequencies of the triple-virulent super race (VxVyVz) and the triple-avirulent genotype (AxAyAz), and mean fitness of the pathogen population, when a three-gene pyramid occupies 75% of the area or 50% of the area plus 25% of a cultivar with 50% partial resistance; 25% susceptible cultivar in both scenarios. Simulated with assumed initial genotype frequencies."
+#| fig-width: 9
+#| fig-height: 4.5
+cult_3pyr <- tibble(
+  cultivar = paste0("C", 1:6),
+  rx = c(0, 1, 0, 0, 1, 0),
+  ry = c(0, 0, 1, 0, 1, 0),
+  rz = c(0, 0, 0, 1, 1, 0),
+  pr = c(0, 0, 0, 0, 0, 0.5)
+)
+
+# Scenario A: 3-gene pyramid 75% + 25% susceptible
+areas_pyr3 <- matrix(0, nrow = 25, ncol = 6)
+areas_pyr3[, 1] <- 0.25; areas_pyr3[, 5] <- 0.75
+res_pyr3 <- simulate_gene_deployment(cultivars = cult_3pyr, area_matrix = areas_pyr3) |>
+  mutate(scenario = "Pyramid 75% + Susceptible 25%")
+
+# Scenario B: 3-gene pyramid 50% + Partial R 25% + Susceptible 25%
+areas_pr <- matrix(0, nrow = 25, ncol = 6)
+areas_pr[, 1] <- 0.25; areas_pr[, 5] <- 0.50; areas_pr[, 6] <- 0.25
+res_pr <- simulate_gene_deployment(cultivars = cult_3pyr, area_matrix = areas_pr) |>
+  mutate(scenario = "Pyramid 50% + Partial R 25% + Susceptible 25%")
+
+bind_rows(res_pyr3, res_pr) |>
+  select(season, scenario, p_super, p_avir, w_bar) |>
+  pivot_longer(c(p_super, p_avir, w_bar), names_to = "metric", values_to = "value") |>
+  mutate(metric = recode(metric,
+                         p_super = "Super Race (VxVyVz)",
+                         p_avir = "Triple Avirulent (AxAyAz)",
+                         w_bar = "Mean Fitness (w_bar)")) |>
+  ggplot(aes(season, value, colour = scenario, linetype = scenario)) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~metric, scales = "free_y") +
+  labs(x = "Season", y = "Proportion / Fitness", colour = NULL, linetype = NULL)
+```
+
+@fig-sim-partial-resistance แสดงผลลัพธ์ที่เป็นหัวใจสำคัญของระบาดวิทยาเชิงวิวัฒนาการ:
+
+- เมื่อปลูกพันธุ์รวม 3 ยีนในสัดส่วนสูง (75%) super race $V_x V_y V_z$ ถูกคัดเลือกจนครองประชากร (ความถี่ `r sprintf("%.3f", tail(res_pyr3$p_super, 1))` ในฤดูที่ 25) ยีนต้านทานทั้งสามจึงเสื่อมประสิทธิภาพพร้อมกัน
+- เมื่อแบ่งพื้นที่ 25% ให้พันธุ์ที่มี partial resistance (และคงพันธุ์อ่อนแอไว้ 25%) ความถี่ของ super race อยู่ระหว่าง `r sprintf("%.3f", min(res_pr$p_super))` ถึง `r sprintf("%.3f", max(res_pr$p_super))` ตลอด 25 ฤดู ส่วนเชื้อ $A_x A_y A_z$ เพิ่มเป็น `r sprintf("%.3f", tail(res_pr$p_avir, 1))` ของประชากร และความฟิตเฉลี่ยของประชากรเชื้อไม่เกิน `r sprintf("%.3f", max(res_pr$w_bar))`
+
+เหตุผลอยู่ที่สัดส่วนพื้นที่ที่ไม่มียีนต้านทานหลัก partial resistance ในแบบจำลองนี้ลดความฟิตของเชื้อทุกจีโนไทป์ในสัดส่วนเท่ากัน จึงไม่ได้คัดเลือกจีโนไทป์ใดโดยตรง แต่เมื่อพันธุ์นี้แทนพื้นที่ของพันธุ์รวมยีน พื้นที่ที่ไม่มียีนต้านทานหลักจะเพิ่มจาก 25% เป็น 50% บนพื้นที่นั้น เชื้อที่ไม่มียีน virulence ได้เปรียบ เพราะไม่ต้องจ่ายต้นทุนความฟิต แรงคัดเลือกที่เอื้อต่อ virulence บนพันธุ์รวมยีนจึงถูกถ่วงด้วยแรงคัดเลือกในทิศตรงข้าม ขณะเดียวกัน partial resistance ยังลดความฟิตของเชื้อทุกจีโนไทป์บนพื้นที่นั้น ความฟิตเฉลี่ยของประชากรเชื้อจึงต่ำ ผลนี้ขึ้นกับค่าต้นทุนความฟิตที่สมมติ ($c_k = 0.25$) อย่างมาก (ดูแบบฝึกหัดข้อ 1)
+
+---
+
+## สรุปบทเรียนสำหรับนักวิจัยโรคข้าว {#sec-rice-applications}
+
+ในบริบทของการจัดการโรคข้าว เช่น โรคไหม้ (*P. oryzae*) และโรคขอบใบแห้ง (*X. oryzae* pv. *oryzae*):
+
+1. **การรวมยีน (Gene Pyramiding) ต้องทำร่วมกับฐานต้านทานเชิงปริมาณ:** การรวมยีนต้านทานหลัก เช่น $Pi2 + Pi9$ หรือ $Xa4 + xa5 + Xa21$ มีประสิทธิภาพสูงมากในการควบคุมโรค แต่หากปลูกเป็นพื้นที่กว้างใหญ่ต่อเนื่อง เชื้อจะถูกบีบให้วิวัฒนาการไปสู่ multiple-virulent race ได้อย่างรวดเร็ว การผสมผสานยีนต้านทานเชิงปริมาณ (quantitative trait loci; QTLs) เข้าสู่สายพันธุ์จึงเป็นเกราะป้องกันความทนทานของยีนหลัก
+2. **การคงแหล่งพักเชื้อ (Refugia) และการปลูกพันธุ์ผสม (Varietal Mixtures):** การมีสัดส่วนของพันธุ์อ่อนแอหรือพันธุ์ที่มีพันธุกรรมต่างกันในแปลงข้างเคียง ทำหน้าที่รักษาประชากรเชื้อที่เป็น avirulent ไว้แข่งขัน ทำให้สายพันธุ์กลายพันธุ์ที่มี fitness cost เสียเปรียบและไม่สามารถระบาดรุนแรงได้
+
+---
+
+## แบบฝึกหัดท้ายบท {#sec-ch21-exercises}
+
+1. **ผลของต้นทุนความฟิต (Fitness Cost):** ในการจำลองของ @sec-strategies-comparison เรากำหนด $c_k = 0.25$ จงทดลองปรับค่าต้นทุนความฟิตเป็น $c_k = 0.05$ และ $c_k = 0.40$ ภายใต้สถานการณ์รวม 3 ยีน ($R_x R_y R_z$) สังเกตความเร็วในการกำเนิดของ super race ($V_x V_y V_z$) และอธิบายความสัมพันธ์ระหว่าง fitness penalty กับความยั่งยืนของยีนต้านทาน
+2. **Linkage disequilibrium ในระบบ 3 โลคัส:** จำลองการหมุนเวียน 3 ยีนสลับกันทุกปี (ตาม exercise 7 ของต้นฉบับ) เทียบกับการรวม 3 ยีน (exercise 8) แล้วพล็อต $D_{xyz}$ เพราะเหตุใด $D_{xyz}$ ของการหมุนเวียนจึงอยู่ใกล้ศูนย์ ขณะที่การรวมยีนทำให้ $D_{xyz}$ สูงมาก (คำใบ้: เมื่อความฟิตของยีน virulence แต่ละโลคัสคูณกันอิสระ การคัดเลือกบนพันธุ์ที่มียีนเดียวไม่สร้าง linkage disequilibrium ใหม่ ความถี่เริ่มต้นในบทนี้มี $D_{xy}$ ไม่เป็นศูนย์พอดี ค่าจึงไม่ใช่ศูนย์แท้)
+3. **การออกแบบพื้นที่ปลูกข้าวต้านทานโรคไหม้:** หากศูนย์วิจัยข้าวต้องการวางแผนส่งเสริมพันธุ์ข้าวต้านทานโรคไหม้ในพื้นที่ระบาดรุนแรง 100,000 ไร่ โดยมีพันธุ์ข้าว 3 กลุ่ม คือ (A) พันธุ์ต้านทานยีนเดี่ยว $Pita$, (B) พันธุ์รวมยีน $Pib + Pi9$, และ (C) พันธุ์พื้นเมืองที่มี field resistance ปานกลางแต่ไม่มี major gene ท่านจะจัดสรรสัดส่วนพื้นที่และระยะเวลาอย่างไรเพื่อให้ควบคุมโรคได้ดีที่สุดโดยไม่ทำให้เชื้อไหม้กลายพันธุ์ทำลายยีน $Pi9$?
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@hovmoller1993 อธิบายแบบจำลองคณิตศาสตร์พื้นฐานของความถี่อัลลีล virulence ในเชื้อราแป้งบาร์เลย์ @leach2001 ทบทวนแนวคิด fitness penalty ของเชื้อโรคพืชในการทำนายความยั่งยืนของยีนต้านทาน @sapoukhina2009 วิเคราะห์การจัดวางเชิงพื้นที่ของยีนต้านทานต่อการแพร่กระจายของเชื้อ @pietravalle2006 พัฒนาแบบจำลองประเมินความสัมพันธ์ระหว่างความทนทานของยีนกับต้นทุนของเชื้อ และ @pink2002 นำเสนอยุทธศาสตร์การใช้ยีนต้านทานที่ไม่ทนทานให้เกิดประโยชน์สูงสุดทางการเกษตร

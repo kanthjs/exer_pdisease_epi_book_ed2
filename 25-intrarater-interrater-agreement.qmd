@@ -1,0 +1,230 @@
+# Intrarater and Interrater Agreement in Disease Assessment {#sec-intrarater-interrater-agreement}
+
+<!-- เรียบเรียงจาก Chapter 25: Intrarater and Interrater Agreement in Disease Assessment (Forrest W. Nutter, Jr., Sharon K. Eggenberger, and Alan J. Streit), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้โปรแกรม PrecisionPro (Java) ให้ผู้เรียนประเมินภาพใบชุดเดิมสองครั้ง แล้วเทียบผลกับผู้เรียนคนอื่น
+     ในเล่มนี้จำลองผู้ประเมินสมมติสองคนด้วย R และวิเคราะห์ด้วยการถดถอย แผนภาพ Bland-Altman และ Lin's CCC
+     พี่ต้นข้าว (22 พ.ย. 2026): ตัวเลขทุกตัวและคำว่า "มีนัยสำคัญ" ในเนื้อหาคำนวณจากโค้ด -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` วิเคราะห์ precision ของการประเมินโรค ต้นฉบับใช้โปรแกรม PrecisionPro ซึ่งให้ผู้เรียนประเมิน severity ของภาพใบชุดเดิม 25 ภาพสองครั้ง แล้วเปรียบเทียบผลของตนเองกับผู้เรียนคนอื่น ในบทนี้เราจำลองผลของผู้ประเมินสมมติสองคน และวิเคราะห์ทั้งความสอดคล้องภายในผู้ประเมิน (intrarater agreement) และความสอดคล้องระหว่างผู้ประเมิน (interrater agreement)
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- แยก intrarater agreement ออกจาก interrater agreement
+- อธิบายวิธีทดสอบซ้ำ (test-retest) เพื่อวัด precision ของการวัดทางชีววิทยา
+- ใช้การถดถอยเชิงเส้นระบุ constant variation, systematic variation และ random variation
+- สร้างและแปลผลแผนภาพ Bland–Altman พร้อมช่วงจำกัดความสอดคล้อง 95% (95% limits of agreement)
+- อธิบายผลของความไม่สอดคล้องระหว่างผู้ประเมินต่อการทดลองทางโรคพืช
+
+## บทนำ
+
+ความยาว อุณหภูมิ หรือน้ำหนัก วัดได้ด้วย accuracy และ precision สูง แต่ severity ที่ประเมินด้วยสายตาเป็นการวัดที่เป็นอัตวิสัย (subjective) และมักใช้โดยไม่ได้ถามว่าการประเมินนั้นแม่นยำและสม่ำเสมอเพียงใด accuracy คือความใกล้เคียงกับค่าจริง (ดู @sec-disease-severity-assessment) ส่วน precision ในบทนี้คือความตรงกันของผลการประเมินหน่วยตัวอย่างชุดเดียวกัน ไม่ว่าจะประเมินโดยคนเดียวต่างเวลากัน หรือโดยหลายคน [@nutter1993; @madden2007]
+
+@nutter1993 นิยาม precision ว่าประกอบด้วยสองส่วนที่มักวัดแยกกัน
+
+1. **Intrarater agreement (repeatability):** ผู้ประเมินคนเดิมให้ค่าตรงกันเพียงใด เมื่อประเมินตัวอย่างชุดเดิมซ้ำต่างเวลา โดยสลับลำดับตัวอย่างใหม่
+2. **Interrater agreement (reproducibility):** ผู้ประเมินต่างคนให้ค่าตรงกันเพียงใด เมื่อประเมินตัวอย่างชุดเดียวกัน
+
+ถ้าผู้ประเมินให้ค่าไม่สม่ำเสมอ ความคลาดเคลื่อนของการทดลอง (experimental error) จะสูงขึ้นและอำนาจของการทดสอบ (power) จะลดลง ถ้าผู้ประเมินคนหนึ่งให้ค่าสูงกว่าอีกคนอย่างเป็นระบบ และแบ่งงานกันโดยไม่วางแผน ความต่างระหว่างผู้ประเมินจะปนกับความต่างระหว่างกรรมวิธี
+
+@shokes1987 ใช้การทดสอบซ้ำ (test-retest) ซึ่งเป็นวิธีที่ใช้บ่อยในสังคมศาสตร์ วัด repeatability ของการประเมินโรคใบจุดถั่วลิสงด้วยสัมประสิทธิ์สหสัมพันธ์ ($r$) แต่ $r$ บอกไม่ได้ว่าการประเมินครั้งที่สองสูงหรือต่ำกว่าครั้งแรกมากเท่าใด @nutter1993 จึงเสนอให้ใช้การถดถอยเชิงเส้นแทน
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+
+source(here::here("R", "prose-helpers.R")) # sig_word(): Thai wording for P values
+```
+
+## ข้อมูลจำลองการทดสอบซ้ำ {#sec-retest-simulation}
+
+เราจำลองการประเมินใบพืช 35 ใบโดยผู้ประเมินสมมติสองคน ข้อมูลชุดนี้เป็นข้อมูลสมมติ
+
+- **Rater 1 (ผู้มีประสบการณ์):** การประเมินครั้งที่สอง ($T_2$) ใกล้เคียงครั้งแรก ($T_1$)
+- **Rater 2 (ผู้เริ่มต้น):** ความคลาดเคลื่อนสุ่มสูงกว่า และในการจำลองตั้งให้ครั้งที่สองมีแนวโน้มต่ำกว่าครั้งแรก
+
+```{r}
+#| label: sim-test-retest
+set.seed(2501)
+n_samples <- 35
+
+# True disease severity (% leaf area)
+true_sev <- sort(runif(n_samples, 2, 70))
+
+# Rater 1: small random error, nearly identical repeat
+r1_t1 <- pmax(0, pmin(100, round(true_sev + rnorm(n_samples, 0, 3))))
+r1_t2 <- pmax(0, pmin(100, round(0.5 + 0.98 * r1_t1 + rnorm(n_samples, 0, 2.5))))
+
+# Rater 2: larger random error and a downward shift in the repeat
+r2_t1 <- pmax(0, pmin(100, round(4.0 + 1.12 * true_sev + rnorm(n_samples, 0, 6))))
+r2_t2 <- pmax(0, pmin(100, round(-3.0 + 0.92 * r2_t1 + rnorm(n_samples, 0, 5.5))))
+
+rater_df <- tibble(
+  leaf_id = 1:n_samples,
+  true_severity = true_sev,
+  r1_t1 = r1_t1, r1_t2 = r1_t2,
+  r2_t1 = r2_t1, r2_t2 = r2_t2
+)
+```
+
+```{r}
+#| label: tbl-rater-sample
+#| tbl-cap: "First five leaves of the simulated (hypothetical) test-retest severity ratings (%) for two raters."
+head(rater_df, 5) |> knitr::kable(digits = 1)
+```
+
+## Intrarater agreement {#sec-intrarater-analysis}
+
+ถดถอยการประเมินครั้งที่สองบนครั้งแรก
+
+$$
+T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
+$$ {#eq-retest-reg}
+
+ผู้ประเมินที่ repeatability สมบูรณ์จะได้ $\beta_0 = 0$, $\beta_1 = 1$, $R^2 = 1$ และ $SEE_y = 0$ จุดตัดแกนที่ต่างจาก 0 อย่างมีนัยสำคัญแสดง constant variation คือครั้งที่สองสูงหรือต่ำกว่าครั้งแรกเป็นปริมาณคงที่ ความชันที่ต่างจาก 1 อย่างมีนัยสำคัญแสดง systematic variation คือความต่างเปลี่ยนไปตามระดับโรค ส่วน $R^2$ และ $SEE_y$ วัด random variation เราคำนวณ Lin's CCC (@eq-lin-ccc) ประกอบด้วย
+
+```{r}
+#| label: regression-intrarater
+calc_agreement_stats <- function(x, y, name) {
+  mod <- lm(y ~ x)
+  s <- summary(mod)
+  ct <- coef(s)
+  n <- length(x)
+  mx <- mean(x); my <- mean(y)
+  sx2 <- sum((x - mx)^2) / n; sy2 <- sum((y - my)^2) / n
+  sxy <- sum((x - mx) * (y - my)) / n
+  tibble(
+    Comparison = name,
+    Intercept = ct[1, 1],
+    P_intercept = ct[1, 4],                                        # H0: beta0 = 0
+    Slope = ct[2, 1],
+    P_slope = 2 * pt(-abs((ct[2, 1] - 1) / ct[2, 2]), df = s$df[2]), # H0: beta1 = 1
+    R2 = s$r.squared,
+    SEE = s$sigma,
+    Lin_CCC = 2 * sxy / (sx2 + sy2 + (my - mx)^2)
+  )
+}
+
+intrarater_tbl <- bind_rows(
+  calc_agreement_stats(rater_df$r1_t1, rater_df$r1_t2, "Rater 1"),
+  calc_agreement_stats(rater_df$r2_t1, rater_df$r2_t2, "Rater 2")
+)
+ia <- function(name) filter(intrarater_tbl, Comparison == name)
+```
+
+```{r}
+#| label: tbl-intrarater
+#| tbl-cap: "Intrarater repeatability statistics from regressing the repeated rating (T2) on the first rating (T1) for two hypothetical raters (simulated data). P_intercept tests beta0 = 0, P_slope tests beta1 = 1, and SEE is the standard error of the estimate."
+knitr::kable(intrarater_tbl, digits = 3)
+```
+
+```{r}
+#| label: fig-intrarater-reg
+#| fig-cap: "Repeated (T2) against first (T1) severity ratings for two hypothetical raters, using simulated data. Solid lines are least-squares fits; dashed lines are the 1:1 line of perfect repeatability."
+#| fig-width: 9
+#| fig-height: 4.5
+plot_retest <- function(x, y, title) {
+  ggplot(tibble(x = x, y = y), aes(x, y)) +
+    geom_abline(intercept = 0, slope = 1, linetype = "dashed", colour = "grey40") +
+    geom_point(size = 2) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "black", linewidth = 0.8) +
+    coord_equal(xlim = c(0, 90), ylim = c(0, 90)) +
+    labs(x = "Rating at time 1 (%)", y = "Rating at time 2 (%)", title = title)
+}
+
+plot_retest(rater_df$r1_t1, rater_df$r1_t2, "A. Rater 1") +
+  plot_retest(rater_df$r2_t1, rater_df$r2_t2, "B. Rater 2")
+```
+
+จาก @tbl-intrarater และ @fig-intrarater-reg Rater 1 มี repeatability ดีมาก ($R^2 = `r sprintf("%.3f", ia("Rater 1")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 1")$SEE)`$, $\rho_c = `r sprintf("%.3f", ia("Rater 1")$Lin_CCC)`$) จุดตัดแกนต่างจาก 0 อย่าง`r sig_word(ia("Rater 1")$P_intercept)` ($P = `r sprintf("%.2f", ia("Rater 1")$P_intercept)`$) และความชันต่างจาก 1 อย่าง`r sig_word(ia("Rater 1")$P_slope)` ($P = `r sprintf("%.2f", ia("Rater 1")$P_slope)`$)
+
+Rater 2 มี random variation สูงกว่ามาก ($R^2 = `r sprintf("%.3f", ia("Rater 2")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 2")$SEE)`$ จุดร้อยละ) ความชัน `r sprintf("%.3f", ia("Rater 2")$Slope)` ต่างจาก 1 อย่าง`r sig_word(ia("Rater 2")$P_slope)` ($P = `r sprintf("%.2f", ia("Rater 2")$P_slope)`$) และจุดตัดแกน `r sprintf("%.2f", ia("Rater 2")$Intercept)` ต่างจาก 0 อย่าง`r sig_word(ia("Rater 2")$P_intercept)` ($P = `r sprintf("%.2f", ia("Rater 2")$P_intercept)`$) แม้ในการจำลองเราตั้งให้ครั้งที่สองต่ำกว่าครั้งแรกจริง แต่ด้วยข้อมูล 35 ใบและความคลาดเคลื่อนสุ่มระดับนี้ การทดสอบจุดตัดแกนและความชันแยกกันยังแยก constant variation กับ systematic variation ออกจาก random variation ได้ไม่ชัด ผลนี้แสดงว่าผลการทดสอบที่ "ไม่มีนัยสำคัญ" ไม่ได้แปลว่าไม่มีความเอนเอียง
+
+## แผนภาพ Bland–Altman {#sec-bland-altman}
+
+@bland1986 ชี้ว่าสหสัมพันธ์อาจสูงได้แม้การวัดสองครั้งให้ค่าต่างกันมาก จึงเสนอให้พล็อตผลต่างของการวัดสองครั้ง ($d = y - x$) เทียบกับค่าเฉลี่ยของทั้งสองครั้ง ($(x + y)/2$) แล้วคำนวณช่วงจำกัดความสอดคล้อง 95%
+
+$$
+\text{LoA} = \bar{d} \pm 1.96 \, s_d
+$$ {#eq-bland-altman-loa}
+
+โดย $\bar{d}$ คือผลต่างเฉลี่ย (mean bias) และ $s_d$ คือส่วนเบี่ยงเบนมาตรฐานของผลต่าง ถ้าผลต่างแจกแจงแบบปกติ ผลต่างของการประเมินซ้ำราว 95% จะอยู่ในช่วงนี้
+
+```{r}
+#| label: bland-altman-stats
+ba_stats <- function(x, y, name) {
+  d <- y - x
+  tibble(Comparison = name, mean_d = mean(d), sd_d = sd(d),
+         lower = mean(d) - 1.96 * sd(d), upper = mean(d) + 1.96 * sd(d))
+}
+ba_tbl <- bind_rows(
+  ba_stats(rater_df$r1_t1, rater_df$r1_t2, "Rater 1"),
+  ba_stats(rater_df$r2_t1, rater_df$r2_t2, "Rater 2")
+)
+ba <- function(name) filter(ba_tbl, Comparison == name)
+
+bland_altman_plot <- function(x, y, title_str, ylim) {
+  df <- tibble(mean_val = (x + y) / 2, diff_val = y - x)
+  st <- ba_stats(x, y, title_str)
+  ggplot(df, aes(mean_val, diff_val)) +
+    geom_hline(yintercept = 0, linetype = "dotted", colour = "grey40") +
+    geom_hline(yintercept = st$mean_d, linewidth = 0.7) +
+    geom_hline(yintercept = c(st$lower, st$upper), linetype = "dashed", linewidth = 0.7) +
+    geom_point(size = 2) +
+    coord_cartesian(ylim = ylim) +
+    labs(x = "Mean of two ratings (%)", y = "Difference, time 2 - time 1 (%)", title = title_str)
+}
+
+# Common y-axis range covering every point and every limit of agreement
+ba_ylim <- range(c(rater_df$r1_t2 - rater_df$r1_t1, rater_df$r2_t2 - rater_df$r2_t1,
+                   ba_tbl$lower, ba_tbl$upper)) + c(-1, 1)
+```
+
+```{r}
+#| label: fig-bland-altman
+#| fig-cap: "Bland-Altman plots of the difference between time 2 and time 1 against their mean for Rater 1 (A) and Rater 2 (B), using simulated data. Solid lines show the mean difference; dashed lines mark the 95% limits of agreement."
+#| fig-width: 9
+#| fig-height: 4.5
+bland_altman_plot(rater_df$r1_t1, rater_df$r1_t2, "A. Rater 1", ba_ylim) +
+  bland_altman_plot(rater_df$r2_t1, rater_df$r2_t2, "B. Rater 2", ba_ylim)
+```
+
+ใน @fig-bland-altman Rater 1 มีผลต่างเฉลี่ย `r sprintf("%.2f", ba("Rater 1")$mean_d)` จุดร้อยละ แทบไม่มีความเอนเอียง และมีช่วงจำกัดความสอดคล้องแคบ ตั้งแต่ `r sprintf("%.1f", ba("Rater 1")$lower)` ถึง `r sprintf("%.1f", ba("Rater 1")$upper)` จุดร้อยละ Rater 2 มีผลต่างเฉลี่ย `r sprintf("%.1f", ba("Rater 2")$mean_d)` จุดร้อยละ คือการประเมินครั้งที่สองต่ำกว่าครั้งแรกโดยเฉลี่ย และช่วงจำกัดความสอดคล้องกว้างมาก ตั้งแต่ `r sprintf("%.1f", ba("Rater 2")$lower)` ถึง `r sprintf("%.1f", ba("Rater 2")$upper)` จุดร้อยละ ความเอนเอียงเฉลี่ยของ Rater 2 ซึ่งการทดสอบจุดตัดแกนกับความชันแยกกันใน @tbl-intrarater ตรวจไม่ชัด จึงเห็นได้ง่ายกว่าในแผนภาพนี้
+
+## Interrater agreement {#sec-interrater-analysis}
+
+เปรียบเทียบการประเมินครั้งแรกของ Rater 1 ($x$) กับ Rater 2 ($y$) บนใบชุดเดียวกัน
+
+```{r}
+#| label: interrater-stats
+inter <- calc_agreement_stats(rater_df$r1_t1, rater_df$r2_t1, "Rater 1 vs Rater 2")
+inter_ba <- ba_stats(rater_df$r1_t1, rater_df$r2_t1, "Rater 1 vs Rater 2")
+```
+
+```{r}
+#| label: fig-interrater
+#| fig-cap: "First ratings of Rater 2 against those of Rater 1 for the same leaves, using simulated data. The solid line is the least-squares fit; the dashed line is the 1:1 line of perfect agreement."
+#| fig-width: 6
+#| fig-height: 5
+plot_retest(rater_df$r1_t1, rater_df$r2_t1, NULL) +
+  labs(x = "Rater 1 severity (%)", y = "Rater 2 severity (%)")
+```
+
+ใน @fig-interrater เส้นถดถอยมีความชัน `r sprintf("%.2f", inter$Slope)` และจุดตัดแกน `r sprintf("%.2f", inter$Intercept)` ($P = `r signif(inter$P_intercept, 2)`$ สำหรับ $H_0: \beta_0 = 0$) Rater 2 ให้ค่าสูงกว่า Rater 1 โดยเฉลี่ย `r sprintf("%.1f", inter_ba$mean_d)` จุดร้อยละ ($\rho_c = `r sprintf("%.3f", inter$Lin_CCC)`$) ถ้างานวิจัยให้ Rater 1 ประเมินแปลงควบคุม และ Rater 2 ประเมินแปลงที่พ่นสาร ความต่างระหว่างผู้ประเมินจะปนกับผลของสาร ผู้ประเมินแต่ละคนจึงควรประเมินทุกกรรมวิธีในบล็อกที่รับผิดชอบ หรือใช้ผู้ประเมินเป็นปัจจัยบล็อกในการวิเคราะห์
+
+## แบบฝึกหัดท้ายบท {#sec-ch25-exercises}
+
+1. **การวางแผนผู้ประเมินหลายคน:** ทีมวิจัยโรคไหม้ข้าวมีผู้ประเมิน 3 คน และต้องประเมินข้าว 40 พันธุ์ในแปลง 3 ซ้ำ ระหว่าง (ก) ให้แต่ละคนรับผิดชอบหนึ่งซ้ำทั้งซ้ำ กับ (ข) ให้แต่ละคนรับผิดชอบ 13–14 พันธุ์ในทุกซ้ำ แบบใดดีกว่า เพราะเหตุใด ใช้แนวคิดเรื่อง interrater variation อธิบาย
+2. **สัมประสิทธิ์ความแปรผัน (CV):** คำนวณ $CV = SD / \text{mean} \times 100$ ของการประเมินสองครั้งของ Rater 1 สำหรับแต่ละใบ แล้วพล็อตกับ severity เฉลี่ยของใบนั้น ทำไม CV จึงสูงมากที่ severity ต่ำ (ต่ำกว่า 5%) และ CV เหมาะเป็นตัววัด precision ของการประเมินโรคหรือไม่
+3. **Bland–Altman ระหว่างผู้ประเมิน:** ใช้ `bland_altman_plot()` สร้างแผนภาพของ Rater 2 เทียบกับ Rater 1 รายงานผลต่างเฉลี่ยและช่วงจำกัดความสอดคล้อง 95% ผลต่างเปลี่ยนไปตาม severity หรือไม่ และสอดคล้องกับความชันใน @fig-interrater อย่างไร
+4. **ขนาดตัวอย่าง:** จำลอง Rater 2 ใหม่โดยใช้ 100 ใบแทน 35 ใบ แล้วทดสอบจุดตัดแกนและความชันซ้ำ ข้อสรุปเรื่อง constant variation และ systematic variation เปลี่ยนไปหรือไม่
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@nutter1993 เสนอวิธีมาตรฐานในการประเมิน accuracy, intrarater repeatability และ interrater reliability ของระบบประเมินโรค @shokes1987 เป็นงานแรก ๆ ที่ใช้การทดสอบซ้ำวัด repeatability ของการประเมินโรคใบจุดถั่วลิสง @bland1986 เป็นบทความคลาสสิกด้านการวัดความสอดคล้องระหว่างวิธีวัดทางคลินิก @lin1989 เสนอ concordance correlation coefficient และ @madden2007 บทที่ 2 สรุปสถิติที่ใช้ประเมินความสอดคล้องของการวัดโรคพืช

@@ -40,6 +40,19 @@ book:
     - 17-sequential-sampling.qmd
     - 19-life-cycle-traits.qmd
     - 20-population-genetics.qmd
+    - 21-gene-deployment-evolution.qmd
+    - 22-natural-plant-populations.qmd
+    - 23-pathogen-induced-mortality.qmd
+    - 24-disease-severity-assessment.qmd
+    - 25-intrarater-interrater-agreement.qmd
+    - 26-yield-loss-estimation.qmd
+    - 27-modeling-yield-loss.qmd
+    - 28-crop-growth-yield-simulator.qmd
+    - 29-sanitation-vectors-susceptibility.qmd
+    - 30-spatial-autocorrelation-models.qmd
+    - 31-binary-decision-risk-indicators.qmd
+    - 32-roc-action-thresholds.qmd
+    - 33-economics-and-decision-making.qmd
     - references.qmd
   appendices:
     - appendix-glossary.qmd

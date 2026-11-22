@@ -1,0 +1,293 @@
+# Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems {#sec-pathogen-induced-mortality}
+
+<!-- เรียบเรียงจาก Chapter 23: Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems (Nabeil K. G. Salama and Michael J. Jeger), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้โค้ด R แบบลูป for ในเล่มนี้เขียนเป็นฟังก์ชันเดียวที่รวม procedure 1-4 และพล็อตด้วย ggplot2
+     พี่ต้นข้าว (22 พ.ย. 2026): ค่าพารามิเตอร์มาจาก procedure 1 และ Table 23.1 ของต้นฉบับ
+     ร่างก่อนหน้าสรุปว่าเกิด limit cycle คาบ 2 ปี และตั้ง trade-off กลับทิศจากต้นฉบับ ซึ่งไม่ตรงกับผลคำนวณ
+     ในบทนี้ทุกข้อสรุปคำนวณจากโค้ดในบท -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` จำลองและแสดงพลวัตประชากรของพืชสองปี (biennial plant) ภายใต้โรคราสนิมที่เพิ่มอัตราการตายของพืช (pathogen-induced mortality) แบบจำลองเป็นสมการผลต่าง (difference equations) ที่มีหนึ่งขั้นเวลาต่อปี และแยกการตายภายในฤดูปลูก (within-season) กับระหว่างฤดู (between-season) ออกจากกัน
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- เขียนแบบจำลองแบบช่อง (compartmental model) ตามสถานะโรคในเวลาไม่ต่อเนื่อง (discrete time) สำหรับพืชสองปี
+- อธิบายว่าค่าพารามิเตอร์ของพืชและเชื้อทำให้ระบบเข้าสู่สมดุล เกิดการระบาดเป็นรอบ หรือประชากรล่มสลายได้อย่างไร
+- เปรียบเทียบผลของการตายที่เกิดจากเชื้อ ($\beta$) ภายในฤดู ระหว่างฤดู และทั้งสองช่วง
+- วิเคราะห์ผลของการแลกเปลี่ยน (trade-off) ระหว่างความสามารถในการแพร่เชื้อกับการทำให้พืชตาย
+
+## บทนำ
+
+ผลของเชื้อสาเหตุโรคต่อพืชมักแสดงออกเป็นการลดชีวมวล การลดการเจริญเติบโต หรือการเพิ่มอัตราการตาย ตัวอย่างที่ศึกษาละเอียดคือราสนิม *Puccinia lagenophorae* บนวัชพืช groundsel (*Senecio vulgaris*) ซึ่งยับยั้งการขยายของใบ ลดการสังเคราะห์แสงและน้ำหนักแห้ง ทำให้พืชเปราะบางต่ออากาศหนาวในฤดูหนาว และทำให้ต้นที่เป็นโรคชราภาพเร็วกว่าในฤดูร้อน [@paul1986; @paul1987] เชื้อยังเพิ่มการคายน้ำได้เมื่อแผลทำให้คิวทิเคิลของใบและลำต้นฉีกขาด ในวรรณกรรมระบาดวิทยาของสัตว์และมนุษย์ การตายที่เกิดจากเชื้อบางครั้งเรียกว่า "virulence" แต่บทนี้เลี่ยงคำนั้น เพราะในโรคพืช virulence มีความหมายต่างออกไป
+
+การทดลองทุ่งหญ้า Park Grass ที่ Rothamsted Research ประเทศอังกฤษ เริ่มตั้งแต่ ค.ศ. 1856 และใช้ติดตามการเปลี่ยนแปลงของประชากรและชุมชนพืชมายาวนาน [@silvertown2006] ประชากรพืชสองปี *Tragopogon pratensis* ในแปลงทดลองนี้มีรูปแบบการระบาด (outbreak pattern) คือเพิ่มขึ้นอย่างรวดเร็วแล้วลดลง และมีผู้ตั้งสมมติฐานว่าสาเหตุคือราสนิมแบบระบบ *Puccinia hysterium* การสังเกตที่ยังไม่ได้ตีพิมพ์ของ G. Edwards ตลอด 11 ปีพบว่าขนาดประชากรพืชตามหลังอุบัติการณ์ของโรคราว 2 ปี [@salama2015]
+
+*P. hysterium* เป็นราสนิมที่ครบวงจรบนพืชชนิดเดียว (autoecious) และไม่มีระยะยูรีดีนิโอสปอร์ (demicyclic) เชื่อว่าถ่ายทอดผ่านเทลิโอสปอร์ โดยเบสิดิโอสปอร์เข้าทำลายต้นปีแรก จากนั้นเชื้อเจริญเป็นระบบอยู่ในส่วนลำต้นใต้ดิน และสร้างเอเชียม (aecium) กับเอซิโอสปอร์บนต้นปีที่สองเมื่อต้นงอกขึ้นมาใหม่ เชื้อนี้ทำให้พืชเป็นหมันบางส่วน (partially sterilizing) [@salama2010; @salama2012]
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+## แบบจำลองที่ไม่มีการตายจากเชื้อ {#sec-baseline-model}
+
+### สมมติฐานและสมการ
+
+แบบจำลองนี้มาจาก @salama2012 และตั้งอยู่บนสมมติฐานหลักดังนี้ ระบบปิดไม่มีการอพยพเข้าออก พืชมีชีพจักรสองปี ปีแรกเป็นต้นที่ยังไม่ออกดอก ข้ามฤดูหนาวใต้ดิน แล้วงอกใหม่ ติดเมล็ด และตายในปีที่สอง ไม่มีธนาคารเมล็ดในดิน และพืชแบ่งตามสถานะโรคเป็น
+
+- $S_t$: ต้นปีแรกที่ปกติและอ่อนแอต่อการติดเชื้อ
+- $I_t$: ต้นปีที่สองที่เป็นโรคและสร้างสปอร์แพร่เชื้อ (infectious) ซึ่งไม่ติดเมล็ด
+- $R_t$: ต้นปีที่สองที่ไม่แพร่เชื้อ (removed) ซึ่งเป็นต้นเดียวที่ติดเมล็ด
+
+อัตราการตายพื้นฐานเท่ากันทุกกลุ่ม คือ $b$ ภายในฤดู และ $d$ ระหว่างฤดู ต้นปีแรกที่รอดภายในฤดู ($1 - b$) ติดเชื้อด้วยความน่าจะเป็นแบบปัวซง $1 - e^{-c(1 - b)I_t}$ โดย $c$ คือความน่าจะเป็นของการสัมผัสเชื้อ ต้นที่ติดเชื้อแล้ว (exposed; E) จะกลับมาเป็นต้นแพร่เชื้อในปีที่สองด้วยความน่าจะเป็น $p$ ส่วนที่เหลือรวมกับต้นที่ไม่ติดเชื้อกลายเป็น $R$ การงอกของต้นกล้าขึ้นกับความหนาแน่น (density-dependent) โดยมี $a$ เป็นอัตราการเกิดต้นกล้า และ $\lambda_{dd}$ เป็นพารามิเตอร์ความหนาแน่น เมื่อรวมกลุ่ม E เข้าไปในสมการแล้ว จะได้ระบบที่เหลือสามสมการ
+
+$$
+S_{t+1} = \frac{a (1 - b) R_t}{1 + (1 - b) \lambda_{dd} R_t}
+$$ {#eq-st}
+
+$$
+I_{t+1} = (1 - d)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} \right]
+$$ {#eq-it}
+
+$$
+R_{t+1} = (1 - b)(1 - d) \, S_t \left\{ 1 - p \left[ 1 - e^{-c (1 - b) I_t} \right] \right\}
+$$ {#eq-rt}
+
+สังเกตว่า $S_{t+1}$ ขึ้นกับ $R_t$ แต่ $I_{t+1}$ และ $R_{t+1}$ ขึ้นกับ $S_t$ ประชากรจึงประกอบด้วยสองรุ่นที่สลับกันปีเว้นปี ซึ่งเป็นลักษณะของพืชสองปี
+
+ฟังก์ชันด้านล่างรวมการตายจากเชื้อทั้งสองแบบไว้แล้ว ($\beta_w$ ภายในฤดู และ $\beta_b$ ระหว่างฤดู ซึ่งอธิบายใน @sec-within-season-mortality และ @sec-between-season-mortality) เมื่อ $\beta_w = \beta_b = 0$ จะได้ @eq-st ถึง @eq-rt ค่าเริ่มต้นของพารามิเตอร์เป็นค่าเดียวกับ procedure 1 ของต้นฉบับ
+
+```{r}
+#| label: sim-function
+simulate_rust_system <- function(
+  tmax = 50,
+  a = 30,          # seedling recruitment rate
+  b = 0.3,         # natural within-season mortality
+  d = 0.3,         # natural between-season mortality
+  c = 0.3,         # infection (exposure) probability
+  p = 0.7,         # probability that an exposed plant re-emerges as infectious
+  lambda_dd = 0.5, # density-dependency parameter
+  beta_w = 0,      # pathogen-induced mortality within seasons
+  beta_b = 0,      # pathogen-induced mortality between seasons
+  S0 = 20, I0 = 1, R0 = 2
+) {
+  S <- I <- R <- numeric(tmax)
+  S[1] <- S0; I[1] <- I0; R[1] <- R0
+  for (t in 1:(tmax - 1)) {
+    inf_prob <- 1 - exp(-c * (1 - b) * (1 - beta_w) * I[t])
+    S[t + 1] <- (a * (1 - b) * R[t]) / (1 + (1 - b) * lambda_dd * R[t])
+    I[t + 1] <- (1 - d) * (1 - beta_b) * (1 - b) * p * S[t] * inf_prob
+    R[t + 1] <- (1 - b) * (1 - d) * S[t] * (1 - p * inf_prob)
+  }
+  tibble(time = 1:tmax, S = S, I = I, R = R, N = S + I + R)
+}
+
+plot_sir <- function(df, title = NULL) {
+  df |>
+    pivot_longer(c(S, I, R), names_to = "Class", values_to = "Abundance") |>
+    mutate(Class = factor(Class, levels = c("S", "I", "R"))) |>
+    ggplot(aes(time, Abundance, linetype = Class)) +
+    geom_line(linewidth = 0.7) +
+    labs(x = "Time (years)", y = "Abundance", linetype = NULL, title = title)
+}
+```
+
+### สมดุล การระบาดเป็นรอบ และการล่มสลาย
+
+ต้นฉบับให้ลองเปลี่ยนพารามิเตอร์ในช่วงต่ำ กลาง และสูงตาม Table 23.1 เราเลือกสามชุดที่ให้พฤติกรรมต่างกันชัดเจน (@fig-baseline-dynamics)
+
+1. **ค่าเริ่มต้น:** พารามิเตอร์ของ procedure 1
+2. **เชื้อกลับมาแพร่เชื้อได้ทุกต้น:** เหมือนชุดแรก แต่ $p = 1$
+3. **เชื้อรุนแรงและพืชเติบโตดี:** พารามิเตอร์ของเชื้อระดับสูง ($c = 0.8$, $p = 1$) กับพารามิเตอร์ของพืชระดับสูง ($a = 60$, $b = d = 0.1$, $\lambda_{dd} = 0.2$)
+
+```{r}
+#| label: sim-baseline
+res_base <- simulate_rust_system(tmax = 50)
+res_outbreak <- simulate_rust_system(tmax = 300, p = 1)
+res_crash <- simulate_rust_system(tmax = 50, c = 0.8, p = 1, a = 60, b = 0.1, d = 0.1, lambda_dd = 0.2)
+
+eq_base <- tail(res_base, 1)
+
+# Outbreak scenario: intervals between epidemic peaks (I > 1) after year 100
+peaks <- res_outbreak |>
+  filter(time > 100, lag(I) < I, lead(I) < I, I > 1) |>
+  pull(time)
+outbreak_interval <- mean(diff(peaks))
+
+# Lagged correlation between disease proportion I/N and host population size N
+lag_cor <- tibble(lag = 0:6) |>
+  mutate(r = map_dbl(lag, \(k) {
+    i <- 101:(300 - 6)
+    cor(res_outbreak$I[i] / res_outbreak$N[i], res_outbreak$N[i + k])
+  }))
+best_lag <- lag_cor |> slice_min(r, n = 1)
+
+crash_year <- res_crash |> filter(N < 0.01) |> slice_head(n = 1) |> pull(time)
+```
+
+```{r}
+#| label: fig-baseline-dynamics
+#| fig-cap: "Population dynamics of the Tragopogon pratensis - Puccinia hysterium model without pathogen-induced mortality. A: default parameters of procedure 1 (stable equilibrium); B: as A but p = 1 (recurrent outbreaks, years 100-200 shown); C: high-range pathogen and host parameters (population crash)."
+#| fig-width: 9
+#| fig-height: 7
+(plot_sir(res_base, "A. Default parameters") /
+  plot_sir(filter(res_outbreak, time >= 100, time <= 200), "B. p = 1") /
+  plot_sir(res_crash, "C. c = 0.8, p = 1, a = 60, b = d = 0.1, lambda = 0.2")) +
+  plot_layout(guides = "collect")
+```
+
+ด้วยค่าเริ่มต้น (@fig-baseline-dynamics A) ประชากรแกว่งเล็กน้อยในช่วงแรกแล้วเข้าสู่สมดุลที่เสถียร มีต้นปีแรก $S \approx `r sprintf("%.1f", eq_base$S)`$ ต้นแพร่เชื้อ $I \approx `r sprintf("%.1f", eq_base$I)`$ และต้นติดเมล็ด $R \approx `r sprintf("%.1f", eq_base$R)`$ ต้นปีแรกจึงมีมากกว่ากลุ่มอื่น ตามที่ต้นฉบับบรรยายไว้
+
+เมื่อต้นที่ติดเชื้อทุกต้นกลับมาแพร่เชื้อได้ ($p = 1$; @fig-baseline-dynamics B) ระบบไม่เข้าสู่สมดุล แต่เกิดการระบาดซ้ำเป็นรอบ ห่างกันเฉลี่ยราว `r round(outbreak_interval, 1)` ปี ระหว่างการระบาด ต้นที่เป็นโรคลดลงจนเกือบเป็นศูนย์ ประชากรพืชฟื้นตัว แล้วเชื้อที่เหลืออยู่เล็กน้อยก็ระบาดใหม่ ในสถานการณ์นี้ สัดส่วนต้นที่เป็นโรค ($I/N$) มีสหสัมพันธ์เชิงลบสูงสุดกับขนาดประชากรพืช $N$ ในอีก `r best_lag$lag` ปีถัดไป ($r = `r sprintf("%.2f", best_lag$r)`$) ซึ่งคล้ายกับการหน่วง 2 ปีที่สังเกตได้ใน Park Grass แบบจำลองจึงอธิบายรูปแบบนี้ได้โดยไม่ต้องมีปัจจัยภายนอก แต่ยังไม่ใช่หลักฐานว่า *P. hysterium* เป็นสาเหตุจริง
+
+เมื่อทั้งเชื้อและพืชอยู่ในระดับสูง (@fig-baseline-dynamics C) ประชากรพืชขยายตัวเร็วในสองสามปีแรก เชื้อจึงระบาดรุนแรงจนเกือบไม่มีต้นที่ติดเมล็ด และประชากรทั้งหมดล่มสลายภายในปีที่ `r crash_year` ผลนี้ชี้ว่าการที่พืชเติบโตดีไม่ได้ช่วยให้ประชากรอยู่รอดเสมอไป ถ้าเชื้อใช้ความหนาแน่นของพืชที่สูงขึ้นแพร่ระบาดได้เร็วกว่า
+
+## การตายจากเชื้อภายในฤดู {#sec-within-season-mortality}
+
+ต้นที่ติดเชื้ออาจตายมากกว่าต้นปกติระหว่างฤดูเจริญเติบโต เช่น เพราะลำเลียงอาหารได้น้อยลงจนแข่งขันกับต้นปกติไม่ได้ ใน *S. vulgaris* ที่เป็นโรคราสนิม ต้นกล้าที่ติดเชื้อไม่ได้ตายเพิ่มขึ้น แต่ต้นที่โตเต็มที่ตายมากขึ้นและเติบโตช้าลง [@paul1987] จึงสมมติให้การตายเพิ่ม $\beta_w$ เกิดกับต้นแพร่เชื้อในปีที่สองภายในฤดู ต้นเหล่านี้ตายไปบางส่วนก่อนแพร่เชื้อได้เต็มที่ ความน่าจะเป็นของการติดเชื้อใน @eq-it และ @eq-rt จึงเปลี่ยนเป็น
+
+$$
+1 - e^{-c (1 - b)(1 - \beta_w) I_t}
+$$ {#eq-inf-term-beta}
+
+$\beta_w$ จึงอยู่ภายในเลขชี้กำลัง
+
+## การตายจากเชื้อระหว่างฤดู {#sec-between-season-mortality}
+
+@frantzen1999 พบว่า *S. vulgaris* ที่ติดเชื้อราสนิมปลายฤดูรอดชีวิตข้ามฤดูหนาวได้น้อยลง ทั้งที่ภายในฤดูอาจไม่ตายเพิ่ม ต้นฉบับจึงสมมติว่าต้นที่ติดเชื้อตายเพิ่มขึ้นระหว่างฤดูด้วยสัดส่วน $\beta_b$ ซึ่งอยู่นอกเลขชี้กำลัง
+
+$$
+I_{t+1} = (1 - d)(1 - \beta_b)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} \right]
+$$ {#eq-it-betw}
+
+ต้นฉบับให้ใส่ $\beta_b$ ใน $R_{t+1}$ ด้วย ในบทนี้เลือกใส่เฉพาะใน $I_{t+1}$ คือถือว่าต้นที่ติดเชื้อแต่เชื้อตายไปก่อนจะไม่ได้รับผลนี้ ผู้อ่านลองใส่ $(1 - \beta_b)$ ในส่วนของ $R_{t+1}$ ที่มาจากต้นติดเชื้อ แล้วเปรียบเทียบผลได้
+
+```{r}
+#| label: sim-mortality
+mortality_grid <- expand_grid(beta = c(0, 0.3, 0.6),
+                              timing = c("Within season", "Between seasons", "Both")) |>
+  mutate(res = pmap(list(beta, timing), \(bt, tm) {
+    simulate_rust_system(
+      tmax = 200,
+      beta_w = if (tm %in% c("Within season", "Both")) bt else 0,
+      beta_b = if (tm %in% c("Between seasons", "Both")) bt else 0
+    ) |> tail(1)
+  })) |>
+  unnest(res) |>
+  mutate(timing = factor(timing, levels = c("Within season", "Between seasons", "Both")))
+
+eq_of <- function(bt, tm) filter(mortality_grid, beta == bt, timing == tm)
+```
+
+```{r}
+#| label: tbl-mortality
+#| tbl-cap: "Equilibrium abundances (after 200 years) of the default model with pathogen-induced mortality beta applied within seasons, between seasons, or both."
+mortality_grid |>
+  select(Timing = timing, Beta = beta, S, I, R, N) |>
+  arrange(Timing, Beta) |>
+  knitr::kable(digits = 2)
+```
+
+```{r}
+#| label: fig-mortality
+#| fig-cap: "Equilibrium numbers of infectious (I) and seed-producing (R) plants in the default model as functions of pathogen-induced mortality beta applied within seasons, between seasons, or both."
+#| fig-width: 8
+#| fig-height: 4
+mortality_grid |>
+  pivot_longer(c(I, R), names_to = "Class", values_to = "Abundance") |>
+  ggplot(aes(beta, Abundance, linetype = timing, shape = timing)) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 2.5) +
+  facet_wrap(~Class, scales = "free_y") +
+  labs(x = "Pathogen-induced mortality (beta)", y = "Equilibrium abundance",
+       linetype = NULL, shape = NULL)
+```
+
+จาก @tbl-mortality และ @fig-mortality ที่ $\beta = 0.6$ การตายภายในฤดูลดต้นแพร่เชื้อที่สมดุลจาก `r sprintf("%.2f", eq_of(0, "Within season")$I)` เหลือ `r sprintf("%.2f", eq_of(0.6, "Within season")$I)` ขณะที่การตายระหว่างฤดูลดลงมากกว่า เหลือ `r sprintf("%.2f", eq_of(0.6, "Between seasons")$I)` แต่ทั้งสองแบบให้ต้นติดเมล็ดที่สมดุลเท่ากัน (`r sprintf("%.2f", eq_of(0.6, "Within season")$R)` เทียบกับ `r sprintf("%.2f", eq_of(0, "Within season")$R)` เมื่อไม่มีการตายจากเชื้อ) เหตุผลคือ $S$ และ $R$ ที่สมดุลขึ้นกับความน่าจะเป็นของการติดเชื้อเท่านั้น และในสมดุล $(1 - \beta_w)$ กับ $(1 - \beta_b)$ คูณกับ $c(1 - b)I$ ในรูปเดียวกัน ความน่าจะเป็นของการติดเชื้อจึงออกมาเท่ากัน การตายภายในฤดูลดการแพร่เชื้อของต้นที่เป็นโรคแต่ละต้น ส่วนการตายระหว่างฤดูลดจำนวนต้นที่เป็นโรคลงโดยตรง จำนวน $I$ ที่สมดุลจึงต่างกัน ผลที่น่าสนใจกว่าคือเมื่อมีการตายทั้งสองช่วง ($\beta = 0.6$) เชื้อหายไปจากประชากร ($I = `r sprintf("%.2f", eq_of(0.6, "Both")$I)`$) และพืชเพิ่มเป็น `r sprintf("%.1f", eq_of(0.6, "Both")$N)` ต้น ผลรวมของการตายสองช่วงจึงมากกว่าผลของแต่ละช่วงแยกกัน
+
+### การแลกเปลี่ยนระหว่างการแพร่เชื้อกับการทำให้พืชตาย
+
+ต้นฉบับให้พิจารณาว่าเชื้อสายพันธุ์ที่แพร่เชื้อได้ดีอาจทำให้พืชตายน้อย ส่วนสายพันธุ์ที่แพร่เชื้อได้น้อยอาจทำให้พืชตายมาก คือ $c$ กับ $\beta$ มีความสัมพันธ์ผกผันกัน เราสมมติความสัมพันธ์อย่างง่าย $\beta_b = 1 - c$ แล้วเทียบกับกรณีไม่มี trade-off ($\beta_b = 0$)
+
+```{r}
+#| label: sim-tradeoff
+tradeoff_df <- expand_grid(c = c(0.1, 0.2, 0.3, 0.5, 0.8),
+                           model = c("No trade-off (beta = 0)", "Trade-off (beta = 1 - c)")) |>
+  mutate(res = map2(c, model, \(cv, m) {
+    simulate_rust_system(tmax = 200, c = cv,
+                         beta_b = if (str_starts(m, "Trade")) 1 - cv else 0) |> tail(1)
+  })) |>
+  unnest(res, names_sep = "_")
+
+tr_of <- function(cv, m) filter(tradeoff_df, c == cv, str_starts(model, m))
+```
+
+```{r}
+#| label: fig-tradeoff
+#| fig-cap: "Equilibrium numbers of infectious plants (I) and total host population (N) in the default model across infection probabilities c, without and with an inverse trade-off between transmission and between-season pathogen-induced mortality (beta = 1 - c)."
+#| fig-width: 8
+#| fig-height: 4
+tradeoff_df |>
+  pivot_longer(c(res_I, res_N), names_to = "Variable", values_to = "Value") |>
+  mutate(Variable = recode(Variable, res_I = "Infectious plants (I)", res_N = "Total plants (N)")) |>
+  ggplot(aes(c, Value, linetype = model, shape = model)) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 2.5) +
+  facet_wrap(~Variable, scales = "free_y") +
+  labs(x = "Infection probability (c)", y = "Equilibrium abundance", linetype = NULL, shape = NULL) +
+  theme(legend.position = "bottom")
+```
+
+เมื่อไม่มี trade-off (@fig-tradeoff) ต้นแพร่เชื้อที่สมดุลแทบไม่เปลี่ยนเมื่อ $c \ge 0.2$ (ราว `r sprintf("%.1f", tr_of(0.3, "No")$res_I)` ต้น) เพราะความหนาแน่นของพืชปรับตัวลดลงชดเชย เมื่อมี trade-off สายพันธุ์ที่แพร่เชื้อน้อยแต่ทำให้พืชตายมาก ($c \le 0.2$, $\beta_b \ge 0.8$) คงอยู่ในประชากรไม่ได้ ($I = `r sprintf("%.2f", tr_of(0.1, "Trade")$res_I)`$) และสายพันธุ์ที่คงอยู่ได้มากที่สุดคือสายพันธุ์ที่แพร่เชื้อสูงและทำให้พืชตายน้อย ($c = 0.8$: $I = `r sprintf("%.1f", tr_of(0.8, "Trade")$res_I)`$) แต่ในกรณีนั้นพืชทั้งหมดก็ลดลงเหลือ `r sprintf("%.1f", tr_of(0.8, "Trade")$res_N)` ต้น เทียบกับ `r sprintf("%.1f", tr_of(0.1, "Trade")$res_N)` ต้นเมื่อเชื้อหายไป ในแบบจำลองนี้ การทำให้พืชตายมากจึงไม่เป็นประโยชน์ต่อเชื้อ เพราะลดจำนวนต้นแพร่เชื้อโดยตรงโดยไม่ได้อะไรตอบแทน
+
+## การตายจากเชื้อในระบบที่ระบาดเป็นรอบ {#sec-outbreak-mortality}
+
+การตายจากเชื้อมีผลต่อระบบที่ระบาดเป็นรอบ ($p = 1$ ใน @fig-baseline-dynamics B) ต่างจากระบบที่มีสมดุล
+
+```{r}
+#| label: sim-outbreak-mortality
+outbreak_summary <- expand_grid(beta = c(0, 0.3, 0.6),
+                                timing = c("Within season", "Between seasons", "Both")) |>
+  mutate(summary = pmap(list(beta, timing), \(bt, tm) {
+    res <- simulate_rust_system(
+      tmax = 300, p = 1,
+      beta_w = if (tm %in% c("Within season", "Both")) bt else 0,
+      beta_b = if (tm %in% c("Between seasons", "Both")) bt else 0
+    ) |> filter(time > 100)
+    tibble(`Max I` = max(res$I), `Min I` = min(res$I), `Mean N` = mean(res$N))
+  })) |>
+  unnest(summary)
+```
+
+```{r}
+#| label: tbl-outbreak-mortality
+#| tbl-cap: "Maximum and minimum numbers of infectious plants and mean total host population (years 101-300) in the outbreak scenario (p = 1) with pathogen-induced mortality beta applied within seasons, between seasons, or both."
+outbreak_summary |>
+  rename(Beta = beta, Timing = timing) |>
+  knitr::kable(digits = 2)
+```
+
+```{r}
+#| label: outbreak-values
+#| include: false
+ob_of <- function(bt, tm) filter(outbreak_summary, beta == bt, timing == tm)
+```
+
+ใน @tbl-outbreak-mortality เมื่อไม่มีการตายจากเชื้อ ต้นแพร่เชื้อแกว่งระหว่าง `r sprintf("%.2f", ob_of(0, "Within season")$"Min I")` ถึง `r sprintf("%.1f", ob_of(0, "Within season")$"Max I")` ต้น การตายจากเชื้อไม่ว่าช่วงใดลดความสูงของยอดการระบาด และเมื่อ $\beta$ สูงพอ การระบาดเป็นรอบจะหายไป ระบบเข้าสู่สมดุลแทน (ค่าสูงสุดและต่ำสุดของ $I$ เท่ากัน เช่น การตายภายในฤดูที่ $\beta = 0.6$ ให้ $I = `r sprintf("%.1f", ob_of(0.6, "Within season")$"Max I")`$ ตลอด) ส่วนการตายทั้งสองช่วงที่ $\beta = 0.6$ ทำให้เชื้อหายไป (ค่าสูงสุดของ $I$ หลังปีที่ 100 เท่ากับ `r signif(ob_of(0.6, "Both")$"Max I", 2)`) และประชากรพืชเฉลี่ยเพิ่มจาก `r sprintf("%.1f", ob_of(0, "Within season")$"Mean N")` เป็น `r sprintf("%.1f", ob_of(0.6, "Both")$"Mean N")` ต้น การตายจากเชื้อจึงไม่ได้ทำให้ประชากรพืชเสียหายมากขึ้นเสมอไป ในระบบนี้มันกลับทำให้เชื้อแพร่ต่อได้ยากขึ้นและประชากรพืชมั่นคงขึ้น
+
+## แบบฝึกหัดท้ายบท {#sec-ch23-exercises}
+
+1. **เงื่อนไขการล่มสลาย:** ใช้ช่วงพารามิเตอร์ต่ำ กลาง และสูงของ Table 23.1 ในต้นฉบับ (เช่น $a$ = 20, 30, 60) หาว่าชุดพารามิเตอร์ใดบ้างที่ทำให้ (ก) ประชากรล่มสลาย (ข) เข้าสู่สมดุลที่มีต้น $R$ มากกว่าต้น $I$ และ (ค) ระบาดเป็นรอบ อธิบายว่าการเติบโตของพืชที่ดีขึ้นทำให้ประชากรล่มสลายใน @fig-baseline-dynamics C ได้อย่างไร
+2. **ระนาบสถานะ (phase plane):** สำหรับ `res_outbreak` ใน @fig-baseline-dynamics B ให้พล็อต $I_t$ บนแกนนอนกับ $R_t$ บนแกนตั้ง โดยลากเส้นเชื่อมจุดของปีที่ต่อกัน รูปร่างของวิถีบอกอะไรเกี่ยวกับลำดับเหตุการณ์ระหว่างการระบาดของโรคกับการฟื้นตัวของต้นที่ติดเมล็ด
+3. **รูปแบบ trade-off:** เปลี่ยนความสัมพันธ์จาก $\beta_b = 1 - c$ เป็น $\beta_b = (1 - c)^2$ หรือใช้ $\beta_w$ แทน $\beta_b$ ข้อสรุปใน @fig-tradeoff เปลี่ยนไปหรือไม่
+4. **เปรียบเทียบกับโรคไวรัสของข้าว:** โรคเขียวเตี้ย (rice grassy stunt) และโรคใบหงิก (rice ragged stunt) มีเพลี้ยกระโดดสีน้ำตาลเป็นพาหะ ถ้าต้นข้าวที่ติดเชื้อในระยะกล้าแคระแกร็นและให้ผลผลิตน้อยมาก แต่ต้นที่ติดเชื้อช้าในระยะตั้งท้องยังให้ผลผลิตได้บางส่วน ความแตกต่างนี้เทียบได้กับการตายจากเชื้อภายในฤดูหรือระหว่างฤดูในบทนี้อย่างไร และระบบนาข้าวต่างจากพืชสองปีในธรรมชาติตรงไหนบ้าง
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@salama2015 เป็นต้นฉบับของแบบฝึกหัดในบทนี้ @salama2012 นำเสนอแบบจำลองฉบับเต็มของระบบ *T. pratensis* กับ *P. hysterium* @salama2010 รายงานผลของเชื้อต่อการสืบพันธุ์ของพืช @silvertown2006 ทบทวนประวัติและการค้นพบสำคัญทางนิเวศวิทยาตลอด 150 ปีของ Park Grass @kermack1927 เป็นบทความรากฐานของแบบจำลองแบบช่องในระบาดวิทยา @paul1987 ศึกษาผลของราสนิมต่อการรอดชีวิตและการสืบพันธุ์ของ groundsel ในแปลง และ @frantzen1999 ศึกษาการข้ามฤดูหนาวของราสนิมในพืชอาศัย

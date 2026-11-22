@@ -1,0 +1,215 @@
+# Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development {#sec-sanitation-vectors-susceptibility}
+
+<!-- เรียบเรียงจาก Chapter 29: Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development (Denis Fargette, Michael W. Shaw, and J. Michael Thresh), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับให้ผู้เรียนร่างเส้นโค้งด้วยมือก่อน แล้วตรวจด้วยการคำนวณ ในเล่มนี้ใช้ R คำนวณเส้นโค้งทุกสถานการณ์ของต้นฉบับ
+     พี่ต้นข้าว (22 พ.ย. 2026): ร่างก่อนหน้าใช้สูตรเวลาที่ได้จากสุขอนามัยแบบประมาณ ln(y0/y0') ซึ่งใช้ได้เฉพาะเมื่อ y เล็ก
+     และใช้ logistic กับประชากรพาหะแบบระฆัง ซึ่งต่างจากต้นฉบับ (monomolecular, เชื้อจากภายนอก) บทนี้เปลี่ยนให้ตรงต้นฉบับ -->
+
+## การเตรียมตัว {.unnumbered}
+
+บทนี้ใช้ `tidyverse` คำนวณและพล็อตเส้นการพัฒนาของโรค (disease progress curve) ภายใต้การเปลี่ยนแปลงของระบบโรคพืช ต้นฉบับตั้งใจให้ผู้เรียนฝึกสัญชาตญาณทางระบาดวิทยาด้วยการร่างเส้นโค้งด้วยมือก่อน การวาดด้วยมือบังคับให้คิดถึงภาพรวมโดยไม่หลงไปกับรายละเอียดบนจอ ผู้อ่านจึงควรลองร่างเส้นโค้งของแต่ละสถานการณ์บนกระดาษก่อนรันโค้ด แล้วค่อยเทียบกับรูปในบท
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายผลของสุขอนามัย (sanitation) ต่อการระบาดด้วยแบบจำลองลอจิสติก และเหตุที่ผลนั้นขึ้นกับอัตราการเพิ่มของโรค
+- คำนวณเวลาที่สุขอนามัยชะลอการระบาดได้
+- อธิบายผลของประชากรพาหะที่เปลี่ยนตามเวลาต่อเส้นการพัฒนาของโรค เมื่อเชื้อมาจากภายนอกแปลง
+- อธิบายผลของความอ่อนแอของพืชที่ลดลงตามอายุ และรู้จักรูปร่างเส้นโค้งที่เกิดขึ้น
+- เลือกระหว่างแบบจำลองลอจิสติกกับ monomolecular ตามแหล่งของเชื้อ
+
+## บทนำ
+
+แบบจำลองการพัฒนาของโรคอย่างง่ายช่วยให้คิดผลของการเปลี่ยนแปลงในระบบโรคพืชได้อย่างเป็นระบบ บทนี้ใช้สองแบบที่ง่ายที่สุด คือแบบจำลอง monomolecular และแบบจำลองลอจิสติก ทั้งสองมีพารามิเตอร์อัตราที่บอกว่าโรคเพิ่มเร็วเพียงใด [@vanderplank1963] แต่ในแปลงจริงอัตรานี้ไม่คงที่เสมอไป ต้นฉบับยกตัวอย่างสามเรื่องที่มีความสำคัญในทางปฏิบัติ คือ
+
+1. **สุขอนามัย:** ลดหรือกำจัดเชื้อเริ่มต้น เช่น ปลูกเมล็ดพันธุ์ที่มีเชื้อน้อยมากสำหรับโรคใบด่างผักกาดหอม (Lettuce mosaic virus) ซึ่งถ่ายทอดทางเมล็ดและมีเพลี้ยอ่อน *Myzus persicae* เป็นพาหะ แช่หัวพันธุ์มันฝรั่งในน้ำร้อนที่ควบคุมอุณหภูมิและเวลาเพื่อลดโรคแข้งดำ (blackleg) หรือตากดินด้วยแสงอาทิตย์ (solarization) เพื่อลดโรคเหี่ยวของมะเขือเทศ
+2. **ประชากรพาหะที่เปลี่ยนตามเวลา:** เช่น เพลี้ยจักจั่น *Cicadulina mbila* ซึ่งเป็นพาหะหลักของ Maize streak virus ในแอฟริกาตะวันออกและกลาง มีน้อยในปลายฤดูแล้งแต่เพิ่มขึ้นตลอดฤดูฝน และแมลงหวี่ขาว *Bemisia tabaci* พาหะของ cassava mosaic geminiviruses มีจำนวนเปลี่ยนไปตามฤดูอย่างคาดการณ์ได้
+3. **ความอ่อนแอของพืชที่เปลี่ยนตามอายุ:** เช่น ความต้านทานเมื่อโตเต็มวัย (mature plant resistance) ต่อราสนิมและราแป้ง ใบแอปเปิลที่อ่อนแอต่อโรคสะแคบน้อยลงเมื่อเข้าฤดูร้อน มันฝรั่งที่อ่อนแอต่อไวรัสหลายชนิดซึ่งมีเพลี้ยอ่อนเป็นพาหะน้อยลงเมื่อโตขึ้น และมันสำปะหลังบางพันธุ์ที่อ่อนแอต่อ cassava mosaic geminiviruses น้อยลงเมื่อแก่ขึ้น ในทางกลับกัน ความอ่อนแออาจเพิ่มตามอายุก็ได้ เช่น เชื้อที่ก่อโรครุนแรงน้อยอย่าง *Phaeosphaeria nodorum* บนข้าวสาลีและข้าวบาร์เลย์
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+## สุขอนามัยกับแบบจำลองลอจิสติก {#sec-sanitation-dynamics}
+
+พิจารณาพืชฤดูเดียวที่เชื้อมาจากต้นที่เป็นโรคในแปลงเท่านั้น และการระบาดอธิบายได้ด้วยแบบจำลองลอจิสติกที่มีอัตราคงที่ ตัวอย่างคือมันสำปะหลังที่ปลูกจากท่อนพันธุ์ ซึ่งเชื้อเริ่มต้นมาจากท่อนพันธุ์ที่ตัดจากต้นที่ติดเชื้อในปีก่อน ให้ $y$ คือสัดส่วนต้นที่เป็นโรค $t$ คือเวลา $y_0$ คือสัดส่วนต้นที่เป็นโรค ณ เวลา $0$ และ $r_L$ คืออัตราการเพิ่มต่อหน่วยของโรคเมื่อแปลงเกือบปลอดโรคทั้งหมด
+
+$$
+\frac{dy}{dt} = r_L \, y \, (1 - y) \quad \Longrightarrow \quad y(t) = \frac{1}{1 + \left(\dfrac{1 - y_0}{y_0}\right) e^{-r_L t}}
+$$ {#eq-logistic-basic}
+
+ในกรอบนี้ สุขอนามัยคือการลด $y_0$ เป็น $y_0' < y_0$ เมื่อแปลงสมการเป็น logit จะได้ $\ln[y/(1 - y)] = \ln[y_0/(1 - y_0)] + r_L t$ ซึ่งเป็นเส้นตรงที่มีความชัน $r_L$ การลด $y_0$ จึงเลื่อนเส้นตรงนี้ไปทางขวา เวลาที่สุขอนามัยชะลอการระบาด ($\Delta t$) คือเวลาที่ต้องใช้ให้โรคถึงระดับเดียวกับเดิม
+
+$$
+\Delta t = \frac{1}{r_L} \left[ \ln\left(\frac{y_0}{1 - y_0}\right) - \ln\left(\frac{y_0'}{1 - y_0'}\right) \right]
+$$ {#eq-vanderplank-time}
+
+เมื่อ $y_0$ และ $y_0'$ เล็กมาก $1 - y \approx 1$ สมการนี้ลดรูปเหลือ $\Delta t \approx \ln(y_0 / y_0') / r_L$ แต่ถ้า $y_0$ ไม่เล็ก เช่น 40% ค่าประมาณนี้จะต่ำกว่าค่าจริงมาก
+
+ต้นฉบับให้เปรียบเทียบสองระบบ ระบบแรกระบาดช้า อาจเทียบได้กับโรคใบด่างมันสำปะหลัง $r_L = 0.125$ ต่อเดือน ท่อนพันธุ์ติดเชื้อ 40% และสุขอนามัยลดลงเหลือ 20%, 10% หรือ 5% ระบบที่สองระบาดเร็ว อาจเทียบได้กับ Lettuce mosaic virus $r_L = 2$ ต่อเดือน เมล็ดติดเชื้อ 5% และสุขอนามัยลดลงเหลือ 1% หรือ 0.1%
+
+```{r}
+#| label: sim-sanitation
+logistic_curve <- function(t, y0, r) 1 / (1 + ((1 - y0) / y0) * exp(-r * t))
+logit <- function(p) log(p / (1 - p))
+sanitation_delay <- function(y0, y0_new, r) (logit(y0) - logit(y0_new)) / r
+
+slow <- expand_grid(y0 = c(0.40, 0.20, 0.10, 0.05), time = seq(0, 12, by = 0.1)) |>
+  mutate(y = logistic_curve(time, y0, r = 0.125), system = "A. Slow epidemic (rL = 0.125 per month)")
+fast <- expand_grid(y0 = c(0.05, 0.01, 0.001), time = seq(0, 3, by = 0.025)) |>
+  mutate(y = logistic_curve(time, y0, r = 2), system = "B. Fast epidemic (rL = 2 per month)")
+
+delays <- bind_rows(
+  tibble(system = "Slow", r = 0.125, y0 = 0.40, y0_new = c(0.20, 0.10, 0.05)),
+  tibble(system = "Fast", r = 2, y0 = 0.05, y0_new = c(0.01, 0.001))
+) |>
+  mutate(delay_exact = sanitation_delay(y0, y0_new, r),
+         delay_approx = log(y0 / y0_new) / r)
+dl <- function(sys, new) filter(delays, system == sys, y0_new == new)
+```
+
+```{r}
+#| label: fig-sanitation-comparison
+#| fig-cap: "Logistic disease progress curves showing the effect of sanitation (reducing the initial incidence y0) in a slow epidemic over 12 months (A) and a fast epidemic over 3 months (B)."
+#| fig-width: 9
+#| fig-height: 4.5
+plot_logistic <- function(df) {
+  ggplot(df, aes(time, y, linetype = factor(y0))) +
+    geom_line(linewidth = 0.8) +
+    scale_y_continuous(limits = c(0, 1)) +
+    labs(x = "Time (months)", y = "Disease incidence (proportion)", linetype = "y0",
+         title = unique(df$system))
+}
+plot_logistic(slow) + plot_logistic(fast)
+```
+
+```{r}
+#| label: tbl-sanitation-delay
+#| tbl-cap: "Delay in epidemic development (months) gained by sanitation in the slow and fast epidemics, calculated exactly on the logit scale and with the small-y approximation ln(y0/y0')/rL."
+delays |>
+  select(System = system, `rL (per month)` = r, y0, `y0 after sanitation` = y0_new,
+         `Delay, exact` = delay_exact, `Delay, approximation` = delay_approx) |>
+  knitr::kable(digits = 3)
+```
+
+ในระบบที่ระบาดช้า (@fig-sanitation-comparison A) การลดท่อนพันธุ์ที่ติดเชื้อจาก 40% เหลือ 20% ชะลอการระบาดได้ `r sprintf("%.1f", dl("Slow", 0.2)$delay_exact)` เดือน และถ้าลดเหลือ 5% ชะลอได้ `r sprintf("%.1f", dl("Slow", 0.05)$delay_exact)` เดือน ซึ่งนานกว่าอายุพืชที่พิจารณา (12 เดือน) เมื่อสิ้นปี โรคจึงยังน้อยกว่าแปลงที่ไม่ได้ทำสุขอนามัยมาก (`r sprintf("%.0f", 100 * logistic_curve(12, 0.05, 0.125))`% เทียบกับ `r sprintf("%.0f", 100 * logistic_curve(12, 0.40, 0.125))`%) สังเกตว่าในช่วง incidence กลาง ๆ นี้ เส้นลอจิสติกโค้งน้อยมากจนแทบเป็นเส้นตรง ในระบบที่ระบาดเร็ว (@fig-sanitation-comparison B) การลดเมล็ดที่ติดเชื้อจาก 5% เหลือ 1% ชะลอได้เพียง `r sprintf("%.2f", dl("Fast", 0.01)$delay_exact)` เดือน และลดเหลือ 0.1% ชะลอได้ `r sprintf("%.1f", dl("Fast", 0.001)$delay_exact)` เดือน แม้ลดเชื้อเริ่มต้นลง 50 เท่า โรคยังถึง `r sprintf("%.0f", 100 * logistic_curve(3, 0.001, 2))`% ภายในสามเดือน ผลของสุขอนามัยจึงขึ้นกับ $r_L$ อย่างมาก และสำหรับโรคที่ระบาดเร็ว เชื้อเริ่มต้นต้องต่ำมากจริง ๆ จึงจะได้ผล ซึ่งเป็นเหตุที่เมล็ดพันธุ์ผักกาดหอมมีเกณฑ์การติดเชื้อที่ยอมรับได้ต่ำมาก
+
+@tbl-sanitation-delay แสดงด้วยว่า ถ้าใช้สูตรประมาณ $\ln(y_0/y_0')/r_L$ กับระบบที่ระบาดช้าซึ่ง $y_0 = 40\%$ จะได้เวลาชะลอต่ำกว่าค่าจริงราว `r round(100 * (1 - dl("Slow", 0.2)$delay_approx / dl("Slow", 0.2)$delay_exact))`% ส่วนในระบบที่ระบาดเร็วซึ่ง $y_0$ เล็ก สูตรประมาณให้ค่าใกล้ค่าจริง ทั้งหมดนี้สมมติว่าไม่มีเชื้อเข้ามาจากภายนอก ถ้าเชื้อแพร่ได้ไกลด้วยลมหรือพาหะ เชื้อจากภายนอกจะสำคัญกว่าเชื้อในแปลง และสุขอนามัยในแปลงจะได้ผลน้อย
+
+## ประชากรพาหะที่เปลี่ยนตามเวลา {#sec-vector-dynamics}
+
+พิจารณาพืชฤดูเดียวที่มีฤดูปลูก 6 เดือน ซึ่งเชื้อเข้ามาจากภายนอกแปลงทั้งหมด เช่น จากวัชพืชข้ามปี และเชื้อที่เกิดในแปลงแทบไม่มีส่วนต่อการระบาด ตัวอย่างที่ใช้คิดคือ Maize streak virus ในข้าวโพดที่ปลูกต่างเวลากัน ในกรณีนี้แบบจำลอง monomolecular เหมาะกว่าลอจิสติก เพราะปริมาณเชื้อที่เข้ามาไม่ขึ้นกับสัดส่วนต้นที่เป็นโรคในแปลง
+
+$$
+\frac{dy}{dt} = r_M(t) \, (1 - y) \quad \Longrightarrow \quad y(t) = 1 - (1 - y_0) \exp\left[-\int_0^t r_M(s) \, ds\right]
+$$ {#eq-monomolecular}
+
+$r_M$ มีความหมายต่างจาก $r_L$ ใน @eq-logistic-basic $r_L$ คืออัตราการเพิ่มต่อหน่วยของโรคที่มีอยู่ ส่วน $r_M$ คือปริมาณเชื้อที่เข้ามาจากภายนอกต่อหน่วยเวลา ต้นฉบับเปรียบเทียบไว้ว่า $r_L$ เหมือนอัตราดอกเบี้ยทบต้นของบัญชีเงินฝาก ส่วน $r_M$ เหมือนเงินที่ฝากเพิ่มทุกวัน การเปลี่ยนแปลงของจำนวนพาหะหรือประสิทธิภาพของพาหะจึงแทนได้ด้วย $r_M$ ที่เปลี่ยนตามเวลา
+
+ต้นฉบับให้เปรียบเทียบสามสถานการณ์ที่มีจำนวนพาหะเฉลี่ยตลอดฤดูเท่ากัน ($y_0 = 0$ และ $t$ เป็นเดือน)
+
+- **พาหะคงที่:** $r_M = 1$ ต่อเดือน (สถานการณ์อ้างอิง)
+- **พาหะลดลงเป็นเส้นตรงจนเป็นศูนย์:** $r_M = 2 - t/3$ เช่น ข้าวโพดที่ให้น้ำชลประทานและปลูกปลายฤดูฝน ซึ่งพาหะมีมากที่สุดหลังปลูก
+- **พาหะเพิ่มขึ้นเป็นเส้นตรงจากศูนย์:** $r_M = t/3$ เช่น ข้าวโพดที่ปลูกต้นฤดูฝน
+
+```{r}
+#| label: sim-vector-model
+# Cumulative inoculum, integral of r_M from 0 to t, for each scenario
+vector_scenarios <- list(
+  "Constant (rM = 1)" = \(t) t,
+  "Decreasing (rM = 2 - t/3)" = \(t) 2 * t - t^2 / 6,
+  "Increasing (rM = t/3)" = \(t) t^2 / 6
+)
+rate_functions <- list(
+  "Constant (rM = 1)" = \(t) rep(1, length(t)),
+  "Decreasing (rM = 2 - t/3)" = \(t) 2 - t / 3,
+  "Increasing (rM = t/3)" = \(t) t / 3
+)
+
+vector_df <- imap_dfr(vector_scenarios, \(cum_fun, nm) {
+  tibble(time = seq(0, 6, by = 0.05), scenario = nm) |>
+    mutate(rM = rate_functions[[nm]](time), y = 1 - exp(-cum_fun(time)))
+}) |>
+  mutate(scenario = factor(scenario, levels = names(vector_scenarios)))
+y_at <- function(sc, tt) vector_df |> filter(str_starts(scenario, sc), abs(time - tt) < 1e-9) |> pull(y)
+```
+
+```{r}
+#| label: fig-vector-plot
+#| fig-cap: "Vector activity (A) and the resulting monomolecular disease progress curves (B) over a 6-month season when inoculum comes only from outside the field. All three vector scenarios have the same mean activity over the season; y0 = 0."
+#| fig-width: 9
+#| fig-height: 4.5
+p_rate <- ggplot(vector_df, aes(time, rM, linetype = scenario)) +
+  geom_line(linewidth = 0.8) +
+  labs(x = "Time (months)", y = "rM (per month)", linetype = NULL, title = "A. Vector activity")
+p_y <- ggplot(vector_df, aes(time, y, linetype = scenario)) +
+  geom_line(linewidth = 0.8) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "Time (months)", y = "Disease incidence (proportion)", linetype = NULL,
+       title = "B. Disease progress")
+(p_rate + p_y) + plot_layout(guides = "collect") & theme(legend.position = "bottom")
+```
+
+จาก @fig-vector-plot เมื่อสิ้นฤดู ทั้งสามสถานการณ์มี incidence เท่ากัน (`r sprintf("%.3f", y_at("Constant", 6))`) เพราะปริมาณเชื้อสะสมทั้งฤดูเท่ากัน แต่จังหวะเวลาต่างกันมาก เมื่อพาหะมีมากตั้งแต่ต้นฤดู โรคเพิ่มเร็วกว่าสถานการณ์อ้างอิงในช่วงแรก (`r sprintf("%.0f", 100 * y_at("Decreasing", 1))`% ภายในเดือนแรก เทียบกับ `r sprintf("%.0f", 100 * y_at("Constant", 1))`%) และ $r_M$ ลดลงเท่ากับค่าอ้างอิงในเดือนที่ 3 ส่วนเมื่อพาหะเพิ่มขึ้นจากศูนย์ โรคแทบไม่เกิดในช่วงแรก (`r sprintf("%.0f", 100 * y_at("Increasing", 1))`% ในเดือนแรก และ `r sprintf("%.0f", 100 * y_at("Increasing", 2))`% ในเดือนที่สอง)
+
+Maize streak virus ลดผลผลิตข้าวโพดมากถ้าติดเชื้อเร็ว แต่แทบไม่ลดถ้าติดเชื้อช้า ภายใต้สมมติฐานของแบบจำลองนี้ การปลูกต้นฤดูฝนซึ่งพาหะเพิ่มขึ้นทีหลังจึงลดความเสียหายได้มากกว่าการปลูกปลายฤดูฝน แม้ incidence เมื่อสิ้นฤดูจะเท่ากัน ตัวอย่างนี้แสดงว่า incidence เมื่อสิ้นฤดูอย่างเดียวบอกความเสียหายได้ไม่ครบ ต้องดูว่าต้นติดเชื้อเมื่อใดด้วย
+
+## ความอ่อนแอของพืชที่ลดลงตามอายุ {#sec-mature-resistance}
+
+ใช้ระบบเดียวกับหัวข้อที่แล้ว โดยให้จำนวนพาหะคงที่ แต่ความอ่อนแอของพืชลดลงตามอายุ ผลต่อแบบจำลองเหมือนกับการลดของ $r_M$ ต้นฉบับให้เปรียบเทียบสามรูปแบบ
+
+- ลดลงเป็นเส้นตรง $r_M = 2 - t/3$ ซึ่งให้ผลเหมือนพาหะลดลงใน @sec-vector-dynamics ทุกประการ
+- ลดลงแบบเอกซ์โพเนนเชียล $r_M = 2 e^{-t/3}$
+- ลดลงแบบเอกซ์โพเนนเชียลอย่างรวดเร็ว $r_M = 2 e^{-2t}$
+
+เมื่อ $r_M = a e^{-bt}$ ปริมาณเชื้อสะสมคือ $\int_0^t a e^{-bs} ds = (a/b)(1 - e^{-bt})$ ซึ่งเข้าใกล้ $a/b$ เมื่อ $t$ มาก incidence จึงมีขีดสูงสุดเท่ากับ $1 - e^{-a/b}$ แม้ยังมีต้นที่ไม่เป็นโรคเหลืออยู่
+
+```{r}
+#| label: sim-mature-resistance
+suscept_scenarios <- list(
+  "Constant (rM = 1)" = \(t) t,
+  "Linear decline (rM = 2 - t/3)" = \(t) 2 * t - t^2 / 6,
+  "Exponential decline (rM = 2 exp(-t/3))" = \(t) 6 * (1 - exp(-t / 3)),
+  "Fast exponential decline (rM = 2 exp(-2t))" = \(t) 1 - exp(-2 * t)
+)
+suscept_df <- imap_dfr(suscept_scenarios, \(cum_fun, nm) {
+  tibble(time = seq(0, 6, by = 0.05), scenario = nm, y = 1 - exp(-cum_fun(time)))
+}) |>
+  mutate(scenario = factor(scenario, levels = names(suscept_scenarios)))
+plateau_fast <- 1 - exp(-2 / 2)
+y_fast_6 <- suscept_df |> filter(str_starts(scenario, "Fast"), abs(time - 6) < 1e-9) |> pull(y)
+```
+
+```{r}
+#| label: fig-mature-resistance
+#| fig-cap: "Monomolecular disease progress curves over a 6-month season with constant vector numbers and host susceptibility that is constant or declines with plant age (linearly, exponentially, or rapidly exponentially); y0 = 0."
+#| fig-width: 8
+#| fig-height: 4.5
+ggplot(suscept_df, aes(time, y, linetype = scenario)) +
+  geom_hline(yintercept = plateau_fast, linetype = "dotted", colour = "grey50") +
+  geom_line(linewidth = 0.8) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "Time (months)", y = "Disease incidence (proportion)", linetype = NULL) +
+  theme(legend.position = "right")
+```
+
+ใน @fig-mature-resistance เมื่อความอ่อนแอลดลงแบบเอกซ์โพเนนเชียลช้า ๆ ($2e^{-t/3}$) $r_M$ สูงกว่าค่าอ้างอิงในช่วงแรกและต่ำกว่าในช่วงหลัง เส้นโค้งจึงขึ้นเร็วในช่วงแรกแล้วค่อย ๆ เข้าใกล้ 1 แต่ถ้าความอ่อนแอลดลงเร็วมาก ($2e^{-2t}$) incidence หยุดอยู่ที่ราว `r sprintf("%.0f", 100 * plateau_fast)`% (เมื่อสิ้นฤดูเท่ากับ `r sprintf("%.1f", 100 * y_fast_6)`%) ทั้งที่ยังมีต้นที่ไม่เป็นโรคอีกราว `r sprintf("%.0f", 100 * (1 - plateau_fast))`% เส้นโค้งที่ขึ้นเร็วแล้วราบลงที่ระดับต่ำกว่า 100% แบบนี้มักถูกตีความว่าเป็นการระบาดแบบ monomolecular ที่มีขีดสูงสุดต่ำกว่า 1 จึงต้องระวังการตีความรูปร่างของเส้นโค้งเพียงอย่างเดียว เพราะเส้นโค้งแบบเดียวกันอาจเกิดจากกลไกต่างกันได้
+
+ในทางปฏิบัติ ถ้าพืชต้านทานโรคได้มากขึ้นเมื่อโตขึ้น การป้องกันพืชในช่วงต้น เช่น คลุกเมล็ดด้วยสารป้องกันแมลงพาหะหรือหลีกเลี่ยงการปลูกในช่วงที่พาหะมีมาก จะคุ้มค่ามากกว่าการป้องกันในช่วงปลาย ตัวอย่างในข้าวคือโรคใบสีส้ม (rice tungro disease) ซึ่งต้นข้าวอ่อนแอที่สุดในระยะกล้าและแตกกอ
+
+## แบบฝึกหัดท้ายบท {#sec-ch29-exercises}
+
+1. **เวลาที่ได้จากสุขอนามัย:** เชื้อชนิดหนึ่งมี $r_L = 0.08$ ต่อวัน ถ้าไถกลบตอซังแล้ว $y_0$ ลดจาก 5% เหลือ 0.05% ใช้ @eq-vanderplank-time คำนวณเวลาที่ชะลอได้ และเทียบกับสูตรประมาณ ถ้าพืชมีอายุ 90 วันและโรคทำให้เสียหายเมื่อ incidence เกิน 50% สุขอนามัยนี้เพียงพอหรือไม่
+2. **ร่างก่อนคำนวณ:** ร่างเส้นโค้งของระบบที่ระบาดช้าเมื่อ $y_0 = 10\%$ บนกระดาษก่อน แล้วเทียบกับ @fig-sanitation-comparison A เส้นที่ร่างต่างจากเส้นที่คำนวณตรงไหน
+3. **เชื้อจากภายนอกกับสุขอนามัย:** ถ้าเชื้อมาจากภายนอกด้วยอัตราคงที่ตาม @eq-monomolecular การลด $y_0$ ในแปลงจะชะลอการระบาดได้หรือไม่ เปรียบเทียบผลของการลด $y_0$ จาก 10% เป็น 1% ในแบบจำลอง monomolecular ($r_M = 1$ ต่อเดือน) กับในแบบจำลองลอจิสติก
+4. **เวลาปลูกกับพาหะ:** เพลี้ยจักจั่นสีเขียว (*Nephotettix virescens*) ซึ่งเป็นพาหะของโรคใบสีส้ม มักเข้าสู่แปลงในช่วงไม่กี่สัปดาห์หลังปักดำ ถ้าใช้พันธุ์ข้าวที่ต้านทานแมลงพาหะ หรือเลื่อนวันปลูก ปัจจัยใดในบทนี้ที่จะเปลี่ยนไป ($r_M(t)$ หรือความอ่อนแอของพืช) และควรเลือกวันปลูกอย่างไร
+5. **ความอ่อนแอที่เพิ่มตามอายุ:** สร้างสถานการณ์ที่ความอ่อนแอเพิ่มขึ้นตามอายุ เช่น $r_M = t/3$ หรือ $r_M = 0.2 e^{t/3}$ แล้วเปรียบเทียบกับ @fig-mature-resistance ระบบโรคแบบใดในธรรมชาติที่อาจเป็นแบบนี้
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@fargette2015 เป็นต้นฉบับของแบบฝึกหัดในบทนี้ @vanderplank1963 เป็นตำราคลาสสิกที่วางรากฐานของ sanitation และพารามิเตอร์อัตรา @fargette1994 วิเคราะห์ความก้าวหน้าตามเวลาของโรคใบด่างมันสำปะหลังแอฟริกา ซึ่งเป็นตัวอย่างการระบาดช้าในบทนี้ และ @jeger2004 ทบทวนแบบจำลองพลวัตของโรคไวรัสพืชที่มีแมลงเป็นพาหะและผลของมาตรการควบคุม

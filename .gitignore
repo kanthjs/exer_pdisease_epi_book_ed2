@@ -1,10 +1,12 @@
 /.quarto/
+/.quarto_data/
 /_book/
 *_cache/
 *_files/
 *.log
 *.aux
 *.toc
+*.tex
 .Rhistory
 .RData
 .Rproj.user/

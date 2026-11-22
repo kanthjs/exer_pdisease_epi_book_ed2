@@ -61,7 +61,7 @@
 คำสั่ง:
 ```bash
 quarto preview                # ดูฉบับเว็บระหว่างเขียน
-quarto render --to pdf        # ฉบับพิมพ์
+quarto render --to thai-book-pdf   # ฉบับพิมพ์ (ห้ามใช้ --to pdf ดูข้อ 6)
 quarto render                 # ทั้งหมด -> _book/
 quarto publish gh-pages       # เผยแพร่เว็บ
 ```
@@ -90,7 +90,7 @@ quarto publish gh-pages       # เผยแพร่เว็บ
 - เนื้อหาจริงอยู่ในไฟล์ย่อย เวลาแก้หรือ grep หา label ให้ดูใน `_NN/` ด้วย
   label/cross-ref ใช้ข้ามไฟล์ย่อยได้ตามปกติ path รูปเขียนเทียบกับรากโปรเจกต์ (เช่น `figures/ch04/...`) เพราะ include แทรกข้อความตรง ๆ
 - chunk R ในไฟล์ย่อยรันต่อกันตามลำดับ include (ตัวแปรจากไฟล์ก่อนหน้าใช้ต่อได้) ห้ามสลับลำดับ include โดยไม่ตรวจว่า chunk ที่ใช้ตัวแปรตามมาทีหลัง
-- render ตรวจด้วยไฟล์หลัก: `quarto render 04-temporal-foundations.qmd --to html`
+- render ตรวจด้วยไฟล์หลัก: `quarto render 04-temporal-foundations.qmd --to thai-book-html`
 - แยกแล้ว: บท 3 (`_03/`, 6 ไฟล์) บท 4 (`_04/`, 8 ไฟล์) บท 5 (`_05/`, 7 ไฟล์) บท 8 (`_08/`, 7 ไฟล์) บท 9 (`_09/`, 10 ไฟล์) บท 10 (`_10/`, 10 ไฟล์) บท 11 (`_11/`, 6 ไฟล์) และบท 12 (`_12/`, 7 ไฟล์)
 - รูปจากไฟล์ภาพ `![...](...){#fig-...}` ต้องมีบรรทัดว่างก่อนและหลัง (รวมถึงก่อนคอมเมนต์ `<!-- -->`) ไม่อย่างนั้นจะไม่เป็นรูปที่มีเลขและ cross-ref หาไม่เจอ
 
@@ -106,6 +106,9 @@ quarto publish gh-pages       # เผยแพร่เว็บ
 - ชื่อเฉพาะหรือคำทับศัพท์ที่ตัดบรรทัดผิดที่: แก้เฉพาะจุดด้วย `\mbox{...}` (เฉพาะ PDF)
   หรือใส่ zero-width space (U+200B)
 - ห้ามเปลี่ยน pdf-engine เป็น pdflatex (ไม่รองรับฟอนต์ไทยแบบ Unicode)
+- (22 พ.ย. 2026) render ต้องใช้ชื่อ format ของ extension คือ `--to thai-book-pdf` หรือ `--to thai-book-html`
+  `--to pdf` หรือ `--to html` จะได้ format พื้นฐานของ Quarto ที่ไม่มีค่าใน extension เลย (ฟอนต์, ป้าย crossref ภาษาไทย, `dev: ragg_png`)
+  อาการคือ PDF ล้มด้วย `invalid font type` ที่กราฟแรกซึ่งใช้ Google Sans เพราะ knitr กลับไปใช้ device `pdf`
 - ยังไม่ใช้ Typst สำหรับ PDF เพราะการตัดคำไทยยังไม่นิ่ง (สถานะ ณ พ.ย. 2026) ทบทวนได้ในอนาคต
 - ก่อนส่งโรงพิมพ์: ตรวจ `pdffonts _book/*.pdf` ว่าทุกฟอนต์ embedded
   (เครื่องผู้เขียนไม่มี `pdffonts` ใช้ `pdftools::pdf_fonts()` ใน R แทน)
@@ -155,5 +158,6 @@ quarto publish gh-pages       # เผยแพร่เว็บ
 - (22 พ.ย. 2026) เพิ่มบทจากต้นฉบับ APS บท 6–20 เป็นไฟล์ `06-*.qmd` ถึง `20-*.qmd` (ต้นฉบับไม่มีบท 18 ชื่อไฟล์ใช้เลขต้นฉบับ แต่เลขบทในเล่มนับต่อเนื่อง ตกลง 22 พ.ย. 2026 ว่าไม่เว้นเลข 18)
   ไฟล์ข้อมูลเสริมของต้นฉบับไม่มี ทุกบทจึงใช้ข้อมูลสมมติที่บอกไว้ในเนื้อหาและ fig-cap; render HTML ผ่านทุกบท ยังไม่ได้ลอง PDF
   `_quarto.yml` ตั้ง `knitr: opts_chunk: dev: ragg_png` เพราะ device png ปกติของ Windows หา Google Sans ไม่เจอ
+- (22 พ.ย. 2026) เพิ่มบทต่อจนจบบริบูรณ์ถึงบท 33 เป็นไฟล์ `21-*.qmd` ถึง `33-*.qmd` (รวม 13 บทใหม่: gene deployment & evolution, natural plant populations, pathogen-induced mortality, disease severity assessment, intrarater & interrater agreement, yield loss estimation, modeling yield loss, crop growth simulator, sanitation & vectors, spatial autocorrelation, binary decision indicators, ROC action thresholds, economics & decision making) เขียนใหม่ด้วย R/tidyverse, เพิ่ม bib ครบ 58 รายการ และอภิธานศัพท์ตรงกันทั้งเล่ม
 - (22 พ.ย. 2026) render ทั้งเล่มผ่านครั้งแรกทั้ง HTML และ PDF (394 หน้า ฟอนต์ embedded ครบ) หลังอัปเกรด Quarto เป็น 1.11.9,
   TinyTeX เป็น 2026, แก้ชื่อฟอนต์ PDF และย้ายการอ้างอิงออกจากเชิงอรรถในบท 8 (ดูข้อ 6) ยังไม่ได้ตรวจ PDF ทีละหน้า

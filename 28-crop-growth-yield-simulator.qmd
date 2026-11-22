@@ -1,0 +1,270 @@
+# Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator {#sec-crop-growth-yield-simulator}
+
+<!-- เรียบเรียงจาก Chapter 28: Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator (Hans O. Pinnschmidt), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ DCModel (CERES-Rice ที่เชื่อมกับโรคและสารป้องกันกำจัดเชื้อรา) บน DOS ผ่าน DOSBox
+     ในเล่มนี้เขียนแบบจำลองอย่างง่ายเพื่อการสอนด้วย R ซึ่งไม่ใช่ CERES-Rice ค่าพารามิเตอร์ทุกตัวเป็นค่าสมมติที่ไม่ได้ปรับเทียบ
+     พี่ต้นข้าว (22 พ.ย. 2026): ร่างก่อนหน้าสรุปว่าพ่นสารวันที่ 60 ดีที่สุดเพราะปกป้องใบธง ซึ่งขัดกับผลรันและแบบจำลองไม่มีใบธง
+     ตัวเลขทุกตัวในเนื้อหาคำนวณจากโค้ดแล้ว -->
+
+## การเตรียมตัว {.unnumbered}
+
+ต้นฉบับใช้ DCModel ซึ่งเป็น CERES-Rice ที่เชื่อมกับโรคทางใบและสารป้องกันกำจัดเชื้อรา [@pinnschmidt1995; @ritchie1998] และรันบน DOS ในบทนี้เราเขียนแบบจำลองอย่างง่ายที่มีโครงสร้างเดียวกันใน R เพื่อใช้สอนแนวคิด แบบจำลองนี้ไม่ใช่ CERES-Rice และค่าพารามิเตอร์ทุกตัวเป็นค่าสมมติที่ไม่ได้ปรับเทียบกับข้อมูลจริง ตัวเลขผลผลิตจึงใช้เปรียบเทียบระหว่างสถานการณ์เท่านั้น ไม่ใช่ทำนายผลผลิตข้าวจริง
+
+เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
+
+- อธิบายโครงสร้างของแบบจำลองที่เชื่อมระบบย่อยสามระบบ คือพืช เชื้อสาเหตุโรค และสารป้องกันกำจัดเชื้อรา
+- อธิบายกลไกความเสียหายสองแบบ คือการลดการสังเคราะห์แสง ($PSR$) และการเร่งการชราของใบ ($LSA$)
+- ประเมินผลของเวลาเริ่มเกิดโรค ($T_0$) และอัตราการเพิ่มของโรค ($GRDIS$) ต่อผลผลิต และเชื่อมกับการจัดการด้วยสุขอนามัย (sanitation) และความต้านทานบางส่วน (partial resistance)
+- ประเมินผลของเวลาพ่นสารและอายุของสารในพืช
+- ใช้ตัวชี้วัดสรุป ได้แก่ ผลผลิต ระยะเวลาของพื้นที่ใบเขียว (healthy area duration; HAD) และ AUDPC
+
+## บทนำ
+
+การพัฒนาของโรคกับการเจริญของพืชเชื่อมโยงกัน และลดรูปได้เป็นสี่กระบวนการพื้นฐานที่กำหนดปริมาณโรคและพืช ณ เวลาใด ๆ คือ (1) การเจริญของพืช (2) การชราของพืช (3) การเพิ่มของโรค และ (4) การหมดไปของโรค (disease removal) เช่น แผลที่หยุดสร้างสปอร์ สำหรับโรคทางใบทั่วไป พลวัตของเชื้อขึ้นกับพื้นที่แผลที่สร้างสปอร์ได้ และพื้นที่กับความอ่อนแอของเนื้อเยื่อใบปกติ โรคลดการเจริญเติบโตและผลผลิตผ่านผลสะสมต่อการดักรับแสง ประสิทธิภาพการใช้แสง และกลไกความเสียหายอื่น ส่วนการพัฒนาของโรคถูกควบคุมได้ด้วยสุขอนามัย ความต้านทานของพันธุ์ และการพ่นสาร [@pinnschmidt1995]
+
+แบบจำลองพืชที่ทำงานเป็นรายวันและเชื่อมกับโรค ทำให้ทดลองสถานการณ์เหล่านี้ได้อย่างเป็นระบบ ซึ่งการทดลองในแปลงทำได้ยากและใช้เวลามาก ประเด็นสำคัญคือ โรคไม่ได้ลดผลผลิตเพียงเพราะบังพื้นที่ใบที่เห็นเป็นแผล แต่ยังอาจลดการสังเคราะห์แสงของเนื้อเยื่อรอบแผล และเร่งให้ใบชราเร็วขึ้น [@bastians1991]
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+
+theme_set(theme_minimal(base_family = "Google Sans"))
+```
+
+## โครงสร้างของแบบจำลอง {#sec-simulator-engine}
+
+### การสังเคราะห์แสงและความเสียหายจากโรค
+
+ดัชนีพื้นที่ใบ ($LAI_t$; m² ใบต่อ m² พื้นที่) เป็นหัวใจของการเจริญเติบโตและผลผลิต ให้อัตราการสังเคราะห์แสงรายวันของทรงพุ่ม ($CARBO_t$; g คาร์โบไฮเดรตต่อ m² ต่อวัน) เป็นฟังก์ชันของ $LAI_t$ และลดลงตาม severity ของโรคบนใบ $DIS_t / LAI_t$ โดย $DIS_t$ คือพื้นที่ใบที่เป็นโรค (m²/m²)
+
+$$
+CARBO_t = CARBO_{pot} \left(1 - e^{-k \, LAI_t}\right) \left(1 - \frac{DIS_t}{LAI_t}\right)^{PSR}
+$$ {#eq-carbo-psr}
+
+โดย $CARBO_{pot}$ คืออัตราการสังเคราะห์แสงสูงสุดของทรงพุ่มเมื่อดักรับแสงได้ทั้งหมด $k$ คือสัมประสิทธิ์การลดทอนแสง (extinction coefficient) ของทรงพุ่ม ในแบบจำลองนี้ใช้ $k = 0.65$ และ $CARBO_{pot} = 22$ g/m²/วัน ซึ่งเป็นค่าสมมติ ส่วน $PSR$ คือสัมประสิทธิ์ความเสียหาย (damage coefficient; $PSR \ge 0$) ที่บรรยายการลดการสังเคราะห์แสงจากโรค ซึ่งเรียกอีกชื่อว่าอัตราส่วนของขนาดแผลเสมือนต่อขนาดแผลที่มองเห็น (ratio of virtual to visual lesion size) [@bastians1991]
+
+- $PSR = 1$: การสังเคราะห์แสงลดลงเป็นสัดส่วนกับ severity
+- $PSR > 1$: การสังเคราะห์แสงลดลงเกินพื้นที่แผลที่มองเห็น ต้นฉบับยกตัวอย่างว่าถ้า $PSR = 8$ และ severity 10% การสังเคราะห์แสงจะลดลงเกือบครึ่ง ($0.9^8 = 0.43$)
+- $PSR < 1$: เนื้อเยื่อใบปกติที่เหลือชดเชยความเสียหายได้บางส่วน
+
+โรคยังเร่งการชราของใบ แบบจำลองนี้ลด LAI ลงตามพื้นที่ใบที่เป็นโรคด้วยสัมประสิทธิ์ $LSA$ (leaf senescence acceleration)
+
+$$
+LAI_t = LAI_{pot, t} - S_{nat, t} - LSA \cdot DIS_t
+$$ {#eq-lai-lsa}
+
+โดย $LAI_{pot, t}$ คือ LAI ศักย์ ณ วันที่ $t$ (เส้นโค้งลอจิสติก) และ $S_{nat, t}$ คือพื้นที่ใบที่ชราตามธรรมชาติ
+
+### ข้อลดรูปของแบบจำลองนี้
+
+เพื่อให้อ่านโค้ดได้ในหน้าเดียว แบบจำลองนี้ลดรูปจาก CERES-Rice มาก ผู้อ่านควรรู้ข้อลดรูปเหล่านี้ก่อนแปลผล
+
+1. LAI ศักย์เป็นเส้นโค้งลอจิสติกที่กำหนดไว้ก่อน ไม่ได้มาจากคาร์โบไฮเดรตที่พืชสร้าง $PSR$ จึงลดผลผลิต แต่ไม่ลด LAI หรือโรค
+2. ผลผลิตเมล็ดคือ 75% ของคาร์โบไฮเดรตที่สร้างหลังวันที่ 60 ไม่มีการแบ่งสรรไปยังอวัยวะต่าง ๆ และไม่แยกใบธงออกจากใบอื่น
+3. โรคเพิ่มแบบลอจิสติกตามสัดส่วนพื้นที่ใบปกติที่เหลือ ด้วยอัตรา $GRDIS$ และหมดไปด้วยอัตรา $RRDIS$
+4. สารป้องกันกำจัดเชื้อราออกฤทธิ์แบบป้องกัน (protective) อย่างเดียว คือลดอัตราการเพิ่มของโรคตามประสิทธิภาพที่เหลืออยู่ ซึ่งลดลงแบบเอกซ์โพเนนเชียลด้วยครึ่งชีวิต `fung_hl` วัน
+
+```{r}
+#| label: r-ceres-simulator
+simulate_rice_disease <- function(
+  ndays = 100,
+  lai_max = 5.5,
+  r_lai = 0.08,
+  t_mid = 45,
+  carbo_pot = 22.0,
+  # Disease parameters
+  t0 = 35,       # day of disease onset
+  x0 = 0.005,    # initial diseased LAI (m2/m2)
+  grdis = 0.12,  # relative disease growth rate (per day)
+  rrdis = 0.02,  # relative disease removal rate (per day)
+  psr = 1.0,     # photosynthesis reduction coefficient
+  lsa = 0.015,   # leaf senescence acceleration coefficient
+  # Fungicide parameters
+  spray_days = numeric(0),
+  eff_pr = 0.85, # protective efficacy just after spraying
+  fung_hl = 10   # half-life of fungicide efficacy (days)
+) {
+  lai <- dis <- carbo <- grain <- fung_prot <- numeric(ndays)
+  current_fung <- 0
+  deg_rate <- log(2) / fung_hl
+
+  for (t in 1:ndays) {
+    # 1. Fungicide efficacy: reset at spraying, then exponential decay
+    current_fung <- if (t %in% spray_days) eff_pr else current_fung * exp(-deg_rate)
+    fung_prot[t] <- current_fung
+
+    # 2. Potential LAI and natural senescence
+    pot_lai <- lai_max / (1 + exp(-r_lai * (t - t_mid)))
+    nat_senesc <- if (t > 65) 0.03 * (t - 65)^1.25 else 0
+
+    # 3. Disease progress on the remaining healthy leaf area
+    if (t < t0) {
+      dis[t] <- 0
+    } else if (t == t0) {
+      dis[t] <- x0
+    } else {
+      eff_grdis <- grdis * (1 - current_fung)
+      avail_host <- pmax(0.01, lai[t - 1] - dis[t - 1])
+      d_dis <- eff_grdis * dis[t - 1] * (avail_host / lai[t - 1]) - rrdis * dis[t - 1]
+      dis[t] <- pmax(0, pmin(lai[t - 1], dis[t - 1] + d_dis))
+    }
+
+    # 4. Actual LAI reduced by disease-accelerated senescence
+    lai[t] <- pmax(0.05, pot_lai - nat_senesc - lsa * dis[t])
+    dis[t] <- pmin(dis[t], lai[t])
+
+    # 5. Canopy photosynthesis
+    sev <- pmin(0.99, if (lai[t] > 0) dis[t] / lai[t] else 0)
+    carbo[t] <- carbo_pot * (1 - exp(-0.65 * lai[t])) * (1 - sev)^psr
+
+    # 6. Grain filling after day 60
+    grain[t] <- if (t > 60) (if (t == 61) 0 else grain[t - 1]) + 0.75 * carbo[t] else 0
+  }
+
+  hlai <- pmax(0, lai - dis)
+  list(
+    timeseries = tibble(day = 1:ndays, lai = lai, dis = dis, hlai = hlai,
+                        carbo = carbo, grain = grain, fung_prot = fung_prot),
+    summary = tibble(
+      YIELD_kgha = tail(grain, 1) * 10, # g/m2 to kg/ha
+      HAD = sum(hlai),                  # healthy leaf area duration (m2 day / m2)
+      AUDPC = sum(dis)                  # area under the diseased-LAI curve (m2 day / m2)
+    )
+  )
+}
+
+yield_potential <- simulate_rice_disease(x0 = 0)$summary$YIELD_kgha
+```
+
+ถ้าไม่มีโรคเลย แบบจำลองนี้ให้ผลผลิต `r format(round(yield_potential), big.mark = ",")` kg/ha ซึ่งใช้เป็นผลผลิตอ้างอิงตลอดบท
+
+## ผลของสัมประสิทธิ์ความเสียหาย $PSR$ {#sec-ex1-psr}
+
+เปรียบเทียบ $PSR = 0.5$, 1 และ 2 โดยให้โรคเริ่มวันที่ 30 และพารามิเตอร์อื่นเท่าเดิม
+
+```{r}
+#| label: sim-psr-experiment
+psr_vals <- c(0.5, 1.0, 2.0)
+psr_runs <- map(psr_vals, \(p) simulate_rice_disease(psr = p, t0 = 30, grdis = 0.12))
+sim_psr <- map2_dfr(psr_runs, psr_vals, \(r, p) r$timeseries |> mutate(PSR = paste0("PSR = ", p)))
+sim_psr_sum <- map2_dfr(psr_runs, psr_vals, \(r, p) r$summary |> mutate(PSR = p))
+yp <- function(p) filter(sim_psr_sum, PSR == p)$YIELD_kgha
+```
+
+```{r}
+#| label: tbl-psr
+#| tbl-cap: "Grain yield, healthy leaf area duration (HAD), and AUDPC under three photosynthesis reduction coefficients (PSR) in the illustrative simulator; disease onset on day 30."
+knitr::kable(sim_psr_sum, digits = 1)
+```
+
+```{r}
+#| label: fig-psr-dynamics
+#| fig-cap: "Canopy photosynthesis (A) and accumulated grain (B) over time under three photosynthesis reduction coefficients (PSR) in the illustrative simulator."
+#| fig-width: 9
+#| fig-height: 4.5
+p_c <- ggplot(sim_psr, aes(day, carbo, linetype = PSR)) +
+  geom_line(linewidth = 0.8) +
+  labs(x = "Day", y = "Carbohydrate (g/m2/day)", linetype = NULL, title = "A")
+p_g <- ggplot(sim_psr, aes(day, grain * 10, linetype = PSR)) +
+  geom_line(linewidth = 0.8) +
+  labs(x = "Day", y = "Accumulated grain (kg/ha)", linetype = NULL, title = "B")
+(p_c + p_g) + plot_layout(guides = "collect")
+```
+
+ใน @tbl-psr AUDPC และ HAD เท่ากันทุกค่า $PSR$ เพราะในแบบจำลองนี้ $PSR$ ไม่มีผลต่อโรคหรือ LAI (ข้อลดรูปข้อ 1) แต่ผลผลิตลดจาก `r format(round(yp(0.5)), big.mark = ",")` kg/ha ที่ $PSR = 0.5$ เหลือ `r format(round(yp(2)), big.mark = ",")` kg/ha ที่ $PSR = 2$ หรือลดลง `r round(100 * (1 - yp(2) / yp(0.5)))`% @fig-psr-dynamics A แสดงว่าความต่างเกิดในช่วงที่ severity สูง ซึ่งตรงกับช่วงสร้างเมล็ด ผลนี้แสดงว่าระดับโรคที่มองเห็นเท่ากันอาจลดผลผลิตต่างกันมาก ถ้าเชื้อหรือพันธุ์พืชมี $PSR$ ต่างกัน ซึ่งสอดคล้องกับที่ @bastians1991 พบว่าแผลโรคไหม้บนใบข้าวลดการสังเคราะห์แสงเกินพื้นที่แผลที่เห็น $PSR$ จึงใช้บรรยายทั้งศักยภาพการทำลายของเชื้อ และความไม่ทนทาน (intolerance) ของพันธุ์ต่อการติดเชื้อ
+
+## ผลของเวลาเริ่มเกิดโรคและอัตราการเพิ่มของโรค {#sec-ex-epi-params}
+
+พารามิเตอร์ทางระบาดวิทยาเชื่อมกับการจัดการโรคได้โดยตรง
+
+- **สุขอนามัย:** การลดปริมาณเชื้อเริ่มต้น เช่น ใช้เมล็ดพันธุ์ปลอดโรคหรือกำจัดตอซังที่เป็นโรค ทำให้โรคเริ่มช้าลง ในที่นี้จำลองด้วยการเลื่อน $T_0$ จากวันที่ 35 เป็นวันที่ 55
+- **ความต้านทานบางส่วน:** พันธุ์ที่มีความต้านทานเชิงปริมาณลดอัตราการเพิ่มของโรค จำลองด้วยการลด $GRDIS$ จาก 0.12 เป็น 0.06 ต่อวัน
+
+```{r}
+#| label: sim-epidemiology
+run_base <- simulate_rice_disease(t0 = 35, grdis = 0.12)
+run_sanit <- simulate_rice_disease(t0 = 55, grdis = 0.12)
+run_resist <- simulate_rice_disease(t0 = 35, grdis = 0.06)
+
+epi_summary <- bind_rows(
+  run_base$summary |> mutate(Strategy = "Baseline (onset day 35, GRDIS 0.12)"),
+  run_sanit$summary |> mutate(Strategy = "Sanitation (onset delayed to day 55)"),
+  run_resist$summary |> mutate(Strategy = "Partial resistance (GRDIS 0.06)")
+) |>
+  mutate(Loss_pct = 100 * (1 - YIELD_kgha / yield_potential)) |>
+  select(Strategy, everything())
+es <- function(pattern) filter(epi_summary, str_starts(Strategy, pattern))
+```
+
+```{r}
+#| label: tbl-epidemiology
+#| tbl-cap: "Grain yield, HAD, AUDPC, and yield loss relative to the disease-free run under baseline, delayed-onset (sanitation), and reduced-rate (partial resistance) scenarios in the illustrative simulator."
+knitr::kable(epi_summary, digits = 1)
+```
+
+```{r}
+#| label: fig-epi-curves
+#| fig-cap: "Diseased leaf area index (A) and healthy leaf area index (B) under baseline, delayed-onset (sanitation), and reduced-rate (partial resistance) scenarios in the illustrative simulator."
+#| fig-width: 9
+#| fig-height: 4.5
+sim_epi_ts <- bind_rows(
+  run_base$timeseries |> mutate(Strategy = "Baseline"),
+  run_sanit$timeseries |> mutate(Strategy = "Sanitation"),
+  run_resist$timeseries |> mutate(Strategy = "Partial resistance")
+)
+p_dis <- ggplot(sim_epi_ts, aes(day, dis, linetype = Strategy)) +
+  geom_line(linewidth = 0.8) +
+  labs(x = "Day", y = "Diseased LAI (m2/m2)", linetype = NULL, title = "A")
+p_hlai <- ggplot(sim_epi_ts, aes(day, hlai, linetype = Strategy)) +
+  geom_line(linewidth = 0.8) +
+  labs(x = "Day", y = "Healthy LAI (m2/m2)", linetype = NULL, title = "B")
+(p_dis + p_hlai) + plot_layout(guides = "collect")
+```
+
+ใน @tbl-epidemiology สถานการณ์พื้นฐานสูญเสียผลผลิต `r sprintf("%.1f", es("Baseline")$Loss_pct)`% การเลื่อนเวลาเริ่มเกิดโรคไป 20 วันลดความสูญเสียเหลือ `r sprintf("%.1f", es("Sanitation")$Loss_pct)`% และการลดอัตราการเพิ่มของโรคลงครึ่งหนึ่งลดเหลือ `r sprintf("%.1f", es("Partial")$Loss_pct)`% (ผลผลิต `r format(round(es("Partial")$YIELD_kgha), big.mark = ",")` kg/ha) ทั้งสองวิธีได้ผลเพราะทำให้โรคยังน้อยในช่วงสร้างเมล็ด (@fig-epi-curves) ในโรคที่เพิ่มแบบลอจิสติก การลดอัตราการเพิ่มลงครึ่งหนึ่งชะลอการระบาดมากกว่าการเลื่อนเวลาเริ่มไป 20 วัน ถ้าฤดูปลูกยาวพอ แต่ข้อสรุปนี้ขึ้นกับค่าพารามิเตอร์ที่ใช้ (ดูแบบฝึกหัดข้อ 3)
+
+## ผลของเวลาพ่นสาร {#sec-fungicide-timing}
+
+เปรียบเทียบการไม่พ่นสารกับการพ่นสารป้องกันหนึ่งครั้ง โดยให้โรคเริ่มวันที่ 35 สารมีประสิทธิภาพ 85% ทันทีหลังพ่น และครึ่งชีวิต 10 วัน แล้วลองเปลี่ยนวันพ่นตั้งแต่วันที่ 30 ถึง 75
+
+```{r}
+#| label: sim-fungicide
+run_nospray <- simulate_rice_disease(t0 = 35, grdis = 0.12)
+spray_scan <- map_dfr(30:75, \(d) simulate_rice_disease(t0 = 35, grdis = 0.12, spray_days = d)$summary |>
+                        mutate(spray_day = d))
+best_spray <- slice_max(spray_scan, YIELD_kgha, n = 1, with_ties = FALSE)
+ys <- function(d) filter(spray_scan, spray_day == d)$YIELD_kgha
+near_best <- spray_scan |> filter(YIELD_kgha >= 0.99 * best_spray$YIELD_kgha) |> pull(spray_day) |> range()
+```
+
+```{r}
+#| label: fig-fungicide-timing
+#| fig-cap: "Grain yield after a single protective fungicide spray applied on different days, in the illustrative simulator with disease onset on day 35, 85% initial efficacy, and a 10-day half-life. The dashed line is the unsprayed yield and the dotted line is the disease-free yield."
+#| fig-width: 7
+#| fig-height: 4.5
+ggplot(spray_scan, aes(spray_day, YIELD_kgha)) +
+  geom_hline(yintercept = run_nospray$summary$YIELD_kgha, linetype = "dashed") +
+  geom_hline(yintercept = yield_potential, linetype = "dotted") +
+  geom_line(linewidth = 0.8) +
+  geom_point(data = best_spray, size = 3, shape = 17) +
+  labs(x = "Day of spraying", y = "Grain yield (kg/ha)")
+```
+
+ใน @fig-fungicide-timing การไม่พ่นสารให้ผลผลิต `r format(round(run_nospray$summary$YIELD_kgha), big.mark = ",")` kg/ha การพ่นครั้งเดียวที่ดีที่สุดคือวันที่ `r best_spray$spray_day` ซึ่งเป็นช่วงต้นของการระบาด ได้ `r format(round(best_spray$YIELD_kgha), big.mark = ",")` kg/ha การพ่นวันใดก็ได้ระหว่างวันที่ `r near_best[1]` ถึง `r near_best[2]` ให้ผลผลิตต่างจากค่าดีที่สุดไม่เกิน 1% เช่น วันที่ 40 ได้ `r format(round(ys(40)), big.mark = ",")` และวันที่ 60 ได้ `r format(round(ys(60)), big.mark = ",")` kg/ha หลังจากนั้นผลผลิตลดลงเร็ว เพราะโรคเพิ่มไปมากแล้วก่อนสารจะออกฤทธิ์ เหตุผลที่การพ่นเร็วได้ผลดีในแบบจำลองนี้คือ สารแบบป้องกันลดอัตราการเพิ่มของโรคตั้งแต่ช่วงที่โรคยังน้อย การชะลอโรคในช่วงนั้นจึงส่งผลต่อเนื่องจนถึงช่วงสร้างเมล็ด แต่การพ่นครั้งเดียวที่ดีที่สุดยังให้ผลผลิตต่ำกว่าผลผลิตเมื่อไม่มีโรค `r format(round(yield_potential - best_spray$YIELD_kgha), big.mark = ",")` kg/ha เพราะสารเสื่อมฤทธิ์และโรคกลับมาเพิ่มอีก
+
+ผลนี้ต่างจากคำแนะนำทั่วไปที่ให้พ่นสารช่วงตั้งท้องถึงออกรวงเพื่อปกป้องใบธง ซึ่งไม่ได้ขัดกัน แต่แสดงข้อจำกัดของแบบจำลองที่ไม่แยกใบธงและไม่มีโรคที่เข้าทำลายรวงโดยตรง แบบจำลองที่จะใช้ตอบคำถามเรื่องเวลาพ่นสารในข้าวจริงต้องมีกระบวนการเหล่านั้นด้วย
+
+## แบบฝึกหัดท้ายบท {#sec-ch28-exercises}
+
+1. **HAD กับผลผลิต:** รวบรวม HAD และผลผลิตจากทุกสถานการณ์ในบทนี้ (ยกเว้น @sec-ex1-psr) แล้วพล็อตผลผลิตเทียบกับ HAD และเทียบกับ AUDPC ความสัมพันธ์แบบใดใกล้เส้นตรงกว่า ทำไม HAD จึงสัมพันธ์กับผลผลิตได้ดีกว่า และทำไมทั้งสองตัวจึงอธิบายผลของ $PSR$ ใน @tbl-psr ไม่ได้
+2. **การพ่นสองครั้ง:** จำลองการพ่นวันที่ 45 และ 65 (`spray_days = c(45, 65)`) เทียบกับการพ่นครั้งเดียววันที่ `r best_spray$spray_day` ถ้าต้นทุนการพ่นแต่ละครั้งเท่ากับมูลค่าผลผลิต 150 kg/ha การพ่นครั้งที่สองคุ้มค่าหรือไม่
+3. **สุขอนามัยกับความต้านทาน:** เปลี่ยน $T_0$ จาก 35 ถึง 65 และ $GRDIS$ จาก 0.04 ถึง 0.12 แล้วสร้างตารางหรือ heat map ของความสูญเสียผลผลิต ในเงื่อนไขใดที่การเลื่อนเวลาเริ่มเกิดโรคได้ผลดีกว่าการลดอัตราการเพิ่มของโรค
+4. **การเร่งการชราของใบ:** โรคกาบใบแห้ง (*Rhizoctonia solani*) ทำให้กาบใบและใบแห้งตายเร็ว ลองเพิ่ม $LSA$ จาก 0.015 เป็น 0.05 และ 0.5 ผลผลิตเปลี่ยนไปเท่าใด ในแบบจำลองนี้ทำไมผลของ $LSA$ จึงน้อยกว่าผลของ $PSR$ มาก และสมการ @eq-lai-lsa สมเหตุสมผลทางชีววิทยาหรือไม่
+5. **อายุของสาร:** เปลี่ยนครึ่งชีวิตของสารเป็น 5 และ 20 วัน แล้วหาวันพ่นที่ดีที่สุดใหม่ วันที่ดีที่สุดเปลี่ยนไปอย่างไร และอธิบายด้วยเหตุผลทางระบาดวิทยา
+
+## อ่านเพิ่มเติม {.unnumbered}
+
+@pinnschmidt1995 อธิบายการเชื่อมความเสียหายจากศัตรูพืชหลายชนิดเข้ากับ CERES-Rice @bastians1991 เสนอแนวคิดอัตราส่วนของขนาดแผลเสมือนต่อขนาดแผลที่มองเห็นจากโรคไหม้บนใบข้าว @ritchie1998 อธิบายแบบจำลองการเจริญเติบโตของธัญพืชในกลุ่ม CERES @madden2007 บทที่ 12 สรุปความสัมพันธ์ระหว่างการระบาดกับผลผลิต และ @teng1987 รวบรวมหลักการประเมินความสูญเสียผลผลิตและการจัดการศัตรูพืช
