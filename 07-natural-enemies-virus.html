@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>7&nbsp; Comparing the Effects of Natural Enemies on Plant Virus Epidemiology – Exercise in Plant Disease Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./08-distance-based-point-patterns.html" rel="next">
+<link href="./06-chaotic-dynamics.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/quarto-diagram/mermaid.min.js"></script><script src="site_libs/quarto-diagram/mermaid-init.js"></script><link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-natural-enemies-virus.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exercise in Plant Disease Epidemiology</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Exercise-in-Plant-Disease-Epidemiology.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-key-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Key Distributions and Models in Epidemiology with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-models-of-disease-progress.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-visualizing-describing-dpc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-analysis-of-spatial-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-patterns-distributions-and-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-chaotic-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-natural-enemies-virus.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-distance-based-point-patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Distance-Based Statistics for Analyzing Spatial Point Pattern Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-disease-spread-focus-expansion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulation of Disease Spread and Focus Expansion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-small-directed-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generation and Comparative Topological Analysis of Small-Size Directed Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-airborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Quantification of Airborne Plant Pathogens</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-soilborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Quantification of Soilborne Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-epidemiology-games.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Epidemiology Simulation Games</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-bayesian-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-bayesian-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-sequential-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sequential Sampling for Disease Incidence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-life-cycle-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measure of Life-Cycle Traits of a Biotrophic Pathogen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-population-genetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-gene-deployment-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-natural-plant-populations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Disease Influence on the Growth and Structure of Natural Plant Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pathogen-induced-mortality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-disease-severity-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Disease Severity Assessment Training Using DiseasePro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-intrarater-interrater-agreement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-yield-loss-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-modeling-yield-loss.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-crop-growth-yield-simulator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-sanitation-vectors-susceptibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-spatial-autocorrelation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./31-binary-decision-risk-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./32-roc-action-thresholds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./33-economics-and-decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Economics and Decision Making</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">ในบทนี้</h2>
+   
+  <ul>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
+  <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">7.1</span> บทนำ</a></li>
+  <li>
+<a href="#sec-model-1a" id="toc-sec-model-1a" class="nav-link" data-scroll-target="#sec-model-1a"><span class="header-section-number">7.2</span> แบบจำลองพืช–แมลงพาหะ</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%81%E0%B8%95%E0%B8%99%E0%B9%80%E0%B8%9A%E0%B8%A2%E0%B8%99" id="toc-การเพมแตนเบยน" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%81%E0%B8%95%E0%B8%99%E0%B9%80%E0%B8%9A%E0%B8%A2%E0%B8%99"><span class="header-section-number">7.2.1</span> การเพิ่มแตนเบียน</a></li>
+  <li><a href="#alarm-response-%E0%B9%81%E0%B8%A5%E0%B8%B0-cry-for-help" id="toc-alarm-response-และ-cry-for-help" class="nav-link" data-scroll-target="#alarm-response-%E0%B9%81%E0%B8%A5%E0%B8%B0-cry-for-help"><span class="header-section-number">7.2.2</span> alarm response และ cry for help</a></li>
+  <li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%99-r" id="toc-การเขยนแบบจำลองใน-r" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%99-r"><span class="header-section-number">7.2.3</span> การเขียนแบบจำลองใน R</a></li>
+  <li><a href="#%E0%B8%84%E0%B8%B2%E0%B8%9E%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3" id="toc-คาพารามเตอร" class="nav-link" data-scroll-target="#%E0%B8%84%E0%B8%B2%E0%B8%9E%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3"><span class="header-section-number">7.2.4</span> ค่าพารามิเตอร์</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-with-without-enemies" id="toc-sec-with-without-enemies" class="nav-link" data-scroll-target="#sec-with-without-enemies"><span class="header-section-number">7.3</span> แบบฝึกหัดที่ 1: มีและไม่มีศัตรูธรรมชาติ</a></li>
+  <li><a href="#sec-alarm-cry" id="toc-sec-alarm-cry" class="nav-link" data-scroll-target="#sec-alarm-cry"><span class="header-section-number">7.4</span> แบบฝึกหัดที่ 2: alarm response และ cry for help</a></li>
+  <li><a href="#sec-transmission-form" id="toc-sec-transmission-form" class="nav-link" data-scroll-target="#sec-transmission-form"><span class="header-section-number">7.5</span> รูปของพจน์การถ่ายทอดเชื้อเปลี่ยนข้อสรุป</a></li>
+  <li><a href="#sec-ch7-exercises" id="toc-sec-ch7-exercises" class="nav-link" data-scroll-target="#sec-ch7-exercises"><span class="header-section-number">7.6</span> แบบฝึกหัดท้ายบท</a></li>
+  <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/07-natural-enemies-virus.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title"><span id="sec-natural-enemies-virus" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><!-- เรียบเรียงจาก Chapter 7: Comparing the Effects of Natural Enemies on Plant Virus Epidemiology (Z. Chen and M. J. Jeger), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับให้โค้ด R ในไฟล์ Model1A.txt, Model1B.txt, Model2.txt ซึ่งเล่มนี้ไม่มี จึงเขียนแบบจำลองใหม่จากสมการในต้นฉบับ
+     พี่ต้นข้าว (22 พ.ย. 2026): ค่าพารามิเตอร์ที่ต้นฉบับไม่ได้ระบุ และรูปของฟังก์ชัน a, r, c ใน Model 2 เป็นค่าสมมติของเล่มนี้
+     ต้นฉบับบอกให้ดูรูปฟังก์ชันจริงใน Jeger et al. (2012) น้องกันต์ควรเทียบอีกครั้งถ้าเข้าถึงบทความได้ --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
+<p>บทนี้ใช้ <code>tidyverse</code> และ <code>deSolve</code> ต้นฉบับแจกโค้ด R สามไฟล์สำหรับแบบจำลองสามแบบ เล่มนี้เขียนแบบจำลองทั้งหมดเป็นฟังก์ชันเดียวที่เปิดปิดส่วนต่าง ๆ ได้ด้วยพารามิเตอร์ ผู้อ่านไม่จำเป็นต้องรู้ที่มาของสมการเพื่อทำแบบฝึกหัด แต่ควรอ่านความหมายของแต่ละพจน์ให้เข้าใจ การทำแบบฝึกหัดใช้เวลาราว 1 ชั่วโมง</p>
+<p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
+<ul>
+<li>อธิบายโครงสร้างของแบบจำลองพืช–ไวรัส–แมลงพาหะ–ศัตรูธรรมชาติแบบ compartment</li>
+<li>จำลองผลของศัตรูธรรมชาติต่อประชากรแมลงพาหะและ incidence ของโรคไวรัส</li>
+<li>อธิบายว่า alarm response และ cry for help อาจทำให้ศัตรูธรรมชาติเพิ่มการแพร่ของไวรัสได้อย่างไร</li>
+<li>ตรวจว่ารูปของพจน์การถ่ายทอดเชื้อ (frequency-dependent หรือ density-dependent) เปลี่ยนข้อสรุปของแบบจำลองได้อย่างไร</li>
+</ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="7.1"><h2 data-number="7.1" class="anchored" data-anchor-id="บทนำ">
+<span class="header-section-number">7.1</span> บทนำ</h2>
+<p>การใช้ศัตรูธรรมชาติควบคุมแมลงศัตรูพืชมีมานานหลายทศวรรษ และเป็นแกนหลักของการจัดการศัตรูพืชแบบผสมผสาน (integrated pest management) และเกษตรอินทรีย์ ในนาข้าว แมงมุมและมวนเขียวดูดไข่ (<em>Cyrtorhinus lividipennis</em>) เป็นตัวอย่างของศัตรูธรรมชาติที่ช่วยกดประชากรเพลี้ยกระโดดสีน้ำตาล</p>
+<p>นอกจากลดความเสียหายโดยตรงจากแมลงแล้ว ศัตรูธรรมชาติอาจช่วยควบคุมโรคที่มีแมลงเป็นพาหะได้ด้วย โดยเฉพาะโรคไวรัสที่ถ่ายทอดโดยแมลงในอันดับ Hemiptera เช่น เพลี้ยจักจั่น เพลี้ยกระโดด และเพลี้ยอ่อน แนวคิดตรงไปตรงมาคือ แมลงพาหะน้อยลงก็น่าจะแพร่ไวรัสได้น้อยลง</p>
+<p>แต่มีหลักฐานว่าการมีตัวห้ำหรือตัวเบียนกลับเพิ่ม incidence ของโรคไวรัสได้ <span class="citation" data-cites="smyrnioudis2001 hodge2008">(<a href="references.html#ref-smyrnioudis2001" role="doc-biblioref">Smyrnioudis et al. 2001</a>; <a href="references.html#ref-hodge2008" role="doc-biblioref">Hodge and Powell 2008</a>)</span> คำอธิบายหลักคือพฤติกรรมหนีของแมลงพาหะ เมื่อเพลี้ยอ่อนถูกตัวเบียนโจมตี มันจะปล่อยฟีโรโมนเตือนภัย (alarm pheromone) เพลี้ยอ่อนตัวอื่นจึงกระจายหนีออกจากกลุ่มไปยังต้นอื่น การหนีนี้เรียกว่า <strong>alarm response</strong> ซึ่งพาไวรัสไปยังต้นใหม่มากขึ้น อีกกลไกหนึ่งมาจากพืช ต้นที่ถูกแมลงดูดกินจะปล่อยสารระเหยที่ดึงดูดศัตรูธรรมชาติให้มายังจุดที่มีแมลง เรียกว่า <strong>cry for help</strong> ซึ่งเพิ่มความถี่ของการโจมตี และจึงเพิ่มการหนีของแมลงพาหะไปด้วย ความเชื่อมโยงของปรากฏการณ์เหล่านี้ทบทวนไว้ใน <span class="citation" data-cites="jeger2012tritrophic">Jeger et al. (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>บทนี้ใช้ระบบข้าวบาร์เลย์–<em>Barley yellow dwarf virus</em> (BYDV)–เพลี้ยอ่อน–แตนเบียนเป็นกรณีศึกษา เพลี้ยอ่อนเป็นพาหะของ BYDV ส่วนแตนเบียนถูกปล่อยเพื่อลดประชากรเพลี้ยอ่อน ระบบนี้คล้ายโรคไวรัสของข้าวที่มีเพลี้ยกระโดดหรือเพลี้ยจักจั่นเป็นพาหะ</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/tpetzoldt/deSolve/">deSolve</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr></section><section id="sec-model-1a" class="level2 page-columns page-full" data-number="7.2"><h2 data-number="7.2" class="anchored" data-anchor-id="sec-model-1a">
+<span class="header-section-number">7.2</span> แบบจำลองพืช–แมลงพาหะ</h2>
+<p>แบบจำลองนี้ต่อยอดจากแบบจำลอง SIR (susceptible, infectious, recovered) ที่ใช้กันแพร่หลายในระบาดวิทยา <span class="citation" data-cites="jeger2011parasitoid">(<a href="references.html#ref-jeger2011parasitoid" role="doc-biblioref">Jeger et al. 2011</a>)</span> และเป็นแบบจำลองต่อเนื่อง (continuous model) คือทุกการเปลี่ยนสถานะเกิดขึ้นพร้อมกันตลอดเวลา ต้นพืชมีสองสถานะ คือ ต้นปกติ (<span class="math inline">\(Z\)</span>) และต้นติดไวรัส (<span class="math inline">\(Z_i\)</span>) แบบจำลองสมมติว่าต้นที่ติดไวรัสไม่หายจากโรค เพลี้ยอ่อนมีสองสถานะ คือ เพลี้ยปกติ (<span class="math inline">\(X\)</span>) และเพลี้ยที่มีไวรัส (viruliferous, <span class="math inline">\(X_i\)</span>) การเปลี่ยนสถานะแสดงใน <a href="#fig-model1-diagram" class="quarto-xref">รูปที่&nbsp;<span>7.1</span></a></p>
+<div class="no-row-height column-margin column-container"></div><div class="cell page-columns page-full" data-layout-align="default">
+<div class="cell-output-display page-columns page-full">
+<div id="fig-model1-diagram" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-model1-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-model1-diagram">flowchart LR
+  Z["Z: healthy plants"] --&gt;|"inoculation (psi)"| Zi["Zi: infected plants"]
+  X["X: healthy aphids"] --&gt;|"acquisition (phi)"| Xi["Xi: viruliferous aphids"]
+  Zi -.-&gt;|"virus source"| X
+  Xi -.-&gt;|"virus source"| Z
+  Z --&gt;|"death (delta_Z)"| D1(( ))
+  Zi --&gt;|"death (delta_Zi + gamma)"| D2(( ))
+  X --&gt;|"death (delta_X)"| D3(( ))
+  Xi --&gt;|"death (delta_Xi)"| D4(( ))
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-model1-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;7.1: Compartments and flows of the plant-aphid-virus model (Model 1A). Solid arrows: births and transitions; dashed arrows: virus acquisition and inoculation.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>จากแผนภาพได้ระบบสมการ</p>
+<p><span id="eq-model1a"><span class="math display">\[
+\begin{aligned}
+\frac{dX}{dt} &amp;= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - (X + X_i)}{K_X} - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X \\
+\frac{dX_i}{dt} &amp;= \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_{X_i} X_i \\
+\frac{dZ}{dt} &amp;= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} - \psi\,\frac{X_i}{X + X_i}\,Z - \delta_Z Z \\
+\frac{dZ_i}{dt} &amp;= \psi\,\frac{X_i}{X + X_i}\,Z - \delta_{Z_i} Z_i - \gamma Z_i
+\end{aligned}
+\tag{7.1}\]</span></span></p>
+<p>ประชากรเพลี้ยอ่อนและพืชเพิ่มตามพลวัตแบบ logistic เมื่อ <span class="math inline">\(\lambda_X\)</span> และ <span class="math inline">\(\lambda_Z\)</span> คืออัตราการเกิด และ <span class="math inline">\(K_X\)</span> และ <span class="math inline">\(K_Z\)</span> คือ carrying capacity ของเพลี้ยอ่อนและพืชตามลำดับ การเกิดของเพลี้ยอ่อนขึ้นกับปริมาณพืชที่มีให้กินด้วย ผ่านพจน์ <span class="math inline">\(h(Z + Z_i)\)</span> เมื่อ <span class="math inline">\(h\)</span> คืออัตราการกินพืช (herbivory rate) ลูกเพลี้ยที่เกิดใหม่ทุกตัวเป็นเพลี้ยปกติ เพราะแบบจำลองสมมติว่าไม่มีการถ่ายทอดไวรัสผ่านไข่ (transovarial transmission) และสมมติว่าการดูดกินของเพลี้ยไม่ทำให้พืชตาย</p>
+<p><span class="math inline">\(\phi\)</span> คืออัตราการรับไวรัส (acquisition rate) ของเพลี้ยปกติ ซึ่งคูณกับสัดส่วนต้นติดไวรัส <span class="math inline">\(Z_i/(Z + Z_i)\)</span> และ <span class="math inline">\(\psi\)</span> คืออัตราการปลูกเชื้อ (inoculation rate) ซึ่งคูณกับสัดส่วนเพลี้ยที่มีไวรัส <span class="math inline">\(X_i/(X + X_i)\)</span> <span class="math inline">\(\delta\)</span> คืออัตราการตายตามธรรมชาติของแต่ละสถานะ และ <span class="math inline">\(\gamma\)</span> คืออัตราการตายที่เพิ่มขึ้นเพราะติดไวรัส</p>
+<section id="การเพมแตนเบยน" class="level3" data-number="7.2.1"><h3 data-number="7.2.1" class="anchored" data-anchor-id="การเพมแตนเบยน">
+<span class="header-section-number">7.2.1</span> การเพิ่มแตนเบียน</h3>
+<p>ขั้นต่อไปเพิ่มแตนเบียน (<span class="math inline">\(Y\)</span>) เข้าไป ตอนนี้เพลี้ยอ่อนมีสี่สถานะ คือ ปกติ (<span class="math inline">\(X\)</span>) ถูกเบียนแต่ไม่มีไวรัส (<span class="math inline">\(X_p\)</span>) มีไวรัสแต่ไม่ถูกเบียน (<span class="math inline">\(X_i\)</span>) และถูกเบียนและมีไวรัส (<span class="math inline">\(X_{pi}\)</span>) เพลี้ยที่ถูกเบียนจะตายเมื่อแตนตัวเต็มวัยออกจากตัว แบบจำลองจึงสมมติว่าเพลี้ยที่ถูกเบียนไม่ได้อยู่นานพอจะสืบพันธุ์ แต่ยังรับและถ่ายทอดไวรัสได้ ให้ <span class="math inline">\(a\)</span> คือสัดส่วนของเพลี้ยที่ถูกเบียนต่อหน่วยเวลา (คล้ายอัตราการโจมตี) และ <span class="math inline">\(d\)</span> คือจำนวนแตนตัวใหม่ที่ออกจากเพลี้ยที่ถูกเบียนหนึ่งตัว</p>
+<p><span id="eq-model1b"><span class="math display">\[
+\begin{aligned}
+\frac{dX}{dt} &amp;= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - N}{K_X} - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X - aX \\
+\frac{dX_i}{dt} &amp;= \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_{X_i} X_i - aX_i \\
+\frac{dX_p}{dt} &amp;= aX - \phi\,\frac{Z_i}{Z + Z_i}\,X_p - \delta_{X_p} X_p - dX_p \\
+\frac{dX_{pi}}{dt} &amp;= aX_i + \phi\,\frac{Z_i}{Z + Z_i}\,X_p - \delta_{X_{pi}} X_{pi} - dX_{pi} \\
+\frac{dY}{dt} &amp;= d(X_p + X_{pi})\,\frac{K_Y - Y}{K_Y} - \delta_Y Y \\
+\frac{dZ}{dt} &amp;= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} - \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_Z Z \\
+\frac{dZ_i}{dt} &amp;= \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_{Z_i} Z_i - \gamma Z_i
+\end{aligned}
+\tag{7.2}\]</span></span></p>
+<p>เมื่อ <span class="math inline">\(N = X + X_i + X_p + X_{pi}\)</span> คือจำนวนเพลี้ยอ่อนทั้งหมด และ <span class="math inline">\(K_Y\)</span> คือ carrying capacity ของแตนเบียน แบบจำลองที่ไม่มีแตนเบียน (Model 1A) คือกรณีพิเศษของ <a href="#eq-model1b" class="quarto-xref">สมการ&nbsp;<span>7.2</span></a> ที่ <span class="math inline">\(a = 0\)</span> และ <span class="math inline">\(Y = X_p = X_{pi} = 0\)</span></p>
+</section><section id="alarm-response-และ-cry-for-help" class="level3 page-columns page-full" data-number="7.2.2"><h3 data-number="7.2.2" class="anchored" data-anchor-id="alarm-response-และ-cry-for-help">
+<span class="header-section-number">7.2.2</span> alarm response และ cry for help</h3>
+<p>ขั้นสุดท้ายเพิ่ม alarm response และ cry for help ต้นฉบับเขียนปรากฏการณ์ทั้งสองเป็นฟังก์ชันสามตัว ฟังก์ชัน <span class="math inline">\(a\)</span> เปลี่ยนอัตราการโจมตีให้ขึ้นกับจำนวนแตน ฟังก์ชัน <span class="math inline">\(r\)</span> แทน alarm response และ <span class="math inline">\(c\)</span> แทน cry for help ทั้ง <span class="math inline">\(r\)</span> และ <span class="math inline">\(c\)</span> ขึ้นกับความหนาแน่นของเพลี้ยอ่อนและระดับการเกาะกลุ่มของเพลี้ย (<span class="math inline">\(\alpha\)</span>) ยิ่งเพลี้ยเกาะกลุ่มมาก สัญญาณ cry for help ยิ่งแรงและโอกาสถูกโจมตียิ่งสูง ในสมการ อัตราการเบียน <span class="math inline">\(aX\)</span> ของ <a href="#eq-model1b" class="quarto-xref">สมการ&nbsp;<span>7.2</span></a> ถูกแทนด้วย <span class="math inline">\([a\,c\,(1 - r)]\,Y X\)</span> (และ <span class="math inline">\(aX_i\)</span> ด้วย <span class="math inline">\([a\,c\,(1 - r)]\,Y X_i\)</span>) พจน์ <span class="math inline">\((1 - r)\)</span> คือสัดส่วนของการโจมตีที่เพลี้ยหนีไม่พ้น</p>
+<p>ต้นฉบับไม่ได้ให้รูปของฟังก์ชันทั้งสาม (อ้างไปที่ <span class="citation" data-cites="jeger2012tritrophic">Jeger et al. (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span>) เล่มนี้จึงใช้รูปอย่างง่ายที่มีพฤติกรรมตามที่ต้นฉบับบรรยาย</p>
+<div class="no-row-height column-margin column-container"></div><p><span id="eq-model2-functions"><span class="math display">\[
+r = \alpha\,\frac{N}{N + N_{1/2}}, \qquad
+c = 1 + \alpha\,\frac{N}{N + N_{1/2}}, \qquad
+a(Y) = \frac{a_0}{Y + Y_{1/2}}
+\tag{7.3}\]</span></span></p>
+<p>เมื่อ <span class="math inline">\(N_{1/2}\)</span> คือจำนวนเพลี้ยที่ทำให้ <span class="math inline">\(r\)</span> และส่วนเพิ่มของ <span class="math inline">\(c\)</span> ขึ้นถึงครึ่งหนึ่งของค่าสูงสุด และ <span class="math inline">\(a_0\)</span> คืออัตราการโจมตีสูงสุดต่อเพลี้ยหนึ่งตัวเมื่อแตนมีมาก (<span class="math inline">\(a\,Y \to a_0\)</span> เมื่อ <span class="math inline">\(Y \gg Y_{1/2}\)</span>) ทั้ง <span class="math inline">\(r\)</span> และ <span class="math inline">\(c\)</span> เพิ่มตามความหนาแน่นของเพลี้ยและตาม <span class="math inline">\(\alpha\)</span> ส่วน <span class="math inline">\(a(Y)\,Y\)</span> อิ่มตัวเมื่อแตนมาก ซึ่งแทนการแย่งเหยื่อกันเองของแตน</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>ช่องว่างในสมการของต้นฉบับ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ต้นฉบับบรรยายว่าเมื่อ alarm response แรง เพลี้ยอ่อนจะกระจายตัวมากขึ้น และการรับและการปลูกเชื้อไวรัสจะเพิ่มขึ้น แต่ในสมการของ Model 2 ที่พิมพ์ไว้ <span class="math inline">\(r\)</span> ปรากฏเฉพาะในพจน์ <span class="math inline">\((1 - r)\)</span> ซึ่ง<strong>ลด</strong>การเบียนเท่านั้น ไม่มีพจน์ใดที่ทำให้การหนีเพิ่ม <span class="math inline">\(\phi\)</span> หรือ <span class="math inline">\(\psi\)</span> เล่มนี้จึงเพิ่มตัวคูณ <span class="math inline">\((1 + \varepsilon r)\)</span> ให้ <span class="math inline">\(\phi\)</span> และ <span class="math inline">\(\psi\)</span> ใน Model 2 โดย <span class="math inline">\(\varepsilon\)</span> คือความแรงของผลการหนีต่อการถ่ายทอดไวรัส ถ้า <span class="math inline">\(\varepsilon = 0\)</span> จะได้สมการตามที่ต้นฉบับพิมพ์ทุกประการ</p>
+</div>
+</div>
+</section><section id="การเขยนแบบจำลองใน-r" class="level3" data-number="7.2.3"><h3 data-number="7.2.3" class="anchored" data-anchor-id="การเขยนแบบจำลองใน-r">
+<span class="header-section-number">7.2.3</span> การเขียนแบบจำลองใน R</h3>
+<p>ฟังก์ชันเดียวด้านล่างครอบคลุมทั้งสามแบบจำลอง <code>model2 = 0</code> ให้สมการตาม <a href="#eq-model1b" class="quarto-xref">สมการ&nbsp;<span>7.2</span></a> ส่วน <code>model2 = 1</code> ใช้ฟังก์ชันใน <a href="#eq-model2-functions" class="quarto-xref">สมการ&nbsp;<span>7.3</span></a> อาร์กิวเมนต์ <code>density_dep</code> ใช้ในหัวข้อ <a href="#sec-transmission-form" class="quarto-xref"><span>Section 7.5</span></a></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">vector_rhs</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">t</span>, <span class="va">y</span>, <span class="va">p</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">as.list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">p</span><span class="op">)</span><span class="op">)</span>, <span class="op">{</span></span>
+<span>    <span class="va">N</span> <span class="op">&lt;-</span> <span class="va">X</span> <span class="op">+</span> <span class="va">Xi</span> <span class="op">+</span> <span class="va">Xp</span> <span class="op">+</span> <span class="va">Xpi</span></span>
+<span>    <span class="va">pZ</span> <span class="op">&lt;-</span> <span class="va">Zi</span> <span class="op">/</span> <span class="op">(</span><span class="va">Z</span> <span class="op">+</span> <span class="va">Zi</span><span class="op">)</span> <span class="co"># proportion of infected plants</span></span>
+<span>    <span class="co"># proportion (frequency-dependent) or density of viruliferous aphids</span></span>
+<span>    <span class="va">pX</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">density_dep</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">(</span><span class="va">Xi</span> <span class="op">+</span> <span class="va">Xpi</span><span class="op">)</span> <span class="op">/</span> <span class="va">KX</span> <span class="kw">else</span> <span class="op">(</span><span class="va">Xi</span> <span class="op">+</span> <span class="va">Xpi</span><span class="op">)</span> <span class="op">/</span> <span class="va">N</span></span>
+<span>    <span class="kw">if</span> <span class="op">(</span><span class="va">model2</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span>      <span class="va">r</span> <span class="op">&lt;-</span> <span class="va">alpha</span> <span class="op">*</span> <span class="va">N</span> <span class="op">/</span> <span class="op">(</span><span class="va">N</span> <span class="op">+</span> <span class="va">N_half</span><span class="op">)</span> <span class="co"># alarm response</span></span>
+<span>      <span class="va">cc</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">+</span> <span class="va">alpha</span> <span class="op">*</span> <span class="va">N</span> <span class="op">/</span> <span class="op">(</span><span class="va">N</span> <span class="op">+</span> <span class="va">N_half</span><span class="op">)</span> <span class="co"># cry for help</span></span>
+<span>      <span class="va">att</span> <span class="op">&lt;-</span> <span class="va">a</span> <span class="op">*</span> <span class="va">cc</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">r</span><span class="op">)</span> <span class="op">*</span> <span class="va">Y</span> <span class="op">/</span> <span class="op">(</span><span class="va">Y</span> <span class="op">+</span> <span class="va">Y_half</span><span class="op">)</span></span>
+<span>      <span class="va">boost</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">+</span> <span class="va">escape</span> <span class="op">*</span> <span class="va">r</span> <span class="co"># escape raises transmission</span></span>
+<span>    <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>      <span class="va">att</span> <span class="op">&lt;-</span> <span class="va">a</span></span>
+<span>      <span class="va">boost</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
+<span>    <span class="op">}</span></span>
+<span>    <span class="va">acq</span> <span class="op">&lt;-</span> <span class="va">phi</span> <span class="op">*</span> <span class="va">boost</span> <span class="op">*</span> <span class="va">pZ</span> <span class="co"># per-aphid acquisition rate</span></span>
+<span>    <span class="va">ino</span> <span class="op">&lt;-</span> <span class="va">psi</span> <span class="op">*</span> <span class="va">boost</span> <span class="op">*</span> <span class="va">pX</span> <span class="co"># per-plant inoculation rate</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>      X <span class="op">=</span> <span class="va">h</span> <span class="op">*</span></span>
+<span>        <span class="op">(</span><span class="va">Z</span> <span class="op">+</span> <span class="va">Zi</span><span class="op">)</span> <span class="op">*</span></span>
+<span>        <span class="va">lamX</span> <span class="op">*</span></span>
+<span>        <span class="op">(</span><span class="va">X</span> <span class="op">+</span> <span class="va">Xi</span><span class="op">)</span> <span class="op">*</span></span>
+<span>        <span class="op">(</span><span class="va">KX</span> <span class="op">-</span> <span class="va">N</span><span class="op">)</span> <span class="op">/</span></span>
+<span>        <span class="va">KX</span> <span class="op">-</span></span>
+<span>        <span class="va">acq</span> <span class="op">*</span> <span class="va">X</span> <span class="op">-</span></span>
+<span>        <span class="va">dX</span> <span class="op">*</span> <span class="va">X</span> <span class="op">-</span></span>
+<span>        <span class="va">att</span> <span class="op">*</span> <span class="va">X</span>,</span>
+<span>      Xi <span class="op">=</span> <span class="va">acq</span> <span class="op">*</span> <span class="va">X</span> <span class="op">-</span> <span class="va">dXi</span> <span class="op">*</span> <span class="va">Xi</span> <span class="op">-</span> <span class="va">att</span> <span class="op">*</span> <span class="va">Xi</span>,</span>
+<span>      Xp <span class="op">=</span> <span class="va">att</span> <span class="op">*</span> <span class="va">X</span> <span class="op">-</span> <span class="va">acq</span> <span class="op">*</span> <span class="va">Xp</span> <span class="op">-</span> <span class="va">dXp</span> <span class="op">*</span> <span class="va">Xp</span> <span class="op">-</span> <span class="va">d</span> <span class="op">*</span> <span class="va">Xp</span>,</span>
+<span>      Xpi <span class="op">=</span> <span class="va">att</span> <span class="op">*</span> <span class="va">Xi</span> <span class="op">+</span> <span class="va">acq</span> <span class="op">*</span> <span class="va">Xp</span> <span class="op">-</span> <span class="va">dXpi</span> <span class="op">*</span> <span class="va">Xpi</span> <span class="op">-</span> <span class="va">d</span> <span class="op">*</span> <span class="va">Xpi</span>,</span>
+<span>      Y <span class="op">=</span> <span class="va">d</span> <span class="op">*</span> <span class="op">(</span><span class="va">Xp</span> <span class="op">+</span> <span class="va">Xpi</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="va">KY</span> <span class="op">-</span> <span class="va">Y</span><span class="op">)</span> <span class="op">/</span> <span class="va">KY</span> <span class="op">-</span> <span class="va">dY</span> <span class="op">*</span> <span class="va">Y</span>,</span>
+<span>      Z <span class="op">=</span> <span class="va">lamZ</span> <span class="op">*</span> <span class="op">(</span><span class="va">Z</span> <span class="op">+</span> <span class="va">Zi</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="va">KZ</span> <span class="op">-</span> <span class="op">(</span><span class="va">Z</span> <span class="op">+</span> <span class="va">Zi</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="va">KZ</span> <span class="op">-</span> <span class="va">ino</span> <span class="op">*</span> <span class="va">Z</span> <span class="op">-</span> <span class="va">dZ</span> <span class="op">*</span> <span class="va">Z</span>,</span>
+<span>      Zi <span class="op">=</span> <span class="va">ino</span> <span class="op">*</span> <span class="va">Z</span> <span class="op">-</span> <span class="va">dZi</span> <span class="op">*</span> <span class="va">Zi</span> <span class="op">-</span> <span class="va">gam</span> <span class="op">*</span> <span class="va">Zi</span></span>
+<span>    <span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">run_vector</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span>, <span class="va">y0</span>, <span class="va">times</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">120</span>, by <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/deSolve/man/ode.html">ode</a></span><span class="op">(</span><span class="va">y0</span>, <span class="va">times</span>, <span class="va">vector_rhs</span>, <span class="va">p</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>incidence <span class="op">=</span> <span class="va">Zi</span> <span class="op">/</span> <span class="op">(</span><span class="va">Z</span> <span class="op">+</span> <span class="va">Zi</span><span class="op">)</span>, aphids <span class="op">=</span> <span class="va">X</span> <span class="op">+</span> <span class="va">Xi</span> <span class="op">+</span> <span class="va">Xp</span> <span class="op">+</span> <span class="va">Xpi</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="คาพารามเตอร" class="level3" data-number="7.2.4"><h3 data-number="7.2.4" class="anchored" data-anchor-id="คาพารามเตอร">
+<span class="header-section-number">7.2.4</span> ค่าพารามิเตอร์</h3>
+<p>ต้นฉบับระบุค่าเริ่มต้นไว้บางส่วน คือ เพลี้ยปกติ 100 ตัวในแปลงที่มีพืช 500 ต้น เป็นต้นติดไวรัส 100 ต้น อัตราการรับและการปลูกเชื้อ 0.5 ใน Model 1B ปล่อยแตนเบียน 10 ตัว อัตราการโจมตี 0.8 และแตนออกจากเพลี้ยที่ถูกเบียน 90% (<span class="math inline">\(d = 0.9\)</span>) ส่วนใน Model 2 ระดับการเกาะกลุ่ม <span class="math inline">\(\alpha = 0.5\)</span> ค่าอื่นอยู่ในไฟล์โค้ดที่เล่มนี้ไม่มี จึงตั้งเป็นค่าสมมติ (<a href="#tbl-vector-params" class="quarto-xref">ตารางที่&nbsp;<span>7.1</span></a>) หน่วยเวลาเป็นวัน</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">params_1a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  h <span class="op">=</span> <span class="fl">0.002</span>,</span>
+<span>  lamX <span class="op">=</span> <span class="fl">0.3</span>,</span>
+<span>  KX <span class="op">=</span> <span class="fl">5000</span>,</span>
+<span>  phi <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  psi <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  dX <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  dXi <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  dXp <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  dXpi <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  a <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  d <span class="op">=</span> <span class="fl">0.9</span>,</span>
+<span>  KY <span class="op">=</span> <span class="fl">1000</span>,</span>
+<span>  dY <span class="op">=</span> <span class="fl">0.1</span>,</span>
+<span>  lamZ <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  KZ <span class="op">=</span> <span class="fl">500</span>,</span>
+<span>  dZ <span class="op">=</span> <span class="fl">0.01</span>,</span>
+<span>  dZi <span class="op">=</span> <span class="fl">0.01</span>,</span>
+<span>  gam <span class="op">=</span> <span class="fl">0.02</span>,</span>
+<span>  model2 <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  alpha <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  N_half <span class="op">=</span> <span class="fl">500</span>,</span>
+<span>  Y_half <span class="op">=</span> <span class="fl">50</span>,</span>
+<span>  escape <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  density_dep <span class="op">=</span> <span class="fl">0</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">original</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"phi"</span>, <span class="st">"psi"</span>, <span class="st">"a"</span>, <span class="st">"d"</span>, <span class="st">"alpha"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>Parameter <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">params_1a</span><span class="op">)</span>, Value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="va">params_1a</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="va">Parameter</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"model2"</span>, <span class="st">"density_dep"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    Value <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">Parameter</span> <span class="op">==</span> <span class="st">"a"</span>, <span class="fl">0.8</span>, <span class="va">Value</span><span class="op">)</span>,</span>
+<span>    Source <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">Parameter</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">original</span>, <span class="st">"Original"</span>, <span class="st">"Hypothetical"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-vector-params" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vector-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;7.1: Parameter values used in this chapter. Values marked ‘Original’ follow the APS exercise; all others are hypothetical values chosen for illustration. Time unit: day.
+</figcaption><div aria-describedby="tbl-vector-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Source</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">h</td>
+<td style="text-align: right;">2e-03</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lamX</td>
+<td style="text-align: right;">3e-01</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KX</td>
+<td style="text-align: right;">5e+03</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">phi</td>
+<td style="text-align: right;">5e-01</td>
+<td style="text-align: left;">Original</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">psi</td>
+<td style="text-align: right;">5e-01</td>
+<td style="text-align: left;">Original</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dX</td>
+<td style="text-align: right;">5e-02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dXi</td>
+<td style="text-align: right;">5e-02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dXp</td>
+<td style="text-align: right;">5e-02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dXpi</td>
+<td style="text-align: right;">5e-02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">8e-01</td>
+<td style="text-align: left;">Original</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">9e-01</td>
+<td style="text-align: left;">Original</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KY</td>
+<td style="text-align: right;">1e+03</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dY</td>
+<td style="text-align: right;">1e-01</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lamZ</td>
+<td style="text-align: right;">5e-02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KZ</td>
+<td style="text-align: right;">5e+02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dZ</td>
+<td style="text-align: right;">1e-02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dZi</td>
+<td style="text-align: right;">1e-02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">gam</td>
+<td style="text-align: right;">2e-02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alpha</td>
+<td style="text-align: right;">5e-01</td>
+<td style="text-align: left;">Original</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">N_half</td>
+<td style="text-align: right;">5e+02</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Y_half</td>
+<td style="text-align: right;">5e+01</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">escape</td>
+<td style="text-align: right;">1e+00</td>
+<td style="text-align: left;">Hypothetical</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y0_1a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>X <span class="op">=</span> <span class="fl">100</span>, Xi <span class="op">=</span> <span class="fl">0</span>, Xp <span class="op">=</span> <span class="fl">0</span>, Xpi <span class="op">=</span> <span class="fl">0</span>, Y <span class="op">=</span> <span class="fl">0</span>, Z <span class="op">=</span> <span class="fl">400</span>, Zi <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="va">y0_1b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/replace.html">replace</a></span><span class="op">(</span><span class="va">y0_1a</span>, <span class="st">"Y"</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="va">params_1b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/replace.html">replace</a></span><span class="op">(</span><span class="va">params_1a</span>, <span class="st">"a"</span>, <span class="fl">0.8</span><span class="op">)</span></span>
+<span><span class="va">params_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/replace.html">replace</a></span><span class="op">(</span><span class="va">params_1b</span>, <span class="st">"model2"</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">sims</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu">run_vector</span><span class="op">(</span><span class="va">params_1a</span>, <span class="va">y0_1a</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="st">"1A: no parasitoid"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">run_vector</span><span class="op">(</span><span class="va">params_1b</span>, <span class="va">y0_1b</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="st">"1B: parasitoid"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">run_vector</span><span class="op">(</span><span class="va">params_2</span>, <span class="va">y0_1b</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="st">"2: alarm + cry for help"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr></section></section><section id="sec-with-without-enemies" class="level2 page-columns page-full" data-number="7.3"><h2 data-number="7.3" class="anchored" data-anchor-id="sec-with-without-enemies">
+<span class="header-section-number">7.3</span> แบบฝึกหัดที่ 1: มีและไม่มีศัตรูธรรมชาติ</h2>
+<p><a href="#fig-vector-sims" class="quarto-xref">รูปที่&nbsp;<span>7.2</span></a> แสดงผลของสามแบบจำลอง แผงซ้ายบนเป็นเพลี้ยอ่อนทั้งหมด แผงขวาบนเป็นแตนเบียน แผงซ้ายล่างเป็นสัดส่วนของเพลี้ยที่มีไวรัส และแผงขวาล่างเป็น incidence ของต้นติดไวรัส</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sims</span> <span class="op">|&gt;</span></span>
+<span>       <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>prop_viruliferous <span class="op">=</span> <span class="op">(</span><span class="va">Xi</span> <span class="op">+</span> <span class="va">Xpi</span><span class="op">)</span> <span class="op">/</span> <span class="va">aphids</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>       <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span></span>
+<span>              <span class="va">time</span>,</span>
+<span>              <span class="va">Model</span>,</span>
+<span>              Aphids <span class="op">=</span> <span class="va">aphids</span>,</span>
+<span>              Parasitoids <span class="op">=</span> <span class="va">Y</span>,</span>
+<span>              `Viruliferous aphids (proportion)` <span class="op">=</span> <span class="va">prop_viruliferous</span>,</span>
+<span>              `Disease incidence` <span class="op">=</span> <span class="va">incidence</span></span>
+<span>       <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>       <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">Model</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>       <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>              value <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span></span>
+<span>                     <span class="va">name</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Aphids"</span>, <span class="st">"Parasitoids"</span><span class="op">)</span>,</span>
+<span>                     <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log10</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">value</span><span class="op">)</span>,</span>
+<span>                     <span class="va">value</span></span>
+<span>              <span class="op">)</span>,</span>
+<span>              name <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">name</span><span class="op">)</span></span>
+<span>       <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">value</span>, linetype <span class="op">=</span> <span class="va">Model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">name</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Day"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-vector-sims" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-vector-sims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="07-natural-enemies-virus_files/figure-html/fig-vector-sims-1.png" class="img-fluid figure-img" width="816">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-vector-sims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;7.2: Aphids, parasitoids, proportion of viruliferous aphids and plant disease incidence over 120 days in Model 1A (no parasitoid), Model 1B (parasitoid) and Model 2 (alarm response and cry for help). Aphid and parasitoid numbers on a log10(1 + x) scale. Hypothetical parameters except those in the original exercise.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>เมื่อไม่มีแตนเบียน (Model 1A) เพลี้ยอ่อนเพิ่มจาก 100 ตัวจนใกล้ carrying capacity และเกือบทั้งหมดกลายเป็นเพลี้ยที่มีไวรัส incidence ของโรคขึ้นถึง 50% ในวันที่ 5.5 และถึง 80% ในวันที่ 10 ผลนี้เป็นไปตามคาด เพราะเริ่มต้นมีต้นติดไวรัสถึง 20% และอัตราการรับและการปลูกเชื้อสูง</p>
+<p>เมื่อปล่อยแตนเบียน 10 ตัว (Model 1B) แตนเพิ่มจำนวนอย่างรวดเร็วจนสูงสุดราว 90 ตัว และกดเพลี้ยอ่อนลงจนเหลือต่ำกว่า 1 ตัว จากนั้นแตนก็ลดลงตามเพราะไม่มีเหยื่อ แต่ incidence ของโรคกลับเพิ่ม<strong>เร็วขึ้น</strong>เล็กน้อย คือถึง 80% ในวันที่ 9 เทียบกับวันที่ 10 ของ Model 1A และจบที่ระดับใกล้กัน ทั้งที่เพลี้ยอ่อนเกือบหมดไปตั้งแต่ราววันที่ 10 ที่เป็นเช่นนี้เพราะลูกเพลี้ยที่เกิดใหม่ทุกตัวเป็นเพลี้ยปกติ ใน Model 1A ลูกเพลี้ยจำนวนมากจึงเจือจางสัดส่วนของเพลี้ยที่มีไวรัส เมื่อแตนกดการเกิดของเพลี้ยรุ่นใหม่ สัดส่วนเพลี้ยที่มีไวรัสจึงสูงขึ้นเร็วกว่า (ในวันที่ 6 ราว 0.50 เทียบกับ 0.41 ใน Model 1A) และอัตราการปลูกเชื้อในสมการขึ้นกับสัดส่วนนี้</p>
+<hr></section><section id="sec-alarm-cry" class="level2 page-columns page-full" data-number="7.4"><h2 data-number="7.4" class="anchored" data-anchor-id="sec-alarm-cry">
+<span class="header-section-number">7.4</span> แบบฝึกหัดที่ 2: alarm response และ cry for help</h2>
+<p>ใน Model 2 ทุกค่าเหมือน Model 1B ยกเว้นเพิ่มฟังก์ชัน <span class="math inline">\(a\)</span>, <span class="math inline">\(r\)</span> และ <span class="math inline">\(c\)</span> ด้วยระดับการเกาะกลุ่ม <span class="math inline">\(\alpha = 0.5\)</span> ผลใน <a href="#fig-vector-sims" class="quarto-xref">รูปที่&nbsp;<span>7.2</span></a> ต่างจาก Model 1B ชัดที่ตอนท้าย ใน Model 1B ทั้งเพลี้ยอ่อนและแตนหายไปจากระบบ แต่ใน Model 2 เพลี้ยอ่อนลดลงต่ำสุดราว 0.048 ตัวแล้วฟื้นกลับขึ้นมาเป็น 27 ตัวในวันที่ 120 ขณะที่แตนเหลือ 0.19 ตัว เหตุผลคือการโจมตีใน Model 2 ขึ้นกับจำนวนแตน (<span class="math inline">\(a(Y)\,Y\)</span>) เมื่อแตนลดลงการเบียนก็ลดตาม และพจน์ <span class="math inline">\((1 - r)\)</span> ยังให้เพลี้ยบางส่วนหนีพ้น เพลี้ยที่เหลือจึงฟื้นตัวได้ ส่วนใน Model 1B อัตราการเบียน <span class="math inline">\(a = 0.8\)</span> ต่อวันคงที่<strong>ไม่ว่าจะมีแตนกี่ตัว</strong> เพลี้ยจึงถูกกดต่อไปแม้แตนเหลือน้อยมาก ซึ่งเป็นสมมติฐานที่ไม่สมจริงของ Model 1B</p>
+<p>ในด้านโรค Model 2 ถึง incidence 80% ในวันที่ 8.5 เร็วที่สุดในสามแบบจำลอง ส่วนใหญ่เป็นผลของตัวคูณ <span class="math inline">\((1 + \varepsilon r)\)</span> ที่เพิ่มอัตราการถ่ายทอดไวรัสในช่วงที่เพลี้ยยังมีมาก ถ้าตั้ง <span class="math inline">\(\varepsilon = 0\)</span> (สมการตามที่ต้นฉบับพิมพ์) จะถึง 80% ช้าลงเป็นราววันที่ 9.5 ข้อสรุปตามผิวของแบบจำลองนี้คือ ศัตรูธรรมชาติไม่ได้ลดการแพร่ของไวรัส และเมื่อรวม alarm response ยังเร่งให้โรคตั้งตัวเร็วขึ้น ซึ่งสอดคล้องกับผลทดลองของ <span class="citation" data-cites="smyrnioudis2001">Smyrnioudis et al. (<a href="references.html#ref-smyrnioudis2001" role="doc-biblioref">2001</a>)</span> แต่ก่อนจะเชื่อข้อสรุปนี้ ต้องดูหัวข้อถัดไป</p>
+<div class="no-row-height column-margin column-container"></div><hr></section><section id="sec-transmission-form" class="level2 page-columns page-full" data-number="7.5"><h2 data-number="7.5" class="anchored" data-anchor-id="sec-transmission-form">
+<span class="header-section-number">7.5</span> รูปของพจน์การถ่ายทอดเชื้อเปลี่ยนข้อสรุป</h2>
+<p>ผลของ Model 1B มีจุดที่ควรสงสัย เพลี้ยอ่อนเหลือไม่ถึงหนึ่งตัวตั้งแต่ราววันที่ 10 แต่โรคยังเพิ่มเร็วเท่าเดิม สาเหตุอยู่ที่พจน์การปลูกเชื้อ <span class="math inline">\(\psi\,(X_i + X_{pi})/N\)</span> ซึ่งขึ้นกับ<strong>สัดส่วน</strong>ของเพลี้ยที่มีไวรัส ไม่ใช่<strong>จำนวน</strong> ถ้ามีเพลี้ยเหลือ 0.1 ตัวและทั้งหมดมีไวรัส สัดส่วนก็ยังเป็น 1 และอัตราการปลูกเชื้อต่อต้นก็เท่ากับเมื่อมีเพลี้ย 3,000 ตัว รูปแบบนี้เรียกว่าการถ่ายทอดแบบ <strong>frequency-dependent</strong> เหมาะกับระบบที่จำนวนครั้งที่แมลงหนึ่งตัวลงกินพืชคงที่ และจำนวนแมลงต่อต้นไม่เปลี่ยนมาก แต่ไม่เหมาะกับการศึกษาผลของการลดจำนวนแมลงพาหะ เพราะรูปของสมการตัดผลนั้นทิ้งไปตั้งแต่ต้น</p>
+<p>อีกทางเลือกคือการถ่ายทอดแบบ <strong>density-dependent</strong> ซึ่งให้อัตราการปลูกเชื้อต่อต้นแปรตามจำนวนเพลี้ยที่มีไวรัส เล่มนี้เขียนเป็น <span class="math inline">\(\psi\,(X_i + X_{pi})/K_X\)</span> เพื่อให้มีหน่วยเดียวกับแบบเดิม และให้ค่าเท่ากันเมื่อเพลี้ยเต็ม carrying capacity ใน R เปลี่ยนแค่ <code>density_dep = 1</code></p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sims_dd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu">run_vector</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/replace.html">replace</a></span><span class="op">(</span><span class="va">params_1a</span>, <span class="st">"density_dep"</span>, <span class="fl">1</span><span class="op">)</span>, <span class="va">y0_1a</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="st">"1A: no parasitoid"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">run_vector</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/replace.html">replace</a></span><span class="op">(</span><span class="va">params_1b</span>, <span class="st">"density_dep"</span>, <span class="fl">1</span><span class="op">)</span>, <span class="va">y0_1b</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="st">"1B: parasitoid"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">run_vector</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/replace.html">replace</a></span><span class="op">(</span><span class="va">params_2</span>, <span class="st">"density_dep"</span>, <span class="fl">1</span><span class="op">)</span>, <span class="va">y0_1b</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="st">"2: alarm + cry for help"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="va">sims</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Transmission <span class="op">=</span> <span class="st">"Frequency-dependent"</span><span class="op">)</span>,</span>
+<span>  <span class="va">sims_dd</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Transmission <span class="op">=</span> <span class="st">"Density-dependent"</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Transmission <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">Transmission</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">incidence</span>, linetype <span class="op">=</span> <span class="va">Model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">Transmission</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Day"</span>, y <span class="op">=</span> <span class="st">"Disease incidence"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-transmission-form" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-transmission-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="07-natural-enemies-virus_files/figure-html/fig-transmission-form-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-transmission-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;7.3: Disease incidence in Models 1A, 1B and 2 with frequency-dependent inoculation (as printed in the original exercise) and density-dependent inoculation. Hypothetical parameters except those in the original exercise.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>เมื่อการถ่ายทอดขึ้นกับจำนวนเพลี้ย ข้อสรุปกลับด้านทั้งหมด ไม่มีแตนเบียน โรคยังระบาดจนเกือบทุกต้น แต่ช้าลง เพราะต้องรอให้เพลี้ยเพิ่มจำนวนก่อน เมื่อมีแตนเบียน incidence ในวันที่ 30 เหลือเพียง 0.1 (Model 1B) และ 0.11 (Model 2) แล้วลดลงต่อเพราะต้นติดไวรัสตายเร็วกว่าต้นปกติ ศัตรูธรรมชาติจึงเป็นมาตรการควบคุมโรคที่ได้ผลมาก ผลของ alarm response ในกรณีนี้มีอยู่แต่เล็ก เพราะเมื่อเพลี้ยถูกกดลงแล้ว <span class="math inline">\(r\)</span> ก็ลดลงตามความหนาแน่นของเพลี้ย</p>
+<p>บทเรียนของหัวข้อนี้ไม่ได้อยู่ที่ว่าแบบไหนถูก ระบบจริงอาจอยู่ระหว่างสองแบบ และขึ้นกับพฤติกรรมการลงกินของแมลงแต่ละชนิด ประเด็นคือ ข้อสรุปเชิงนโยบาย (“ศัตรูธรรมชาติช่วยหรือไม่ช่วยลดโรคไวรัส”) อาจเป็นผลของรูปสมการที่ผู้สร้างแบบจำลองเลือก มากกว่าเป็นผลของชีววิทยา ก่อนใช้ผลของแบบจำลองใด ๆ จึงต้องถามเสมอว่าข้อสมมติในแต่ละพจน์สมเหตุสมผลกับระบบที่สนใจหรือไม่ <span class="citation" data-cites="jeger2011parasitoid">Jeger et al. (<a href="references.html#ref-jeger2011parasitoid" role="doc-biblioref">2011</a>)</span> อภิปรายผลของแบบจำลองนี้กับรูปแบบการถ่ายทอดต่าง ๆ ไว้อย่างละเอียด</p>
+<div class="no-row-height column-margin column-container"></div><hr></section><section id="sec-ch7-exercises" class="level2" data-number="7.6"><h2 data-number="7.6" class="anchored" data-anchor-id="sec-ch7-exercises">
+<span class="header-section-number">7.6</span> แบบฝึกหัดท้ายบท</h2>
+<ol type="1">
+<li>
+<strong>Model 1A:</strong> จาก <a href="#fig-vector-sims" class="quarto-xref">รูปที่&nbsp;<span>7.2</span></a> โรคแพร่อย่างไรเมื่อไม่มีศัตรูธรรมชาติ เป็นไปตามที่คาดหรือไม่ ลองลดจำนวนต้นติดไวรัสเริ่มต้นเหลือ 5 ต้น (<code>Z = 495, Zi = 5</code>) แล้วดูว่าเส้นการพัฒนาของโรคเปลี่ยนรูปอย่างไร</li>
+<li>
+<strong>Model 1B:</strong> เมื่อปล่อยแตนเบียนจำนวนน้อย ประชากรเพลี้ยอ่อนเปลี่ยนไปอย่างไร และการแพร่ของไวรัสเพิ่มขึ้น ลดลง หรือเท่าเดิม อธิบายด้วยพจน์ในสมการว่าทำไม</li>
+<li>
+<strong>อัตราการโจมตีใน Model 1B:</strong> ลอง <span class="math inline">\(a\)</span> = 0.05, 0.1, 0.2 และ 0.4 ทั้งแบบ frequency-dependent และ density-dependent แล้วทำตาราง incidence ในวันที่ 30 และ 60 อัตราการโจมตีต่ำสุดที่ยังควบคุมโรคได้ในแต่ละแบบคือเท่าใด</li>
+<li>
+<strong>Model 2 เทียบ Model 1B:</strong> ประชากรเพลี้ยอ่อนและแตนเบียนเมื่อสิ้นการจำลองต่างกันอย่างไร เพราะอะไร ลองเปลี่ยน <span class="math inline">\(\alpha\)</span> เป็น 0, 0.25 และ 0.9 แล้วดูผลต่อเพลี้ยอ่อน แตน และ incidence</li>
+<li>
+<strong>การตั้งตัวของโรค:</strong> เมื่อรวม alarm response และ cry for help อัตราการตั้งตัวของโรคเปลี่ยนไปอย่างไร ลองเพิ่ม <code>escape</code> (<span class="math inline">\(\varepsilon\)</span>) เป็น 2, 5 และ 10 ภายใต้การถ่ายทอดทั้งสองแบบ ผลการหนีของเพลี้ยต้องแรงแค่ไหนจึงจะทำให้การปล่อยแตนเบียน “เพิ่ม” โรคเมื่อเทียบกับ Model 1A ภายใต้แบบ density-dependent</li>
+<li>
+<strong>ความหมายต่อการจัดการ:</strong> จากผลการจำลองทั้งหมด ถ้าจะใช้ศัตรูธรรมชาติในแปลงข้าวบาร์เลย์ที่มี BYDV หรือในนาข้าวที่มีโรคไวรัสซึ่งเพลี้ยกระโดดหรือเพลี้ยจักจั่นเป็นพาหะ ควรวัดอะไรในแปลงก่อน เพื่อตัดสินว่าแบบจำลองแบบใดใกล้ความจริงกว่า</li>
+</ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
+<p>แบบจำลองในบทนี้มาจาก <span class="citation" data-cites="jeger2011parasitoid">Jeger et al. (<a href="references.html#ref-jeger2011parasitoid" role="doc-biblioref">2011</a>)</span> ซึ่งรายงานผลกับรูปแบบการถ่ายทอดและพฤติกรรมของพาหะที่หลากหลายกว่าในบทนี้ <span class="citation" data-cites="jeger2012tritrophic">Jeger et al. (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span> ทบทวนปฏิสัมพันธ์ระหว่างพืช ไวรัส แมลงพาหะ และศัตรูธรรมชาติ รวมถึงรูปของฟังก์ชัน alarm response และ cry for help ส่วนผลทดลองที่พบว่าศัตรูธรรมชาติเพิ่มการแพร่ของ BYDV อยู่ใน <span class="citation" data-cites="smyrnioudis2001">Smyrnioudis et al. (<a href="references.html#ref-smyrnioudis2001" role="doc-biblioref">2001</a>)</span> และ <span class="citation" data-cites="hodge2008">Hodge and Powell (<a href="references.html#ref-hodge2008" role="doc-biblioref">2008</a>)</span></p>
+
+
+<div class="no-row-height column-margin column-container"><div id="ref-jeger2011parasitoid" class="csl-entry" role="listitem">
+Jeger, M. J., Z. Chen, G. Powell, S. Hodge, and F. van den Bosch. 2011. <span>“Interactions in a Host Plant–Virus–Vector–Parasitoid System: Modelling the Consequences for Virus Transmission and Disease Dynamics.”</span> <em>Virus Research</em> 159 (2): 183–93. <a href="https://doi.org/10.1016/j.virusres.2011.04.027">https://doi.org/10.1016/j.virusres.2011.04.027</a>.
+</div><div id="ref-jeger2012tritrophic" class="csl-entry" role="listitem">
+Jeger, Michael, Ziyang Chen, Eleanor Cunningham, George Martin, and Glen Powell. 2012. <span>“Population Biology and Epidemiology of Plant Virus Epidemics: From Tripartite to Tritrophic Interactions.”</span> <em>European Journal of Plant Pathology</em> 133 (1): 3–23. <a href="https://doi.org/10.1007/s10658-011-9913-0">https://doi.org/10.1007/s10658-011-9913-0</a>.
+</div><div id="ref-smyrnioudis2001" class="csl-entry" role="listitem">
+Smyrnioudis, I. N., R. Harrington, S. J. Clark, and N. Katis. 2001. <span>“The Effect of Natural Enemies on the Spread of Barley Yellow Dwarf Virus (<span>BYDV</span>) by <em>Rhopalosiphum Padi</em> (Hemiptera: Aphididae).”</span> <em>Bulletin of Entomological Research</em> 91 (4): 301–6. <a href="https://doi.org/10.1079/BER2001110">https://doi.org/10.1079/BER2001110</a>.
+</div><div id="ref-hodge2008" class="csl-entry" role="listitem">
+Hodge, Simon, and Glen Powell. 2008. <span>“Complex Interactions Between a Plant Pathogen and Insect Parasitoid via the Shared Vector-Host: Consequences for Host Plant Infection.”</span> <em>Oecologia</em> 157 (3): 387–97. <a href="https://doi.org/10.1007/s00442-008-1083-1">https://doi.org/10.1007/s00442-008-1083-1</a>.
+</div></div>
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./06-chaotic-dynamics.html" class="pagination-link" aria-label="Chaotic Dynamics of Pathosystems">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./08-distance-based-point-patterns.html" class="pagination-link" aria-label="Distance-Based Statistics for Analyzing Spatial Point Pattern Data">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Distance-Based Statistics for Analyzing Spatial Point Pattern Data</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/07-natural-enemies-virus.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+</body></html>

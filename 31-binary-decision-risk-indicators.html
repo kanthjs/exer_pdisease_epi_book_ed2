@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>30&nbsp; Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators – Exercise in Plant Disease Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./32-roc-action-thresholds.html" rel="next">
+<link href="./30-spatial-autocorrelation-models.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./31-binary-decision-risk-indicators.html"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exercise in Plant Disease Epidemiology</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Exercise-in-Plant-Disease-Epidemiology.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-key-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Key Distributions and Models in Epidemiology with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-models-of-disease-progress.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-visualizing-describing-dpc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-analysis-of-spatial-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-patterns-distributions-and-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-chaotic-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-natural-enemies-virus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-distance-based-point-patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Distance-Based Statistics for Analyzing Spatial Point Pattern Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-disease-spread-focus-expansion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulation of Disease Spread and Focus Expansion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-small-directed-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generation and Comparative Topological Analysis of Small-Size Directed Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-airborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Quantification of Airborne Plant Pathogens</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-soilborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Quantification of Soilborne Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-epidemiology-games.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Epidemiology Simulation Games</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-bayesian-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-bayesian-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-sequential-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sequential Sampling for Disease Incidence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-life-cycle-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measure of Life-Cycle Traits of a Biotrophic Pathogen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-population-genetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-gene-deployment-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-natural-plant-populations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Disease Influence on the Growth and Structure of Natural Plant Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pathogen-induced-mortality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-disease-severity-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Disease Severity Assessment Training Using DiseasePro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-intrarater-interrater-agreement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-yield-loss-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-modeling-yield-loss.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-crop-growth-yield-simulator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-sanitation-vectors-susceptibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-spatial-autocorrelation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./31-binary-decision-risk-indicators.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./32-roc-action-thresholds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./33-economics-and-decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Economics and Decision Making</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">ในบทนี้</h2>
+   
+  <ul>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
+  <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">30.1</span> บทนำ</a></li>
+  <li><a href="#sec-confusion-matrix" id="toc-sec-confusion-matrix" class="nav-link" data-scroll-target="#sec-confusion-matrix"><span class="header-section-number">30.2</span> ตาราง <span class="math inline">\(2 \times 2\)</span> และดัชนีวินิจฉัย</a></li>
+  <li>
+<a href="#sec-bayesian-framework" id="toc-sec-bayesian-framework" class="nav-link" data-scroll-target="#sec-bayesian-framework"><span class="header-section-number">30.3</span> Bayes’ theorem และอัตราส่วนภาวะน่าจะเป็น</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%95%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%87%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%95%E0%B8%99%E0%B8%89%E0%B8%9A%E0%B8%9A" id="toc-ตวอยางจากตนฉบบ" class="nav-link" data-scroll-target="#%E0%B8%95%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%87%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%95%E0%B8%99%E0%B8%89%E0%B8%9A%E0%B8%9A"><span class="header-section-number">30.3.1</span> ตัวอย่างจากต้นฉบับ</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-sardinia-case" id="toc-sec-sardinia-case" class="nav-link" data-scroll-target="#sec-sardinia-case"><span class="header-section-number">30.4</span> กรณีศึกษา: ตัวชี้วัด 3 แบบในแปลงองุ่นที่ Siniscola เกาะซาร์ดิเนีย</a></li>
+  <li><a href="#sec-roc-analysis" id="toc-sec-roc-analysis" class="nav-link" data-scroll-target="#sec-roc-analysis"><span class="header-section-number">30.5</span> เส้นโค้ง ROC ของตัวชี้วัดแบบทวิภาค</a></li>
+  <li><a href="#sec-ch31-exercises" id="toc-sec-ch31-exercises" class="nav-link" data-scroll-target="#sec-ch31-exercises"><span class="header-section-number">30.6</span> แบบฝึกหัดท้ายบท</a></li>
+  <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/31-binary-decision-risk-indicators.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title"><span id="sec-binary-decision-risk-indicators" class="quarto-section-identifier"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><!-- เรียบเรียงจาก Chapter 31: Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators (Odile Carisse, Tito Caffi, and Vittorio Rossi), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ไฟล์ Excel หลายแผ่นงาน (CH31_Weather.xls, CH31_EPI.xls, CH31_UCSC.xls) เพื่อประเมินตัวชี้วัดความเสี่ยง 3 แบบของโรคราน้ำค้างองุ่น (Plasmopara viticola)
+     ในเล่มนี้เขียนการคำนวณใหม่ด้วย R
+     พี่ต้นข้าว (22 พ.ย. 2026): ตารางวันที่ (tbl-sardinia-dates) มาจาก Table 31.3 และ 31.5 ของต้นฉบับ
+     ส่วนจำนวน TP/FP/FN/TN ของตัวชี้วัดทั้งสามเป็นข้อมูลสมมติ เพราะไม่มีไฟล์ข้อมูลอากาศรายชั่วโมงของต้นฉบับ
+     (ร่างก่อนหน้าอ้างผิดว่าเป็นข้อมูลจริงจาก Carisse et al. 2015) ตัวอย่าง 2×2 (26/14/16/12) มาจาก Table 31.2 ของต้นฉบับ
+     ต้นฉบับเขียนว่า LR+ = 1.15 "increases the odds ... by 115%" ซึ่งผิด ที่ถูกคือเพิ่มขึ้น 15% เนื้อหาในบทนี้ใช้ค่าที่ถูก --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
+<p>บทนี้ใช้ <code>tidyverse</code> ในการคำนวณและประเมินประสิทธิภาพของระบบพยากรณ์และเตือนภัยโรคพืชที่ให้ผลการตัดสินใจแบบทวิภาค (binary decision) เช่น พ่นสารหรือไม่พ่น ต้นฉบับใช้ Microsoft Excel แต่ในบทนี้เราเขียนฟังก์ชันคำนวณตาราง <span class="math inline">\(2 \times 2\)</span> (confusion matrix), sensitivity, specificity, likelihood ratio และพื้นที่ใต้เส้นโค้ง ROC (AUC) ด้วย R ทั้งหมด</p>
+<p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
+<ul>
+<li>สร้างและแปลผลตาราง <span class="math inline">\(2 \times 2\)</span> สำหรับการตัดสินใจจัดการโรคพืช</li>
+<li>คำนวณและอธิบายความหมายของ sensitivity, specificity, สัดส่วนผลบวกเท็จ, สัดส่วนผลลบเท็จ, ค่าทำนายผลบวก (PPV) และค่าทำนายผลลบ (NPV)</li>
+<li>ใช้ทฤษฎีบทของเบส์ (Bayes’ theorem) และอัตราส่วนภาวะน่าจะเป็น (<span class="math inline">\(LR+\)</span>, <span class="math inline">\(LR-\)</span>) คำนวณความน่าจะเป็นภายหลัง (posterior probability) ของการเกิดโรค</li>
+<li>คำนวณ AUC ของตัวชี้วัดแบบทวิภาคด้วยวิธีสี่เหลี่ยมคางหมู และหาความคลาดเคลื่อนมาตรฐานตามสูตรของ Hanley–McNeil</li>
+<li>ทดสอบว่า AUC ต่างจาก 0.5 หรือไม่ และเปรียบเทียบ AUC ของตัวชี้วัดสองตัวด้วย <span class="math inline">\(Z\)</span>-test พร้อมเข้าใจข้อจำกัดของการทดสอบนี้</li>
+</ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="30.1"><h2 data-number="30.1" class="anchored" data-anchor-id="บทนำ">
+<span class="header-section-number">30.1</span> บทนำ</h2>
+<p>การตัดสินใจพ่นสารป้องกันกำจัดโรคพืชเป็นกระบวนการที่มีความซับซ้อนและมีเดิมพันสูง หากพ่นสารโดยไม่จำเป็น (ผลบวกเท็จ; false positive) เกษตรกรจะเสียค่าสาร ค่าแรงงาน และสร้างผลกระทบต่อสิ่งแวดล้อม แต่หากไม่พ่นในเวลาที่โรคกำลังจะระบาด (ผลลบเท็จ; false negative) ผลผลิตอาจเสียหายรุนแรง <span class="citation" data-cites="madden2007 carisse2015">(<a href="references.html#ref-madden2007" role="doc-biblioref">Madden et al. 2007</a>; <a href="references.html#ref-carisse2015" role="doc-biblioref">Carisse et al. 2015</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>เพื่อช่วยการตัดสินใจ นักระบาดวิทยาพืชได้พัฒนา<strong>ตัวชี้วัดความเสี่ยงของโรค (disease risk indicators)</strong> หรือระบบพยากรณ์โรค ซึ่งแบ่งได้ 3 ระดับความซับซ้อน ดังตัวอย่างของโรคราน้ำค้างองุ่น (<em>Plasmopara viticola</em>) ในอิตาลี</p>
+<ol type="1">
+<li>
+<strong>ตัวชี้วัดแบบกฎเกณฑ์ (rule-based indicators):</strong> ใช้กฎเงื่อนไขอย่างง่ายแบบ if-then เช่น <strong>กฎ 3-10 ของ Baldacci (3-10 rule)</strong> ซึ่งถือว่าเสี่ยงต่อการติดเชื้อครั้งแรกเมื่อเกิดพร้อมกันสามเงื่อนไข คือ (1) อุณหภูมิอากาศ <span class="math inline">\(&gt; 10^\circ\text{C}\)</span> (2) ยอดเถาองุ่นยาวเฉลี่ยอย่างน้อย 10 ซม. และ (3) มีฝนตกอย่างน้อย 10 มม. ใน 24–48 ชั่วโมงที่ผ่านมา</li>
+<li>
+<strong>ตัวชี้วัดเชิงประจักษ์ (empirical indicators):</strong> ใช้สมการเชื่อมโยงสภาพอากาศกับองค์ประกอบของวงจรชีวิตเชื้อ เช่น แบบจำลอง EPI (<em>État Potentiel d’Infection</em>)</li>
+<li>
+<strong>ตัวชี้วัดจากแบบจำลองพลวัต (dynamic simulation models):</strong> จำลองวงจรชีวิตของเชื้ออย่างละเอียด ตั้งแต่การพักตัวของโอโอสปอร์ การงอก การสร้างสปอแรนเจียม จนถึงการปลดปล่อยซูโอสปอร์ เช่น แบบจำลอง UCSC</li>
+</ol>
+<p>คำถามสำคัญคือ เราจะประเมินความน่าเชื่อถือ (reliability) และ accuracy ของตัวชี้วัดเหล่านี้ได้อย่างไร</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-confusion-matrix" class="level2" data-number="30.2"><h2 data-number="30.2" class="anchored" data-anchor-id="sec-confusion-matrix">
+<span class="header-section-number">30.2</span> ตาราง <span class="math inline">\(2 \times 2\)</span> และดัชนีวินิจฉัย</h2>
+<p>การประเมินตัวชี้วัดเปรียบเทียบ “ผลการพยากรณ์” (<span class="math inline">\(P+\)</span>, <span class="math inline">\(P-\)</span>) กับ “สภาพจริงในแปลง” (<span class="math inline">\(O+\)</span>, <span class="math inline">\(O-\)</span>) โดย <span class="math inline">\(O+\)</span> (cases) คือกรณีที่โรคเกินระดับความเสียหาย (damage threshold) และ <span class="math inline">\(O-\)</span> (controls) คือกรณีที่โรคต่ำกว่าระดับนั้น (<a href="#tbl-confusion-layout" class="quarto-xref">ตารางที่&nbsp;<span>30.1</span></a>)</p>
+<div id="tbl-confusion-layout" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-confusion-layout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;30.1: Layout of the 2 × 2 contingency table used to evaluate a binary disease risk indicator.
+</figcaption><div aria-describedby="tbl-confusion-layout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead><tr class="header">
+<th></th>
+<th>Observed <span class="math inline">\(O+\)</span> (case)</th>
+<th>Observed <span class="math inline">\(O-\)</span> (control)</th>
+<th>Total</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><strong>Predicted <span class="math inline">\(P+\)</span></strong></td>
+<td>
+<span class="math inline">\(a\)</span> (true positive; TP)</td>
+<td>
+<span class="math inline">\(b\)</span> (false positive; FP)</td>
+<td><span class="math inline">\(a + b\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Predicted <span class="math inline">\(P-\)</span></strong></td>
+<td>
+<span class="math inline">\(c\)</span> (false negative; FN)</td>
+<td>
+<span class="math inline">\(d\)</span> (true negative; TN)</td>
+<td><span class="math inline">\(c + d\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><span class="math inline">\(a + c\)</span></td>
+<td><span class="math inline">\(b + d\)</span></td>
+<td><span class="math inline">\(N\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>ดัชนีที่คำนวณได้จากตารางนี้ ได้แก่</p>
+<ul>
+<li>
+<strong>Sensitivity (<span class="math inline">\(Se\)</span>; ความไว):</strong> สัดส่วนของกรณีที่โรคเกินระดับความเสียหายซึ่งตัวชี้วัดพยากรณ์ถูก <span class="math inline">\(= a / (a + c)\)</span>
+</li>
+<li>
+<strong>Specificity (<span class="math inline">\(Sp\)</span>; ความจำเพาะ):</strong> สัดส่วนของกรณีที่โรคไม่เกินระดับความเสียหายซึ่งตัวชี้วัดพยากรณ์ถูก <span class="math inline">\(= d / (b + d)\)</span>
+</li>
+<li>
+<strong>สัดส่วนผลบวกเท็จ:</strong> <span class="math inline">\(1 - Sp = b / (b + d)\)</span>
+</li>
+<li>
+<strong>สัดส่วนผลลบเท็จ:</strong> <span class="math inline">\(1 - Se = c / (a + c)\)</span>
+</li>
+<li>
+<strong>Accuracy (สัดส่วนการจำแนกถูกทั้งหมด):</strong> <span class="math inline">\((a + d) / N\)</span>
+</li>
+<li>
+<strong>ค่าทำนายผลบวก (positive predictive value; PPV):</strong> <span class="math inline">\(a / (a + b)\)</span>
+</li>
+<li>
+<strong>ค่าทำนายผลลบ (negative predictive value; NPV):</strong> <span class="math inline">\(d / (c + d)\)</span>
+</li>
+<li>
+<strong>Youden’s index (<span class="math inline">\(J\)</span>):</strong> <span class="math inline">\(Se + Sp - 1\)</span> มีค่าตั้งแต่ <span class="math inline">\(-1\)</span> ถึง <span class="math inline">\(+1\)</span> ยิ่งใกล้ 1 ยิ่งแยกกรณีได้ดี</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">calc_diagnostic_metrics</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span>, <span class="va">c</span>, <span class="va">d</span>, <span class="va">name</span> <span class="op">=</span> <span class="st">"Indicator"</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">n</span> <span class="op">&lt;-</span> <span class="va">a</span> <span class="op">+</span> <span class="va">b</span> <span class="op">+</span> <span class="va">c</span> <span class="op">+</span> <span class="va">d</span></span>
+<span>  <span class="va">se</span> <span class="op">&lt;-</span> <span class="va">a</span> <span class="op">/</span> <span class="op">(</span><span class="va">a</span> <span class="op">+</span> <span class="va">c</span><span class="op">)</span></span>
+<span>  <span class="va">sp</span> <span class="op">&lt;-</span> <span class="va">d</span> <span class="op">/</span> <span class="op">(</span><span class="va">b</span> <span class="op">+</span> <span class="va">d</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>    Indicator <span class="op">=</span> <span class="va">name</span>,</span>
+<span>    TP <span class="op">=</span> <span class="va">a</span>, FP <span class="op">=</span> <span class="va">b</span>, FN <span class="op">=</span> <span class="va">c</span>, TN <span class="op">=</span> <span class="va">d</span>,</span>
+<span>    Prevalence <span class="op">=</span> <span class="op">(</span><span class="va">a</span> <span class="op">+</span> <span class="va">c</span><span class="op">)</span> <span class="op">/</span> <span class="va">n</span>,</span>
+<span>    Sensitivity <span class="op">=</span> <span class="va">se</span>,</span>
+<span>    Specificity <span class="op">=</span> <span class="va">sp</span>,</span>
+<span>    Accuracy <span class="op">=</span> <span class="op">(</span><span class="va">a</span> <span class="op">+</span> <span class="va">d</span><span class="op">)</span> <span class="op">/</span> <span class="va">n</span>,</span>
+<span>    PPV <span class="op">=</span> <span class="va">a</span> <span class="op">/</span> <span class="op">(</span><span class="va">a</span> <span class="op">+</span> <span class="va">b</span><span class="op">)</span>,</span>
+<span>    NPV <span class="op">=</span> <span class="va">d</span> <span class="op">/</span> <span class="op">(</span><span class="va">c</span> <span class="op">+</span> <span class="va">d</span><span class="op">)</span>,</span>
+<span>    LR_plus <span class="op">=</span> <span class="va">se</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">sp</span><span class="op">)</span>,</span>
+<span>    LR_minus <span class="op">=</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">se</span><span class="op">)</span> <span class="op">/</span> <span class="va">sp</span>,</span>
+<span>    Youden_J <span class="op">=</span> <span class="va">se</span> <span class="op">+</span> <span class="va">sp</span> <span class="op">-</span> <span class="fl">1</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-bayesian-framework" class="level2 page-columns page-full" data-number="30.3"><h2 data-number="30.3" class="anchored" data-anchor-id="sec-bayesian-framework">
+<span class="header-section-number">30.3</span> Bayes’ theorem และอัตราส่วนภาวะน่าจะเป็น</h2>
+<p>PPV และ NPV ขึ้นกับว่าโรคเกิดบ่อยเพียงใด หรือ prevalence (ความชุก) ซึ่งในกรอบของเบส์คือความน่าจะเป็นก่อน (prior probability) <span class="math inline">\(\Pr(O+)\)</span> เมื่อโรคเกิดน้อยลง PPV จะลดลงและ NPV จะสูงขึ้น ตัวชี้วัดจึงมีประโยชน์จำกัดสำหรับโรคที่เกิดบ่อยมากหรือน้อยมาก ส่วนอัตราส่วนภาวะน่าจะเป็น (likelihood ratio) คำนวณจาก <span class="math inline">\(Se\)</span> และ <span class="math inline">\(Sp\)</span> เท่านั้น จึงไม่ขึ้นกับ prevalence</p>
+<p><span id="eq-lr-formulas"><span class="math display">\[
+LR+ = \frac{Se}{1 - Sp}, \qquad LR- = \frac{1 - Se}{Sp}
+\tag{30.1}\]</span></span></p>
+<p>ทฤษฎีบทของเบส์เขียนในรูปออดส์ (odds) ได้ว่า ออดส์ภายหลังเท่ากับออดส์ก่อนคูณด้วย likelihood ratio</p>
+<p><span id="eq-bayes-odds"><span class="math display">\[
+\text{Odds}_{\text{posterior}} = \text{Odds}_{\text{prior}} \times LR, \qquad \text{Odds} = \frac{\Pr(O+)}{1 - \Pr(O+)}
+\tag{30.2}\]</span></span></p>
+<p>โดยใช้ <span class="math inline">\(LR+\)</span> เมื่อตัวชี้วัดให้ผลบวก และ <span class="math inline">\(LR-\)</span> เมื่อให้ผลลบ แล้วแปลงกลับเป็นความน่าจะเป็นด้วย <span class="math inline">\(\Pr = \text{Odds} / (1 + \text{Odds})\)</span></p>
+<section id="ตวอยางจากตนฉบบ" class="level3 page-columns page-full" data-number="30.3.1"><h3 data-number="30.3.1" class="anchored" data-anchor-id="ตวอยางจากตนฉบบ">
+<span class="header-section-number">30.3.1</span> ตัวอย่างจากต้นฉบับ</h3>
+<p>ต้นฉบับยกตัวอย่างตารางที่มี <span class="math inline">\(a = 26\)</span>, <span class="math inline">\(b = 14\)</span>, <span class="math inline">\(c = 16\)</span> และ <span class="math inline">\(d = 12\)</span> (Table 31.2 ใน <span class="citation" data-cites="carisse2015">Carisse et al. (<a href="references.html#ref-carisse2015" role="doc-biblioref">2015</a>)</span>)</p>
+<div class="no-row-height column-margin column-container"></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ex</span> <span class="op">&lt;-</span> <span class="fu">calc_diagnostic_metrics</span><span class="op">(</span><span class="fl">26</span>, <span class="fl">14</span>, <span class="fl">16</span>, <span class="fl">12</span>, <span class="st">"Worked example"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Posterior probability of disease after a positive prediction</span></span>
+<span><span class="va">prior_ex</span> <span class="op">&lt;-</span> <span class="va">ex</span><span class="op">$</span><span class="va">Prevalence</span></span>
+<span><span class="va">post_odds_ex</span> <span class="op">&lt;-</span> <span class="va">prior_ex</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">prior_ex</span><span class="op">)</span> <span class="op">*</span> <span class="va">ex</span><span class="op">$</span><span class="va">LR_plus</span></span>
+<span><span class="va">post_ex</span> <span class="op">&lt;-</span> <span class="va">post_odds_ex</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">post_odds_ex</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ex</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">Sensitivity</span>, <span class="va">Specificity</span>, <span class="va">Accuracy</span>, <span class="va">PPV</span>, <span class="va">NPV</span>, <span class="va">LR_plus</span>, <span class="va">LR_minus</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-example-metrics" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-example-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;30.2: Diagnostic metrics for the worked example contingency table of the original exercise (a = 26, b = 14, c = 16, d = 12).
+</figcaption><div aria-describedby="tbl-example-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: right;">Sensitivity</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">PPV</th>
+<th style="text-align: right;">NPV</th>
+<th style="text-align: right;">LR_plus</th>
+<th style="text-align: right;">LR_minus</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td style="text-align: right;">0.619</td>
+<td style="text-align: right;">0.462</td>
+<td style="text-align: right;">0.559</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.429</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: right;">0.825</td>
+</tr></tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>ตัวชี้วัดนี้มี accuracy 0.56 คือตัดสินใจถูก 56% ของครั้งทั้งหมด ในการตัดสินใจที่ผิดราว 44% นั้น เป็นผลลบเท็จ 16 ครั้งจาก 30 ครั้ง หรือราวครึ่งหนึ่ง ซึ่งจากมุมของเกษตรกรเป็นความผิดพลาดที่แพงที่สุด เพราะควรพ่นแต่ระบบไม่แนะนำ</p>
+<p><span class="math inline">\(LR+ = 1.15\)</span> หมายความว่าผลพยากรณ์บวกเพิ่มออดส์ของการเกิดโรคเพียง 15% (ต้นฉบับเขียนว่า 115% ซึ่งคลาดเคลื่อน) และ <span class="math inline">\(LR- = 0.83\)</span> หมายความว่าผลพยากรณ์ลบลดออดส์ลงราว 17% เมื่อใช้ prevalence ของตารางนี้ (0.618) เป็นความน่าจะเป็นก่อน ความน่าจะเป็นภายหลังเมื่อพยากรณ์บวกเท่ากับ 0.65 ซึ่งก็คือ PPV นั่นเอง ตัวชี้วัดนี้จึงแทบไม่ได้เพิ่มข้อมูลจากที่รู้อยู่แล้ว</p>
+</section></section><section id="sec-sardinia-case" class="level2 page-columns page-full" data-number="30.4"><h2 data-number="30.4" class="anchored" data-anchor-id="sec-sardinia-case">
+<span class="header-section-number">30.4</span> กรณีศึกษา: ตัวชี้วัด 3 แบบในแปลงองุ่นที่ Siniscola เกาะซาร์ดิเนีย</h2>
+<p>ต้นฉบับให้นักศึกษารันตัวชี้วัดทั้งสามกับข้อมูลอากาศรายชั่วโมงของแปลงองุ่นที่ Siniscola เกาะซาร์ดิเนีย ประเทศอิตาลี ระหว่างปี 1998–2000 แล้วเทียบวันที่พยากรณ์การติดเชื้อครั้งแรก (primary infection) กับวันที่น่าจะติดเชื้อจริง ซึ่งคำนวณย้อนจากวันที่พบอาการครั้งแรกด้วยระยะฟักตัว <a href="#tbl-sardinia-dates" class="quarto-xref">ตารางที่&nbsp;<span>30.3</span></a> สรุปข้อมูลวันที่จาก Table 31.3 และ 31.5 ของ <span class="citation" data-cites="carisse2015">Carisse et al. (<a href="references.html#ref-carisse2015" role="doc-biblioref">2015</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sardinia_dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">Year</span>, <span class="op">~</span><span class="va">`Bud break`</span>, <span class="op">~</span><span class="va">`Host susceptible`</span>, <span class="op">~</span><span class="va">`First symptoms`</span>, <span class="op">~</span><span class="va">`Probable infection`</span>,</span>
+<span>  <span class="op">~</span><span class="va">`3-10 rule`</span>, <span class="op">~</span><span class="va">`EPI model`</span>, <span class="op">~</span><span class="va">`UCSC model`</span>,</span>
+<span>  <span class="fl">1998</span>, <span class="st">"17 Apr"</span>, <span class="st">"30 Apr"</span>, <span class="st">"18-25 May"</span>, <span class="st">"15 May"</span>, <span class="st">"3 May"</span>, <span class="st">"-"</span>, <span class="st">"4 and 15 May"</span>,</span>
+<span>  <span class="fl">1999</span>, <span class="st">"14 Apr"</span>, <span class="st">"2 May"</span>, <span class="st">"11-18 May"</span>, <span class="st">"3 and 10 May"</span>, <span class="st">"3 May"</span>, <span class="st">"24 and 27 Apr, 18 May"</span>, <span class="st">"4 and 10 May"</span>,</span>
+<span>  <span class="fl">2000</span>, <span class="st">"7 Apr"</span>, <span class="st">"24 Apr"</span>, <span class="st">"11-18 May"</span>, <span class="st">"6 and 11 May"</span>, <span class="st">"-"</span>, <span class="st">"11 May"</span>, <span class="st">"11, 13, and 14 May"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">sardinia_dates</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-sardinia-dates" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sardinia-dates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;30.3: Grapevine phenology, first downy mildew symptoms, back-calculated probable infection dates, and primary infection dates predicted by three indicators at Siniscola, Sardinia, 1998-2000. Source: Tables 31.3 and 31.5 of the original exercise. A dash means no infection was predicted.
+</figcaption><div aria-describedby="tbl-sardinia-dates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 8%">
+<col style="width: 14%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 8%">
+<col style="width: 18%">
+<col style="width: 16%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: right;">Year</th>
+<th style="text-align: left;">Bud break</th>
+<th style="text-align: left;">Host susceptible</th>
+<th style="text-align: left;">First symptoms</th>
+<th style="text-align: left;">Probable infection</th>
+<th style="text-align: left;">3-10 rule</th>
+<th style="text-align: left;">EPI model</th>
+<th style="text-align: left;">UCSC model</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1998</td>
+<td style="text-align: left;">17 Apr</td>
+<td style="text-align: left;">30 Apr</td>
+<td style="text-align: left;">18-25 May</td>
+<td style="text-align: left;">15 May</td>
+<td style="text-align: left;">3 May</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">4 and 15 May</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1999</td>
+<td style="text-align: left;">14 Apr</td>
+<td style="text-align: left;">2 May</td>
+<td style="text-align: left;">11-18 May</td>
+<td style="text-align: left;">3 and 10 May</td>
+<td style="text-align: left;">3 May</td>
+<td style="text-align: left;">24 and 27 Apr, 18 May</td>
+<td style="text-align: left;">4 and 10 May</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">7 Apr</td>
+<td style="text-align: left;">24 Apr</td>
+<td style="text-align: left;">11-18 May</td>
+<td style="text-align: left;">6 and 11 May</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">11 May</td>
+<td style="text-align: left;">11, 13, and 14 May</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>เมื่อเทียบด้วยตาจาก <a href="#tbl-sardinia-dates" class="quarto-xref">ตารางที่&nbsp;<span>30.3</span></a> แบบจำลอง UCSC พยากรณ์การติดเชื้อได้ตรงหรือใกล้วันที่น่าจะติดเชื้อจริงทุกปี (15 พ.ค. 1998, 4 และ 10 พ.ค. 1999 และ 11 พ.ค. 2000) กฎ 3-10 พยากรณ์ตรงในปี 1999 แต่ในปี 1998 ให้วันเร็วกว่าวันติดเชื้อจริงราว 12 วัน และไม่พยากรณ์อะไรเลยในปี 2000 ส่วน EPI ไม่พยากรณ์ในปี 1998 และในปี 1999 ให้วันที่ 24 และ 27 เม.ย. ซึ่งเป็นช่วงก่อนที่ต้นองุ่นจะเริ่มอ่อนแอต่อโรค (2 พ.ค.)</p>
+<p>การประเมินอย่างเป็นทางการต้องจำแนกวันฝนตกทุกวันหลังแตกตาว่าเป็น <span class="math inline">\(O+\)</span> หรือ <span class="math inline">\(O-\)</span> และ <span class="math inline">\(P+\)</span> หรือ <span class="math inline">\(P-\)</span> แล้วนับลงตาราง <span class="math inline">\(2 \times 2\)</span> ของแต่ละตัวชี้วัด ขั้นตอนนี้ต้องใช้ข้อมูลอากาศรายชั่วโมงในไฟล์เสริมของต้นฉบับ ซึ่งเราไม่มี ในบทนี้จึงใช้<strong>ข้อมูลสมมติ</strong> ที่ตั้งให้มี 22 กรณี (<span class="math inline">\(O+\)</span>) และ 30 กรณีควบคุม (<span class="math inline">\(O-\)</span>) และให้ลำดับความดีของตัวชี้วัดสอดคล้องกับภาพรวมของ <a href="#tbl-sardinia-dates" class="quarto-xref">ตารางที่&nbsp;<span>30.3</span></a> ตัวเลขชุดนี้ไม่ใช่ผลจากต้นฉบับ (<a href="#tbl-three-indicators" class="quarto-xref">ตารางที่&nbsp;<span>30.4</span></a>)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Hypothetical counts (a = TP, b = FP, c = FN, d = TN)</span></span>
+<span><span class="va">comparison_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu">calc_diagnostic_metrics</span><span class="op">(</span><span class="fl">18</span>, <span class="fl">14</span>, <span class="fl">4</span>, <span class="fl">16</span>, <span class="st">"3-10 rule"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">calc_diagnostic_metrics</span><span class="op">(</span><span class="fl">15</span>,  <span class="fl">8</span>, <span class="fl">7</span>, <span class="fl">22</span>, <span class="st">"EPI model"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">calc_diagnostic_metrics</span><span class="op">(</span><span class="fl">20</span>,  <span class="fl">5</span>, <span class="fl">2</span>, <span class="fl">25</span>, <span class="st">"UCSC model"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">comparison_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">Indicator</span>, <span class="va">Sensitivity</span>, <span class="va">Specificity</span>, <span class="va">Accuracy</span>, <span class="va">PPV</span>, <span class="va">NPV</span>, <span class="va">LR_plus</span>, <span class="va">LR_minus</span>, <span class="va">Youden_J</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-three-indicators" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-three-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;30.4: Diagnostic metrics for three grape downy mildew risk indicators computed from hypothetical 2 × 2 counts (22 cases, 30 controls); the counts are illustrative and not from the original exercise.
+</figcaption><div aria-describedby="tbl-three-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 10%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Indicator</th>
+<th style="text-align: right;">Sensitivity</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">PPV</th>
+<th style="text-align: right;">NPV</th>
+<th style="text-align: right;">LR_plus</th>
+<th style="text-align: right;">LR_minus</th>
+<th style="text-align: right;">Youden_J</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">3-10 rule</td>
+<td style="text-align: right;">0.818</td>
+<td style="text-align: right;">0.533</td>
+<td style="text-align: right;">0.654</td>
+<td style="text-align: right;">0.562</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">1.753</td>
+<td style="text-align: right;">0.341</td>
+<td style="text-align: right;">0.352</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EPI model</td>
+<td style="text-align: right;">0.682</td>
+<td style="text-align: right;">0.733</td>
+<td style="text-align: right;">0.712</td>
+<td style="text-align: right;">0.652</td>
+<td style="text-align: right;">0.759</td>
+<td style="text-align: right;">2.557</td>
+<td style="text-align: right;">0.434</td>
+<td style="text-align: right;">0.415</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UCSC model</td>
+<td style="text-align: right;">0.909</td>
+<td style="text-align: right;">0.833</td>
+<td style="text-align: right;">0.865</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.926</td>
+<td style="text-align: right;">5.455</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">0.742</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>ในข้อมูลสมมติชุดนี้ กฎ 3-10 มี sensitivity สูง (0.818) แต่ specificity ต่ำ (0.533) จึงมีผลบวกเท็จมาก (14 ครั้ง) ซึ่งหมายถึงการพ่นสารเกินจำเป็น แบบจำลอง EPI มี specificity สูงกว่า (0.733) แต่ sensitivity ลดลงเหลือ 0.682 จึงพลาดการระบาดมากกว่า (7 ครั้ง) ส่วนแบบจำลอง UCSC มีทั้ง sensitivity (0.909) และ specificity (0.833) สูงที่สุด Youden’s index เท่ากับ 0.742 และ <span class="math inline">\(LR+ = 5.45\)</span> แต่ตัวเลขชุดนี้เป็นข้อมูลสมมติ จึงยังสรุปไม่ได้ว่าแบบจำลองเชิงกลไกดีกว่าเสมอ ต้องทดสอบทางสถิติและทดสอบกับข้อมูลจริงหลายแหล่งก่อน</p>
+</section><section id="sec-roc-analysis" class="level2 page-columns page-full" data-number="30.5"><h2 data-number="30.5" class="anchored" data-anchor-id="sec-roc-analysis">
+<span class="header-section-number">30.5</span> เส้นโค้ง ROC ของตัวชี้วัดแบบทวิภาค</h2>
+<p>เส้นโค้ง ROC (receiver operating characteristic) คือกราฟของ <span class="math inline">\(Se\)</span> บนแกนตั้งเทียบกับ <span class="math inline">\(1 - Sp\)</span> บนแกนนอน ตัวชี้วัดที่ให้ค่าต่อเนื่องจะได้จุดหนึ่งจุดต่อเกณฑ์ตัดสินใจหนึ่งค่า จึงได้เป็นเส้นโค้ง (ดู <a href="32-roc-action-thresholds.html" class="quarto-xref"><span>Chapter 31</span></a>) แต่ตัวชี้วัดในบทนี้ให้ผลแบบทวิภาค จึงมีจุดเดียวคือ <span class="math inline">\((1 - Sp, Se)\)</span> เส้นโค้ง ROC ของมันจึงเป็นเส้นตรงสองท่อนที่ลากจาก <span class="math inline">\((0, 0)\)</span> ผ่านจุดนั้นไปยัง <span class="math inline">\((1, 1)\)</span></p>
+<p>พื้นที่ใต้เส้นโค้ง (AUC) คำนวณด้วยวิธีสี่เหลี่ยมคางหมู โดยให้ <span class="math inline">\(x_i\)</span> คือ <span class="math inline">\(1 - Sp\)</span> และ <span class="math inline">\(y_i\)</span> คือ <span class="math inline">\(Se\)</span> ของจุดที่ <span class="math inline">\(i\)</span> บนเส้นโค้ง เรียงจาก <span class="math inline">\(x\)</span> น้อยไปมาก</p>
+<p><span id="eq-auc-trapezoid"><span class="math display">\[
+\text{AUC} = \sum_{i=1}^{k-1} \left(\frac{y_i + y_{i+1}}{2}\right) (x_{i+1} - x_i)
+\tag{30.3}\]</span></span></p>
+<p>เมื่อมีเพียงจุดเดียวระหว่าง <span class="math inline">\((0, 0)\)</span> กับ <span class="math inline">\((1, 1)\)</span> สมการนี้ลดรูปเหลือ</p>
+<p><span id="eq-auc-binary"><span class="math display">\[
+\text{AUC} = \frac{(1 - Sp) \, Se}{2} + \frac{Sp \, (Se + 1)}{2} = \frac{Se + Sp}{2}
+\tag{30.4}\]</span></span></p>
+<p>ตัวชี้วัดที่แยกกรณีไม่ได้เลยมีเส้น ROC ทับเส้นทแยง (no-information line) และ AUC <span class="math inline">\(= 0.5\)</span> ส่วนตัวชี้วัดที่แยกได้สมบูรณ์มี AUC <span class="math inline">\(= 1\)</span> ความคลาดเคลื่อนมาตรฐานของ AUC ตามสูตรของ <span class="citation" data-cites="hanley1982">Hanley and McNeil (<a href="references.html#ref-hanley1982" role="doc-biblioref">1982</a>)</span> คือ</p>
+<div class="no-row-height column-margin column-container"></div><p><span id="eq-hanley-mcneil"><span class="math display">\[
+SE_{\text{AUC}} = \sqrt{\frac{\text{AUC}(1 - \text{AUC}) + (N_+ - 1)(Q_1 - \text{AUC}^2) + (N_- - 1)(Q_2 - \text{AUC}^2)}{N_+ N_-}}
+\tag{30.5}\]</span></span></p>
+<p>โดย <span class="math inline">\(Q_1 = \text{AUC} / (2 - \text{AUC})\)</span>, <span class="math inline">\(Q_2 = 2\,\text{AUC}^2 / (1 + \text{AUC})\)</span>, <span class="math inline">\(N_+ = a + c\)</span> คือจำนวนกรณี และ <span class="math inline">\(N_- = b + d\)</span> คือจำนวนกรณีควบคุม การทดสอบ <span class="math inline">\(H_0: \text{AUC} = 0.5\)</span> ใช้ <span class="math inline">\(Z = (\text{AUC} - 0.5) / SE_{\text{AUC}}\)</span> และการเปรียบเทียบตัวชี้วัดสองตัวใช้</p>
+<p><span id="eq-auc-z"><span class="math display">\[
+Z = \frac{\text{AUC}_1 - \text{AUC}_2}{\sqrt{SE_1^2 + SE_2^2}}
+\tag{30.6}\]</span></span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">calc_hanley_se</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">auc</span>, <span class="va">n_pos</span>, <span class="va">n_neg</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">q1</span> <span class="op">&lt;-</span> <span class="va">auc</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">-</span> <span class="va">auc</span><span class="op">)</span></span>
+<span>  <span class="va">q2</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">auc</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">auc</span><span class="op">)</span></span>
+<span>  <span class="va">num</span> <span class="op">&lt;-</span> <span class="va">auc</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">auc</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span><span class="va">n_pos</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="va">q1</span> <span class="op">-</span> <span class="va">auc</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span><span class="va">n_neg</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="va">q2</span> <span class="op">-</span> <span class="va">auc</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">num</span> <span class="op">/</span> <span class="op">(</span><span class="va">n_pos</span> <span class="op">*</span> <span class="va">n_neg</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">auc_df</span> <span class="op">&lt;-</span> <span class="va">comparison_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    AUC <span class="op">=</span> <span class="op">(</span><span class="va">Sensitivity</span> <span class="op">+</span> <span class="va">Specificity</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span>,</span>
+<span>    SE_AUC <span class="op">=</span> <span class="fu">calc_hanley_se</span><span class="op">(</span><span class="va">AUC</span>, <span class="va">TP</span> <span class="op">+</span> <span class="va">FN</span>, <span class="va">FP</span> <span class="op">+</span> <span class="va">TN</span><span class="op">)</span>,</span>
+<span>    Z_vs_0.5 <span class="op">=</span> <span class="op">(</span><span class="va">AUC</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="va">SE_AUC</span>,</span>
+<span>    P_vs_0.5 <span class="op">=</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">Z_vs_0.5</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="va">compare_auc</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">df</span>, <span class="va">ind1</span>, <span class="va">ind2</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">Indicator</span> <span class="op">==</span> <span class="va">ind1</span><span class="op">)</span></span>
+<span>  <span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">Indicator</span> <span class="op">==</span> <span class="va">ind2</span><span class="op">)</span></span>
+<span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">AUC</span> <span class="op">-</span> <span class="va">y</span><span class="op">$</span><span class="va">AUC</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">SE_AUC</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="va">y</span><span class="op">$</span><span class="va">SE_AUC</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>Comparison <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">ind1</span>, <span class="st">"vs"</span>, <span class="va">ind2</span><span class="op">)</span>, Difference <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">AUC</span> <span class="op">-</span> <span class="va">y</span><span class="op">$</span><span class="va">AUC</span>,</span>
+<span>         Z <span class="op">=</span> <span class="va">z</span>, P_value <span class="op">=</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">pairwise_auc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu">compare_auc</span><span class="op">(</span><span class="va">auc_df</span>, <span class="st">"UCSC model"</span>, <span class="st">"3-10 rule"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">compare_auc</span><span class="op">(</span><span class="va">auc_df</span>, <span class="st">"UCSC model"</span>, <span class="st">"EPI model"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">compare_auc</span><span class="op">(</span><span class="va">auc_df</span>, <span class="st">"EPI model"</span>, <span class="st">"3-10 rule"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Worked example from the original exercise</span></span>
+<span><span class="va">ex_auc</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">Sensitivity</span> <span class="op">+</span> <span class="va">ex</span><span class="op">$</span><span class="va">Specificity</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span></span>
+<span><span class="va">ex_se</span> <span class="op">&lt;-</span> <span class="fu">calc_hanley_se</span><span class="op">(</span><span class="va">ex_auc</span>, <span class="va">ex</span><span class="op">$</span><span class="va">TP</span> <span class="op">+</span> <span class="va">ex</span><span class="op">$</span><span class="va">FN</span>, <span class="va">ex</span><span class="op">$</span><span class="va">FP</span> <span class="op">+</span> <span class="va">ex</span><span class="op">$</span><span class="va">TN</span><span class="op">)</span></span>
+<span><span class="va">ex_p</span> <span class="op">&lt;-</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="op">(</span><span class="va">ex_auc</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="va">ex_se</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">auc_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">Indicator</span>, <span class="va">AUC</span>, <span class="va">SE_AUC</span>, <span class="va">Z_vs_0.5</span>, <span class="va">P_vs_0.5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-auc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-auc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;30.5: Area under the ROC curve (AUC) of three binary risk indicators (hypothetical counts), Hanley-McNeil standard errors, and Z-tests of AUC = 0.5.
+</figcaption><div aria-describedby="tbl-auc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Indicator</th>
+<th style="text-align: right;">AUC</th>
+<th style="text-align: right;">SE_AUC</th>
+<th style="text-align: right;">Z_vs_0.5</th>
+<th style="text-align: right;">P_vs_0.5</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">3-10 rule</td>
+<td style="text-align: right;">0.676</td>
+<td style="text-align: right;">0.077</td>
+<td style="text-align: right;">2.284</td>
+<td style="text-align: right;">0.022</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EPI model</td>
+<td style="text-align: right;">0.708</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">2.781</td>
+<td style="text-align: right;">0.005</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UCSC model</td>
+<td style="text-align: right;">0.871</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">6.926</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">pairwise_auc</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-auc-pairwise" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-auc-pairwise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;30.6: Pairwise Z-tests comparing AUCs of the three indicators (hypothetical counts), treating the AUCs as independent as in the original exercise.
+</figcaption><div aria-describedby="tbl-auc-pairwise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: right;">Difference</th>
+<th style="text-align: right;">Z</th>
+<th style="text-align: right;">P_value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">UCSC model vs 3-10 rule</td>
+<td style="text-align: right;">0.195</td>
+<td style="text-align: right;">2.084</td>
+<td style="text-align: right;">0.037</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UCSC model vs EPI model</td>
+<td style="text-align: right;">0.164</td>
+<td style="text-align: right;">1.781</td>
+<td style="text-align: right;">0.075</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EPI model vs 3-10 rule</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">0.297</td>
+<td style="text-align: right;">0.767</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">roc_points</span> <span class="op">&lt;-</span> <span class="va">auc_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Indicator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%s (AUC = %.3f)"</span>, <span class="va">Indicator</span>, <span class="va">AUC</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/reframe.html">reframe</a></span><span class="op">(</span></span>
+<span>    fpr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span> <span class="op">-</span> <span class="va">Specificity</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>    tpr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">Sensitivity</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>    .by <span class="op">=</span> <span class="va">Indicator</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">roc_points</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">fpr</span>, <span class="va">tpr</span>, linetype <span class="op">=</span> <span class="va">Indicator</span>, shape <span class="op">=</span> <span class="va">Indicator</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="fl">0</span>, slope <span class="op">=</span> <span class="fl">1</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">roc_points</span>, <span class="va">fpr</span> <span class="op">&gt;</span> <span class="fl">0</span>, <span class="va">fpr</span> <span class="op">&lt;</span> <span class="fl">1</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_equal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"1 - Specificity (false positive proportion)"</span>,</span>
+<span>       y <span class="op">=</span> <span class="st">"Sensitivity (true positive proportion)"</span>,</span>
+<span>       linetype <span class="op">=</span> <span class="cn">NULL</span>, shape <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>, legend.direction <span class="op">=</span> <span class="st">"vertical"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-roc-curves" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-roc-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="31-binary-decision-risk-indicators_files/figure-html/fig-roc-curves-1.png" class="img-fluid figure-img" width="576">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-roc-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;30.1: ROC curves of three binary grape downy mildew risk indicators computed from hypothetical counts. Each indicator has a single operating point (symbol); the dashed line is the no-information line (AUC = 0.5).
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>จาก <a href="#tbl-auc" class="quarto-xref">ตารางที่&nbsp;<span>30.5</span></a> ตัวชี้วัดทั้งสามมี AUC มากกว่า 0.5 อย่างมีนัยสำคัญ (กฎ 3-10: AUC <span class="math inline">\(= 0.676\)</span>, <span class="math inline">\(P = 0.022\)</span>; EPI: AUC <span class="math inline">\(= 0.708\)</span>, <span class="math inline">\(P = 0.0054\)</span>; UCSC: AUC <span class="math inline">\(= 0.871\)</span>, <span class="math inline">\(P &lt; 0.001\)</span>) ต่างจากตัวอย่างของต้นฉบับใน <a href="#tbl-example-metrics" class="quarto-xref">ตารางที่&nbsp;<span>30.2</span></a> ซึ่งมี AUC เพียง 0.54 และไม่ต่างจาก 0.5 (<span class="math inline">\(P = 0.57\)</span>)</p>
+<p>เมื่อเปรียบเทียบเป็นคู่ (<a href="#tbl-auc-pairwise" class="quarto-xref">ตารางที่&nbsp;<span>30.6</span></a>) UCSC มี AUC สูงกว่ากฎ 3-10 อย่างมีนัยสำคัญ (<span class="math inline">\(Z = 2.08\)</span>, <span class="math inline">\(P = 0.037\)</span>) แต่ความต่างระหว่าง UCSC กับ EPI ยังไม่มีนัยสำคัญที่ระดับ 0.05 (<span class="math inline">\(Z = 1.78\)</span>, <span class="math inline">\(P = 0.075\)</span>) และ EPI กับกฎ 3-10 แทบไม่ต่างกัน (<span class="math inline">\(P = 0.77\)</span>) แม้ UCSC จะดูดีกว่าทุกดัชนีใน <a href="#tbl-three-indicators" class="quarto-xref">ตารางที่&nbsp;<span>30.4</span></a> แต่ด้วยกรณีเพียง 52 กรณี ความต่างที่เห็นยังอาจเกิดจากความแปรผันของการสุ่มได้</p>
+<p>การทดสอบใน <a href="#eq-auc-z" class="quarto-xref">สมการ&nbsp;<span>30.6</span></a> สมมติว่า AUC ทั้งสองเป็นอิสระต่อกัน ซึ่งต้นฉบับก็สมมติเช่นนี้ แต่ในความจริงตัวชี้วัดทั้งสามประเมินกับวันฝนตกชุดเดียวกัน AUC จึงมีสหสัมพันธ์กัน การทดสอบที่ถูกต้องควรใช้วิธีสำหรับ AUC แบบจับคู่ (paired) เช่น วิธีของ DeLong ซึ่งใช้ได้ใน <code><a href="https://rdrr.io/pkg/pROC/man/roc.test.html">pROC::roc.test()</a></code> เมื่อมีข้อมูลรายกรณี</p>
+</section><section id="sec-ch31-exercises" class="level2" data-number="30.6"><h2 data-number="30.6" class="anchored" data-anchor-id="sec-ch31-exercises">
+<span class="header-section-number">30.6</span> แบบฝึกหัดท้ายบท</h2>
+<ol type="1">
+<li>
+<strong>การปรับความน่าจะเป็นก่อน:</strong> ใช้ <span class="math inline">\(LR+\)</span> และ <span class="math inline">\(LR-\)</span> ของแบบจำลอง UCSC จาก <a href="#tbl-three-indicators" class="quarto-xref">ตารางที่&nbsp;<span>30.4</span></a> คำนวณความน่าจะเป็นภายหลังของการเกิดโรคเมื่อตัวชี้วัดแจ้งเตือน (<span class="math inline">\(P+\)</span>) และเมื่อไม่แจ้งเตือน (<span class="math inline">\(P-\)</span>) ในพื้นที่แห้งแล้งที่มีประวัติการเกิดโรคน้อย (<span class="math inline">\(\Pr(O+) = 0.05\)</span>) เปรียบเทียบกับพื้นที่ชื้นที่มี <span class="math inline">\(\Pr(O+) = 0.40\)</span> แล้วอธิบายว่าทำไมตัวชี้วัดเดียวกันจึงมีประโยชน์ต่างกันในสองพื้นที่</li>
+<li>
+<strong>Sensitivity หรือ specificity:</strong> สำหรับโรคที่สร้างความเสียหายสูงและรักษาไม่ได้หลังแสดงอาการ (เช่น โรคไวรัสที่มีแมลงเป็นพาหะ) ท่านจะเลือกตัวชี้วัดที่เน้น sensitivity หรือ specificity สูง เพราะเหตุใด และการเลือกนี้มีต้นทุนอย่างไร (ดู <a href="32-roc-action-thresholds.html" class="quarto-xref"><span>Chapter 31</span></a>)</li>
+<li>
+<strong>AUC ของตัวชี้วัดแบบทวิภาค:</strong> แสดงว่าตัวชี้วัดสองตัวที่มี <span class="math inline">\((Se, Sp) = (0.90, 0.60)\)</span> และ <span class="math inline">\((0.60, 0.90)\)</span> มี AUC เท่ากัน แล้วอภิปรายว่า AUC เพียงค่าเดียวเพียงพอสำหรับเลือกตัวชี้วัดหรือไม่ เมื่อต้นทุนของผลบวกเท็จและผลลบเท็จไม่เท่ากัน</li>
+<li>
+<strong>การออกแบบการประเมินระบบเตือนภัยโรคไหม้ข้าว:</strong> สมมติว่าศูนย์วิจัยข้าวมีระบบเตือนภัยโรคไหม้ที่ใช้ชั่วโมงใบเปียกและอุณหภูมิ ท่านจะกำหนด “กรณี” (<span class="math inline">\(O+\)</span>) และ “กรณีควบคุม” (<span class="math inline">\(O-\)</span>) อย่างไร ควรเก็บข้อมูลอะไรในแปลงบ้าง และหน่วยของการประเมิน (วัน แปลง หรือฤดูปลูก) ควรเป็นอะไร เพื่อสร้างตาราง <span class="math inline">\(2 \times 2\)</span> ที่เชื่อถือได้</li>
+</ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
+<p><span class="citation" data-cites="carisse2015">Carisse et al. (<a href="references.html#ref-carisse2015" role="doc-biblioref">2015</a>)</span> อธิบายตัวชี้วัดโรคราน้ำค้างองุ่นทั้งสามแบบและขั้นตอนการประเมินอย่างละเอียด <span class="citation" data-cites="hanley1982">Hanley and McNeil (<a href="references.html#ref-hanley1982" role="doc-biblioref">1982</a>)</span> เป็นบทความคลาสสิกที่อธิบายความหมายของ AUC และวิธีคำนวณความคลาดเคลื่อนมาตรฐาน <span class="citation" data-cites="madden2007">Madden et al. (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 11 สรุปการตัดสินใจจัดการโรคพืชและการประเมินระบบพยากรณ์ และ <span class="citation" data-cites="krause1975">Krause et al. (<a href="references.html#ref-krause1975" role="doc-biblioref">1975</a>)</span> พัฒนาระบบเตือนภัย BLITECAST สำหรับโรคใบไหม้มันฝรั่ง ซึ่งเป็นตัวอย่างแรก ๆ ของระบบพยากรณ์โรคที่ใช้คอมพิวเตอร์</p>
+
+
+<div class="no-row-height column-margin column-container"><div id="ref-carisse2015" class="csl-entry" role="listitem">
+Carisse, Odile, Tito Caffi, and Vittorio Rossi. 2015. <span>“Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators.”</span> In <em>Exercises in Plant Disease Epidemiology</em>, 2nd ed., edited by K. L. Stevenson and M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.031">https://doi.org/10.1094/9780890544426.031</a>.
+</div><div id="ref-hanley1982" class="csl-entry" role="listitem">
+Hanley, James A., and Barbara J. McNeil. 1982. <span>“The Meaning and Use of the Area Under a Receiver Operating Characteristic (<span>ROC</span>) Curve.”</span> <em>Radiology</em> 143 (1): 29–36. <a href="https://doi.org/10.1148/radiology.143.1.7063747">https://doi.org/10.1148/radiology.143.1.7063747</a>.
+</div><div id="ref-madden2007" class="csl-entry" role="listitem">
+Madden, Laurence V., Gareth Hughes, and Frank van den Bosch. 2007. <em>The Study of Plant Disease Epidemics</em>. The American Phytopathological Society.
+</div><div id="ref-krause1975" class="csl-entry" role="listitem">
+Krause, R. A., L. B. Massie, and R. A. Hyre. 1975. <span>“<span>BLITECAST</span>: A Computerized Forecast of Potato Late Blight.”</span> <em>Plant Disease Reporter</em> 59: 95–98.
+</div></div>
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./30-spatial-autocorrelation-models.html" class="pagination-link" aria-label="Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./32-roc-action-thresholds.html" class="pagination-link" aria-label="Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis">
+        <span class="nav-page-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/31-binary-decision-risk-indicators.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+</body></html>

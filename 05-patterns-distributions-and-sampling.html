@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>5&nbsp; Patterns, Distributions, and Sampling – Exercise in Plant Disease Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./06-chaotic-dynamics.html" rel="next">
+<link href="./04-analysis-of-spatial-pattern.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-patterns-distributions-and-sampling.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exercise in Plant Disease Epidemiology</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Exercise-in-Plant-Disease-Epidemiology.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-key-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Key Distributions and Models in Epidemiology with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-models-of-disease-progress.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-visualizing-describing-dpc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-analysis-of-spatial-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-patterns-distributions-and-sampling.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-chaotic-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-natural-enemies-virus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-distance-based-point-patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Distance-Based Statistics for Analyzing Spatial Point Pattern Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-disease-spread-focus-expansion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulation of Disease Spread and Focus Expansion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-small-directed-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generation and Comparative Topological Analysis of Small-Size Directed Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-airborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Quantification of Airborne Plant Pathogens</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-soilborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Quantification of Soilborne Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-epidemiology-games.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Epidemiology Simulation Games</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-bayesian-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-bayesian-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-sequential-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sequential Sampling for Disease Incidence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-life-cycle-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measure of Life-Cycle Traits of a Biotrophic Pathogen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-population-genetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-gene-deployment-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-natural-plant-populations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Disease Influence on the Growth and Structure of Natural Plant Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pathogen-induced-mortality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-disease-severity-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Disease Severity Assessment Training Using DiseasePro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-intrarater-interrater-agreement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-yield-loss-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-modeling-yield-loss.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-crop-growth-yield-simulator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-sanitation-vectors-susceptibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-spatial-autocorrelation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./31-binary-decision-risk-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./32-roc-action-thresholds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./33-economics-and-decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Economics and Decision Making</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">ในบทนี้</h2>
+   
+  <ul>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
+  <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">5.1</span> บทนำ</a></li>
+  <li>
+<a href="#sec-two-distr" id="toc-sec-two-distr" class="nav-link" data-scroll-target="#sec-two-distr"><span class="header-section-number">5.2</span> การเปรียบเทียบการแจกแจง: Binomial vs Beta-Binomial</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%88%E0%B8%81%E0%B9%81%E0%B8%88%E0%B8%87%E0%B8%94%E0%B8%A7%E0%B8%A2-epiphyfit_two_distr" id="toc-การปรบการแจกแจงดวย-epiphyfit_two_distr" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%88%E0%B8%81%E0%B9%81%E0%B8%88%E0%B8%87%E0%B8%94%E0%B8%A7%E0%B8%A2-epiphyfit_two_distr"><span class="header-section-number">5.2.1</span> การปรับการแจกแจงด้วย <code>epiphy::fit_two_distr</code></a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-binary-power-law" id="toc-sec-binary-power-law" class="nav-link" data-scroll-target="#sec-binary-power-law"><span class="header-section-number">5.3</span> Binary Power Law (BPL)</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A7%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%B0%E0%B8%AB-binary-power-law-%E0%B8%94%E0%B8%A7%E0%B8%A2-epiphypower_law" id="toc-การวเคราะห-binary-power-law-ดวย-epiphypower_law" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A7%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%B0%E0%B8%AB-binary-power-law-%E0%B8%94%E0%B8%A7%E0%B8%A2-epiphypower_law"><span class="header-section-number">5.3.1</span> การวิเคราะห์ Binary Power Law ด้วย <code>epiphy::power_law</code></a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-count-nb-taylor" id="toc-sec-count-nb-taylor" class="nav-link" data-scroll-target="#sec-count-nb-taylor"><span class="header-section-number">5.4</span> ข้อมูล count: negative binomial และ Taylor’s power law</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%9E%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3-k-%E0%B8%82%E0%B8%AD%E0%B8%87-negative-binomial" id="toc-พารามเตอร-k-ของ-negative-binomial" class="nav-link" data-scroll-target="#%E0%B8%9E%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3-k-%E0%B8%82%E0%B8%AD%E0%B8%87-negative-binomial"><span class="header-section-number">5.4.1</span> พารามิเตอร์ <span class="math inline">\(k\)</span> ของ negative binomial</a></li>
+  <li><a href="#%E0%B8%82%E0%B8%99%E0%B8%B2%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%A7%E0%B8%A2%E0%B8%95%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%87" id="toc-ขนาดหนวยตวอยาง" class="nav-link" data-scroll-target="#%E0%B8%82%E0%B8%99%E0%B8%B2%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%A7%E0%B8%A2%E0%B8%95%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%87"><span class="header-section-number">5.4.2</span> ขนาดหน่วยตัวอย่าง</a></li>
+  <li><a href="#taylors-power-law" id="toc-taylors-power-law" class="nav-link" data-scroll-target="#taylors-power-law"><span class="header-section-number">5.4.3</span> Taylor’s power law</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-sample-size" id="toc-sec-sample-size" class="nav-link" data-scroll-target="#sec-sample-size"><span class="header-section-number">5.5</span> การออกแบบแผนการสุ่มตัวอย่าง (Sampling Plans)</a></li>
+  <li><a href="#sec-ch5-exercises" id="toc-sec-ch5-exercises" class="nav-link" data-scroll-target="#sec-ch5-exercises"><span class="header-section-number">5.6</span> แบบฝึกหัดท้ายบท</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/05-patterns-distributions-and-sampling.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title"><span id="sec-patterns-distributions-sampling" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><!-- เรียบเรียงจากหัวข้อของ Chapter 5: Patterns, Distributions, and Sampling, Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     เน้นการวิเคราะห์การแจกแจงเชิงพื้นที่ (Binomial vs Beta-Binomial), Taylor's / Binary Power Law และการวางแผนสุ่มตัวอย่าง --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
+<p>แบบฝึกหัดนี้ต่อยอดจาก <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>Chapter 4</span></a> โดยเชื่อมโยงระหว่างรูปแบบเชิงพื้นที่ (spatial pattern) เข้ากับ <strong>การแจกแจงทางสถิติ (probability distributions)</strong> และ <strong>การออกแบบแผนการสุ่มตัวอย่าง (sampling plans)</strong> ในแปลงปลูก ต้องติดตั้งแพ็กเกจ <code>tidyverse</code> และ <code>epiphy</code> ใน R ก่อนเริ่ม</p>
+</section><section id="บทนำ" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="บทนำ">
+<span class="header-section-number">5.1</span> บทนำ</h2>
+<p>ในการสำรวจโรคพืชในแปลงเกษตรกรหรือแปลงทดลองขนาดใหญ่ เช่น การประเมินอุบัติการณ์ของโรคใบขีดสีน้ำตาล (narrow brown leaf spot) หรือโรคไหม้ข้าว (rice blast) เราไม่สามารถตรวจนับข้าวได้ทุกกอทั้งทุ่ง การสุ่มตัวอย่าง (sampling) จึงเป็นหัวใจสำคัญของการเก็บข้อมูล</p>
+<p>อย่างไรก็ดี ประสิทธิภาพและความแม่นยำของแผนการสุ่มตัวอย่างขึ้นอยู่กับ <strong>รูปแบบเชิงพื้นที่ของโรค (spatial pattern)</strong> อย่างแยกไม่ออก: 1. หากโรคกระจายตัว <strong>แบบสุ่ม (random)</strong>: จำนวนหน่วยเป็นโรคต่อแปลงย่อยจะเป็นไปตาม <strong>Binomial distribution</strong> (สำหรับข้อมูลอุบัติการณ์) หรือ <strong>Poisson distribution</strong> (สำหรับข้อมูลการนับ) ความแปรปรวนจะถูกกำหนดด้วยค่าเฉลี่ยโดยตรง 2. หากโรคมี <strong>การเกาะกลุ่ม (aggregation)</strong>: ความแปรปรวนจริงในแปลงจะสูงกว่าที่คาดหมายตามแบบสุ่มอย่างมาก (เรียกว่า <strong>Overdispersion</strong>) ข้อมูลจะสอดคล้องกับ <strong>Beta-Binomial distribution</strong> หรือ <strong>Negative Binomial distribution</strong></p>
+<p>หากนักวิจัยเข้าใจการกระจายตัวผิดพลาดและคิดว่าโรคกระจายแบบสุ่ม ทั้งที่ในแปลงจริงโรคเกิดเป็นหย่อม (aggregated) ตัวอย่างที่สุ่มมาจะไม่เพียงพอ ทำให้ค่าประมาณความรุนแรงของโรคคลาดเคลื่อนสูงมาก</p>
+<p>ในบทนี้ เราจะศึกษา: - การเปรียบเทียบและฟิตการแจกแจงแบบสุ่มเทียบกับการแจกแจงแบบเกาะกลุ่มด้วยฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr()</a></code> - กฎยกกำลังของความแปรปรวน (Taylor’s Power Law และ Binary Power Law) ด้วย <code><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law()</a></code> - การคำนวณขนาดตัวอย่างที่เหมาะสม (optimum sample size) ตามระดับการเกาะกลุ่มของโรค</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/chgigot/epiphy">epiphy</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr></section><section id="sec-two-distr" class="level2 page-columns page-full" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="sec-two-distr">
+<span class="header-section-number">5.2</span> การเปรียบเทียบการแจกแจง: Binomial vs Beta-Binomial</h2>
+<p>เมื่อสุ่มเก็บตัวอย่างแปลงย่อยที่มีขนาด <span class="math inline">\(n\)</span> หน่วยเท่า ๆ กัน (เช่น กอข้าว 10 กอต่อจุดสุ่ม) และนับจำนวนกอที่เป็นโรค (<span class="math inline">\(x\)</span> โดย <span class="math inline">\(0 \le x \le n\)</span>):</p>
+<ol type="1">
+<li><p><strong>Binomial distribution (สมมติฐานแบบสุ่ม):</strong> <span class="math display">\[
+P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x}
+\]</span> ความแปรปรวนทางทฤษฎีคือ <span class="math inline">\(V_{bin} = n p (1 - p)\)</span></p></li>
+<li><p><strong>Beta-Binomial distribution (สมมติฐานแบบเกาะกลุ่ม):</strong> สมมติให้ค่าความน่าจะเป็นที่ต้นจะเป็นโรค (<span class="math inline">\(p\)</span>) มีความผันแปรระหว่างจุดสุ่มตามการแจกแจงแบบ Beta (<span class="math inline">\(\alpha, \beta\)</span>): <span class="math display">\[
+P(X = x) = \binom{n}{x} \frac{B(x + \alpha, n - x + \beta)}{B(\alpha, \beta)}
+\]</span> ความแปรปรวนของ beta-binomial สูงกว่า binomial เสมอ (เมื่อ <span class="math inline">\(n &gt; 1\)</span>) โดยมีพารามิเตอร์ที่เกี่ยวข้องกันสองตัว คือ <span class="math inline">\(\theta = 1/(\alpha + \beta)\)</span> และ intra-cluster correlation <span class="math inline">\(\rho = 1/(\alpha + \beta + 1) = \theta/(1 + \theta)\)</span> ซึ่งเป็นสหสัมพันธ์ของสถานะโรคระหว่างต้นในหน่วยตัวอย่างเดียวกัน ทั้งสองค่าไม่เท่ากัน แต่ใกล้กันเมื่อ <span class="math inline">\(\theta\)</span> เล็ก: <span class="math display">\[
+V_{bb} = n p (1 - p) [1 + (n - 1)\rho]
+\]</span> สูตรนี้อยู่บนสเกลจำนวนต้นเป็นโรคต่อหน่วยตัวอย่าง ถ้าใช้สเกลสัดส่วน (<span class="math inline">\(x/n\)</span>) ให้หารด้วย <span class="math inline">\(n^2\)</span> จะได้ <span class="math inline">\(V_{bin} = p(1-p)/n\)</span> และ <span class="math inline">\(V_{bb} = V_{bin}[1 + (n-1)\rho]\)</span> ตั้งแต่หัวข้อ binary power law เป็นต้นไป บทนี้ใช้สเกลสัดส่วน</p></li>
+</ol>
+<section id="การปรบการแจกแจงดวย-epiphyfit_two_distr" class="level3 page-columns page-full" data-number="5.2.1"><h3 data-number="5.2.1" class="anchored" data-anchor-id="การปรบการแจกแจงดวย-epiphyfit_two_distr">
+<span class="header-section-number">5.2.1</span> การปรับการแจกแจงด้วย <code>epiphy::fit_two_distr</code>
+</h3>
+<p>เราใช้ข้อมูลการระบาดของโรคไวรัส <code>citrus_ctv</code> ในแพ็กเกจ <code>epiphy</code> โดยแบ่งแปลงย่อยขนาด <span class="math inline">\(2 \times 2\)</span> ต้น (<span class="math inline">\(n = 4\)</span>):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"citrus_ctv"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># จัดกลุ่มแปลงย่อยขนาด 2x2 ต้น ในปี 1991</span></span>
+<span><span class="va">ctv_1991</span> <span class="op">&lt;-</span> <span class="va">citrus_ctv</span><span class="op">$</span><span class="va">IVI3and4</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">t</span> <span class="op">==</span> <span class="fl">1991</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    quad_x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">ceiling</a></span><span class="op">(</span><span class="va">x</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>    quad_y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">ceiling</a></span><span class="op">(</span><span class="va">y</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">quad_x</span>, <span class="va">quad_y</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>    i <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">i</span><span class="op">)</span>,   <span class="co"># จำนวนต้นเป็นโรคในแปลงย่อย</span></span>
+<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,       <span class="co"># จำนวนต้นทั้งหมดในแปลงย่อย</span></span>
+<span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="co"># สร้าง object incidence และฟิตการแจกแจงทั้งสองแบบ</span></span>
+<span><span class="va">ctv_inc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/intensity.html">incidence</a></span><span class="op">(</span><span class="va">ctv_1991</span><span class="op">)</span></span>
+<span><span class="va">distr_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr</a></span><span class="op">(</span><span class="va">ctv_inc</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in chisq.test2(freq$observed, freq$random, n_est = n_est[["random"]], :
+Chi-squared approximation may be incorrect.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in chisq.test2(freq$observed, freq$aggregated, n_est =
+n_est[["aggregated"]], : Chi-squared approximation may be incorrect.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">distr_fit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Fitting of two distributions by maximum likelihood
+for 'incidence' data.
+
+Parameter estimates:
+
+(1) Binomial (random):
+      Estimate    Std.Err
+prob 0.2037037 0.02740321
+
+(2) Beta-binomial (aggregated):
+        Estimate    Std.Err
+alpha 2.52470587 2.33397202
+beta  9.84467012 9.23097311
+prob  0.20410940 0.03036976
+rho   0.07479781 0.06449313
+theta 0.08084482 0.07534252</code></pre>
+</div>
+</div>
+<p>ค่าประมาณ <span class="math inline">\(\rho\)</span> ของ beta-binomial เท่ากับ 0.075 (SE 0.064) และ <span class="math inline">\(\theta\)</span> เท่ากับ 0.081 ค่า <span class="math inline">\(\rho\)</span> ที่มากกว่า 0 บ่งว่าต้นในหน่วยตัวอย่างเดียวกันมีสถานะโรคสัมพันธ์กัน แต่ SE ใหญ่เกือบเท่าค่าประมาณ เพราะ <span class="math inline">\(n = 4\)</span> ต้นต่อหน่วยเป็นขนาดเล็ก ก่อนสรุปว่า beta-binomial เหมาะกว่า binomial ต้องดูผลทดสอบสองชุดที่เก็บไว้ในวัตถุ <code>distr_fit</code> คือ likelihood ratio test ที่เทียบสองแบบจำลองโดยตรง (<code>$llr</code>) และ goodness of fit (chi-square) ของแต่ละการแจกแจง (<code>$gof</code>)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">distr_fit</span><span class="op">$</span><span class="va">llr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Likelihood ratio test
+
+              LogLik Df  Chisq Pr(&gt;Chisq)
+random :     -65.165                     
+aggregated : -64.272  1 1.7864     0.1814</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">distr_fit</span><span class="op">$</span><span class="va">gof</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$random
+
+    Chi-squared goodness-of-fit with intrinsic null hypothesis
+
+data:  freq$observed
+X-squared = 9.8795, df = 3, p-value = 0.01962
+
+
+$aggregated
+
+    Chi-squared goodness-of-fit with intrinsic null hypothesis
+
+data:  freq$observed
+X-squared = 2.6773, df = 2, p-value = 0.2622</code></pre>
+</div>
+</div>
+<p>ผลสองชุดนี้ชี้ไปคนละทาง goodness of fit ปฏิเสธ binomial (<span class="math inline">\(p = 0.02\)</span>) แต่ไม่ปฏิเสธ beta-binomial (<span class="math inline">\(p = 0.26\)</span>) ขณะที่ likelihood ratio test ไม่พบว่า beta-binomial ดีกว่า binomial อย่างมีนัยสำคัญ (<span class="math inline">\(p = 0.18\)</span>) คำเตือน “Chi-squared approximation may be incorrect” ที่ขึ้นตอนฟิตบอกว่าบางคลาสมีความถี่คาดหมายต่ำ (ราวต่ำกว่า 5) ค่า p ของ goodness of fit จึงเชื่อได้น้อย ข้อสรุปที่ระมัดระวังสำหรับข้อมูลชุดนี้คือ มีสัญญาณของการเกาะกลุ่มเล็กน้อย แต่ด้วยหน่วยตัวอย่างขนาด <span class="math inline">\(n = 4\)</span> ต้น หลักฐานยังไม่หนักแน่นพอจะยืนยัน ถ้าใช้หน่วยตัวอย่างใหญ่ขึ้น (เช่น <span class="math inline">\(3 \times 3\)</span> ต้น) หรือใช้ข้อมูลปีที่อุบัติการณ์สูงกว่า ผลอาจชัดขึ้น ซึ่งผู้อ่านลองได้เอง</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>overdispersion กับการเปรียบเทียบกรรมวิธีด้วย GLM
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>เมื่อต้องการเปรียบเทียบอุบัติการณ์ระหว่างกรรมวิธี (เช่น พันธุ์หรือสารป้องกันกำจัด) เรามักใช้ GLM แบบ binomial (<code>glm(cbind(i, n - i) ~ treatment, family = binomial)</code>) ซึ่งสมมติว่าความแปรปรวนระหว่างหน่วยตัวอย่างเป็นไปตาม binomial ถ้าโรคเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่านั้นตามตัวคูณ <span class="math inline">\(1 + (n-1)\rho\)</span> แต่แบบจำลองไม่รู้ ผลคือ standard error ของผลต่างระหว่างกรรมวิธีต่ำเกินจริงและค่า p เล็กเกินไป เราจึงสรุปว่ากรรมวิธีต่างกันบ่อยกว่าที่ควร</p>
+<p>วิธีแก้ที่ใช้ใน R มีสองทาง ทางแรกคือ <code>family = quasibinomial</code> ซึ่งประมาณตัวคูณความแปรปรวน (dispersion parameter) จากข้อมูลแล้วขยาย standard error ตาม ทางที่สองคือใช้ beta-binomial regression โดยตรง เช่น ฟังก์ชัน <code>glmmTMB()</code> ใน <code>glmmTMB</code> ที่ <code>family = betabinomial</code> วิธีตรวจเบื้องต้นว่ามีปัญหาหรือไม่ คือหาร residual deviance ด้วย residual degrees of freedom ถ้าได้ค่ามากกว่า 1 ชัดเจน แสดงว่ามี overdispersion</p>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">distr_fit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in geom_bar(stat = "identity", position = "dodge", color = "black", :
+Ignoring unknown parameters: `size`</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead.
+ℹ The deprecated feature was likely used in the epiphy package.
+  Please report the issue at &lt;https://github.com/chgigot/epiphy/issues&gt;.</code></pre>
+</div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-distr-plot" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-distr-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-patterns-distributions-and-sampling_files/figure-html/fig-distr-plot-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-distr-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;5.1: เปรียบเทียบความถี่สังเกตจริงกับค่าคาดหมายจาก Binomial และ Beta-Binomial distribution
+</figcaption></figure>
+</div>
+</div>
+</div>
+<hr></section></section><section id="sec-binary-power-law" class="level2 page-columns page-full" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="sec-binary-power-law">
+<span class="header-section-number">5.3</span> Binary Power Law (BPL)</h2>
+<p><span class="citation" data-cites="hughes1992bpl">Hughes and Madden (<a href="references.html#ref-hughes1992bpl" role="doc-biblioref">1992</a>)</span> ได้พัฒนากฎยกกำลังสำหรับข้อมูลอุบัติการณ์ (Binary Power Law; BPL) ซึ่งดัดแปลงมาจากกฎของ Taylor <span class="citation" data-cites="taylor1961">(<a href="references.html#ref-taylor1961" role="doc-biblioref">Taylor 1961</a>)</span> เพื่ออธิบายความสัมพันธ์ระหว่างความแปรปรวนจริงที่สังเกตได้ (<span class="math inline">\(V\)</span>) กับความแปรปรวนทางทฤษฎีของการกระจายแบบสุ่ม (<span class="math inline">\(V_{bin}\)</span>):</p>
+<div class="no-row-height column-margin column-container"><div id="ref-hughes1992bpl" class="csl-entry" role="listitem">
+Hughes, G., and L. V. Madden. 1992. <span>“Aggregation and Incidence of Disease.”</span> <em>Plant Pathology</em> 41: 657–60. <a href="https://doi.org/10.1111/j.1365-3059.1992.tb02549.x">https://doi.org/10.1111/j.1365-3059.1992.tb02549.x</a>.
+</div></div><p><span class="math display">\[
+V = A \, (V_{bin})^b
+\]</span></p>
+<p>เมื่อใส่ลอการิทึมธรรมชาติทั้งสองข้าง จะได้สมการเชิงเส้น:</p>
+<p><span id="eq-bpl"><span class="math display">\[
+\ln(V) = \ln(A) + b \ln(V_{bin})
+\tag{5.1}\]</span></span></p>
+<p>การตีความพารามิเตอร์: - ถ้า <span class="math inline">\(A = 1\)</span> และ <span class="math inline">\(b = 1\)</span>: การระบาดเป็นแบบสุ่มสมบูรณ์ในทุกระดับความรุนแรง - ถ้า <span class="math inline">\(A &gt; 1\)</span> และ <span class="math inline">\(b = 1\)</span>: โรคเกาะกลุ่มในระดับคงที่ คือความแปรปรวนจริงสูงกว่า <span class="math inline">\(V_{bin}\)</span> ด้วยสัดส่วนเท่ากันทุกระดับ - ถ้า <span class="math inline">\(b &gt; 1\)</span>: ระดับการเกาะกลุ่ม (อัตราส่วน <span class="math inline">\(V/V_{bin}\)</span>) เพิ่มขึ้นเมื่อ <span class="math inline">\(V_{bin}\)</span> เพิ่มขึ้น</p>
+<p>ข้อควรระวังคือ <span class="math inline">\(V_{bin} = p(1-p)/n\)</span> ไม่ได้เพิ่มตามอุบัติการณ์ไปตลอด แต่สูงสุดที่ <span class="math inline">\(p = 0.5\)</span> แล้วลดลง ดังนั้น <span class="math inline">\(b &gt; 1\)</span> จึงหมายความว่าการเกาะกลุ่มเด่นชัดขึ้นเมื่ออุบัติการณ์เข้าใกล้ 0.5 ไม่ใช่ว่ายิ่งโรคมากยิ่งเกาะกลุ่มมาก</p>
+<section id="การวเคราะห-binary-power-law-ดวย-epiphypower_law" class="level3 page-columns page-full" data-number="5.3.1"><h3 data-number="5.3.1" class="anchored" data-anchor-id="การวเคราะห-binary-power-law-ดวย-epiphypower_law">
+<span class="header-section-number">5.3.1</span> การวิเคราะห์ Binary Power Law ด้วย <code>epiphy::power_law</code>
+</h3>
+<p>เราสามารถติดตามการระบาดของโรคไวรัสข้ามหลายช่วงเวลา (เช่น ปี 1991 ถึง 1995) เพื่อประเมินพารามิเตอร์ <span class="math inline">\(A\)</span> และ <span class="math inline">\(b\)</span>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># จัดกลุ่มข้อมูลรายปีให้อยู่ในรูป list ของ incidence objects</span></span>
+<span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">citrus_ctv</span><span class="op">$</span><span class="va">IVI3and4</span><span class="op">$</span><span class="va">t</span><span class="op">)</span></span>
+<span><span class="va">ctv_multi_year</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">years</span>, <span class="kw">function</span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="va">citrus_ctv</span><span class="op">$</span><span class="va">IVI3and4</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">t</span> <span class="op">==</span> <span class="va">yr</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>quad_x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">ceiling</a></span><span class="op">(</span><span class="va">x</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span>, quad_y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">ceiling</a></span><span class="op">(</span><span class="va">y</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">quad_x</span>, <span class="va">quad_y</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>i <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">i</span><span class="op">)</span>, n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/intensity.html">incidence</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ctv_multi_year</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"Year_"</span>, <span class="va">years</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># วิเคราะห์ Binary Power Law</span></span>
+<span><span class="va">bpl_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law</a></span><span class="op">(</span><span class="va">ctv_multi_year</span><span class="op">)</span></span>
+<span><span class="va">bpl_fit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Binary Power Law:
+Power law analysis for 'incidence' data.
+
+Coefficients:
+(Intercept)      log(x) 
+   1.393535    1.359304 </code></pre>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">bpl_fit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-bpl-plot" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-bpl-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-patterns-distributions-and-sampling_files/figure-html/fig-bpl-plot-1.png" class="img-fluid figure-img" width="576">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-bpl-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;5.2: Binary power law: ความสัมพันธ์เชิงเส้นระหว่าง ln(V) กับ ln(V_bin) ตลอดหลายปีการระบาด
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>จาก <a href="#fig-bpl-plot" class="quarto-xref">รูปที่&nbsp;<span>5.2</span></a> ได้ <span class="math inline">\(\ln(A) = 1.39\)</span> (<span class="math inline">\(A \approx 4\)</span>) และ <span class="math inline">\(b = 1.36\)</span> (SE 0.18) ค่า <span class="math inline">\(A &gt; 1\)</span> บ่งว่าข้อมูลชุดนี้เกาะกลุ่ม แต่เมื่อทดสอบว่า <span class="math inline">\(b\)</span> ต่างจาก 1 หรือไม่ ได้ <span class="math inline">\(t = 2.03\)</span> (<span class="math inline">\(p = 0.18\)</span>) เพราะกราฟมีเพียง 4 จุด (หนึ่งจุดต่อปี) ข้อมูลนี้จึงยังสรุปไม่ได้ว่าการเกาะกลุ่มเปลี่ยนไปตาม <span class="math inline">\(V_{bin}\)</span> การประมาณ BPL ให้เชื่อถือได้ต้องใช้ข้อมูลหลายชุด (หลายแปลงหรือหลายวันประเมิน) ที่ครอบคลุมอุบัติการณ์กว้าง</p>
+<hr></section></section><section id="sec-count-nb-taylor" class="level2 page-columns page-full" data-number="5.4"><h2 data-number="5.4" class="anchored" data-anchor-id="sec-count-nb-taylor">
+<span class="header-section-number">5.4</span> ข้อมูล count: negative binomial และ Taylor’s power law</h2>
+<p>หัวข้อที่ผ่านมาเป็นข้อมูล incidence ส่วนข้อมูล count ที่ไม่มีขีดบน เช่น จำนวนแผลต่อใบหรือจำนวนแมลงพาหะต่อต้น ใช้ Poisson เป็นแบบจำลองของรูปแบบสุ่ม และ negative binomial เป็นแบบจำลองของรูปแบบเกาะกลุ่ม (<a href="04-analysis-of-spatial-pattern.html#sec-count-data" class="quarto-xref"><span>Section 4.6</span></a>) หัวข้อนี้ขยายความเรื่องพารามิเตอร์ <span class="math inline">\(k\)</span> และกฎยกกำลังของ Taylor ซึ่งเป็นคู่ของ BPL สำหรับข้อมูล count</p>
+<section id="พารามเตอร-k-ของ-negative-binomial" class="level3 page-columns page-full" data-number="5.4.1"><h3 data-number="5.4.1" class="anchored" data-anchor-id="พารามเตอร-k-ของ-negative-binomial">
+<span class="header-section-number">5.4.1</span> พารามิเตอร์ <span class="math inline">\(k\)</span> ของ negative binomial</h3>
+<p>จาก <a href="04-analysis-of-spatial-pattern.html#eq-nb-var" class="quarto-xref">สมการ&nbsp;<span>4.2</span></a> ความแปรปรวนของ negative binomial คือ <span class="math inline">\(\sigma^2 = \mu + \mu^2/k\)</span> พจน์ <span class="math inline">\(\mu\)</span> คือส่วนที่มีอยู่แล้วในรูปแบบสุ่ม (Poisson) ส่วน <span class="math inline">\(\mu^2/k\)</span> คือความแปรปรวนส่วนเกินที่มาจากการเกาะกลุ่ม <a href="#fig-nb-k" class="quarto-xref">รูปที่&nbsp;<span>5.3</span></a> แสดงว่าที่ค่าเฉลี่ยเท่ากัน <span class="math inline">\(k\)</span> ที่เล็กลงทำให้มีหน่วยที่นับได้ 0 มากขึ้นและมีหน่วยที่นับได้สูงมากบ้าง ซึ่งคือภาพของการเกาะกลุ่ม</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">nb_k</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">20</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">Inf</span>, <span class="fl">5</span>, <span class="fl">1</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    prob <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/is.finite.html">is.infinite</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">dpois</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">4</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/NegBinomial.html">dnbinom</a></span><span class="op">(</span><span class="va">x</span>, size <span class="op">=</span> <span class="va">k</span>, mu <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    Distribution <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/is.finite.html">is.infinite</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span>, <span class="st">"Poisson"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"NB, k ="</span>, <span class="va">k</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                          levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Poisson"</span>, <span class="st">"NB, k = 5"</span>, <span class="st">"NB, k = 1"</span>, <span class="st">"NB, k = 0.3"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">nb_k</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">prob</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">Distribution</span>, nrow <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Lesions per leaf (x)"</span>, y <span class="op">=</span> <span class="st">"P(X = x)"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-nb-k" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-nb-k-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-patterns-distributions-and-sampling_files/figure-html/fig-nb-k-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-nb-k-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;5.3: Probability of observing x lesions per leaf for a Poisson distribution and for negative binomial distributions with the same mean (μ = 4) and decreasing k (more aggregation).
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>ใน R ฟังก์ชัน <code><a href="https://rdrr.io/r/stats/NegBinomial.html">dnbinom()</a></code> เรียก <span class="math inline">\(k\)</span> ว่า <code>size</code> และค่าเฉลี่ยว่า <code>mu</code> ตัวอย่างข้อมูลจริงใช้ชุด <code>aphids</code> ใน <code>epiphy</code> ซึ่งเป็นจำนวนเพลี้ยอ่อนใน 63 หน่วยตัวอย่าง แม้จะเป็นแมลง แต่หลักการเดียวกับการนับจำนวนแผลหรือจำนวนพาหะของโรคพืช และต้นฉบับของบทนี้ก็ใช้ข้อมูลแมลงเช่นกัน</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cnt_aphids</span> <span class="op">&lt;-</span> <span class="fu">epiphy</span><span class="fu">::</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/intensity.html">count</a></span><span class="op">(</span><span class="va">aphids</span>, <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/mapping.html">mapping</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, i <span class="op">=</span> <span class="va">i</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit_aphids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in chisq.test2(freq$observed, freq$random, n_est = n_est[["random"]], :
+Chi-squared approximation may be incorrect.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in chisq.test2(freq$observed, freq$aggregated, n_est =
+n_est[["aggregated"]], : Chi-squared approximation may be incorrect.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_aphids</span><span class="op">$</span><span class="va">param</span><span class="op">$</span><span class="va">aggregated</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       Estimate    Std.Err  Z value       Pr(&gt;z)
+k    0.39265019 0.07637472 5.141101 2.731324e-07
+mu   8.79365079 1.80709815 4.866172 1.137804e-06
+prob 0.04274301 0.01157750 3.691905 2.225808e-04</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_aphids</span><span class="op">$</span><span class="va">llr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Likelihood ratio test
+
+              LogLik Df  Chisq Pr(&gt;Chisq)    
+random :     -648.41                         
+aggregated : -190.24  1 916.34  &lt; 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>ได้ <span class="math inline">\(\hat{k} = 0.39\)</span> ซึ่งเล็กกว่า 1 มาก ข้อมูลชุดนี้จึงเกาะกลุ่มสูง ความแปรปรวนที่คาดหมายจาก negative binomial คือ <span class="math inline">\(8.8 + 8.8^2/0.39 \approx 206\)</span> เทียบกับ 8.8 ถ้าเป็น Poisson</p>
+</section><section id="ขนาดหนวยตวอยาง" class="level3" data-number="5.4.2"><h3 data-number="5.4.2" class="anchored" data-anchor-id="ขนาดหนวยตวอยาง">
+<span class="header-section-number">5.4.2</span> ขนาดหน่วยตัวอย่าง</h3>
+<p><span class="math inline">\(k\)</span> และดัชนีการเกาะกลุ่มอื่นขึ้นกับขนาดหน่วยตัวอย่าง (<a href="04-analysis-of-spatial-pattern.html#sec-count-data" class="quarto-xref"><span>Section 4.6</span></a>) <code>epiphy</code> มีฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> ที่รวมหน่วยตัวอย่างข้างเคียงเข้าเป็นหน่วยใหญ่ขึ้น เราจึงเห็นผลของขนาดหน่วยได้จากข้อมูลชุดเดียวกัน</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">aph_2x2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump</a></span><span class="op">(</span><span class="va">cnt_aphids</span>, unit_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">2</span>, y <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit_aph_2x2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr</a></span><span class="op">(</span><span class="va">aph_2x2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  unit_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1 x 1"</span>, <span class="st">"2 x 2"</span><span class="op">)</span>,</span>
+<span>  n_units   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">$</span><span class="va">data</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">aph_2x2</span><span class="op">$</span><span class="va">data</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  mean      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">i</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">aph_2x2</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">i</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  D         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">)</span><span class="op">$</span><span class="va">index</span>, <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">aph_2x2</span><span class="op">)</span><span class="op">$</span><span class="va">index</span><span class="op">)</span>,</span>
+<span>  k         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">k_aph</span>, <span class="va">fit_aph_2x2</span><span class="op">$</span><span class="va">param</span><span class="op">$</span><span class="va">aggregated</span><span class="op">[</span><span class="st">"k"</span>, <span class="st">"Estimate"</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  unit_size n_units  mean     D     k
+  &lt;chr&gt;       &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 1 x 1          63  8.79  32.6 0.393
+2 2 x 2          12 28.2   28.9 1.55 </code></pre>
+</div>
+</div>
+<p><code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> ต้องตัดหน่วยที่เหลือเศษทิ้งเพื่อให้ได้กลุ่มขนาดเท่ากัน (มีคำเตือนบอกจำนวนหน่วยที่ตัด) การเปรียบเทียบ <span class="math inline">\(k\)</span> หรือ <span class="math inline">\(D\)</span> ระหว่างการศึกษาจึงทำได้เฉพาะเมื่อใช้หน่วยตัวอย่างขนาดเดียวกัน</p>
+</section><section id="taylors-power-law" class="level3 page-columns page-full" data-number="5.4.3"><h3 data-number="5.4.3" class="anchored" data-anchor-id="taylors-power-law">
+<span class="header-section-number">5.4.3</span> Taylor’s power law</h3>
+<p><span class="citation" data-cites="taylor1961">Taylor (<a href="references.html#ref-taylor1961" role="doc-biblioref">1961</a>)</span> พบว่าในข้อมูล count หลายชุด ความแปรปรวนสัมพันธ์กับค่าเฉลี่ยแบบยกกำลัง</p>
+<div class="no-row-height column-margin column-container"><div id="ref-taylor1961" class="csl-entry" role="listitem">
+Taylor, L. R. 1961. <span>“Aggregation, Variance and the Mean.”</span> <em>Nature</em> 189: 732–35. <a href="https://doi.org/10.1038/189732a0">https://doi.org/10.1038/189732a0</a>.
+</div></div><p><span id="eq-taylor"><span class="math display">\[
+s^2 = a\, \bar{x}^{\,b}, \qquad \ln(s^2) = \ln(a) + b \ln(\bar{x})
+\tag{5.2}\]</span></span></p>
+<p>โดย <span class="math inline">\(\bar{x}\)</span> และ <span class="math inline">\(s^2\)</span> คือค่าเฉลี่ยและความแปรปรวนของ count จากข้อมูลแต่ละชุด (แต่ละแปลงหรือแต่ละวันสำรวจ) รูปแบบสุ่ม (Poisson) ได้ <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 1\)</span> ส่วน <span class="math inline">\(b &gt; 1\)</span> หมายถึงการเกาะกลุ่มเพิ่มขึ้นตามความหนาแน่น กฎนี้เป็นต้นแบบของ BPL (<a href="#sec-binary-power-law" class="quarto-xref"><span>Section 5.3</span></a>) โดย BPL แทน <span class="math inline">\(\bar{x}\)</span> ด้วยความแปรปรวนของ binomial เพราะข้อมูล incidence มีขีดบน ฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law()</a></code> ตัวเดียวกันคำนวณ Taylor’s power law ให้เมื่อใส่ข้อมูล count ตัวอย่างข้างล่างใช้ชุด <code>arthropods</code> ซึ่งนับซ้ำในแปลงเดิม 6 ครั้ง</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">arth_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html">split</a></span><span class="op">(</span><span class="va">arthropods</span>, <span class="va">arthropods</span><span class="op">$</span><span class="va">t</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu">epiphy</span><span class="fu">::</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/intensity.html">count</a></span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/mapping.html">mapping</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, i <span class="op">=</span> <span class="va">i</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">taylor_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law</a></span><span class="op">(</span><span class="va">arth_list</span><span class="op">)</span></span>
+<span><span class="va">taylor_fit</span><span class="op">$</span><span class="va">param</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, <span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                          Estimate Std. Error  t value   Pr(&gt;|t|)
+(Intercept): log_base(Ar) 1.276592  0.7346655 1.737651 0.15726921
+log(x): b                 1.171002  0.2566057 4.563428 0.01031201</code></pre>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">taylor_fit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-taylor" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-taylor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-patterns-distributions-and-sampling_files/figure-html/fig-taylor-1.png" class="img-fluid figure-img" width="576">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-taylor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;5.4: Taylor’s power law for the arthropods data: log variance against log mean of counts, one point per sampling date.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>ได้ <span class="math inline">\(b = 1.17\)</span> (SE 0.26) เมื่อทดสอบว่าต่างจาก 1 ได้ <span class="math inline">\(p = 0.54\)</span> ข้อสรุปเหมือนกรณี BPL ในหัวข้อก่อน คือด้วยข้อมูลเพียงไม่กี่ชุด ช่วงความเชื่อมั่นของ <span class="math inline">\(b\)</span> ยังกว้าง</p>
+<hr></section></section><section id="sec-sample-size" class="level2 page-columns page-full" data-number="5.5"><h2 data-number="5.5" class="anchored" data-anchor-id="sec-sample-size">
+<span class="header-section-number">5.5</span> การออกแบบแผนการสุ่มตัวอย่าง (Sampling Plans)</h2>
+<p>ก่อนเข้าสูตร ควรเข้าใจที่มาก่อน ถ้าสุ่มหน่วยตัวอย่าง <span class="math inline">\(N\)</span> หน่วยอย่างเป็นอิสระ จากประชากรที่มีความแปรปรวนระหว่างหน่วยเท่ากับ <span class="math inline">\(\sigma^2\)</span> ความแปรปรวนของค่าเฉลี่ยตัวอย่างคือ</p>
+<p><span id="eq-var-mean"><span class="math display">\[
+\mathrm{Var}(\bar{x}) = \frac{\sigma^2}{N}, \qquad \mathrm{SE}(\bar{x}) = \frac{\sigma}{\sqrt{N}}
+\tag{5.3}\]</span></span></p>
+<p>เพิ่มจำนวนหน่วยสี่เท่า SE จึงลดลงเพียงครึ่งเดียว และที่สำคัญคือ <span class="math inline">\(\sigma^2\)</span> ขึ้นกับรูปแบบเชิงพื้นที่ แปลงที่เกาะกลุ่มมี <span class="math inline">\(\sigma^2\)</span> สูงกว่า จึงต้องใช้ <span class="math inline">\(N\)</span> มากกว่าเพื่อให้ได้ความแม่นเท่ากัน สูตรขนาดตัวอย่างทั้งหมดในหัวข้อนี้มาจากการกำหนดให้ <span class="math inline">\(\mathrm{SE}(\bar{x})\)</span> หรือช่วงความเชื่อมั่นของค่าเฉลี่ยไม่เกินสัดส่วน <span class="math inline">\(D\)</span> ของค่าเฉลี่ย แล้วแก้สมการหา <span class="math inline">\(N\)</span> ตัวอย่างการจำลองข้างล่างยืนยัน <a href="#eq-var-mean" class="quarto-xref">สมการ&nbsp;<span>5.3</span></a> ด้วยข้อมูล <code>aphids</code></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
+<span><span class="va">aph_counts</span> <span class="op">&lt;-</span> <span class="va">aphids</span><span class="op">$</span><span class="va">i</span></span>
+<span><span class="va">sim_se</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>N <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">20</span>, <span class="fl">40</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    simulated_SE   <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">N</span>, \<span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="fl">2000</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">aph_counts</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    theoretical_SE <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">aph_counts</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">sim_se</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+      N simulated_SE theoretical_SE
+  &lt;dbl&gt;        &lt;dbl&gt;          &lt;dbl&gt;
+1     5         7.23           7.57
+2    10         5.43           5.35
+3    20         3.80           3.78
+4    40         2.65           2.68</code></pre>
+</div>
+</div>
+<p>เป้าหมายสูงสุดของการศึกษา spatial pattern คือการกำหนด <strong>ขนาดตัวอย่างที่เหมาะสม (<span class="math inline">\(N\)</span>)</strong> เพื่อให้การประมาณอุบัติการณ์เฉลี่ยมีความคลาดเคลื่อนไม่เกินระดับที่ยอมรับได้ (เช่น relative error <span class="math inline">\(D = 0.10\)</span> หรือ 10% ของค่าเฉลี่ย)</p>
+<p>สมการคำนวณจำนวนหน่วยตัวอย่าง (quadrats) ตาม <span class="citation" data-cites="karandinos1976">Karandinos (<a href="references.html#ref-karandinos1976" role="doc-biblioref">1976</a>)</span> และ <span class="citation" data-cites="madden2007study">Madden et al. (<a href="references.html#ref-madden2007study" role="doc-biblioref">2007</a>)</span>:</p>
+<div class="no-row-height column-margin column-container"><div id="ref-karandinos1976" class="csl-entry" role="listitem">
+Karandinos, Michael G. 1976. <span>“Optimum Sample Size and Comments on Some Published Formulae.”</span> <em>Bulletin of the Entomological Society of America</em> 22 (4): 417–21. <a href="https://doi.org/10.1093/besa/22.4.417">https://doi.org/10.1093/besa/22.4.417</a>.
+</div><div id="ref-madden2007study" class="csl-entry" role="listitem">
+Madden, L. V., G. Hughes, and F. van den Bosch. 2007. <em>The Study of Plant Disease Epidemics</em>. APS Press.
+</div></div><ol type="1">
+<li><p><strong>กรณีโรคกระจายแบบสุ่ม (Binomial):</strong> <span class="math display">\[
+N_{rand} = \frac{Z_{\alpha/2}^2}{D^2} \left( \frac{1 - p}{n p} \right)
+\]</span></p></li>
+<li><p><strong>กรณีโรคเกาะกลุ่ม (Beta-Binomial / Binary Power Law):</strong> เมื่อโรคมีการเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่าค่าสุ่มด้วยตัวคูณ <span class="math inline">\(1 + (n - 1)\rho\)</span>: <span class="math display">\[
+N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
+\]</span></p></li>
+</ol>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p_seq</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.50</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
+<span><span class="va">n_per_quad</span> <span class="op">&lt;-</span> <span class="fl">10</span></span>
+<span><span class="va">D</span> <span class="op">&lt;-</span> <span class="fl">0.10</span></span>
+<span><span class="va">z_crit</span> <span class="op">&lt;-</span> <span class="fl">1.96</span></span>
+<span></span>
+<span><span class="va">df_sample</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid</a></span><span class="op">(</span>p <span class="op">=</span> <span class="va">p_seq</span>, rho <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.10</span>, <span class="fl">0.25</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    N_rand <span class="op">=</span> <span class="op">(</span><span class="va">z_crit</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="va">D</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">p</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">n_per_quad</span> <span class="op">*</span> <span class="va">p</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    N_required <span class="op">=</span> <span class="va">N_rand</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="op">(</span><span class="va">n_per_quad</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="va">rho</span><span class="op">)</span>,</span>
+<span>    Pattern <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"rho = "</span>, <span class="va">rho</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"rho = 0"</span>, <span class="st">"rho = 0.1"</span>, <span class="st">"rho = 0.25"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">df_sample</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">p</span>, y <span class="op">=</span> <span class="va">N_required</span>, color <span class="op">=</span> <span class="va">Pattern</span>, linetype <span class="op">=</span> <span class="va">Pattern</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3000</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Required Sample Size vs. Disease Incidence"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Mean Disease Incidence (p)"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Required Number of Quadrats (N)"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"Aggregation level"</span>,</span>
+<span>    linetype <span class="op">=</span> <span class="st">"Aggregation level"</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 3 rows containing missing values or values outside the scale range
+(`geom_line()`).</code></pre>
+</div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-sample-size-curve" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sample-size-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-patterns-distributions-and-sampling_files/figure-html/fig-sample-size-curve-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-sample-size-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;5.5: การเปรียบเทียบจำนวนหน่วยตัวอย่างที่ต้องสุ่ม (N) ระหว่างโรคแบบสุ่ม (rho = 0) และโรคแบบเกาะกลุ่ม (rho = 0.10 และ 0.25) ที่ระดับความคลาดเคลื่อน D = 10% (n = 10)
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p><a href="#fig-sample-size-curve" class="quarto-xref">รูปที่&nbsp;<span>5.5</span></a> ชี้ให้เห็นหลักการที่สำคัญมากในทางปฏิบัติ: - เมื่ออุบัติการณ์ของโรคต่ำ (<span class="math inline">\(p &lt; 0.10\)</span>) ต้องใช้จำนวนตัวอย่างมหาศาลเพื่อตรวจจับโรคให้แม่นยำ - <strong>การเกาะกลุ่ม (<span class="math inline">\(\rho &gt; 0\)</span>) เพิ่มจำนวนตัวอย่างที่ต้องสุ่มอย่างทวีคูณ</strong> เช่น ที่ <span class="math inline">\(\rho = 0.25\)</span> และ <span class="math inline">\(n = 10\)</span> เราต้องสุ่มตัวอย่างเพิ่มขึ้นถึง <span class="math inline">\(1 + 9(0.25) = 3.25\)</span> เท่า เมื่อเทียบกับกรณีที่สมมติว่าโรคกระจายแบบสุ่ม</p>
+<hr></section><section id="sec-ch5-exercises" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="sec-ch5-exercises">
+<span class="header-section-number">5.6</span> แบบฝึกหัดท้ายบท</h2>
+<ol type="1">
+<li>
+<strong>การคำนวณ Overdispersion:</strong> ในการสำรวจโรคไหม้คอรวงข้าว สุ่มเก็บแปลงย่อยละ 10 รวง (<span class="math inline">\(n = 10\)</span>) พบว่าอุบัติการณ์เฉลี่ย <span class="math inline">\(p = 0.20\)</span> แต่ความแปรปรวนของสัดส่วนรวงเป็นโรคจากการสำรวจมีค่า <span class="math inline">\(V = 0.032\)</span>
+<ul>
+<li>จงคำนวณความแปรปรวนทางทฤษฎีแบบ Binomial (<span class="math inline">\(V_{bin} = p(1-p)/n\)</span>)</li>
+<li>คำนวณอัตราส่วน Overdispersion (<span class="math inline">\(V / V_{bin}\)</span>) และประเมินค่าสัมประสิทธิ์สหสัมพันธ์ <span class="math inline">\(\rho\)</span>
+</li>
+</ul>
+</li>
+<li>
+<strong>การตีความ Binary Power Law:</strong> นักวิจัยฟิต Binary Power Law จากข้อมูลโรคกาบใบแห้ง 12 แปลง ได้สมการ <span class="math inline">\(\ln(V) = 0.85 + 1.28 \ln(V_{bin})\)</span>
+<ul>
+<li>จงแปลความหมายของพารามิเตอร์ <span class="math inline">\(A = \exp(0.85)\)</span> และ <span class="math inline">\(b = 1.28\)</span>
+</li>
+<li>รูปแบบเชิงพื้นที่ของโรคกาบใบแห้งในแปลงนี้เป็นแบบสุ่มหรือเกาะกลุ่ม เพราะเหตุใด</li>
+</ul>
+</li>
+<li>
+<strong>การวางแผนสุ่มตัวอย่างในแปลงนา:</strong> หากนักวิชาการต้องการสำรวจโรคขอบใบแห้งในแปลงนา โดยยอมรับความคลาดเคลื่อนสัมพัทธ์ <span class="math inline">\(D = 0.15\)</span> ที่ระดับความเชื่อมั่น 95% (<span class="math inline">\(Z = 1.96\)</span>) และคาดว่าโรคมีอุบัติการณ์เฉลี่ยราว 15% (<span class="math inline">\(p = 0.15\)</span>) โดยสุ่มนับจุดละ 10 กอ (<span class="math inline">\(n = 10\)</span>):
+<ul>
+<li>หากโรคกระจายแบบสุ่ม (<span class="math inline">\(\rho = 0\)</span>) ต้องสุ่มกี่จุด</li>
+<li>หากโรคมีการเกาะกลุ่มที่ <span class="math inline">\(\rho = 0.15\)</span> ต้องสุ่มเพิ่มขึ้นเป็นกี่จุด</li>
+</ul>
+</li>
+<li>
+<strong>ข้อได้เปรียบของ Beta-Binomial เทียบกับ Binomial:</strong> อธิบายข้อจำกัดของการใช้ Binomial regression (logistic GLM) เมื่อข้อมูลในแปลงมีความแปรปรวนเกิน (overdispersion) และเหตุใด Beta-Binomial จึงช่วยแก้ปัญหานี้ได้</li>
+<li>
+<strong>ค่า <span class="math inline">\(k\)</span> กับความแปรปรวน:</strong> ถ้าจำนวนแผลต่อใบมีค่าเฉลี่ย 4 แผล คำนวณความแปรปรวนเมื่อ <span class="math inline">\(k = 0.3\)</span>, 1 และ 5 ด้วย <a href="04-analysis-of-spatial-pattern.html#eq-nb-var" class="quarto-xref">สมการ&nbsp;<span>4.2</span></a> แล้วตรวจคำตอบด้วยการสุ่ม <code>rnbinom(10000, size = k, mu = 4)</code> และ <code><a href="https://rdrr.io/r/stats/cor.html">var()</a></code>
+</li>
+<li>
+<strong>ความน่าจะเป็นของศูนย์:</strong> ใช้ <code>dnbinom(0, size = k, mu = 4)</code> เทียบกับ <code>dpois(0, 4)</code> เมื่อโรคเกาะกลุ่มมาก (<span class="math inline">\(k = 0.3\)</span>) สัดส่วนใบที่ไม่มีแผลเลยเป็นเท่าใด ผลนี้มีความหมายอย่างไรถ้าผู้สำรวจตัดสินว่า “แปลงนี้ไม่มีโรค” จากการสุ่มดูใบเพียงไม่กี่ใบ</li>
+<li>
+<strong>ขนาดหน่วยตัวอย่าง:</strong> ใช้ <code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> กับ <code>cnt_aphids</code> ที่ขนาด <code>c(x = 3, y = 3)</code> แล้วเทียบ <span class="math inline">\(D\)</span> และ <span class="math inline">\(k\)</span> กับหน่วย 1 × 1 และ 2 × 2 ในหัวข้อ <a href="#sec-count-nb-taylor" class="quarto-xref"><span>Section 5.4</span></a> แนวโน้มเป็นอย่างไร</li>
+<li>
+<strong>SE ของค่าเฉลี่ย:</strong> จาก <a href="#eq-var-mean" class="quarto-xref">สมการ&nbsp;<span>5.3</span></a> ถ้าต้องการลด SE ของค่าเฉลี่ยลงเหลือหนึ่งในสาม ต้องเพิ่มจำนวนหน่วยตัวอย่างกี่เท่า ตรวจคำตอบด้วยโค้ดใน chunk <code>sim-var-mean</code>
+</li>
+</ol>
+
+
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./04-analysis-of-spatial-pattern.html" class="pagination-link" aria-label="Analysis of Spatial Pattern">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./06-chaotic-dynamics.html" class="pagination-link" aria-label="Chaotic Dynamics of Pathosystems">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/05-patterns-distributions-and-sampling.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+</body></html>

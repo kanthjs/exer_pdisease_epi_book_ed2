@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>19&nbsp; Analysis of Population Genetic Data – Exercise in Plant Disease Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./21-gene-deployment-evolution.html" rel="next">
+<link href="./19-life-cycle-traits.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./20-population-genetics.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exercise in Plant Disease Epidemiology</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Exercise-in-Plant-Disease-Epidemiology.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-key-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Key Distributions and Models in Epidemiology with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-models-of-disease-progress.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-visualizing-describing-dpc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-analysis-of-spatial-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-patterns-distributions-and-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-chaotic-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-natural-enemies-virus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-distance-based-point-patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Distance-Based Statistics for Analyzing Spatial Point Pattern Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-disease-spread-focus-expansion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulation of Disease Spread and Focus Expansion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-small-directed-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generation and Comparative Topological Analysis of Small-Size Directed Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-airborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Quantification of Airborne Plant Pathogens</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-soilborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Quantification of Soilborne Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-epidemiology-games.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Epidemiology Simulation Games</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-bayesian-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-bayesian-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-sequential-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sequential Sampling for Disease Incidence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-life-cycle-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measure of Life-Cycle Traits of a Biotrophic Pathogen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-population-genetics.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-gene-deployment-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-natural-plant-populations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Disease Influence on the Growth and Structure of Natural Plant Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pathogen-induced-mortality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-disease-severity-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Disease Severity Assessment Training Using DiseasePro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-intrarater-interrater-agreement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-yield-loss-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-modeling-yield-loss.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-crop-growth-yield-simulator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-sanitation-vectors-susceptibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-spatial-autocorrelation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./31-binary-decision-risk-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./32-roc-action-thresholds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./33-economics-and-decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Economics and Decision Making</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">ในบทนี้</h2>
+   
+  <ul>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
+  <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">19.1</span> บทนำ</a></li>
+  <li>
+<a href="#sec-genotypic-diversity" id="toc-sec-genotypic-diversity" class="nav-link" data-scroll-target="#sec-genotypic-diversity"><span class="header-section-number">19.2</span> 1. ข้อมูล AFLP: ความหลากหลายทางจีโนไทป์</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%82%E0%B8%AD%E0%B8%A1%E0%B8%A5" id="toc-ขอมล" class="nav-link" data-scroll-target="#%E0%B8%82%E0%B8%AD%E0%B8%A1%E0%B8%A5"><span class="header-section-number">19.2.1</span> ข้อมูล</a></li>
+  <li><a href="#%E0%B8%94%E0%B8%8A%E0%B8%99%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AB%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%A5%E0%B8%B2%E0%B8%A2" id="toc-ดชนความหลากหลาย" class="nav-link" data-scroll-target="#%E0%B8%94%E0%B8%8A%E0%B8%99%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AB%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%A5%E0%B8%B2%E0%B8%A2"><span class="header-section-number">19.2.2</span> ดัชนีความหลากหลาย</a></li>
+  <li><a href="#clone-correction" id="toc-clone-correction" class="nav-link" data-scroll-target="#clone-correction"><span class="header-section-number">19.2.3</span> clone correction</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-genetic-distance" id="toc-sec-genetic-distance" class="nav-link" data-scroll-target="#sec-genetic-distance"><span class="header-section-number">19.3</span> 2. ข้อมูล AFLP: genetic distance และ dendrogram</a></li>
+  <li>
+<a href="#sec-population-structure" id="toc-sec-population-structure" class="nav-link" data-scroll-target="#sec-population-structure"><span class="header-section-number">19.4</span> 3. ข้อมูล microsatellite: โครงสร้างประชากร</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%82%E0%B8%AD%E0%B8%A1%E0%B8%A5-1" id="toc-ขอมล-1" class="nav-link" data-scroll-target="#%E0%B8%82%E0%B8%AD%E0%B8%A1%E0%B8%A5-1"><span class="header-section-number">19.4.1</span> ข้อมูล</a></li>
+  <li><a href="#hardyweinberg-equilibrium" id="toc-hardyweinberg-equilibrium" class="nav-link" data-scroll-target="#hardyweinberg-equilibrium"><span class="header-section-number">19.4.2</span> Hardy–Weinberg equilibrium</a></li>
+  <li><a href="#amova" id="toc-amova" class="nav-link" data-scroll-target="#amova"><span class="header-section-number">19.4.3</span> AMOVA</a></li>
+  <li><a href="#%E0%B8%88%E0%B8%94%E0%B8%81%E0%B8%A5%E0%B8%A1%E0%B9%82%E0%B8%94%E0%B8%A2%E0%B9%84%E0%B8%A1%E0%B8%81%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%94%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B8%AB%E0%B8%99%E0%B8%B2" id="toc-จดกลมโดยไมกำหนดประชากรลวงหนา" class="nav-link" data-scroll-target="#%E0%B8%88%E0%B8%94%E0%B8%81%E0%B8%A5%E0%B8%A1%E0%B9%82%E0%B8%94%E0%B8%A2%E0%B9%84%E0%B8%A1%E0%B8%81%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%94%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B8%AB%E0%B8%99%E0%B8%B2"><span class="header-section-number">19.4.4</span> จัดกลุ่มโดยไม่กำหนดประชากรล่วงหน้า</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-linkage-disequilibrium" id="toc-sec-linkage-disequilibrium" class="nav-link" data-scroll-target="#sec-linkage-disequilibrium"><span class="header-section-number">19.5</span> 4. การสืบพันธุ์แบบ clonal: linkage disequilibrium</a></li>
+  <li><a href="#sec-poppr" id="toc-sec-poppr" class="nav-link" data-scroll-target="#sec-poppr"><span class="header-section-number">19.6</span> คำสั่งเทียบใน <code>poppr</code></a></li>
+  <li><a href="#sec-ch20-exercises" id="toc-sec-ch20-exercises" class="nav-link" data-scroll-target="#sec-ch20-exercises"><span class="header-section-number">19.7</span> แบบฝึกหัดท้ายบท</a></li>
+  <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/20-population-genetics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title"><span id="sec-population-genetics" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><!-- เรียบเรียงจาก Chapter 20: Analysis of Population Genetic Data (N. J. Grünwald and E. M. Goss), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ TFPGA, Arlequin, SAS และ Structure กับไฟล์ข้อมูลจากงานตีพิมพ์ ซึ่งเล่มนี้ไม่มี
+     แพ็กเกจ R เฉพาะทาง (poppr, adegenet, hierfstat, pegas) ไม่ได้ติดตั้งบนเครื่องที่เขียนบทนี้
+     เล่มนี้จึงเขียนการวิเคราะห์หลักด้วย base R + ape และใส่โค้ด poppr ที่ทำงานเมื่อติดตั้งแพ็กเกจแล้ว (eval guard)
+     ข้อมูลทุกชุดเป็นข้อมูลสมมติที่จำลองให้มีโครงสร้างคล้ายข้อมูลในต้นฉบับ (AFLP ของ Aphanomyces euteiches และ microsatellite ของ Phytophthora ramorum) --><section id="การเตรยมตว" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
+<p>บทนี้ใช้ <code>tidyverse</code> และ <code>ape</code> ต้นฉบับใช้โปรแกรมสี่โปรแกรม คือ TFPGA, Arlequin, SAS และ Structure ซึ่งส่วนใหญ่ทำงานบน Windows ในงานจริงด้วย R แพ็กเกจที่นิยมคือ <code>poppr</code> <span class="citation" data-cites="kamvar2014poppr">(<a href="references.html#ref-kamvar2014poppr" role="doc-biblioref">Kamvar et al. 2014</a>)</span> และ <code>adegenet</code> ซึ่งทำการวิเคราะห์ทุกอย่างในบทนี้ได้ แต่บทนี้เขียนการวิเคราะห์หลักเองด้วย base R เพื่อให้เห็นว่าแต่ละค่าสถิติคำนวณอย่างไร แล้วแสดงคำสั่ง <code>poppr</code> ที่เทียบกันไว้ท้ายแต่ละหัวข้อ คำสั่งเหล่านั้นจะทำงานเมื่อติดตั้ง <code>poppr</code> แล้วเท่านั้น</p>
+<div class="no-row-height column-margin column-container"></div><p>บทนี้ไม่ใช่บทเรียนพันธุศาสตร์ประชากรเบื้องต้น ผู้อ่านควรเข้าใจเครื่องหมายโมเลกุลและพันธุศาสตร์ประชากรพื้นฐานมาก่อน ข้อมูลในต้นฉบับมาจากงานตีพิมพ์ <span class="citation" data-cites="grunwald2006aphanomyces goss2009ramorum">(<a href="references.html#ref-grunwald2006aphanomyces" role="doc-biblioref">Grünwald and Hoheisel 2006</a>; <a href="references.html#ref-goss2009ramorum" role="doc-biblioref">Goss et al. 2009</a>)</span> ซึ่งไม่ได้แนบมากับเล่มนี้ ข้อมูลทุกชุดในบทนี้จึงเป็น<strong>ข้อมูลสมมติ</strong>ที่จำลองให้มีโครงสร้างคล้ายข้อมูลจริง</p>
+<p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
+<ul>
+<li>คำนวณดัชนีความหลากหลายทางจีโนไทป์และช่วงความเชื่อมั่นแบบ bootstrap และอธิบายความสำคัญของ clone correction</li>
+<li>คำนวณ genetic distance ของ Nei และสร้าง dendrogram แบบ UPGMA พร้อม bootstrap support</li>
+<li>วิเคราะห์โครงสร้างประชากรด้วย AMOVA และทดสอบ Hardy–Weinberg equilibrium</li>
+<li>จัดกลุ่ม isolate โดยไม่อาศัยประชากรที่กำหนดไว้ก่อน และวัด linkage disequilibrium เพื่อประเมินการสืบพันธุ์แบบไม่อาศัยเพศ</li>
+</ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="19.1"><h2 data-number="19.1" class="anchored" data-anchor-id="บทนำ">
+<span class="header-section-number">19.1</span> บทนำ</h2>
+<p>วิธีในบทนี้ใช้กับข้อมูลเครื่องหมายโมเลกุลทั่วไปได้ ทั้งเครื่องหมายแบบ <strong>dominant</strong> (RAPD, RFLP, AFLP) ซึ่งแยก heterozygote ออกจาก homozygote ไม่ได้ และแบบ <strong>codominant</strong> (isozyme, microsatellite หรือ simple sequence repeat [SSR] และ SNP) ซึ่งแยกได้ ใช้ได้ทั้งกับสิ่งมีชีวิตแบบ haploid และ diploid แต่ไม่ครอบคลุมข้อมูลลำดับเบส ซึ่งใช้วิธีวิเคราะห์อีกกลุ่มหนึ่ง <span class="citation" data-cites="grunwald2011exotic">(<a href="references.html#ref-grunwald2011exotic" role="doc-biblioref">Grünwald and Goss 2011</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>ทุกโปรแกรมและทุกวิธีมีข้อสมมติเกี่ยวกับโครงสร้างทางพันธุกรรมของประชากรหรือพฤติกรรมทางสถิติของข้อมูล เช่น Structure สมมติว่าเครื่องหมายไม่อยู่ใน linkage disequilibrium ซึ่งไม่จริงสำหรับเชื้อโรคพืชหลายชนิดที่สืบพันธุ์แบบไม่อาศัยเพศ (clonal) ข้อนี้สำคัญมากในงานโรคพืช เพราะเชื้อสำคัญหลายชนิด รวมถึงเชื้อโรคไหม้ข้าว (<em>Pyricularia oryzae</em>) ในหลายพื้นที่ มีประชากรเป็น clonal lineage เป็นหลัก</p>
+<p>ข้อมูลเครื่องหมายมักจัดเป็นข้อมูลมีหรือไม่มีแถบ (presence/absence) สำหรับ dominant marker หรือข้อมูล allele สำหรับ codominant marker หนึ่งแถวต่อหนึ่ง isolate แต่ละแถวมีหลาย locus</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/emmanuelparadis/ape">ape</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr></section><section id="sec-genotypic-diversity" class="level2 page-columns page-full" data-number="19.2"><h2 data-number="19.2" class="anchored" data-anchor-id="sec-genotypic-diversity">
+<span class="header-section-number">19.2</span> 1. ข้อมูล AFLP: ความหลากหลายทางจีโนไทป์</h2>
+<section id="ขอมล" class="level3 page-columns page-full" data-number="19.2.1"><h3 data-number="19.2.1" class="anchored" data-anchor-id="ขอมล">
+<span class="header-section-number">19.2.1</span> ข้อมูล</h3>
+<p>ต้นฉบับวิเคราะห์ข้อมูล AFLP ของ <em>Aphanomyces euteiches</em> จาก <span class="citation" data-cites="grunwald2006aphanomyces">Grünwald and Hoheisel (<a href="references.html#ref-grunwald2006aphanomyces" role="doc-biblioref">2006</a>)</span> ซึ่งมี 187 isolate จากสองประชากร (10 และ 8 ประชากรย่อย) และ 56 locus เราจำลองข้อมูลสมมติที่มีโครงสร้างเดียวกัน แต่ละประชากรมีจีโนไทป์จำนวนหนึ่ง และบางจีโนไทป์ถูกเก็บได้ซ้ำหลายครั้งเพราะเป็น clone เดียวกัน</p>
+<div class="no-row-height column-margin column-container"></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2001</span><span class="op">)</span></span>
+<span><span class="va">n_loci</span> <span class="op">&lt;-</span> <span class="fl">56</span></span>
+<span><span class="va">band_freq</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>locus <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">n_loci</span>, base <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Beta.html">rbeta</a></span><span class="op">(</span><span class="va">n_loci</span>, <span class="fl">1.2</span>, <span class="fl">1.2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    Pop1 <span class="op">=</span> <span class="va">base</span>,</span>
+<span>    Pop2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">qlogis</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="va">base</span>, <span class="fl">0.02</span><span class="op">)</span>, <span class="fl">0.98</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n_loci</span>, <span class="fl">0</span>, <span class="fl">1.8</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">make_genotypes</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">freq</span>, <span class="va">n_geno</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html">rbinom</a></span><span class="op">(</span><span class="va">n_geno</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">freq</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="va">freq</span>, each <span class="op">=</span> <span class="va">n_geno</span><span class="op">)</span><span class="op">)</span>, <span class="va">n_geno</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">sample_clonal</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">G</span>, <span class="va">n_ind</span>, <span class="va">subpops</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">w</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">G</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">0.7</span> <span class="co"># some genotypes are common clones</span></span>
+<span>  <span class="va">idx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">G</span><span class="op">)</span>, <span class="va">n_ind</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="va">w</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    markers <span class="op">=</span> <span class="va">G</span><span class="op">[</span><span class="va">idx</span>, <span class="op">]</span>,</span>
+<span>    subpop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">subpops</span>, <span class="va">n_ind</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>    geno <span class="op">=</span> <span class="va">idx</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu">sample_clonal</span><span class="op">(</span><span class="fu">make_genotypes</span><span class="op">(</span><span class="va">band_freq</span><span class="op">$</span><span class="va">Pop1</span>, <span class="fl">75</span><span class="op">)</span>, <span class="fl">100</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"1."</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu">sample_clonal</span><span class="op">(</span><span class="fu">make_genotypes</span><span class="op">(</span><span class="va">band_freq</span><span class="op">$</span><span class="va">Pop2</span>, <span class="fl">60</span><span class="op">)</span>, <span class="fl">87</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"2."</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">aflp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">p1</span><span class="op">$</span><span class="va">markers</span>, <span class="va">p2</span><span class="op">$</span><span class="va">markers</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">aflp</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"L"</span>, <span class="fl">1</span><span class="op">:</span><span class="va">n_loci</span><span class="op">)</span></span>
+<span><span class="va">aflp_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  population <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Pop1"</span>, <span class="st">"Pop2"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">87</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  subpop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">p1</span><span class="op">$</span><span class="va">subpop</span>, <span class="va">p2</span><span class="op">$</span><span class="va">subpop</span><span class="op">)</span>,</span>
+<span>  mlg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">aflp</span>, <span class="fl">1</span>, <span class="va">paste</span>, collapse <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="co"># multilocus genotype</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  isolates <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">aflp</span><span class="op">)</span>,</span>
+<span>  loci <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">aflp</span><span class="op">)</span>,</span>
+<span>  genotypes <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">aflp_info</span><span class="op">$</span><span class="va">mlg</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> isolates      loci genotypes 
+      187        56        85 </code></pre>
+</div>
+</div>
+</section><section id="ดชนความหลากหลาย" class="level3 page-columns page-full" data-number="19.2.2"><h3 data-number="19.2.2" class="anchored" data-anchor-id="ดชนความหลากหลาย">
+<span class="header-section-number">19.2.2</span> ดัชนีความหลากหลาย</h3>
+<p>สำหรับเชื้อที่สืบพันธุ์แบบไม่อาศัยเพศ หน่วยที่สนใจคือ <strong>multilocus genotype</strong> (MLG) ซึ่งเป็นสิ่งที่ถูกคัดเลือก ย้ายถิ่น และเปลี่ยนแปลงโดยไม่มีการรวมยีนใหม่ การวิเคราะห์จึงมักเน้นความหลากหลายทางจีโนไทป์มากกว่าความหลากหลายของ allele <span class="citation" data-cites="grunwald2003diversity">(<a href="references.html#ref-grunwald2003diversity" role="doc-biblioref">Grünwald et al. 2003</a>)</span> ความหลากหลายทางจีโนไทป์วัดได้สามแง่ <strong>richness</strong> คือจำนวนจีโนไทป์ที่พบหรือที่ประมาณได้ (เช่น ด้วย rarefaction) <strong>evenness</strong> คือจีโนไทป์กระจายในประชากรสม่ำเสมอเพียงใด และ <strong>diversity</strong> ซึ่งรวมสองแง่แรก ดัชนีที่นิยมมีสองตัว</p>
+<div class="no-row-height column-margin column-container"></div><p><span id="eq-genotypic-diversity"><span class="math display">\[
+G = \frac{1}{\sum_i p_i^2}, \qquad H' = -\sum_i p_i \ln p_i
+\tag{19.1}\]</span></span></p>
+<p>เมื่อ <span class="math inline">\(p_i\)</span> คือความถี่ของจีโนไทป์ที่ <span class="math inline">\(i\)</span> <span class="math inline">\(G\)</span> ของ <span class="citation" data-cites="stoddart1988">Stoddart and Taylor (<a href="references.html#ref-stoddart1988" role="doc-biblioref">1988</a>)</span> คือจำนวนจีโนไทป์ที่มีความถี่เท่ากัน ซึ่งให้ความหลากหลายเท่ากับที่สังเกตได้ <span class="math inline">\(H'\)</span> คือดัชนีของ Shannon–Wiener ส่วน evenness ที่ใช้บ่อยคือ <span class="math inline">\(E_5 = (G - 1)/(e^{H'} - 1)\)</span> ช่วงความเชื่อมั่นหาได้ด้วย <strong>bootstrap</strong> คือสุ่มตัวอย่างจากข้อมูลเดิมแบบใส่คืนจนได้จำนวนเท่าเดิม คำนวณดัชนีใหม่ ทำซ้ำหลายพันครั้ง แล้วใช้การแจกแจงของค่าที่ได้</p>
+<div class="no-row-height column-margin column-container"><div id="ref-stoddart1988" class="csl-entry" role="listitem">
+Stoddart, J. A., and J. F. Taylor. 1988. <span>“Genotypic Diversity: Estimation and Prediction in Samples.”</span> <em>Genetics</em> 118 (4): 705–11. <a href="https://doi.org/10.1093/genetics/118.4.705">https://doi.org/10.1093/genetics/118.4.705</a>.
+</div></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diversity_index</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">mlg</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">mlg</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">mlg</span><span class="op">)</span></span>
+<span>  <span class="va">G</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">p</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="va">H</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">p</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>N <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">mlg</span><span class="op">)</span>, MLG <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span>, G <span class="op">=</span> <span class="va">G</span>, H <span class="op">=</span> <span class="va">H</span>, E5 <span class="op">=</span> <span class="op">(</span><span class="va">G</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">H</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">boot_ci</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">mlg</span>, <span class="va">B</span> <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">boots</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span></span>
+<span>    <span class="va">B</span>,</span>
+<span>    <span class="fu">diversity_index</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">mlg</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"G"</span>, <span class="st">"H"</span>, <span class="st">"E5"</span><span class="op">)</span><span class="op">]</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">boots</span>, <span class="fl">1</span>, <span class="va">quantile</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.025</span>, <span class="fl">0.975</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2002</span><span class="op">)</span></span>
+<span><span class="va">div_all</span> <span class="op">&lt;-</span> <span class="fu">diversity_index</span><span class="op">(</span><span class="va">aflp_info</span><span class="op">$</span><span class="va">mlg</span><span class="op">)</span></span>
+<span><span class="va">ci_all</span> <span class="op">&lt;-</span> <span class="fu">boot_ci</span><span class="op">(</span><span class="va">aflp_info</span><span class="op">$</span><span class="va">mlg</span><span class="op">)</span></span>
+<span><span class="va">div_tbl</span> <span class="op">&lt;-</span> <span class="va">aflp_info</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">population</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble_row</a></span><span class="op">(</span><span class="fu">diversity_index</span><span class="op">(</span><span class="va">mlg</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble_row</a></span><span class="op">(</span><span class="va">div_all</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>population <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">div_tbl</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">population</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">MLG</th>
+<th style="text-align: right;">G</th>
+<th style="text-align: right;">H</th>
+<th style="text-align: right;">E5</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pop1</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">21.74</td>
+<td style="text-align: right;">3.52</td>
+<td style="text-align: right;">0.63</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pop2</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">22.73</td>
+<td style="text-align: right;">3.39</td>
+<td style="text-align: right;">0.76</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">44.10</td>
+<td style="text-align: right;">4.15</td>
+<td style="text-align: right;">0.69</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ci_all</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             G        H        E5
+2.5%  28.22243 3.761060 0.6230923
+97.5% 44.32347 4.011392 0.8169264</code></pre>
+</div>
+</div>
+<p>ตัวอย่างทั้งหมด 187 isolate มี 85 จีโนไทป์ <span class="math inline">\(G\)</span> = 44.1 (ช่วงความเชื่อมั่น 95% จาก bootstrap 2,000 ครั้ง 28.2–44.3) ช่วงนี้จะต่างกันเล็กน้อยทุกครั้งที่รัน เพราะ bootstrap สุ่มใหม่ทุกครั้ง</p>
+<p>ข้อควรระวังสำคัญคือ bootstrap ของดัชนีความหลากหลายมีความลำเอียง ตัวอย่างที่สุ่มแบบใส่คืนมีจีโนไทป์ซ้ำมากกว่าข้อมูลเดิม ค่าเฉลี่ยของ <span class="math inline">\(G\)</span> จาก bootstrap จึงต่ำกว่าค่าที่สังเกต จะเห็นว่าค่า <span class="math inline">\(G\)</span> ที่สังเกตได้อยู่ที่ขอบบนของช่วงความเชื่อมั่นข้างต้น ไม่ใช่ตรงกลาง <span class="citation" data-cites="grunwald2003diversity">Grünwald et al. (<a href="references.html#ref-grunwald2003diversity" role="doc-biblioref">2003</a>)</span> อภิปรายวิธีแก้ (bias-corrected bootstrap) และยังเตือนว่าการเปรียบเทียบดัชนีระหว่างประชากรที่ขนาดตัวอย่างต่างกัน <strong>ห้าม</strong>หารดัชนีด้วยขนาดตัวอย่าง แต่ต้องใช้ตัวปรับที่ถูกต้องตามดัชนี เช่น <span class="math inline">\(H'\)</span> หารด้วย <span class="math inline">\(\ln(g_{max})\)</span> หรือใช้ rarefaction ให้ขนาดตัวอย่างเท่ากัน</p>
+<div class="no-row-height column-margin column-container"></div><div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2003</span><span class="op">)</span></span>
+<span><span class="va">rarefy</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">mlg</span>, <span class="va">sizes</span>, <span class="va">B</span> <span class="op">=</span> <span class="fl">200</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">sizes</span>, \<span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="va">B</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">mlg</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">aflp_info</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">population</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/reframe.html">reframe</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, by <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>, expected_MLG <span class="op">=</span> <span class="fu">rarefy</span><span class="op">(</span><span class="va">mlg</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">expected_MLG</span>, linetype <span class="op">=</span> <span class="va">population</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="st">"Number of isolates sampled"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Expected number of genotypes"</span>,</span>
+<span>    linetype <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-rarefaction" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-rarefaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="20-population-genetics_files/figure-html/fig-rarefaction-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-rarefaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;19.1: Rarefaction curves: expected number of multilocus genotypes in random subsamples of increasing size from each population (mean of 200 subsamples). Hypothetical data.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>เมื่อเทียบที่ขนาดตัวอย่างเท่ากัน (เช่น 80 isolate) จึงบอกได้ว่าประชากรใดมี richness มากกว่า โดยไม่ถูกบิดเบือนจากขนาดตัวอย่างที่ต่างกัน</p>
+</section><section id="clone-correction" class="level3 page-columns page-full" data-number="19.2.3"><h3 data-number="19.2.3" class="anchored" data-anchor-id="clone-correction">
+<span class="header-section-number">19.2.3</span> clone correction</h3>
+<p>เมื่อประชากรเป็น clonal หรือสืบพันธุ์ทั้งสองแบบ การวิเคราะห์ทั้งแบบมีและไม่มี <strong>clone correction</strong> สำคัญมาก clone correction คือการตัด isolate ที่มีจีโนไทป์ซ้ำกันออก ให้แต่ละจีโนไทป์เหลือหนึ่งตัวต่อหน่วยประชากร เพื่อไม่ให้การเก็บตัวอย่าง clone เดียวกันซ้ำหลายครั้งทำให้ผลลำเอียง <span class="citation" data-cites="grunwald2006aphanomyces">(<a href="references.html#ref-grunwald2006aphanomyces" role="doc-biblioref">Grünwald and Hoheisel 2006</a>)</span> เช่น ถ้าเก็บจากต้นที่เป็นโรคต้นเดียวหลายแผล ทุกแผลอาจเป็น clone เดียวกัน ความถี่ของ allele ในประชากรย่อยนั้นจะถูกดึงไปทาง clone นั้น</p>
+<div class="no-row-height column-margin column-container"><div id="ref-grunwald2006aphanomyces" class="csl-entry" role="listitem">
+Grünwald, Niklaus J., and Gwen-Alyn Hoheisel. 2006. <span>“Hierarchical Analysis of Diversity, Selfing, and Genetic Differentiation in Populations of the Oomycete <em>Aphanomyces Euteiches</em>.”</span> <em>Phytopathology</em> 96 (10): 1134–41. <a href="https://doi.org/10.1094/PHYTO-96-1134">https://doi.org/10.1094/PHYTO-96-1134</a>.
+</div></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">aflp_cc_idx</span> <span class="op">&lt;-</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/duplicated.html">duplicated</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">aflp_info</span><span class="op">$</span><span class="va">subpop</span>, <span class="va">aflp_info</span><span class="op">$</span><span class="va">mlg</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">aflp</span><span class="op">)</span>, after_clone_correction <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">aflp_cc_idx</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                before after_clone_correction 
+                   187                    159 </code></pre>
+</div>
+</div>
+<hr></section></section><section id="sec-genetic-distance" class="level2 page-columns page-full" data-number="19.3"><h2 data-number="19.3" class="anchored" data-anchor-id="sec-genetic-distance">
+<span class="header-section-number">19.3</span> 2. ข้อมูล AFLP: genetic distance และ dendrogram</h2>
+<p><strong>genetic distance</strong> บอกว่าประชากรต่างกันทางพันธุกรรมมากเพียงใด distance ของ Nei <span class="citation" data-cites="nei1972 nei1978">(<a href="references.html#ref-nei1972" role="doc-biblioref">Nei 1972</a>, <a href="references.html#ref-nei1978" role="doc-biblioref">1978</a>)</span> เปรียบเทียบความน่าจะเป็นที่ allele สองตัวที่สุ่มมาจะเหมือนกัน ระหว่างประชากรกับภายในประชากร ให้ <span class="math inline">\(x_{ak}\)</span> และ <span class="math inline">\(y_{ak}\)</span> คือความถี่ของ allele <span class="math inline">\(a\)</span> ที่ locus <span class="math inline">\(k\)</span> ในประชากร X และ Y</p>
+<div class="no-row-height column-margin column-container"><div id="ref-nei1972" class="csl-entry" role="listitem">
+Nei, Masatoshi. 1972. <span>“Genetic Distance Between Populations.”</span> <em>The American Naturalist</em> 106 (949): 283–92. <a href="https://doi.org/10.1086/282771">https://doi.org/10.1086/282771</a>.
+</div><div id="ref-nei1978" class="csl-entry" role="listitem">
+Nei, Masatoshi. 1978. <span>“Estimation of Average Heterozygosity and Genetic Distance from a Small Number of Individuals.”</span> <em>Genetics</em> 89 (3): 583–90. <a href="https://doi.org/10.1093/genetics/89.3.583">https://doi.org/10.1093/genetics/89.3.583</a>.
+</div></div><p><span id="eq-nei-distance"><span class="math display">\[
+D = -\ln\frac{J_{XY}}{\sqrt{J_X J_Y}}, \qquad
+J_X = \overline{\sum_a x_{ak}^2}, \quad J_Y = \overline{\sum_a y_{ak}^2}, \quad J_{XY} = \overline{\sum_a x_{ak} y_{ak}}
+\tag{19.2}\]</span></span></p>
+<p>เมื่อขีดบนคือค่าเฉลี่ยทุก locus สำหรับ dominant marker ใน diploid เราไม่เห็นความถี่ของ allele โดยตรง แต่เห็นความถี่ของแถบ ถ้าสมมติ Hardy–Weinberg equilibrium ความถี่ของ allele ที่ไม่ให้แถบ (null) ประมาณได้เป็น <span class="math inline">\(q = \sqrt{1 - \text{band frequency}}\)</span> ซึ่งเป็นค่าประมาณแบบง่ายที่สุด ต้นฉบับใช้ Taylor expansion ใน TFPGA ซึ่งลดความลำเอียงเมื่อตัวอย่างเล็ก และข้อสมมติ HWE เองก็มักไม่จริงในเชื้อที่เป็น clonal ตัวเลขจึงควรตีความเชิงเปรียบเทียบ</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">allele_freq_dominant</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">markers</span>, <span class="va">group</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">band</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rowsum.html">rowsum</a></span><span class="op">(</span><span class="va">markers</span>, <span class="va">group</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">group</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">band</span><span class="op">)</span> <span class="co"># null allele frequency under HWE</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>p <span class="op">=</span> <span class="fl">1</span> <span class="op">-</span> <span class="va">q</span>, q <span class="op">=</span> <span class="va">q</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">nei_distance</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">af</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">P</span> <span class="op">&lt;-</span> <span class="va">af</span><span class="op">$</span><span class="va">p</span></span>
+<span>  <span class="va">Q</span> <span class="op">&lt;-</span> <span class="va">af</span><span class="op">$</span><span class="va">q</span></span>
+<span>  <span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">P</span><span class="op">)</span></span>
+<span>  <span class="va">D</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">k</span>, <span class="va">k</span>, dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">P</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">P</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">Jx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowMeans</a></span><span class="op">(</span><span class="va">P</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="va">Q</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="kw">for</span> <span class="op">(</span><span class="va">j</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
+<span>      <span class="va">Jxy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">P</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span> <span class="op">*</span> <span class="va">P</span><span class="op">[</span><span class="va">j</span>, <span class="op">]</span> <span class="op">+</span> <span class="va">Q</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span> <span class="op">*</span> <span class="va">Q</span><span class="op">[</span><span class="va">j</span>, <span class="op">]</span><span class="op">)</span></span>
+<span>      <span class="va">D</span><span class="op">[</span><span class="va">i</span>, <span class="va">j</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">Jxy</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">Jx</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">*</span> <span class="va">Jx</span><span class="op">[</span><span class="va">j</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="op">}</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="va">D</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">upgma_tree</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">markers</span>, <span class="va">group</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/ape/man/as.phylo.html">as.phylo</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/hclust.html">hclust</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/stats/dist.html">as.dist</a></span><span class="op">(</span><span class="fu">nei_distance</span><span class="op">(</span><span class="fu">allele_freq_dominant</span><span class="op">(</span><span class="va">markers</span>, <span class="va">group</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    method <span class="op">=</span> <span class="st">"average"</span></span>
+<span>  <span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>UPGMA (<code>hclust(..., method = "average")</code>) รวมประชากรย่อยที่ใกล้กันที่สุดทีละคู่จนเป็น dendrogram ความน่าเชื่อถือของแต่ละกิ่งประเมินด้วย <strong>bootstrap over loci</strong> คือสุ่ม locus ใหม่แบบใส่คืน สร้าง dendrogram ใหม่ ทำซ้ำ 1,000–2,000 ครั้ง แล้วนับว่ากลุ่มของแต่ละ node ปรากฏในต้นไม้ที่ได้จากการสุ่มกี่เปอร์เซ็นต์</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2004</span><span class="op">)</span></span>
+<span><span class="va">m_cc</span> <span class="op">&lt;-</span> <span class="va">aflp</span><span class="op">[</span><span class="va">aflp_cc_idx</span>, <span class="op">]</span></span>
+<span><span class="va">g_cc</span> <span class="op">&lt;-</span> <span class="va">aflp_info</span><span class="op">$</span><span class="va">subpop</span><span class="op">[</span><span class="va">aflp_cc_idx</span><span class="op">]</span></span>
+<span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu">upgma_tree</span><span class="op">(</span><span class="va">m_cc</span>, <span class="va">g_cc</span><span class="op">)</span></span>
+<span><span class="va">boot_trees</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span></span>
+<span>  <span class="fl">1000</span>,</span>
+<span>  <span class="fu">upgma_tree</span><span class="op">(</span><span class="va">m_cc</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">m_cc</span><span class="op">)</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">]</span>, <span class="va">g_cc</span><span class="op">)</span>,</span>
+<span>  simplify <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">support</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/boot.phylo.html">prop.clades</a></span><span class="op">(</span><span class="va">tree</span>, <span class="va">boot_trees</span><span class="op">)</span> <span class="op">/</span> <span class="fl">10</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>family <span class="op">=</span> <span class="st">"Google Sans"</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">tree</span>, cex <span class="op">=</span> <span class="fl">0.8</span>, label.offset <span class="op">=</span> <span class="fl">0.002</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/nodelabels.html">nodelabels</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">support</span><span class="op">)</span>, frame <span class="op">=</span> <span class="st">"none"</span>, adj <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.2</span>, <span class="op">-</span><span class="fl">0.4</span><span class="op">)</span>, cex <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/axisPhylo.html">axisPhylo</a></span><span class="op">(</span>side <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/mtext.html">mtext</a></span><span class="op">(</span><span class="st">"Nei's genetic distance"</span>, side <span class="op">=</span> <span class="fl">1</span>, line <span class="op">=</span> <span class="fl">2.5</span>, cex <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-upgma" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-upgma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="20-population-genetics_files/figure-html/fig-upgma-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-upgma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;19.2: UPGMA dendrogram of 18 subpopulations based on Nei’s genetic distance from dominant AFLP markers (clone-corrected data). Node labels are bootstrap support (%) from 1,000 resamples of loci. Hypothetical data.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>ประชากรย่อยของสองประชากรแยกเป็นสองกลุ่มชัดเจนที่ node ลึกที่สุด และกลุ่มของแต่ละประชากรได้ bootstrap support 100% และ 100% ส่วน node ภายในประชากรเดียวกันมี support ต่ำ ซึ่งแปลว่าประชากรย่อยภายในประชากรเดียวกันแยกกันไม่ชัด งานตีพิมพ์ส่วนใหญ่แสดงค่า support ที่เกิน 70% แต่ไม่มีเกณฑ์ตายตัว</p>
+<hr></section><section id="sec-population-structure" class="level2 page-columns page-full" data-number="19.4"><h2 data-number="19.4" class="anchored" data-anchor-id="sec-population-structure">
+<span class="header-section-number">19.4</span> 3. ข้อมูล microsatellite: โครงสร้างประชากร</h2>
+<section id="ขอมล-1" class="level3 page-columns page-full" data-number="19.4.1"><h3 data-number="19.4.1" class="anchored" data-anchor-id="ขอมล-1">
+<span class="header-section-number">19.4.1</span> ข้อมูล</h3>
+<p>ต้นฉบับวิเคราะห์ข้อมูล microsatellite 5 locus ของ <em>Phytophthora ramorum</em> clonal lineage NA1 จากเรือนเพาะชำในชายฝั่งตะวันตกของสหรัฐอเมริกา <span class="citation" data-cites="goss2009ramorum">(<a href="references.html#ref-goss2009ramorum" role="doc-biblioref">Goss et al. 2009</a>)</span> 150 isolate จากสามรัฐ (California 3 ปี, Oregon 4 ปี, Washington 4 ปี รวม 11 ประชากร) เราจำลองข้อมูลสมมติที่มีลักษณะสองข้อของข้อมูลจริง ข้อแรก isolate ทุกตัวมาจาก clonal lineage เดียว แต่มี MLG สองกลุ่มที่ต่างกันด้วย stepwise mutation ไม่กี่ครั้ง ข้อสอง locus ส่วนใหญ่ <strong>fixed heterozygous</strong> คือทุก isolate มี allele สองตัวที่ต่างกัน ซึ่ง allele หนึ่งคงที่ทั้งประชากร</p>
+<div class="no-row-height column-margin column-container"></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2005</span><span class="op">)</span></span>
+<span><span class="va">pops</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">state</span> , <span class="op">~</span><span class="va">year</span> , <span class="op">~</span><span class="va">n</span> ,</span>
+<span>  <span class="st">"CA"</span>   ,  <span class="fl">2004</span> , <span class="fl">14</span> , <span class="st">"CA"</span> , <span class="fl">2005</span> , <span class="fl">13</span> , <span class="st">"CA"</span> , <span class="fl">2006</span> , <span class="fl">13</span> ,</span>
+<span>  <span class="st">"OR"</span>   ,  <span class="fl">2004</span> , <span class="fl">12</span> , <span class="st">"OR"</span> , <span class="fl">2005</span> , <span class="fl">15</span> , <span class="st">"OR"</span> , <span class="fl">2006</span> , <span class="fl">14</span> , <span class="st">"OR"</span> , <span class="fl">2007</span> , <span class="fl">14</span> ,</span>
+<span>  <span class="st">"WA"</span>   ,  <span class="fl">2004</span> , <span class="fl">13</span> , <span class="st">"WA"</span> , <span class="fl">2005</span> , <span class="fl">14</span> , <span class="st">"WA"</span> , <span class="fl">2006</span> , <span class="fl">14</span> , <span class="st">"WA"</span> , <span class="fl">2007</span> , <span class="fl">14</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    pop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">state</span>, <span class="va">year</span><span class="op">)</span>,</span>
+<span>    p_cluster2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.15</span>, <span class="fl">0.5</span>, <span class="fl">0.85</span>, <span class="fl">0.85</span>, <span class="fl">0.9</span>, <span class="fl">0.55</span>, <span class="fl">0.6</span>, <span class="fl">0.6</span>, <span class="fl">0.85</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">cluster_alleles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">18</span>, <span class="fl">12</span>, <span class="fl">26</span>, <span class="fl">9</span>, <span class="fl">15</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">13</span>, <span class="fl">24</span>, <span class="fl">9</span>, <span class="fl">17</span><span class="op">)</span><span class="op">)</span> <span class="co"># variable allele (repeats)</span></span>
+<span><span class="va">fixed_alleles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">21</span>, <span class="fl">14</span>, <span class="fl">30</span>, <span class="fl">22</span><span class="op">)</span> <span class="co"># fixed allele at each locus</span></span>
+<span><span class="va">ssr</span> <span class="op">&lt;-</span> <span class="va">pops</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rowwise.html">rowwise</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/reframe.html">reframe</a></span><span class="op">(</span><span class="va">state</span>, <span class="va">year</span>, <span class="va">pop</span>, cluster <span class="op">=</span> <span class="fl">1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html">rbinom</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">1</span>, <span class="va">p_cluster2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>isolate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"PR%03d"</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html">row_number</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">mutate_step</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">a</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">hap</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">ssr</span><span class="op">$</span><span class="va">cluster</span>, \<span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="fu">mutate_step</span><span class="op">(</span><span class="va">cluster_alleles</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">hap</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"Loc"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
+<span><span class="va">ssr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_cols.html">bind_cols</a></span><span class="op">(</span><span class="va">ssr</span>, <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">hap</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">ssr</span>, <span class="va">state</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  state     n
+  &lt;chr&gt; &lt;int&gt;
+1 CA       40
+2 OR       55
+3 WA       55</code></pre>
+</div>
+</div>
+<p><code>hap</code> คือข้อมูลที่ยุบเป็น haploid ตามแนวทางของต้นฉบับ คือเก็บเฉพาะ allele ที่แปรผัน ส่วนข้อมูล diploid คือ allele ที่แปรผันคู่กับ allele ที่คงที่ของแต่ละ locus</p>
+</section><section id="hardyweinberg-equilibrium" class="level3 page-columns page-full" data-number="19.4.2"><h3 data-number="19.4.2" class="anchored" data-anchor-id="hardyweinberg-equilibrium">
+<span class="header-section-number">19.4.2</span> Hardy–Weinberg equilibrium</h3>
+<p>ถึงจะรู้ว่าทุก isolate มาจาก clonal lineage เดียว ก็ลองทดสอบ HWE ดู สำหรับ diploid ภายใต้ HWE ความถี่ heterozygote ที่คาดหวัง (<span class="math inline">\(H_e\)</span>) ของ locus ที่มีความถี่ allele <span class="math inline">\(p_a\)</span> คือ <span class="math inline">\(1 - \sum_a p_a^2\)</span> แล้วเทียบกับ heterozygosity ที่สังเกตได้ (<span class="math inline">\(H_o\)</span>)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">hwe_locus</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">a1</span>, <span class="va">a2</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">alleles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">a1</span>, <span class="va">a2</span><span class="op">)</span></span>
+<span>  <span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">alleles</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">alleles</span><span class="op">)</span></span>
+<span>  <span class="va">Ho</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">a1</span> <span class="op">!=</span> <span class="va">a2</span><span class="op">)</span></span>
+<span>  <span class="va">He</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">p</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">a1</span><span class="op">)</span></span>
+<span>  <span class="va">chi2</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">n</span> <span class="op">*</span> <span class="va">Ho</span> <span class="op">-</span> <span class="va">n</span> <span class="op">*</span> <span class="va">He</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span></span>
+<span>    <span class="op">(</span><span class="va">n</span> <span class="op">*</span> <span class="va">He</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="op">(</span><span class="va">n</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">Ho</span><span class="op">)</span> <span class="op">-</span> <span class="va">n</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">He</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="op">(</span><span class="va">n</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">He</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>    Ho <span class="op">=</span> <span class="va">Ho</span>,</span>
+<span>    He <span class="op">=</span> <span class="va">He</span>,</span>
+<span>    `Chi-square` <span class="op">=</span> <span class="va">chi2</span>,</span>
+<span>    `p-value` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Chisquare.html">pchisq</a></span><span class="op">(</span><span class="va">chi2</span>, <span class="fl">1</span>, lower.tail <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, \<span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">hwe_locus</span><span class="op">(</span><span class="va">hap</span><span class="op">[</span>, <span class="va">k</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="va">fixed_alleles</span><span class="op">[</span><span class="va">k</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">hap</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Locus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">hap</span><span class="op">)</span><span class="op">[</span><span class="va">k</span><span class="op">]</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-hwe" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hwe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;19.1: Observed (Ho) and expected (He) heterozygosity at five microsatellite loci in the diploid data, with a chi-square test of Ho against He. Hypothetical data.
+</figcaption><div aria-describedby="tbl-hwe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Locus</th>
+<th style="text-align: right;">Ho</th>
+<th style="text-align: right;">He</th>
+<th style="text-align: right;">Chi-square</th>
+<th style="text-align: right;">p-value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Loc1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.666</td>
+<td style="text-align: right;">75.128</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Loc2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.662</td>
+<td style="text-align: right;">76.502</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Loc3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.661</td>
+<td style="text-align: right;">77.005</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Loc4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.610</td>
+<td style="text-align: right;">95.982</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Loc5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.680</td>
+<td style="text-align: right;">70.740</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>heterozygosity ที่สังเกตได้เท่ากับ 1 ทุก locus สูงกว่าที่ HWE คาดไว้มาก การเบี่ยงจาก HWE อย่างรุนแรงนี้ไม่ได้มาจากการผสมพันธุ์แบบไม่สุ่ม แต่มาจากการที่เชื้อไม่มีการสืบพันธุ์แบบอาศัยเพศเลย allele สองตัวที่ต่างกันจึงถูกส่งต่อไปพร้อมกันทุกรุ่น ภาวะนี้ยังทำให้ AMOVA ของข้อมูล diploid เห็นความแปรผันภายในประชากรสูงมาก เพราะทุก isolate มี allele สองตัวที่ต่างกันทุก locus ต้นฉบับจึงยุบข้อมูลเป็น haploid ตามแนวทางของ <span class="citation" data-cites="mascheretti2008">Mascheretti et al. (<a href="references.html#ref-mascheretti2008" role="doc-biblioref">2008</a>)</span> ก่อนวิเคราะห์โครงสร้าง ซึ่งเราทำต่อไปนี้</p>
+<div class="no-row-height column-margin column-container"><div id="ref-mascheretti2008" class="csl-entry" role="listitem">
+Mascheretti, S., P. J. P. Croucher, A. Vettraino, S. Prospero, and M. Garbelotto. 2008. <span>“Reconstruction of the Sudden Oak Death Epidemic in <span>California</span> Through Microsatellite Analysis of the Pathogen <em>Phytophthora Ramorum</em>.”</span> <em>Molecular Ecology</em> 17 (11): 2755–68. <a href="https://doi.org/10.1111/j.1365-294X.2008.03773.x">https://doi.org/10.1111/j.1365-294X.2008.03773.x</a>.
+</div></div></section><section id="amova" class="level3 page-columns page-full" data-number="19.4.3"><h3 data-number="19.4.3" class="anchored" data-anchor-id="amova">
+<span class="header-section-number">19.4.3</span> AMOVA</h3>
+<p><strong>analysis of molecular variance</strong> (AMOVA) <span class="citation" data-cites="excoffier1992amova">(<a href="references.html#ref-excoffier1992amova" role="doc-biblioref">Excoffier et al. 1992</a>)</span> แบ่งความแปรผันทางพันธุกรรมเป็นส่วน ๆ ตามลำดับชั้นของการเก็บตัวอย่าง คล้าย ANOVA แบบลำดับชั้น ในที่นี้แบ่งเป็นสามระดับ คือ ระหว่างรัฐ (<span class="math inline">\(\sigma_a^2\)</span>) ระหว่างปีภายในรัฐ (<span class="math inline">\(\sigma_b^2\)</span>) และภายในปี (<span class="math inline">\(\sigma_c^2\)</span>) ระยะห่างระหว่าง haplotype สองตัวใช้จำนวน locus ที่มี allele ต่างกัน ซึ่งตรงกับตัวเลือก “Number of different alleles (FST-like)” ใน Arlequin แล้วคำนวณ sum of squared deviations (SSD) จากระยะห่างเหล่านี้ และแปลงเป็น variance component ด้วยสัมประสิทธิ์ที่รองรับขนาดตัวอย่างไม่เท่ากัน สัดส่วนของความแปรผันระหว่างกลุ่มเรียกว่า <span class="math inline">\(\Phi\)</span>-statistic เช่น <span class="math inline">\(\Phi_{ST} = (\sigma_a^2 + \sigma_b^2)/\sigma_T^2\)</span></p>
+<div class="no-row-height column-margin column-container"></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">amova3</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">d2</span>, <span class="va">group</span>, <span class="va">pop</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">N</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">pop</span><span class="op">)</span></span>
+<span>  <span class="va">n_p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">pop</span><span class="op">)</span></span>
+<span>  <span class="va">grp_of_pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">group</span>, <span class="va">pop</span>, <span class="va">unique</span><span class="op">)</span></span>
+<span>  <span class="va">ssd</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">idx</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">d2</span><span class="op">[</span><span class="va">idx</span>, <span class="va">idx</span><span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">idx</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">SSD_T</span> <span class="op">&lt;-</span> <span class="fu">ssd</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">SSD_g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">group</span><span class="op">)</span>, \<span class="op">(</span><span class="va">g</span><span class="op">)</span> <span class="fu">ssd</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">group</span> <span class="op">==</span> <span class="va">g</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">SSD_w</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">pop</span><span class="op">)</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu">ssd</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">pop</span> <span class="op">==</span> <span class="va">p</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">G</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">group</span><span class="op">)</span></span>
+<span>  <span class="va">P</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">pop</span><span class="op">)</span></span>
+<span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">G</span> <span class="op">-</span> <span class="fl">1</span>, <span class="va">P</span> <span class="op">-</span> <span class="va">G</span>, <span class="va">N</span> <span class="op">-</span> <span class="va">P</span><span class="op">)</span></span>
+<span>  <span class="va">SSD</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">SSD_T</span> <span class="op">-</span> <span class="va">SSD_g</span>, <span class="va">SSD_g</span> <span class="op">-</span> <span class="va">SSD_w</span>, <span class="va">SSD_w</span><span class="op">)</span></span>
+<span>  <span class="va">MSD</span> <span class="op">&lt;-</span> <span class="va">SSD</span> <span class="op">/</span> <span class="va">df</span></span>
+<span>  <span class="va">n_g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">group</span><span class="op">)</span></span>
+<span>  <span class="va">s1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">n_g</span><span class="op">)</span>, \<span class="op">(</span><span class="va">g</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n_p</span><span class="op">[</span><span class="va">grp_of_pop</span> <span class="op">==</span> <span class="va">g</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="va">n_g</span><span class="op">[[</span><span class="va">g</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">n1</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">N</span> <span class="op">-</span> <span class="va">s1</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">P</span> <span class="op">-</span> <span class="va">G</span><span class="op">)</span></span>
+<span>  <span class="va">n2</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">s1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n_p</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="va">N</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">G</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="va">n3</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">N</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n_g</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="va">N</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">G</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="va">sc</span> <span class="op">&lt;-</span> <span class="va">MSD</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span></span>
+<span>  <span class="va">sb</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">MSD</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">-</span> <span class="va">sc</span><span class="op">)</span> <span class="op">/</span> <span class="va">n1</span></span>
+<span>  <span class="va">sa</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">MSD</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="va">sc</span> <span class="op">-</span> <span class="va">n2</span> <span class="op">*</span> <span class="va">sb</span><span class="op">)</span> <span class="op">/</span> <span class="va">n3</span></span>
+<span>  <span class="va">sigma</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">sa</span>, <span class="va">sb</span>, <span class="va">sc</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    table <span class="op">=</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>      Source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>        <span class="st">"Among groups"</span>,</span>
+<span>        <span class="st">"Among populations within groups"</span>,</span>
+<span>        <span class="st">"Within populations"</span></span>
+<span>      <span class="op">)</span>,</span>
+<span>      df <span class="op">=</span> <span class="va">df</span>,</span>
+<span>      SSD <span class="op">=</span> <span class="va">SSD</span>,</span>
+<span>      sigma2 <span class="op">=</span> <span class="va">sigma</span>,</span>
+<span>      percent <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">sigma</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">sigma</span><span class="op">)</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    phi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>      PhiST <span class="op">=</span> <span class="op">(</span><span class="va">sa</span> <span class="op">+</span> <span class="va">sb</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">sigma</span><span class="op">)</span>,</span>
+<span>      PhiCT <span class="op">=</span> <span class="va">sa</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">sigma</span><span class="op">)</span>,</span>
+<span>      PhiSC <span class="op">=</span> <span class="va">sb</span> <span class="op">/</span> <span class="op">(</span><span class="va">sb</span> <span class="op">+</span> <span class="va">sc</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">d2_hap</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">hap</span><span class="op">)</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">hap</span><span class="op">)</span> <span class="op">!=</span> <span class="va">hap</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span><span class="op">)</span><span class="op">)</span> <span class="co"># number of loci with different alleles</span></span>
+<span><span class="va">amova_hap</span> <span class="op">&lt;-</span> <span class="fu">amova3</span><span class="op">(</span><span class="va">d2_hap</span>, <span class="va">ssr</span><span class="op">$</span><span class="va">state</span>, <span class="va">ssr</span><span class="op">$</span><span class="va">pop</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">amova_hap</span><span class="op">$</span><span class="va">table</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: right;">df</th>
+<th style="text-align: right;">SSD</th>
+<th style="text-align: right;">sigma2</th>
+<th style="text-align: right;">percent</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Among groups</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">33.766</td>
+<td style="text-align: right;">0.304</td>
+<td style="text-align: right;">18.151</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Among populations within groups</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14.820</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">2.287</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Within populations</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">185.007</td>
+<td style="text-align: right;">1.331</td>
+<td style="text-align: right;">79.562</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">amova_hap</span><span class="op">$</span><span class="va">phi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     PhiST      PhiCT      PhiSC 
+0.20438060 0.18150797 0.02794484 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2006</span><span class="op">)</span></span>
+<span><span class="va">perm_phi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span></span>
+<span>  <span class="fl">999</span>,</span>
+<span>  <span class="fu">amova3</span><span class="op">(</span><span class="va">d2_hap</span>, <span class="va">ssr</span><span class="op">$</span><span class="va">state</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">ssr</span><span class="op">$</span><span class="va">pop</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">phi</span><span class="op">[[</span><span class="st">"PhiST"</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">p_phist</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">perm_phi</span> <span class="op">&gt;=</span> <span class="va">amova_hap</span><span class="op">$</span><span class="va">phi</span><span class="op">[[</span><span class="st">"PhiST"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span><span class="va">p_phist</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.001</code></pre>
+</div>
+</div>
+<p>ทดสอบนัยสำคัญด้วย permutation คือสลับ isolate ระหว่างประชากรแบบสุ่ม 999 ครั้งแล้วดูว่า <span class="math inline">\(\Phi_{ST}\)</span> ที่ได้จากการสลับมีค่าเท่าหรือมากกว่าค่าจริงกี่ครั้ง ในข้อมูลสมมตินี้ ความแปรผันระหว่างรัฐคิดเป็นราว 18% ระหว่างปีภายในรัฐราว 2% และภายในปีราว 80% (<span class="math inline">\(\Phi_{ST}\)</span> = 0.204, <span class="math inline">\(p\)</span> = 0.001) ถ้า variance component ใดติดลบ (ซึ่งเกิดได้กับข้อมูลจริง เช่นที่ต้นฉบับพบระหว่างปีภายในรัฐในข้อมูล diploid) แปลว่าความแปรผันภายในประชากรมากกว่าระหว่างประชากร ซึ่งชี้ว่าการกำหนดประชากรตามปีอาจไม่ตรงกับโครงสร้างจริง</p>
+</section><section id="จดกลมโดยไมกำหนดประชากรลวงหนา" class="level3 page-columns page-full" data-number="19.4.4"><h3 data-number="19.4.4" class="anchored" data-anchor-id="จดกลมโดยไมกำหนดประชากรลวงหนา">
+<span class="header-section-number">19.4.4</span> จัดกลุ่มโดยไม่กำหนดประชากรล่วงหน้า</h3>
+<p>AMOVA ใช้ประชากรที่กำหนดไว้ก่อน (รัฐ ปี) แต่โครงสร้างจริงอาจไม่ตรงกับเส้นแบ่งเหล่านั้น ต้นฉบับใช้ Structure <span class="citation" data-cites="pritchard2000structure">(<a href="references.html#ref-pritchard2000structure" role="doc-biblioref">Pritchard et al. 2000</a>)</span> ซึ่งจัด isolate เข้า <span class="math inline">\(K\)</span> กลุ่มให้แต่ละกลุ่มอยู่ใน HWE และ linkage equilibrium แต่ข้อสมมตินี้ไม่เป็นจริงในเชื้อที่เป็น clonal ต้นฉบับเองจึงแนะนำให้เทียบกับวิธีอื่น เช่น principal component analysis และ k-means clustering ซึ่งไม่มีข้อสมมติทางพันธุศาสตร์ประชากร บทนี้ใช้วิธีหลัง แปลงข้อมูลเป็นตัวแปร 0/1 ของแต่ละ allele ทำ PCA แล้ว k-means ที่ <span class="math inline">\(K\)</span> = 2–5 และเลือก <span class="math inline">\(K\)</span> ที่ให้ average silhouette width สูงสุด silhouette width ของ isolate หนึ่งเทียบระยะเฉลี่ยถึงสมาชิกในกลุ่มเดียวกันกับระยะเฉลี่ยถึงกลุ่มที่ใกล้ที่สุดถัดไป ค่าใกล้ 1 แปลว่าอยู่ถูกกลุ่มชัดเจน เกณฑ์ BIC ที่ <code><a href="https://rdrr.io/pkg/adegenet/man/find.clusters.html">find.clusters()</a></code> ใน <code>adegenet</code> ใช้ก็เป็นอีกทางเลือก แต่กับข้อมูล microsatellite ที่มี stepwise mutation ภายในกลุ่ม BIC มักลดลงเรื่อย ๆ เมื่อเพิ่ม <span class="math inline">\(K\)</span> และไม่ให้จุดต่ำสุดที่ชัด ซึ่งเกิดกับข้อมูลชุดนี้เช่นกัน (แบบฝึกหัดข้อ 5)</p>
+<div class="no-row-height column-margin column-container"></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># One 0/1 column per allele at each locus</span></span>
+<span><span class="va">allele_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span></span>
+<span>  <span class="va">cbind</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">hap</span><span class="op">)</span><span class="op">)</span>, \<span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">hap</span><span class="op">[</span>, <span class="va">k</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, \<span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">hap</span><span class="op">[</span>, <span class="va">k</span><span class="op">]</span> <span class="op">==</span> <span class="va">a</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">pca</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/prcomp.html">prcomp</a></span><span class="op">(</span><span class="va">allele_matrix</span><span class="op">)</span></span>
+<span><span class="va">scores</span> <span class="op">&lt;-</span> <span class="va">pca</span><span class="op">$</span><span class="va">x</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2007</span><span class="op">)</span></span>
+<span><span class="va">d_scores</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html">dist</a></span><span class="op">(</span><span class="va">scores</span><span class="op">)</span></span>
+<span><span class="va">sil</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="fl">2</span><span class="op">:</span><span class="fl">5</span>, \<span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">km</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/kmeans.html">kmeans</a></span><span class="op">(</span><span class="va">scores</span>, centers <span class="op">=</span> <span class="va">k</span>, nstart <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu">cluster</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cluster/man/silhouette.html">silhouette</a></span><span class="op">(</span><span class="va">km</span><span class="op">$</span><span class="va">cluster</span>, <span class="va">d_scores</span><span class="op">)</span><span class="op">[</span>, <span class="st">"sil_width"</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">best_k</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fl">2</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="va">sil</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">km</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/kmeans.html">kmeans</a></span><span class="op">(</span><span class="va">scores</span>, centers <span class="op">=</span> <span class="va">best_k</span>, nstart <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
+<span><span class="va">ssr</span><span class="op">$</span><span class="va">km_cluster</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">km</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>K <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">5</span>, `Average silhouette width` <span class="op">=</span> <span class="va">sil</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: right;">K</th>
+<th style="text-align: right;">Average silhouette width</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.440</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.383</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.408</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.389</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ssr</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">state</span>, <span class="va">pop</span>, <span class="va">km_cluster</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">pop</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>prop <span class="op">=</span> <span class="va">n</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">pop</span>, <span class="va">prop</span>, fill <span class="op">=</span> <span class="va">km_cluster</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"black"</span>, linewidth <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span></span>
+<span>    values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"grey40"</span>, <span class="st">"grey80"</span>, <span class="st">"black"</span>, <span class="st">"grey60"</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="va">best_k</span><span class="op">]</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html">facet_grid</a></span><span class="op">(</span><span class="op">~</span><span class="va">state</span>, scales <span class="op">=</span> <span class="st">"free_x"</span>, space <span class="op">=</span> <span class="st">"free_x"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Proportion of isolates"</span>, fill <span class="op">=</span> <span class="st">"Cluster"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">45</span>, hjust <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-cluster-membership" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-cluster-membership-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="20-population-genetics_files/figure-html/fig-cluster-membership-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-cluster-membership-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;19.3: Proportion of isolates in each population (state and year) assigned to each of the two clusters found by k-means clustering of principal components of the microsatellite haplotypes. Hypothetical data.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>average silhouette width สูงสุดที่ <span class="math inline">\(K\)</span> = 2 ซึ่งตรงกับจำนวนกลุ่มของ MLG ที่ใช้สร้างข้อมูล และจัด isolate เข้ากลุ่มจริงได้ถูก (150 จาก 150 ตัว) isolate จาก California ส่วนใหญ่อยู่ในกลุ่มหนึ่ง ส่วน Oregon ปีหลัง ๆ อยู่อีกกลุ่ม และ Washington ผสมทั้งสองกลุ่ม รูปแบบแบบนี้ (ซึ่งต้นฉบับพบในข้อมูลจริงด้วย Structure) ชี้ว่าเชื้อถูกนำเข้าหลายครั้งจากแหล่งต่างกันผ่านการค้าต้นไม้ ซึ่ง <span class="citation" data-cites="goss2009ramorum">Goss et al. (<a href="references.html#ref-goss2009ramorum" role="doc-biblioref">2009</a>)</span> ใช้อนุมานเส้นทางการย้ายถิ่นของเชื้อระหว่างเรือนเพาะชำ</p>
+<div class="no-row-height column-margin column-container"><div id="ref-goss2009ramorum" class="csl-entry" role="listitem">
+Goss, Erica M., Meg Larsen, Gary A. Chastagner, Donald R. Givens, and Niklaus J. Grünwald. 2009. <span>“Population Genetic Analysis Infers Migration Pathways of <em>Phytophthora Ramorum</em> in <span>US</span> Nurseries.”</span> <em>PLoS Pathogens</em> 5 (9): e1000583. <a href="https://doi.org/10.1371/journal.ppat.1000583">https://doi.org/10.1371/journal.ppat.1000583</a>.
+</div></div><hr></section></section><section id="sec-linkage-disequilibrium" class="level2 page-columns page-full" data-number="19.5"><h2 data-number="19.5" class="anchored" data-anchor-id="sec-linkage-disequilibrium">
+<span class="header-section-number">19.5</span> 4. การสืบพันธุ์แบบ clonal: linkage disequilibrium</h2>
+<p>เชื้อโรคพืชหลายชนิดสืบพันธุ์ทั้งแบบอาศัยเพศและไม่อาศัยเพศ <span class="citation" data-cites="milgroom1996">(<a href="references.html#ref-milgroom1996" role="doc-biblioref">Milgroom 1996</a>)</span> การผสมตัวเองและการสืบพันธุ์แบบไม่อาศัยเพศทำให้ allele ที่ต่าง locus ถูกส่งต่อไปด้วยกัน เกิดความสัมพันธ์ระหว่าง locus ที่เรียกว่า <strong>linkage disequilibrium</strong> (หรือ gametic disequilibrium) ส่วนการสืบพันธุ์แบบอาศัยเพศทำให้ allele ต่าง locus รวมกันใหม่ทุกรุ่น ความสัมพันธ์จึงต่ำ ดัชนีที่ใช้วัดคือ <strong>index of association</strong> (<span class="math inline">\(I_A\)</span>) ซึ่งเทียบความแปรปรวนของจำนวน locus ที่ต่างกันระหว่างคู่ isolate (<span class="math inline">\(V_D\)</span>) กับความแปรปรวนที่คาดถ้า locus เป็นอิสระต่อกัน (<span class="math inline">\(V_E\)</span>)</p>
+<div class="no-row-height column-margin column-container"></div><p><span id="eq-index-association"><span class="math display">\[
+I_A = \frac{V_D}{V_E} - 1, \qquad V_E = \sum_{k} h_k (1 - h_k)
+\tag{19.3}\]</span></span></p>
+<p>เมื่อ <span class="math inline">\(h_k\)</span> คือความน่าจะเป็นที่ isolate สองตัวที่สุ่มมาจะมี allele ต่างกันที่ locus <span class="math inline">\(k\)</span> ถ้า locus เป็นอิสระต่อกัน <span class="math inline">\(I_A \approx 0\)</span> ถ้ามี linkage disequilibrium <span class="math inline">\(I_A &gt; 0\)</span> ทดสอบนัยสำคัญด้วย permutation โดยสลับ allele ของแต่ละ locus ระหว่าง isolate แยกกัน ซึ่งทำลายความสัมพันธ์ระหว่าง locus แต่คงความถี่ของ allele ไว้</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">index_association</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">D</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">h</span><span class="op">)</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="op">!=</span> <span class="va">h</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">VD</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">D</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html">upper.tri</a></span><span class="op">(</span><span class="va">D</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="va">hk</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">h</span>, <span class="fl">2</span>, \<span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span></span>
+<span>    <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="op">/</span> <span class="va">n</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span> <span class="va">n</span> <span class="op">/</span> <span class="op">(</span><span class="va">n</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span>  <span class="va">VD</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">hk</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">hk</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">ia_test</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">h</span>, <span class="va">B</span> <span class="op">=</span> <span class="fl">499</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">obs</span> <span class="op">&lt;-</span> <span class="fu">index_association</span><span class="op">(</span><span class="va">h</span><span class="op">)</span></span>
+<span>  <span class="va">perm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="va">B</span>, <span class="fu">index_association</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">h</span>, <span class="fl">2</span>, <span class="va">sample</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>IA <span class="op">=</span> <span class="va">obs</span>, p_value <span class="op">=</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">perm</span> <span class="op">&gt;=</span> <span class="va">obs</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">B</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2008</span><span class="op">)</span></span>
+<span><span class="va">hap_cc</span> <span class="op">&lt;-</span> <span class="va">hap</span><span class="op">[</span></span>
+<span>  <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/duplicated.html">duplicated</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">ssr</span><span class="op">$</span><span class="va">pop</span>, <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">hap</span>, <span class="fl">1</span>, <span class="va">paste</span>, collapse <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span>`All isolates` <span class="op">=</span> <span class="fu">ia_test</span><span class="op">(</span><span class="va">hap</span><span class="op">)</span>, `Clone-corrected` <span class="op">=</span> <span class="fu">ia_test</span><span class="op">(</span><span class="va">hap_cc</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                       IA p_value
+All isolates    0.6913896   0.002
+Clone-corrected 0.5132044   0.002</code></pre>
+</div>
+</div>
+<p><span class="math inline">\(I_A\)</span> มากกว่าศูนย์อย่างมีนัยสำคัญทั้งก่อนและหลัง clone correction ซึ่งเข้ากับประชากรที่สืบพันธุ์แบบไม่อาศัยเพศ การทดสอบควรทำทั้งสองแบบเสมอ เพราะการเก็บ clone เดียวกันซ้ำ ๆ ทำให้ <span class="math inline">\(I_A\)</span> สูงขึ้นได้แม้ประชากรจริงจะมีการสืบพันธุ์แบบอาศัยเพศ การวิเคราะห์ประชากรที่สืบพันธุ์ทั้งสองแบบต้องระวังมากและอยู่นอกขอบเขตของบทนี้ <span class="citation" data-cites="milgroom1996">(<a href="references.html#ref-milgroom1996" role="doc-biblioref">Milgroom 1996</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><hr></section><section id="sec-poppr" class="level2" data-number="19.6"><h2 data-number="19.6" class="anchored" data-anchor-id="sec-poppr">
+<span class="header-section-number">19.6</span> คำสั่งเทียบใน <code>poppr</code>
+</h2>
+<p>ถ้าติดตั้ง <code>poppr</code> (และ <code>adegenet</code> ซึ่งติดตั้งมาด้วย) การวิเคราะห์ทั้งหมดข้างต้นทำได้ด้วยคำสั่งสั้น ๆ chunk ด้านล่างทำงานเฉพาะเมื่อมีแพ็กเกจ</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://grunwaldlab.github.io/poppr/">poppr</a></span><span class="op">)</span></span>
+<span><span class="co"># Haploid microsatellite data as a genclone object with hierarchical strata</span></span>
+<span><span class="va">gc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://grunwaldlab.github.io/poppr/reference/coercion-methods.html">as.genclone</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/adegenet/man/df2genind.html">df2genind</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">hap</span><span class="op">)</span>,</span>
+<span>  ploidy <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  ind.names <span class="op">=</span> <span class="va">ssr</span><span class="op">$</span><span class="va">isolate</span>,</span>
+<span>  strata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>state <span class="op">=</span> <span class="va">ssr</span><span class="op">$</span><span class="va">state</span>, year <span class="op">=</span> <span class="va">ssr</span><span class="op">$</span><span class="va">year</span><span class="op">)</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/adegenet/man/population-methods.html">setPop</a></span><span class="op">(</span><span class="va">gc</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="op">~</span><span class="va">state</span> <span class="co"># define populations by state</span></span>
+<span><span class="fu"><a href="https://grunwaldlab.github.io/poppr/reference/poppr.html">poppr</a></span><span class="op">(</span><span class="va">gc</span><span class="op">)</span> <span class="co"># diversity indices (G, H, E5, IA) per state</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Pop   N MLG eMLG   SE    H    G lambda   E.5  Hexp    Ia  rbarD File
+1    CA  40  22 22.0 0.00 2.82 12.3  0.919 0.715 0.463 0.318 0.0796   gc
+2    OR  55  34 27.4 1.55 3.34 22.4  0.955 0.784 0.575 0.430 0.1076   gc
+3    WA  55  34 26.5 1.62 3.22 16.4  0.939 0.641 0.571 0.649 0.1623   gc
+4 Total 150  67 27.5 2.37 3.79 27.5  0.964 0.612 0.627 0.691 0.1730   gc</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://grunwaldlab.github.io/poppr/reference/poppr.amova.html">poppr.amova</a></span><span class="op">(</span><span class="va">gc</span>, <span class="op">~</span> <span class="va">state</span> <span class="op">/</span> <span class="va">year</span><span class="op">)</span> <span class="co"># AMOVA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$call
+ade4::amova(samples = xtab, distances = xdist, structures = xstruct)
+
+$results
+                              Df    Sum Sq   Mean Sq
+Between state                  2  67.53212 33.766061
+Between samples Within state   8  29.64099  3.705124
+Within samples               139 370.01355  2.661968
+Total                        149 467.18667  3.135481
+
+$componentsofcovariance
+                                              Sigma          %
+Variations  Between state                0.60728585  18.150797
+Variations  Between samples Within state 0.07652681   2.287263
+Variations  Within samples               2.66196801  79.561940
+Total variations                         3.34578067 100.000000
+
+$statphi
+                         Phi
+Phi-samples-total 0.20438060
+Phi-samples-state 0.02794484
+Phi-state-total   0.18150797</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://grunwaldlab.github.io/poppr/reference/ia.html">ia</a></span><span class="op">(</span><span class="va">gc</span>, sample <span class="op">=</span> <span class="fl">499</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="co"># index of association with permutation test</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       Ia      p.Ia     rbarD      p.rD 
+0.6912383 0.0020000 0.1730491 0.0020000 </code></pre>
+</div>
+</div>
+<p>ผล AMOVA และ <span class="math inline">\(I_A\)</span> จาก <code>poppr</code> ตรงกับฟังก์ชันที่เขียนเองใน <a href="#sec-population-structure" class="quarto-xref"><span>Section 19.4</span></a> และ <a href="#sec-linkage-disequilibrium" class="quarto-xref"><span>Section 19.5</span></a> ทุกตำแหน่ง ซึ่งยืนยันว่าสูตรที่เขียนเองถูกต้อง ในงานจริงควรใช้ <code>poppr</code> เพราะรองรับข้อมูล diploid ค่าขาดหาย และการทดสอบอื่นอีกมาก</p>
+<hr></section><section id="sec-ch20-exercises" class="level2" data-number="19.7"><h2 data-number="19.7" class="anchored" data-anchor-id="sec-ch20-exercises">
+<span class="header-section-number">19.7</span> แบบฝึกหัดท้ายบท</h2>
+<ol type="1">
+<li>
+<strong>clone correction และ genetic distance:</strong> สร้าง dendrogram ใน <a href="#fig-upgma" class="quarto-xref">รูปที่&nbsp;<span>19.2</span></a> ซ้ำโดยใช้ข้อมูลทั้งหมด (ไม่ clone correct) แล้วเทียบโครงสร้างต้นไม้และ bootstrap support clone correction มีผลอย่างไร และทำไม</li>
+<li>
+<strong>ดัชนีความหลากหลาย:</strong> คำนวณ <span class="math inline">\(G\)</span>, <span class="math inline">\(H'\)</span> และ <span class="math inline">\(E_5\)</span> ของแต่ละประชากรย่อย แล้วอธิบายว่าทำไมจึงไม่ควรเปรียบเทียบ <span class="math inline">\(G\)</span> ระหว่างประชากรย่อยที่มี 5 isolate กับที่มี 15 isolate โดยตรง ใช้ rarefaction ที่ขนาดตัวอย่างเท่ากันแทน</li>
+<li>
+<strong>AMOVA กับการกำหนดประชากร:</strong> ทำ AMOVA ซ้ำโดยใช้กลุ่มจาก k-means (<code>km_cluster</code>) แทนรัฐ สัดส่วนความแปรผันระหว่างกลุ่มเปลี่ยนไปอย่างไร และบอกอะไรเกี่ยวกับการกำหนดประชากรตามภูมิศาสตร์</li>
+<li>
+<strong>ข้อมูลขาดหาย:</strong> ในข้อมูลจริงของต้นฉบับ locus ที่สามมี null allele (ขยายไม่ขึ้น) จำนวนมาก ลองกำหนดให้ <code>Loc3</code> ของ isolate 15% ที่สุ่มเลือกเป็นค่าขาดหาย แล้วเปรียบเทียบผล AMOVA ระหว่าง (a) ตัด locus ที่สามทิ้ง และ (b) ตัด isolate ที่มีค่าขาดหายทิ้ง</li>
+<li>
+<strong>ข้อสมมติของ Structure:</strong> อธิบายว่าทำไมการใช้ Structure ที่สมมติ HWE และ linkage equilibrium กับ clonal lineage จึงอาจให้ผลผิด แล้วอธิบายว่าทำไม PCA และ k-means จึงเป็นทางเลือกที่ปลอดภัยกว่าในกรณีนี้ และมีข้อจำกัดอะไร ลองเลือก <span class="math inline">\(K\)</span> ด้วย BIC <span class="math inline">\(= N\ln(\text{WSS}/N) + K\ln N\)</span> (WSS คือ within-cluster sum of squares ของ <code><a href="https://rdrr.io/r/stats/kmeans.html">kmeans()</a></code>) ที่ <span class="math inline">\(K\)</span> = 1–8 แล้วอธิบายว่าทำไมจึงไม่ได้จุดต่ำสุดที่ชัด</li>
+<li>
+<strong>เชื้อโรคไหม้ข้าว:</strong> ถ้าเก็บ isolate ของ <em>P. oryzae</em> จากนาข้าวในสามภาค ภาคละ 3 จังหวัด จังหวัดละ 20 isolate แล้ววิเคราะห์ด้วย SSR 10 locus จะวางลำดับชั้นของ AMOVA อย่างไร จะทำ clone correction ที่ระดับใด และจะใช้ <span class="math inline">\(I_A\)</span> ตอบคำถามอะไร</li>
+</ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
+<p><span class="citation" data-cites="grunwald2003diversity">Grünwald et al. (<a href="references.html#ref-grunwald2003diversity" role="doc-biblioref">2003</a>)</span> อธิบายทฤษฎีและการใช้ดัชนีความหลากหลายทางจีโนไทป์ในประชากรจุลินทรีย์ <span class="citation" data-cites="grunwald2011exotic">Grünwald and Goss (<a href="references.html#ref-grunwald2011exotic" role="doc-biblioref">2011</a>)</span> ทบทวนเครื่องมือพันธุศาสตร์ประชากรสำหรับเชื้อโรคพืชที่เพิ่งระบาดหรือกลับมาระบาดใหม่ <span class="citation" data-cites="excoffier1992amova">Excoffier et al. (<a href="references.html#ref-excoffier1992amova" role="doc-biblioref">1992</a>)</span> เป็นบทความต้นแบบของ AMOVA <span class="citation" data-cites="pritchard2000structure">Pritchard et al. (<a href="references.html#ref-pritchard2000structure" role="doc-biblioref">2000</a>)</span> อธิบายวิธีของ Structure <span class="citation" data-cites="milgroom1996">Milgroom (<a href="references.html#ref-milgroom1996" role="doc-biblioref">1996</a>)</span> ทบทวนการรวมยีนใหม่และโครงสร้างหลาย locus ของประชากรเชื้อรา และ <span class="citation" data-cites="kamvar2014poppr">Kamvar et al. (<a href="references.html#ref-kamvar2014poppr" role="doc-biblioref">2014</a>)</span> แนะนำแพ็กเกจ <code>poppr</code> สำหรับประชากรที่สืบพันธุ์แบบ clonal</p>
+
+
+<div class="no-row-height column-margin column-container"><div id="ref-grunwald2003diversity" class="csl-entry" role="listitem">
+Grünwald, Niklaus J., Stephen B. Goodwin, Michael G. Milgroom, and William E. Fry. 2003. <span>“Analysis of Genotypic Diversity Data for Populations of Microorganisms.”</span> <em>Phytopathology</em> 93 (6): 738–46. <a href="https://doi.org/10.1094/PHYTO.2003.93.6.738">https://doi.org/10.1094/PHYTO.2003.93.6.738</a>.
+</div><div id="ref-grunwald2011exotic" class="csl-entry" role="listitem">
+Grünwald, Niklaus J., and Erica M. Goss. 2011. <span>“Evolution and Population Genetics of Exotic and Re-Emerging Pathogens: Novel Tools and Approaches.”</span> <em>Annual Review of Phytopathology</em> 49: 249–67. <a href="https://doi.org/10.1146/annurev-phyto-072910-095246">https://doi.org/10.1146/annurev-phyto-072910-095246</a>.
+</div><div id="ref-excoffier1992amova" class="csl-entry" role="listitem">
+Excoffier, L., P. E. Smouse, and J. M. Quattro. 1992. <span>“Analysis of Molecular Variance Inferred from Metric Distances Among <span>DNA</span> Haplotypes: Application to Human Mitochondrial <span>DNA</span> Restriction Data.”</span> <em>Genetics</em> 131 (2): 479–91. <a href="https://doi.org/10.1093/genetics/131.2.479">https://doi.org/10.1093/genetics/131.2.479</a>.
+</div><div id="ref-pritchard2000structure" class="csl-entry" role="listitem">
+Pritchard, Jonathan K., Matthew Stephens, and Peter Donnelly. 2000. <span>“Inference of Population Structure Using Multilocus Genotype Data.”</span> <em>Genetics</em> 155 (2): 945–59. <a href="https://doi.org/10.1093/genetics/155.2.945">https://doi.org/10.1093/genetics/155.2.945</a>.
+</div><div id="ref-milgroom1996" class="csl-entry" role="listitem">
+Milgroom, Michael G. 1996. <span>“Recombination and the Multilocus Structure of Fungal Populations.”</span> <em>Annual Review of Phytopathology</em> 34: 457–77. <a href="https://doi.org/10.1146/annurev.phyto.34.1.457">https://doi.org/10.1146/annurev.phyto.34.1.457</a>.
+</div><div id="ref-kamvar2014poppr" class="csl-entry" role="listitem">
+Kamvar, Zhian N., Javier F. Tabima, and Niklaus J. Grünwald. 2014. <span>“Poppr: An <span>R</span> Package for Genetic Analysis of Populations with Clonal, Partially Clonal, and/or Sexual Reproduction.”</span> <em>PeerJ</em> 2: e281. <a href="https://doi.org/10.7717/peerj.281">https://doi.org/10.7717/peerj.281</a>.
+</div></div>
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./19-life-cycle-traits.html" class="pagination-link" aria-label="Measure of Life-Cycle Traits of a Biotrophic Pathogen">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measure of Life-Cycle Traits of a Biotrophic Pathogen</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./21-gene-deployment-evolution.html" class="pagination-link" aria-label="Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/20-population-genetics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+</body></html>

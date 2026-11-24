@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>15&nbsp; Use of Bayesian Methods – Exercise in Plant Disease Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./16-survival-analysis.html" rel="next">
+<link href="./14-bayesian-introduction.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./15-bayesian-methods.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exercise in Plant Disease Epidemiology</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Exercise-in-Plant-Disease-Epidemiology.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-key-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Key Distributions and Models in Epidemiology with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-models-of-disease-progress.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-visualizing-describing-dpc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-analysis-of-spatial-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-patterns-distributions-and-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-chaotic-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-natural-enemies-virus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-distance-based-point-patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Distance-Based Statistics for Analyzing Spatial Point Pattern Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-disease-spread-focus-expansion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulation of Disease Spread and Focus Expansion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-small-directed-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generation and Comparative Topological Analysis of Small-Size Directed Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-airborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Quantification of Airborne Plant Pathogens</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-soilborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Quantification of Soilborne Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-epidemiology-games.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Epidemiology Simulation Games</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-bayesian-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-bayesian-methods.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-sequential-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sequential Sampling for Disease Incidence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-life-cycle-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measure of Life-Cycle Traits of a Biotrophic Pathogen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-population-genetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-gene-deployment-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-natural-plant-populations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Disease Influence on the Growth and Structure of Natural Plant Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pathogen-induced-mortality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-disease-severity-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Disease Severity Assessment Training Using DiseasePro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-intrarater-interrater-agreement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-yield-loss-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-modeling-yield-loss.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-crop-growth-yield-simulator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-sanitation-vectors-susceptibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-spatial-autocorrelation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./31-binary-decision-risk-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./32-roc-action-thresholds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./33-economics-and-decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Economics and Decision Making</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">ในบทนี้</h2>
+   
+  <ul>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
+  <li>
+<a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">15.1</span> บทนำ</a>
+  <ul class="collapse">
+<li><a href="#%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%84%E0%B8%94%E0%B8%AB%E0%B8%A5%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%96%E0%B8%95%E0%B9%81%E0%B8%9A%E0%B8%9A-bayesian" id="toc-แนวคดหลกของสถตแบบ-bayesian" class="nav-link" data-scroll-target="#%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%84%E0%B8%94%E0%B8%AB%E0%B8%A5%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%96%E0%B8%95%E0%B9%81%E0%B8%9A%E0%B8%9A-bayesian"><span class="header-section-number">15.1.1</span> แนวคิดหลักของสถิติแบบ Bayesian</a></li>
+  <li><a href="#%E0%B8%95%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%87-latent-infection-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9E%E0%B8%AA%E0%B8%95%E0%B8%B2%E0%B8%8A%E0%B9%82%E0%B8%AD" id="toc-ตวอยาง-latent-infection-ของพสตาชโอ" class="nav-link" data-scroll-target="#%E0%B8%95%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%87-latent-infection-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9E%E0%B8%AA%E0%B8%95%E0%B8%B2%E0%B8%8A%E0%B9%82%E0%B8%AD"><span class="header-section-number">15.1.2</span> ตัวอย่าง: latent infection ของพิสตาชิโอ</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-bayes2-ex1" id="toc-sec-bayes2-ex1" class="nav-link" data-scroll-target="#sec-bayes2-ex1"><span class="header-section-number">15.2</span> แบบฝึกหัดที่ 1: logistic regression แบบ frequentist</a></li>
+  <li>
+<a href="#sec-bayes2-ex2" id="toc-sec-bayes2-ex2" class="nav-link" data-scroll-target="#sec-bayes2-ex2"><span class="header-section-number">15.3</span> แบบฝึกหัดที่ 2 และ 3: logistic regression แบบ Bayesian</a>
+  <ul class="collapse">
+<li><a href="#prior" id="toc-prior" class="nav-link" data-scroll-target="#prior"><span class="header-section-number">15.3.1</span> prior</a></li>
+  <li><a href="#random-walk-metropolis" id="toc-random-walk-metropolis" class="nav-link" data-scroll-target="#random-walk-metropolis"><span class="header-section-number">15.3.2</span> random-walk Metropolis</a></li>
+  <li><a href="#%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%82%E0%B8%94%E0%B8%A2%E0%B9%84%E0%B8%A1%E0%B8%A1-burn-in" id="toc-รอบโดยไมม-burn-in" class="nav-link" data-scroll-target="#%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%82%E0%B8%94%E0%B8%A2%E0%B9%84%E0%B8%A1%E0%B8%A1-burn-in"><span class="header-section-number">15.3.3</span> 1,000 รอบโดยไม่มี burn-in</a></li>
+  <li><a href="#%E0%B8%A3%E0%B8%AD%E0%B8%9A-%E0%B8%95%E0%B8%94-5000-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%A3%E0%B8%81" id="toc-รอบ-ตด-5000-รอบแรก" class="nav-link" data-scroll-target="#%E0%B8%A3%E0%B8%AD%E0%B8%9A-%E0%B8%95%E0%B8%94-5000-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%A3%E0%B8%81"><span class="header-section-number">15.3.4</span> 10,000 รอบ ตัด 5,000 รอบแรก</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-bayes2-ex4" id="toc-sec-bayes2-ex4" class="nav-link" data-scroll-target="#sec-bayes2-ex4"><span class="header-section-number">15.4</span> แบบฝึกหัดที่ 4: สรุป posterior</a>
+  <ul class="collapse">
+<li><a href="#likelihood-%E0%B9%81%E0%B8%9A%E0%B8%9A-beta-binomial" id="toc-likelihood-แบบ-beta-binomial" class="nav-link" data-scroll-target="#likelihood-%E0%B9%81%E0%B8%9A%E0%B8%9A-beta-binomial"><span class="header-section-number">15.4.1</span> likelihood แบบ beta-binomial</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-bayes-updating" id="toc-sec-bayes-updating" class="nav-link" data-scroll-target="#sec-bayes-updating"><span class="header-section-number">15.5</span> แบบฝึกหัดที่ 5: ปรับปรุงผลด้วยข้อมูลใหม่</a></li>
+  <li><a href="#sec-ch15-exercises" id="toc-sec-ch15-exercises" class="nav-link" data-scroll-target="#sec-ch15-exercises"><span class="header-section-number">15.6</span> แบบฝึกหัดท้ายบท</a></li>
+  <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/15-bayesian-methods.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title"><span id="sec-bayesian-methods" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><!-- เรียบเรียงจาก Chapter 15: Use of Bayesian Methods (A. L. Mila and J. Yuen), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ SAS (PROC LOGISTIC) และ OpenBUGS เล่มนี้ใช้ glm() และ random-walk Metropolis ที่เขียนเองใน R
+     ข้อมูล 15 สวนมาจากต้นฉบับ (ต้นฉบับระบุว่าเป็นข้อมูลสมมติ)
+     ข้อมูลใหม่ 6 สวนในแบบฝึกหัดที่ 5 อยู่ในไฟล์ Chapter_15_update.txt ซึ่งเล่มนี้ไม่มี จึงสร้างข้อมูลสมมติขึ้นใหม่
+     พี่ต้นข้าว (22 พ.ย. 2026): ข้อมูลมี overdispersion รุนแรง (residual deviance/df ราว 22) ซึ่งต้นฉบับไม่ได้กล่าวถึง เล่มนี้จึงเพิ่มหัวข้อ beta-binomial --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
+<p>บทนี้ต่อจาก <a href="14-bayesian-introduction.html" class="quarto-xref"><span>Chapter 14</span></a> ควรทำแบบฝึกหัดในบทนั้นก่อน ต้นฉบับใช้ SAS กับ OpenBUGS เล่มนี้ใช้ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> ใน R แทน PROC LOGISTIC และเขียน MCMC แบบ random-walk Metropolis เอง เพราะ logistic regression ไม่มี full conditional รูปปิดอย่าง linear regression ในบทก่อน ใช้ <code>tidyverse</code> และ <code>coda</code></p>
+<p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
+<ul>
+<li>ฟิต logistic regression แบบ frequentist และแบบ Bayesian และเปรียบเทียบผล</li>
+<li>อธิบายหลักการของ Metropolis algorithm และตรวจการลู่เข้า</li>
+<li>ใช้ posterior จากข้อมูลชุดแรกเป็น prior ของการวิเคราะห์ข้อมูลชุดใหม่ (Bayesian updating)</li>
+<li>ตรวจ overdispersion และอธิบายผลของมันต่อทั้งการวิเคราะห์แบบ frequentist และแบบ Bayesian</li>
+</ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="15.1"><h2 data-number="15.1" class="anchored" data-anchor-id="บทนำ">
+<span class="header-section-number">15.1</span> บทนำ</h2>
+<section id="แนวคดหลกของสถตแบบ-bayesian" class="level3 page-columns page-full" data-number="15.1.1"><h3 data-number="15.1.1" class="anchored" data-anchor-id="แนวคดหลกของสถตแบบ-bayesian">
+<span class="header-section-number">15.1.1</span> แนวคิดหลักของสถิติแบบ Bayesian</h3>
+<p>วิธี Bayesian ตอบคำถามที่ซับซ้อนได้อย่างตรงไปตรงมา เครื่องมือคำนวณแบบ Bayesian ทำให้จัดการปัญหาที่ซับซ้อนมาก เช่น แบบจำลองหลายระดับ (multilevel model) และ random effect ซ้อนกัน ซึ่งฟิตด้วยวิธีอื่นได้ยาก แต่เดิมต้องเขียนโปรแกรมขั้นสูง ซึ่งจำกัดอยู่ในนักวิทยาศาสตร์ไม่กี่คน ปัจจุบันซอฟต์แวร์ทั่วไปจัดการแบบจำลองเหล่านี้ได้มากขึ้น</p>
+<p>วิธี Bayesian ใช้ข้อมูลทั้งหมดที่มีและสังเคราะห์ความรู้ <span class="citation" data-cites="mila2004bayesian">(<a href="references.html#ref-mila2004bayesian" role="doc-biblioref">Mila and Carriquiry 2004</a>)</span> ซึ่งหมายถึงการรวมข้อมูลที่รู้มาก่อนเป็น prior เพราะ prior ควรแทนความรู้ทั้งหมดที่มีนอกจากข้อมูลชุดนี้ การวิเคราะห์แบบ Bayesian จึงไม่ละทิ้งข้อมูลที่เกี่ยวข้อง</p>
+<div class="no-row-height column-margin column-container"></div><p>สถิติแบบ Bayesian เหมาะกับการตัดสินใจเป็นพิเศษ การตัดสินใจยากเพราะความไม่แน่นอน ผลของการตัดสินใจไม่แน่นอนเพราะเราไม่รู้ข้อเท็จจริงหรือพารามิเตอร์บางตัว วิธี Bayesian วัดความไม่แน่นอนเหล่านี้ด้วยความน่าจะเป็นได้โดยตรง ข้อดีอื่นคือ ใช้กับข้อมูลน้อยหรือข้อมูลขาดหายได้ ได้การแจกแจงเต็มรูปของพารามิเตอร์ และปรับปรุงผลได้เมื่อมีข้อมูลใหม่ <span class="citation" data-cites="mila2004bayesian mila2011bayesian">(<a href="references.html#ref-mila2004bayesian" role="doc-biblioref">Mila and Carriquiry 2004</a>; <a href="references.html#ref-mila2011bayesian" role="doc-biblioref">Mila and Ngugi 2011</a>)</span></p>
+</section><section id="ตวอยาง-latent-infection-ของพสตาชโอ" class="level3 page-columns page-full" data-number="15.1.2"><h3 data-number="15.1.2" class="anchored" data-anchor-id="ตวอยาง-latent-infection-ของพสตาชโอ">
+<span class="header-section-number">15.1.2</span> ตัวอย่าง: latent infection ของพิสตาชิโอ</h3>
+<p>โรค panicle and shoot blight ของพิสตาชิโอ สาเหตุจาก <em>Fusicoccum</em> sp. (ระยะไม่อาศัยเพศของ <em>Botryosphaeria dothidea</em>) เป็นโรคสำคัญทางเศรษฐกิจในแคลิฟอร์เนีย มีรายงานผลผลิตลดลง 40–100% เมื่อผลติดเชื้อรุนแรง เชื้อเข้าทำลายตา ช่อดอกอ่อน ใบ กิ่ง และช่อผลได้ตลอดฤดู ช่อผลอาจตายภายใน 2–3 สัปดาห์หลังติดเชื้อ pycnidium เป็นแหล่ง primary inoculum หลัก อุณหภูมิ ฝน และระยะเวลาที่ผิวพืชเปียกมีผลต่อโรคมาก <span class="citation" data-cites="mila2005pistachio">(<a href="references.html#ref-mila2005pistachio" role="doc-biblioref">Mila et al. 2005</a>)</span> การติดเชื้ออาจแฝงอยู่ระยะหนึ่ง (latent infection) ก่อนแสดงอาการ การรู้ระดับ latent infection จึงสำคัญ เพราะในที่สุดการติดเชื้อเหล่านี้จะแสดงอาการ</p>
+<div class="no-row-height column-margin column-container"></div><p>ข้อมูลในแบบฝึกหัดนี้มาจากเทคนิค ONFIT ซึ่งเก็บผลพิสตาชิโอขนาดเต็มที่เนื้อในยังนิ่ม นำไปแช่แข็งแล้วบ่มที่อุณหภูมิที่เหมาะกับเชื้อ เพื่อเร่งให้การติดเชื้อแฝงแสดงอาการ ข้อมูลมาจาก 15 สวนในปี 1999–2003 แต่ละสวนตรวจ 100 ผล นำจำนวนผลที่มี latent infection (<code>onfit</code>) ไปถดถอยกับ cumulative degree days (<code>CDD</code>) ฝนรวม (<code>rain</code>) และจำนวนวันที่ฝนตกต่อเนื่อง (<code>ww</code>) ของเดือนมีนาคมและเมษายนของแต่ละปี ต้นฉบับระบุว่าแบบฝึกหัดอิงงานวิจัยจริงในแคลิฟอร์เนีย <span class="citation" data-cites="mila2006pistachio">(<a href="references.html#ref-mila2006pistachio" role="doc-biblioref">Mila and Michailides 2006</a>)</span> แต่ตัวเลขเป็นข้อมูลสมมติ</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Data from the APS exercise (stated there to be hypothetical)</span></span>
+<span><span class="va">onfit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  onfit <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">6</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">41</span>, <span class="fl">5</span>, <span class="fl">36</span>, <span class="fl">12</span>, <span class="fl">0</span>, <span class="fl">8</span>, <span class="fl">2</span>, <span class="fl">21</span>, <span class="fl">0</span>, <span class="fl">6</span>, <span class="fl">4</span><span class="op">)</span>,</span>
+<span>  CDD <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">8.5</span>, <span class="fl">7</span>, <span class="fl">2.5</span>, <span class="fl">2.5</span>, <span class="fl">1</span>, <span class="fl">1.5</span>, <span class="fl">1</span>, <span class="fl">13</span>, <span class="fl">14</span><span class="op">)</span>,</span>
+<span>  rain <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>    <span class="fl">0.7</span>,</span>
+<span>    <span class="fl">0.41</span>,</span>
+<span>    <span class="fl">2.77</span>,</span>
+<span>    <span class="fl">0.17</span>,</span>
+<span>    <span class="fl">0.96</span>,</span>
+<span>    <span class="fl">1.17</span>,</span>
+<span>    <span class="fl">1.47</span>,</span>
+<span>    <span class="fl">2.37</span>,</span>
+<span>    <span class="fl">0.59</span>,</span>
+<span>    <span class="fl">0.53</span>,</span>
+<span>    <span class="fl">0.32</span>,</span>
+<span>    <span class="fl">0.68</span>,</span>
+<span>    <span class="fl">1.31</span>,</span>
+<span>    <span class="fl">2.7</span>,</span>
+<span>    <span class="fl">2.71</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  ww <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">5</span>, <span class="fl">6</span>, <span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">13</span>, <span class="fl">10</span><span class="op">)</span>,</span>
+<span>  N <span class="op">=</span> <span class="fl">100</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr></section></section><section id="sec-bayes2-ex1" class="level2" data-number="15.2"><h2 data-number="15.2" class="anchored" data-anchor-id="sec-bayes2-ex1">
+<span class="header-section-number">15.2</span> แบบฝึกหัดที่ 1: logistic regression แบบ frequentist</h2>
+<p>logistic regression (หรือ unconditional logistic regression) สัมพันธ์ logit ของสัดส่วน (ที่มีตัวเศษและตัวส่วนชัดเจน) กับตัวแปรอิสระหลายตัว ผลตอบสนองคือจำนวน “สำเร็จ” จากจำนวนครั้งที่ทดลอง ในที่นี้คือจำนวนผลที่มี latent infection (<span class="math inline">\(y_i\)</span>) จาก <span class="math inline">\(N_i = 100\)</span> ผลของสวนที่ <span class="math inline">\(i\)</span></p>
+<p><span id="eq-onfit-logistic"><span class="math display">\[
+y_i \sim \text{Binomial}(N_i,\; p_i), \qquad
+\text{logit}(p_i) = \alpha_0 + \alpha_1\,\text{CDD}_i + \alpha_2\,\text{rain}_i + \alpha_3\,\text{ww}_i
+\tag{15.1}\]</span></span></p>
+<p>ใน R ใช้ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> ที่มี <code>family = binomial</code> (ลิงก์ logit เป็นค่าตั้งต้น)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_glm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">onfit</span>, <span class="va">N</span> <span class="op">-</span> <span class="va">onfit</span><span class="op">)</span> <span class="op">~</span> <span class="va">CDD</span> <span class="op">+</span> <span class="va">rain</span> <span class="op">+</span> <span class="va">ww</span>,</span>
+<span>  family <span class="op">=</span> <span class="va">binomial</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">onfit</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_glm</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                Estimate Std. Error      z value     Pr(&gt;|z|)
+(Intercept) -2.203284482 0.15469592 -14.24267997 4.978074e-46
+CDD          0.107092423 0.06280931   1.70504069 8.818684e-02
+rain        -0.426358112 0.18807263  -2.26698651 2.339105e-02
+ww          -0.006042257 0.06281964  -0.09618422 9.233743e-01</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dispersion</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/deviance.html">deviance</a></span><span class="op">(</span><span class="va">fit_glm</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/df.residual.html">df.residual</a></span><span class="op">(</span><span class="va">fit_glm</span><span class="op">)</span></span>
+<span><span class="va">dispersion</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 22.35114</code></pre>
+</div>
+</div>
+<p>ตามผลนี้ ฝนรวมมีผลเชิงลบที่มีนัยสำคัญ และ CDD มีผลเชิงบวกเกือบมีนัยสำคัญ แต่ก่อนเชื่อตัวเลขเหล่านี้ ต้องดู residual deviance หารด้วย degrees of freedom ซึ่งได้ 22.4 ถ้าข้อมูลเป็น binomial จริง ค่านี้ควรใกล้ 1 ค่าที่ได้สูงกว่า 1 มาก แปลว่ามี <strong>overdispersion</strong> รุนแรง จำนวนผลที่ติดเชื้อแปรปรวนระหว่างสวนมากกว่าที่ binomial คาดไว้ราว 22 เท่า ซึ่งสมเหตุสมผล เพราะสวนต่างกันในหลายเรื่องที่ไม่อยู่ในแบบจำลอง (พันธุ์ อายุต้น ปริมาณ inoculum การให้น้ำ) และผลในสวนเดียวกันติดเชื้อไม่เป็นอิสระต่อกัน (ดู <a href="05-patterns-distributions-and-sampling.html" class="quarto-xref"><span>Chapter 5</span></a>)</p>
+<p>ผลของ overdispersion คือ standard error จาก binomial ต่ำเกินจริงราว <span class="math inline">\(\sqrt{22.4} \approx 4.7\)</span> เท่า วิธีแก้แบบ frequentist ที่ง่ายที่สุดคือ quasi-binomial</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_quasi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">onfit</span>, <span class="va">N</span> <span class="op">-</span> <span class="va">onfit</span><span class="op">)</span> <span class="op">~</span> <span class="va">CDD</span> <span class="op">+</span> <span class="va">rain</span> <span class="op">+</span> <span class="va">ww</span>,</span>
+<span>  family <span class="op">=</span> <span class="va">quasibinomial</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">onfit</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_quasi</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                Estimate Std. Error    t value   Pr(&gt;|t|)
+(Intercept) -2.203284482  0.7832944 -2.8128433 0.01688243
+CDD          0.107092423  0.3180315  0.3367352 0.74265330
+rain        -0.426358112  0.9522956 -0.4477161 0.66304701
+ww          -0.006042257  0.3180838 -0.0189958 0.98518464</code></pre>
+</div>
+</div>
+<p>หลังปรับแล้ว ไม่มีตัวแปรใดมีนัยสำคัญเลย ข้อสรุปเปลี่ยนไปทั้งหมด ข้อนี้สำคัญต่อหัวข้อต่อไป เพราะการวิเคราะห์แบบ Bayesian ที่ใช้ likelihood แบบ binomial เดียวกันก็จะมีปัญหาเดียวกัน prior ไม่ได้แก้ปัญหาของ likelihood ที่ผิด</p>
+<hr></section><section id="sec-bayes2-ex2" class="level2 page-columns page-full" data-number="15.3"><h2 data-number="15.3" class="anchored" data-anchor-id="sec-bayes2-ex2">
+<span class="header-section-number">15.3</span> แบบฝึกหัดที่ 2 และ 3: logistic regression แบบ Bayesian</h2>
+<section id="prior" class="level3 page-columns page-full" data-number="15.3.1"><h3 data-number="15.3.1" class="anchored" data-anchor-id="prior">
+<span class="header-section-number">15.3.1</span> prior</h3>
+<p>การวิเคราะห์แบบ Bayesian ต้องกำหนด prior เสมอ แม้เราจะไม่มีความรู้มาก่อนเลย ในกรณีนั้นใช้ prior ที่ “คลุมเครือ” (vague หรือ noninformative) เช่น normal distribution ที่ค่าเฉลี่ย 0 และความแปรปรวนสูงมาก ต้นฉบับใช้ <code>dnorm(0, 0.0001)</code> ในภาษา BUGS คือความแปรปรวน 10,000 (ส่วนเบี่ยงเบนมาตรฐาน 100) ซึ่งเกือบเป็นเส้นแบนในช่วงที่พารามิเตอร์น่าจะอยู่ แปลว่าทุกค่ามีความเป็นไปได้เท่ากัน ตรงข้ามกับ prior ที่ให้ข้อมูลมาก เช่น <code>dnorm(1, 1000)</code> (ค่าเฉลี่ย 1 ความแปรปรวน 0.001) ซึ่งบอกว่าเรามั่นใจมากว่าพารามิเตอร์อยู่ใกล้ 1 (<a href="#fig-vague-prior" class="quarto-xref">รูปที่&nbsp;<span>15.1</span></a>)</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">3</span>, length.out <span class="op">=</span> <span class="fl">1000</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>       <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>              `Noninformative: N(0, precision 0.0001)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span></span>
+<span>                     <span class="va">x</span>,</span>
+<span>                     <span class="fl">0</span>,</span>
+<span>                     <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">/</span> <span class="fl">1e-4</span><span class="op">)</span></span>
+<span>              <span class="op">)</span>,</span>
+<span>              `Informative: N(1, precision 1000)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">/</span> <span class="fl">1000</span><span class="op">)</span><span class="op">)</span></span>
+<span>       <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>       <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">x</span>, names_to <span class="op">=</span> <span class="st">"Prior"</span>, values_to <span class="op">=</span> <span class="st">"density"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">density</span>, linetype <span class="op">=</span> <span class="va">Prior</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_sqrt</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>              x <span class="op">=</span> <span class="st">"Parameter value"</span>,</span>
+<span>              y <span class="op">=</span> <span class="st">"Density (square-root scale)"</span>,</span>
+<span>              linetype <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>       <span class="op">)</span> <span class="op">+</span></span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-vague-prior" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-vague-prior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15-bayesian-methods_files/figure-html/fig-vague-prior-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-vague-prior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;15.1: A noninformative prior, normal with mean 0 and precision 0.0001 (variance 10,000), and a very informative prior, normal with mean 1 and precision 1,000 (variance 0.001).
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="random-walk-metropolis" class="level3" data-number="15.3.2"><h3 data-number="15.3.2" class="anchored" data-anchor-id="random-walk-metropolis">
+<span class="header-section-number">15.3.2</span> random-walk Metropolis</h3>
+<p>Gibbs sampler ในบทก่อนใช้ได้เพราะ full conditional มีรูปปิด logistic regression ไม่มีคุณสมบัตินี้ BUGS จึงใช้วิธีอื่นภายใน (เช่น adaptive rejection sampling) เล่มนี้ใช้ <strong>random-walk Metropolis</strong> ซึ่งเป็นรูปพื้นฐานที่สุดของ Metropolis–Hastings algorithm แต่ละรอบเสนอค่าใหม่ <span class="math inline">\(\theta^*\)</span> โดยบวกค่าสุ่มจาก normal distribution เข้ากับค่าปัจจุบัน <span class="math inline">\(\theta\)</span> แล้วยอมรับค่าใหม่ด้วยความน่าจะเป็น</p>
+<p><span id="eq-metropolis"><span class="math display">\[
+\min\left\{1,\; \frac{p(y \mid \theta^*)\,p(\theta^*)}{p(y \mid \theta)\,p(\theta)}\right\}
+\tag{15.2}\]</span></span></p>
+<p>ถ้าไม่ยอมรับก็ใช้ค่าเดิมซ้ำ ค่าเสนอที่ทำให้ posterior สูงขึ้นจะถูกยอมรับเสมอ ค่าที่ทำให้ posterior ต่ำลงถูกยอมรับบางครั้ง chain จึงสำรวจ posterior ทั้งหมดได้ ประสิทธิภาพขึ้นกับขนาดก้าวของค่าเสนอ ก้าวใหญ่เกินถูกปฏิเสธบ่อย ก้าวเล็กเกินเคลื่อนช้า ในที่นี้ใช้ covariance ของค่าประมาณจาก <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> คูณด้วย <span class="math inline">\(2.38^2/d\)</span> (<span class="math inline">\(d\)</span> คือจำนวนพารามิเตอร์) เป็น covariance ของค่าเสนอ ซึ่งเป็นค่าที่ทฤษฎีบอกว่าใกล้ค่าเหมาะสมสำหรับ posterior ที่ใกล้ normal</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">metropolis</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">log_post</span>, <span class="va">init</span>, <span class="va">prop_cov</span>, <span class="va">n_iter</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">init</span><span class="op">)</span></span>
+<span>  <span class="va">L</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chol.html">chol</a></span><span class="op">(</span><span class="va">prop_cov</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">theta</span> <span class="op">&lt;-</span> <span class="va">init</span></span>
+<span>  <span class="va">lp</span> <span class="op">&lt;-</span> <span class="fu">log_post</span><span class="op">(</span><span class="va">theta</span><span class="op">)</span></span>
+<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="cn">NA_real_</span>, <span class="va">n_iter</span>, <span class="va">d</span>, dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">init</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">accepted</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">k</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">n_iter</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">proposal</span> <span class="op">&lt;-</span> <span class="va">theta</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="va">L</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="va">lp_new</span> <span class="op">&lt;-</span> <span class="fu">log_post</span><span class="op">(</span><span class="va">proposal</span><span class="op">)</span></span>
+<span>    <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">&lt;</span> <span class="va">lp_new</span> <span class="op">-</span> <span class="va">lp</span><span class="op">)</span> <span class="op">{</span></span>
+<span>      <span class="va">theta</span> <span class="op">&lt;-</span> <span class="va">proposal</span></span>
+<span>      <span class="va">lp</span> <span class="op">&lt;-</span> <span class="va">lp_new</span></span>
+<span>      <span class="va">accepted</span> <span class="op">&lt;-</span> <span class="va">accepted</span> <span class="op">+</span> <span class="fl">1</span></span>
+<span>    <span class="op">}</span></span>
+<span>    <span class="va">out</span><span class="op">[</span><span class="va">k</span>, <span class="op">]</span> <span class="op">&lt;-</span> <span class="va">theta</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"acceptance"</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">accepted</span> <span class="op">/</span> <span class="va">n_iter</span></span>
+<span>  <span class="va">out</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html">model.matrix</a></span><span class="op">(</span><span class="op">~</span> <span class="va">CDD</span> <span class="op">+</span> <span class="va">rain</span> <span class="op">+</span> <span class="va">ww</span>, data <span class="op">=</span> <span class="va">onfit</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"alpha0"</span>, <span class="st">"alpha1"</span>, <span class="st">"alpha2"</span>, <span class="st">"alpha3"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Log posterior: binomial likelihood + independent normal priors</span></span>
+<span><span class="va">log_post_binom</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span></span>
+<span>  <span class="va">theta</span>,</span>
+<span>  <span class="va">y</span> <span class="op">=</span> <span class="va">onfit</span><span class="op">$</span><span class="va">onfit</span>,</span>
+<span>  <span class="va">n</span> <span class="op">=</span> <span class="va">onfit</span><span class="op">$</span><span class="va">N</span>,</span>
+<span>  <span class="va">Xm</span> <span class="op">=</span> <span class="va">X</span>,</span>
+<span>  <span class="va">prior_mean</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">4</span><span class="op">)</span>,</span>
+<span>  <span class="va">prior_sd</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">eta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="va">Xm</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="va">theta</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html">dbinom</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">n</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">eta</span><span class="op">)</span>, log <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="va">theta</span>, <span class="va">prior_mean</span>, <span class="va">prior_sd</span>, log <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">prop_cov</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/vcov.html">vcov</a></span><span class="op">(</span><span class="va">fit_glm</span><span class="op">)</span> <span class="op">*</span> <span class="fl">2.38</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="รอบโดยไมม-burn-in" class="level3 page-columns page-full" data-number="15.3.3"><h3 data-number="15.3.3" class="anchored" data-anchor-id="รอบโดยไมม-burn-in">
+<span class="header-section-number">15.3.3</span> 1,000 รอบโดยไม่มี burn-in</h3>
+<p>ต้นฉบับให้เริ่มที่ <span class="math inline">\(\alpha_0 = 1\)</span>, <span class="math inline">\(\alpha_1 = 0\)</span>, <span class="math inline">\(\alpha_2 = 1\)</span>, <span class="math inline">\(\alpha_3 = 1\)</span> แล้วรัน 1,000 รอบโดยไม่ตัด burn-in</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1501</span><span class="op">)</span></span>
+<span><span class="va">init</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>alpha0 <span class="op">=</span> <span class="fl">1</span>, alpha1 <span class="op">=</span> <span class="fl">0</span>, alpha2 <span class="op">=</span> <span class="fl">1</span>, alpha3 <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">run1</span> <span class="op">&lt;-</span> <span class="fu">metropolis</span><span class="op">(</span><span class="va">log_post_binom</span>, <span class="va">init</span>, <span class="va">prop_cov</span>, <span class="fl">1000</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">run1</span>, <span class="st">"acceptance"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.362</code></pre>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">trace_density</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">m</span>, <span class="va">burn</span> <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>iter <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html">row_number</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">iter</span> <span class="op">&gt;</span> <span class="va">burn</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">iter</span><span class="op">)</span></span>
+<span>  <span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">iter</span>, <span class="va">value</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">name</span>, ncol <span class="op">=</span> <span class="fl">1</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Iteration"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span>  <span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">value</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_density.html">geom_density</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">name</span>, ncol <span class="op">=</span> <span class="fl">1</span>, scales <span class="op">=</span> <span class="st">"free"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Value"</span>, y <span class="op">=</span> <span class="st">"Density"</span><span class="op">)</span></span>
+<span>  <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">p2</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">trace_density</span><span class="op">(</span><span class="va">run1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-trace-1000" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-trace-1000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15-bayesian-methods_files/figure-html/fig-trace-1000-1.png" class="img-fluid figure-img" width="816">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-trace-1000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;15.2: Trace plots (left) and posterior densities (right) of the four logistic regression coefficients from 1,000 Metropolis iterations with no burn-in, starting from (1, 0, 1, 1).
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>trace ช่วงแรกเคลื่อนจากค่าเริ่มต้นลงไปหาบริเวณของ posterior โดยเฉพาะ <span class="math inline">\(\alpha_0\)</span> ที่เริ่มที่ 1 แต่ค่าที่ถูกอยู่ราว −2 และ <span class="math inline">\(\alpha_2\)</span> ที่เริ่มที่ 1 แต่ค่าที่ถูกเป็นลบ density จึงมีหางยาวหรือมีหลายยอดที่เกิดจากค่าช่วงแรก ซึ่งเป็นสัญญาณว่ายังไม่ลู่เข้า หรือยังไม่ได้ตัด burn-in</p>
+</section><section id="รอบ-ตด-5000-รอบแรก" class="level3 page-columns page-full" data-number="15.3.4"><h3 data-number="15.3.4" class="anchored" data-anchor-id="รอบ-ตด-5000-รอบแรก">
+<span class="header-section-number">15.3.4</span> 10,000 รอบ ตัด 5,000 รอบแรก</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1502</span><span class="op">)</span></span>
+<span><span class="va">run2</span> <span class="op">&lt;-</span> <span class="fu">metropolis</span><span class="op">(</span><span class="va">log_post_binom</span>, <span class="va">init</span>, <span class="va">prop_cov</span>, <span class="fl">10000</span><span class="op">)</span></span>
+<span><span class="va">post2</span> <span class="op">&lt;-</span> <span class="va">run2</span><span class="op">[</span><span class="fl">5001</span><span class="op">:</span><span class="fl">10000</span>, <span class="op">]</span></span>
+<span><span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/effectiveSize.html">effectiveSize</a></span><span class="op">(</span><span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/mcmc.html">mcmc</a></span><span class="op">(</span><span class="va">post2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  alpha0   alpha1   alpha2   alpha3 
+351.7331 317.8942 360.5064 388.5326 </code></pre>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">trace_density</span><span class="op">(</span><span class="va">run2</span>, burn <span class="op">=</span> <span class="fl">5000</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-trace-10000" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-trace-10000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15-bayesian-methods_files/figure-html/fig-trace-10000-1.png" class="img-fluid figure-img" width="816">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-trace-10000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;15.3: Trace plots and posterior densities of the four coefficients from 10,000 Metropolis iterations after discarding the first 5,000 as burn-in.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>หลังตัด burn-in trace เป็นแถบแนวนอนที่ไม่มีแนวโน้ม และ density เรียบ ซึ่งเป็นลักษณะของ chain ที่ลู่เข้าแล้ว</p>
+<hr></section></section><section id="sec-bayes2-ex4" class="level2 page-columns page-full" data-number="15.4"><h2 data-number="15.4" class="anchored" data-anchor-id="sec-bayes2-ex4">
+<span class="header-section-number">15.4</span> แบบฝึกหัดที่ 4: สรุป posterior</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">summ_post</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"Parameter"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">Parameter</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>      mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">value</span><span class="op">)</span>,</span>
+<span>      sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">value</span><span class="op">)</span>,</span>
+<span>      `2.5%` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">value</span>, <span class="fl">0.025</span><span class="op">)</span>,</span>
+<span>      median <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">value</span><span class="op">)</span>,</span>
+<span>      `97.5%` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">value</span>, <span class="fl">0.975</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">post_binom</span> <span class="op">&lt;-</span> <span class="fu">summ_post</span><span class="op">(</span><span class="va">post2</span><span class="op">)</span></span>
+<span><span class="va">post_binom</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    `glm estimate` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_glm</span><span class="op">)</span>,</span>
+<span>    `glm SE` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html">vcov</a></span><span class="op">(</span><span class="va">fit_glm</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-posterior-binom" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-posterior-binom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;15.1: Posterior summaries of the logistic regression coefficients (binomial likelihood, noninformative priors; 5,000 iterations after burn-in) compared with maximum likelihood estimates and standard errors from glm().
+</figcaption><div aria-describedby="tbl-posterior-binom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 10%">
+<col style="width: 9%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 20%">
+<col style="width: 10%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">sd</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">median</th>
+<th style="text-align: right;">97.5%</th>
+<th style="text-align: right;">glm estimate</th>
+<th style="text-align: right;">glm SE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">alpha0</td>
+<td style="text-align: right;">-2.215</td>
+<td style="text-align: right;">0.151</td>
+<td style="text-align: right;">-2.512</td>
+<td style="text-align: right;">-2.217</td>
+<td style="text-align: right;">-1.914</td>
+<td style="text-align: right;">-2.203</td>
+<td style="text-align: right;">0.155</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alpha1</td>
+<td style="text-align: right;">0.110</td>
+<td style="text-align: right;">0.063</td>
+<td style="text-align: right;">-0.016</td>
+<td style="text-align: right;">0.110</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">0.107</td>
+<td style="text-align: right;">0.063</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alpha2</td>
+<td style="text-align: right;">-0.429</td>
+<td style="text-align: right;">0.177</td>
+<td style="text-align: right;">-0.774</td>
+<td style="text-align: right;">-0.431</td>
+<td style="text-align: right;">-0.095</td>
+<td style="text-align: right;">-0.426</td>
+<td style="text-align: right;">0.188</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alpha3</td>
+<td style="text-align: right;">-0.011</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">-0.145</td>
+<td style="text-align: right;">-0.009</td>
+<td style="text-align: right;">0.114</td>
+<td style="text-align: right;">-0.006</td>
+<td style="text-align: right;">0.063</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>ภายใต้ prior ที่คลุมเครือ posterior mean ใกล้ค่าประมาณจาก <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> และ posterior SD ใกล้ standard error เพราะ posterior ถูกกำหนดโดย likelihood แทบทั้งหมด การสรุปแบบ Bayesian ของ <span class="math inline">\(\alpha_2\)</span> (ผลของฝน) เช่น “มีความน่าจะเป็น 95% ว่าผลของฝนต่อ logit ของ latent infection อยู่ระหว่าง -0.77 ถึง -0.09 ต่อมิลลิเมตร” ซึ่งต่างจากการตีความ confidence interval ตามที่อธิบายใน <a href="14-bayesian-introduction.html#sec-bayes-ex4" class="quarto-xref"><span>Section 14.6</span></a> และเราคำนวณความน่าจะเป็นที่ผลของฝนเป็นลบได้โดยตรงจากสัดส่วนของตัวอย่าง posterior ที่น้อยกว่าศูนย์ ซึ่งได้ 0.996</p>
+<p>แต่ข้อสรุปทั้งหมดนี้รับปัญหา overdispersion มาจาก likelihood แบบ binomial เต็ม ๆ หัวข้อถัดไปแก้ปัญหานี้ในกรอบ Bayesian</p>
+<section id="likelihood-แบบ-beta-binomial" class="level3 page-columns page-full" data-number="15.4.1"><h3 data-number="15.4.1" class="anchored" data-anchor-id="likelihood-แบบ-beta-binomial">
+<span class="header-section-number">15.4.1</span> likelihood แบบ beta-binomial</h3>
+<p>วิธีหนึ่งที่รับ overdispersion ในกรอบ Bayesian คือเปลี่ยน likelihood เป็น beta-binomial (<a href="05-patterns-distributions-and-sampling.html" class="quarto-xref"><span>Chapter 5</span></a>) ซึ่งให้ <span class="math inline">\(p_i\)</span> ของแต่ละสวนแปรผันรอบค่าเฉลี่ยตาม beta distribution ด้วย intra-cluster correlation <span class="math inline">\(\rho\)</span> ความแปรปรวนจึงเป็น <span class="math inline">\(N_i p_i (1 - p_i)[1 + (N_i - 1)\rho]\)</span> แบบจำลองมีพารามิเตอร์เพิ่มหนึ่งตัว คือ <span class="math inline">\(\rho\)</span> เราใช้ prior แบบ uniform บน <span class="math inline">\((0, 1)\)</span> สำหรับ <span class="math inline">\(\rho\)</span> และให้ MCMC ทำงานบนสเกล <span class="math inline">\(\text{logit}(\rho)\)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dbetabinom_log</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">n</span>, <span class="va">p</span>, <span class="va">rho</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">a</span> <span class="op">&lt;-</span> <span class="va">p</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">rho</span><span class="op">)</span> <span class="op">/</span> <span class="va">rho</span></span>
+<span>  <span class="va">b</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">p</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">rho</span><span class="op">)</span> <span class="op">/</span> <span class="va">rho</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Special.html">lchoose</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">y</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Special.html">lbeta</a></span><span class="op">(</span><span class="va">y</span> <span class="op">+</span> <span class="va">a</span>, <span class="va">n</span> <span class="op">-</span> <span class="va">y</span> <span class="op">+</span> <span class="va">b</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/Special.html">lbeta</a></span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">log_post_bb</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">theta</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">beta</span> <span class="op">&lt;-</span> <span class="va">theta</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span>
+<span>  <span class="va">rho</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">theta</span><span class="op">[</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="va">X</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="va">beta</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu">dbetabinom_log</span><span class="op">(</span><span class="va">onfit</span><span class="op">$</span><span class="va">onfit</span>, <span class="va">onfit</span><span class="op">$</span><span class="va">N</span>, <span class="va">p</span>, <span class="va">rho</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="va">beta</span>, <span class="fl">0</span>, <span class="fl">100</span>, log <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">dlogis</a></span><span class="op">(</span><span class="va">theta</span><span class="op">[</span><span class="fl">5</span><span class="op">]</span>, log <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># uniform(0, 1) prior on rho</span></span>
+<span><span class="op">}</span></span>
+<span><span class="co"># Pilot run, then tune the proposal covariance from the pilot samples</span></span>
+<span><span class="va">prop_cov_bb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html">vcov</a></span><span class="op">(</span><span class="va">fit_quasi</span><span class="op">)</span><span class="op">)</span>, <span class="fl">0.25</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span> <span class="fl">2.38</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">5</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1503</span><span class="op">)</span></span>
+<span><span class="va">pilot</span> <span class="op">&lt;-</span> <span class="fu">metropolis</span><span class="op">(</span><span class="va">log_post_bb</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">init</span>, logit_rho <span class="op">=</span> <span class="op">-</span><span class="fl">2</span><span class="op">)</span>, <span class="va">prop_cov_bb</span>, <span class="fl">10000</span><span class="op">)</span></span>
+<span><span class="va">prop_cov_bb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cov</a></span><span class="op">(</span><span class="va">pilot</span><span class="op">[</span><span class="fl">5001</span><span class="op">:</span><span class="fl">10000</span>, <span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="fl">2.38</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">5</span></span>
+<span><span class="va">run_bb</span> <span class="op">&lt;-</span> <span class="fu">metropolis</span><span class="op">(</span><span class="va">log_post_bb</span>, <span class="va">pilot</span><span class="op">[</span><span class="fl">10000</span>, <span class="op">]</span>, <span class="va">prop_cov_bb</span>, <span class="fl">30000</span><span class="op">)</span></span>
+<span><span class="va">post_bb</span> <span class="op">&lt;-</span> <span class="va">run_bb</span><span class="op">[</span><span class="fl">10001</span><span class="op">:</span><span class="fl">30000</span>, <span class="op">]</span></span>
+<span><span class="va">post_bb</span><span class="op">[</span>, <span class="st">"logit_rho"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">post_bb</span><span class="op">[</span>, <span class="st">"logit_rho"</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">post_bb</span><span class="op">)</span><span class="op">[</span><span class="fl">5</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"rho"</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>acceptance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">run_bb</span>, <span class="st">"acceptance"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>acceptance 
+ 0.2714667 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/effectiveSize.html">effectiveSize</a></span><span class="op">(</span><span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/mcmc.html">mcmc</a></span><span class="op">(</span><span class="va">post_bb</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>alpha0 alpha1 alpha2 alpha3    rho 
+  1119   1137   1254   1121   1013 </code></pre>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>        <span class="va">post_binom</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Likelihood <span class="op">=</span> <span class="st">"Binomial"</span><span class="op">)</span>,</span>
+<span>        <span class="fu">summ_post</span><span class="op">(</span><span class="va">post_bb</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Likelihood <span class="op">=</span> <span class="st">"Beta-binomial"</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>        <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">mean</span>, <span class="va">Parameter</span>, shape <span class="op">=</span> <span class="va">Likelihood</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>        <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, colour <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>        <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html">geom_pointrange</a></span><span class="op">(</span></span>
+<span>                <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xmin <span class="op">=</span> <span class="va">`2.5%`</span>, xmax <span class="op">=</span> <span class="va">`97.5%`</span><span class="op">)</span>,</span>
+<span>                position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html">position_dodge</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span>        <span class="op">)</span> <span class="op">+</span></span>
+<span>        <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_shape_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">16</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>        <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Coefficient (logit scale)"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, shape <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-binom-vs-bb" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-binom-vs-bb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15-bayesian-methods_files/figure-html/fig-binom-vs-bb-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-binom-vs-bb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;15.4: Posterior means and 95% credibility intervals of the regression coefficients under the binomial and beta-binomial likelihoods.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>posterior ของ <span class="math inline">\(\rho\)</span> มีค่าเฉลี่ยราว 0.26 ซึ่งแปลว่าตัวคูณความแปรปรวน <span class="math inline">\(1 + 99\rho\)</span> ราว 27 สอดคล้องกับ residual deviance/df ของ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> ภายใต้ beta-binomial ช่วงความน่าเชื่อของทุกสัมประสิทธิ์กว้างขึ้นมาก และช่วงของสัมประสิทธิ์ของตัวแปรสภาพอากาศทั้งสามตัวครอบศูนย์ ซึ่งตรงกับผลของ quasi-binomial ข้อสรุปที่ระมัดระวังจากข้อมูล 15 สวนนี้คือ ยังบอกไม่ได้ว่าตัวแปรสภาพอากาศใดมีผลต่อ latent infection</p>
+<hr></section></section><section id="sec-bayes-updating" class="level2" data-number="15.5"><h2 data-number="15.5" class="anchored" data-anchor-id="sec-bayes-updating">
+<span class="header-section-number">15.5</span> แบบฝึกหัดที่ 5: ปรับปรุงผลด้วยข้อมูลใหม่</h2>
+<p>ข้อดีสำคัญของวิธี Bayesian คือปรับปรุงความรู้ได้เมื่อมีข้อมูลใหม่ posterior จากข้อมูลชุดแรกกลายเป็น prior ของการวิเคราะห์ชุดถัดไป สมมติว่าหลังวิจัยต่ออีกหนึ่งปี ได้ข้อมูลจากสวนใหม่อีก 6 สวน (<a href="#tbl-new-orchards" class="quarto-xref">ตารางที่&nbsp;<span>15.2</span></a> ข้อมูลสมมติที่เล่มนี้สร้างขึ้น เพราะไฟล์ข้อมูลใหม่ของต้นฉบับไม่ได้แนบมา)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">new_orchards</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  onfit <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">15</span>, <span class="fl">0</span>, <span class="fl">28</span>, <span class="fl">7</span>, <span class="fl">10</span><span class="op">)</span>,</span>
+<span>  CDD <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">2</span>, <span class="fl">9</span>, <span class="fl">3</span>, <span class="fl">5</span><span class="op">)</span>,</span>
+<span>  rain <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.1</span>, <span class="fl">0.9</span>, <span class="fl">2.2</span>, <span class="fl">1.6</span>, <span class="fl">0.8</span>, <span class="fl">1.9</span><span class="op">)</span>,</span>
+<span>  ww <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">2</span>, <span class="fl">6</span><span class="op">)</span>,</span>
+<span>  N <span class="op">=</span> <span class="fl">100</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">new_orchards</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-new-orchards" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-new-orchards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;15.2: Latent infection (ONFIT) data from six additional orchards in a new year. Hypothetical data created for this book.
+</figcaption><div aria-describedby="tbl-new-orchards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: right;">onfit</th>
+<th style="text-align: right;">CDD</th>
+<th style="text-align: right;">rain</th>
+<th style="text-align: right;">ww</th>
+<th style="text-align: right;">N</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>ต้นฉบับแนะนำให้เขียน prior ของการวิเคราะห์ใหม่ด้วยค่าเฉลี่ยและ precision ของ posterior จากแบบฝึกหัดที่ 4 คือประมาณ posterior ของแต่ละสัมประสิทธิ์ด้วย normal distribution ที่ค่าเฉลี่ยเท่ากับ posterior mean และส่วนเบี่ยงเบนมาตรฐานเท่ากับ posterior SD (precision <span class="math inline">\(= 1/\text{SD}^2\)</span>) เราทำสองแบบเพื่อเทียบกัน แบบแรกใช้ posterior ของ binomial model เป็น prior แล้ววิเคราะห์ 6 สวนใหม่ แบบที่สองวิเคราะห์ทั้ง 21 สวนพร้อมกันด้วย prior ที่คลุมเครือ ถ้าการประมาณ posterior ด้วย normal ใช้ได้ดี สองแบบควรให้ผลใกล้กัน</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">X_new</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html">model.matrix</a></span><span class="op">(</span><span class="op">~</span> <span class="va">CDD</span> <span class="op">+</span> <span class="va">rain</span> <span class="op">+</span> <span class="va">ww</span>, data <span class="op">=</span> <span class="va">new_orchards</span><span class="op">)</span></span>
+<span><span class="va">log_post_update</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">theta</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">log_post_binom</span><span class="op">(</span></span>
+<span>    <span class="va">theta</span>,</span>
+<span>    y <span class="op">=</span> <span class="va">new_orchards</span><span class="op">$</span><span class="va">onfit</span>,</span>
+<span>    n <span class="op">=</span> <span class="va">new_orchards</span><span class="op">$</span><span class="va">N</span>,</span>
+<span>    Xm <span class="op">=</span> <span class="va">X_new</span>,</span>
+<span>    prior_mean <span class="op">=</span> <span class="va">post_binom</span><span class="op">$</span><span class="va">mean</span>,</span>
+<span>    prior_sd <span class="op">=</span> <span class="va">post_binom</span><span class="op">$</span><span class="va">sd</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1504</span><span class="op">)</span></span>
+<span><span class="va">run_update</span> <span class="op">&lt;-</span> <span class="fu">metropolis</span><span class="op">(</span></span>
+<span>  <span class="va">log_post_update</span>,</span>
+<span>  <span class="va">post_binom</span><span class="op">$</span><span class="va">mean</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">post_binom</span><span class="op">$</span><span class="va">sd</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">*</span> <span class="fl">2.38</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">4</span>,</span>
+<span>  <span class="fl">10000</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">post_update</span> <span class="op">&lt;-</span> <span class="va">run_update</span><span class="op">[</span><span class="fl">5001</span><span class="op">:</span><span class="fl">10000</span>, <span class="op">]</span></span>
+<span></span>
+<span><span class="va">all21</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">onfit</span>, <span class="va">new_orchards</span><span class="op">)</span></span>
+<span><span class="va">X_all</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html">model.matrix</a></span><span class="op">(</span><span class="op">~</span> <span class="va">CDD</span> <span class="op">+</span> <span class="va">rain</span> <span class="op">+</span> <span class="va">ww</span>, data <span class="op">=</span> <span class="va">all21</span><span class="op">)</span></span>
+<span><span class="va">log_post_all</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">theta</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">log_post_binom</span><span class="op">(</span><span class="va">theta</span>, y <span class="op">=</span> <span class="va">all21</span><span class="op">$</span><span class="va">onfit</span>, n <span class="op">=</span> <span class="va">all21</span><span class="op">$</span><span class="va">N</span>, Xm <span class="op">=</span> <span class="va">X_all</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1505</span><span class="op">)</span></span>
+<span><span class="va">run_all</span> <span class="op">&lt;-</span> <span class="fu">metropolis</span><span class="op">(</span><span class="va">log_post_all</span>, <span class="va">init</span>, <span class="va">prop_cov</span>, <span class="fl">10000</span><span class="op">)</span></span>
+<span><span class="va">post_all</span> <span class="op">&lt;-</span> <span class="va">run_all</span><span class="op">[</span><span class="fl">5001</span><span class="op">:</span><span class="fl">10000</span>, <span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ci_text</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">summ_post</span><span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html">transmute</a></span><span class="op">(</span></span>
+<span>      <span class="va">Parameter</span>,</span>
+<span>      value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.3f (%.3f to %.3f)"</span>, <span class="va">mean</span>, <span class="va">`2.5%`</span>, <span class="va">`97.5%`</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  `15 orchards` <span class="op">=</span> <span class="va">post2</span>,</span>
+<span>  `6 new, prior from 15` <span class="op">=</span> <span class="va">post_update</span>,</span>
+<span>  `All 21` <span class="op">=</span> <span class="va">post_all</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">ci_text</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://purrr.tidyverse.org/reference/imap.html">imap</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">d</span>, <span class="va">nm</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span><span class="va">d</span>, <span class="op">!</span><span class="op">!</span><span class="va">nm</span> <span class="op">:=</span> <span class="va">value</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://purrr.tidyverse.org/reference/reduce.html">reduce</a></span><span class="op">(</span><span class="va">left_join</span>, by <span class="op">=</span> <span class="st">"Parameter"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-updating" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-updating-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;15.3: Posterior means and 95% credibility intervals of the coefficients (binomial likelihood): first 15 orchards with a noninformative prior; six new orchards with the first posterior as prior; and all 21 orchards together with a noninformative prior.
+</figcaption><div aria-describedby="tbl-updating-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 29%">
+<col style="width: 29%">
+<col style="width: 29%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">15 orchards</th>
+<th style="text-align: left;">6 new, prior from 15</th>
+<th style="text-align: left;">All 21</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">alpha0</td>
+<td style="text-align: left;">-2.215 (-2.512 to -1.914)</td>
+<td style="text-align: left;">-2.360 (-2.651 to -2.061)</td>
+<td style="text-align: left;">-2.204 (-2.458 to -1.946)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alpha1</td>
+<td style="text-align: left;">0.110 (-0.016 to 0.232)</td>
+<td style="text-align: left;">0.192 (0.120 to 0.259)</td>
+<td style="text-align: left;">0.187 (0.099 to 0.280)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alpha2</td>
+<td style="text-align: left;">-0.429 (-0.774 to -0.095)</td>
+<td style="text-align: left;">-0.606 (-0.867 to -0.349)</td>
+<td style="text-align: left;">-0.683 (-0.987 to -0.352)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alpha3</td>
+<td style="text-align: left;">-0.011 (-0.145 to 0.114)</td>
+<td style="text-align: left;">0.034 (-0.058 to 0.127)</td>
+<td style="text-align: left;">-0.018 (-0.131 to 0.088)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>ข้อมูล 6 สวนใหม่เปลี่ยน posterior ไปจากเดิมพอสมควร ผลของ CDD เพิ่มขึ้นและช่วงความน่าเชื่อแคบลงจนไม่ครอบศูนย์ ผลของฝนเป็นลบชัดขึ้น การวิเคราะห์ต่อเนื่องสองขั้น (ใช้ posterior เป็น prior) ให้ผลใกล้กับการวิเคราะห์ทั้ง 21 สวนพร้อมกัน ซึ่งเป็นสมบัติที่ควรเป็นของการวิเคราะห์แบบ Bayesian เมื่อ prior ที่ส่งต่อแทน posterior เดิมได้ดี ความต่างที่เหลือ เช่น จุดตัดแกน มาจากการประมาณ posterior ด้วย normal distribution ที่เป็นอิสระต่อกันของแต่ละสัมประสิทธิ์ ซึ่งละทิ้งสหสัมพันธ์ระหว่างสัมประสิทธิ์ไป ถ้าต้องการส่งต่อให้ครบ ควรใช้ multivariate normal ที่มี covariance ของ posterior หรือวิเคราะห์ข้อมูลทั้งหมดพร้อมกัน</p>
+<p>ในแง่ชีววิทยา ข้อมูลอีกหนึ่งปีดูเหมือนช่วยยืนยันว่า CDD และฝนมีผลต่อ latent infection แต่ความแม่นนี้เป็นภาพลวงส่วนหนึ่ง เพราะตารางนี้ใช้ likelihood แบบ binomial ซึ่งไม่รับ overdispersion ระหว่างสวน แต่ละสวนจึงถูกนับว่ามีข้อมูลเท่ากับผล 100 ผลที่เป็นอิสระต่อกัน ทั้งที่จริงมีข้อมูลน้อยกว่านั้นมาก ถ้าใช้ beta-binomial ช่วงความน่าเชื่อจะกว้างกว่าในตารางนี้ทุกแถว (แบบฝึกหัดข้อ 7) และข้อมูลสมมติ 6 สวนที่เล่มนี้สร้างขึ้นก็ไม่ควรใช้ตีความทางชีววิทยาจริง</p>
+<hr></section><section id="sec-ch15-exercises" class="level2" data-number="15.6"><h2 data-number="15.6" class="anchored" data-anchor-id="sec-ch15-exercises">
+<span class="header-section-number">15.6</span> แบบฝึกหัดท้ายบท</h2>
+<ol type="1">
+<li>
+<strong>frequentist:</strong> ค่าประมาณของจุดตัดแกน CDD ฝน และ ww และ standard error ของแต่ละพารามิเตอร์เป็นเท่าใด เมื่อปรับด้วย quasi-binomial standard error เปลี่ยนไปกี่เท่า</li>
+<li>
+<strong>1,000 รอบ:</strong> trace, density และ autocorrelation (ใช้ <code><a href="https://rdrr.io/r/stats/acf.html">acf()</a></code>) จาก 1,000 รอบที่ไม่มี burn-in เป็นอย่างไร ค่าสถิติเป็นเท่าใด ใกล้กับผลของ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> หรือไม่</li>
+<li>
+<strong>10,000 รอบ ตัด 5,000:</strong> การเปลี่ยนจำนวนรอบและ burn-in มีความหมายอย่างไร trace, density และ autocorrelation เปลี่ยนไปอย่างไร ค่าสถิติใกล้กับ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> มากขึ้นหรือไม่</li>
+<li>
+<strong>ตีความ:</strong> สรุป posterior ของ <span class="math inline">\(\alpha_0\)</span> และ <span class="math inline">\(\alpha_3\)</span> เป็นย่อหน้าเดียวในบริบทแบบ Bayesian และคำนวณความน่าจะเป็นที่ <span class="math inline">\(\alpha_3 &gt; 0\)</span>
+</li>
+<li>
+<strong>ส่งต่อ prior:</strong> จากผลของแบบฝึกหัดที่ 3 เขียน posterior ของ <span class="math inline">\(\alpha_0\)</span> ถึง <span class="math inline">\(\alpha_3\)</span> ในรูปที่ใช้เป็น prior ในภาษา BUGS ได้ (ค่าเฉลี่ยและ precision) แล้วเขียนในรูปที่ <code>brms</code> ใช้ (ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐาน)</li>
+<li>
+<strong>ข้อมูลใหม่:</strong> เครื่องมือใดใช้ตรวจการลู่เข้า ค่าสถิติจาก 1,000 รอบและจาก 10,000 รอบ (ตัด 5,000) ต่างกันอย่างไร ช่วงความน่าเชื่อ 95% หลังเพิ่มข้อมูลใหม่ต่างจากเดิมเพียงใด และข้อมูลอีกหนึ่งปีมีคุณค่าแค่ไหนในเชิงชีววิทยา</li>
+<li>
+<strong>overdispersion:</strong> ทำการปรับปรุงด้วยข้อมูลใหม่ (แบบฝึกหัดที่ 5) ซ้ำโดยใช้ likelihood แบบ beta-binomial ส่งต่อ prior ของ <span class="math inline">\(\rho\)</span> ด้วย beta distribution ที่มีค่าเฉลี่ยและความแปรปรวนเท่ากับ posterior ของ <span class="math inline">\(\rho\)</span> ผลต่างจากแบบ binomial อย่างไร</li>
+<li>
+<strong>(ขั้นสูง) random effect:</strong> แบบจำลองอีกแบบสำหรับ overdispersion คือใส่ random effect ระดับสวน <span class="math inline">\(\text{logit}(p_i) = \ldots + u_i\)</span>, <span class="math inline">\(u_i \sim N(0, \sigma_u^2)\)</span> ถ้ามี <code>brms</code> ฟิตด้วย <code>brm(onfit | trials(N) ~ CDD + rain + ww + (1 | orchard), family = binomial)</code> (ต้องสร้างคอลัมน์ <code>orchard</code> ก่อน) แล้วเทียบกับผลของ beta-binomial</li>
+</ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
+<p><span class="citation" data-cites="mila2004bayesian">Mila and Carriquiry (<a href="references.html#ref-mila2004bayesian" role="doc-biblioref">2004</a>)</span> เป็นบทความสั้นที่แนะนำการวิเคราะห์แบบ Bayesian ในงานโรคพืช <span class="citation" data-cites="mila2006pistachio">Mila and Michailides (<a href="references.html#ref-mila2006pistachio" role="doc-biblioref">2006</a>)</span> ใช้วิธี Bayesian ปรับปรุงการทำนายโรค panicle and shoot blight ของพิสตาชิโอ ซึ่งเป็นที่มาของแบบฝึกหัดนี้ <span class="citation" data-cites="mila2005pistachio">Mila et al. (<a href="references.html#ref-mila2005pistachio" role="doc-biblioref">2005</a>)</span> รายงานผลของ latent infection และสภาพอากาศต่อโรค ส่วน <span class="citation" data-cites="mila2011bayesian">Mila and Ngugi (<a href="references.html#ref-mila2011bayesian" role="doc-biblioref">2011</a>)</span> ใช้วิธี Bayesian ใน meta-analysis</p>
+
+
+<div class="no-row-height column-margin column-container"><div id="ref-mila2004bayesian" class="csl-entry" role="listitem">
+Mila, A. L., and A. L. Carriquiry. 2004. <span>“<span>Bayesian</span> Analysis in Plant Pathology.”</span> <em>Phytopathology</em> 94 (9): 1027–30. <a href="https://doi.org/10.1094/PHYTO.2004.94.9.1027">https://doi.org/10.1094/PHYTO.2004.94.9.1027</a>.
+</div><div id="ref-mila2006pistachio" class="csl-entry" role="listitem">
+Mila, Asimina L., and Themis J. Michailides. 2006. <span>“Use of <span>Bayesian</span> Methods to Improve Prediction of Panicle and Shoot Blight Severity of Pistachio in <span>California</span>.”</span> <em>Phytopathology</em> 96 (10): 1142–47. <a href="https://doi.org/10.1094/PHYTO-96-1142">https://doi.org/10.1094/PHYTO-96-1142</a>.
+</div><div id="ref-mila2005pistachio" class="csl-entry" role="listitem">
+Mila, A. L., G. F. Driever, D. P. Morgan, and T. J. Michailides. 2005. <span>“Effects of Latent Infection, Temperature, Precipitation, and Irrigation on Panicle and Shoot Blight of Pistachio in <span>California</span>.”</span> <em>Phytopathology</em> 95 (8): 926–32. <a href="https://doi.org/10.1094/PHYTO-95-0926">https://doi.org/10.1094/PHYTO-95-0926</a>.
+</div><div id="ref-mila2011bayesian" class="csl-entry" role="listitem">
+Mila, A. L., and H. K. Ngugi. 2011. <span>“A <span>Bayesian</span> Approach to Meta-Analysis of Plant Pathology Studies.”</span> <em>Phytopathology</em> 101 (1): 42–51. <a href="https://doi.org/10.1094/PHYTO-03-10-0070">https://doi.org/10.1094/PHYTO-03-10-0070</a>.
+</div></div>
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./14-bayesian-introduction.html" class="pagination-link" aria-label="Introduction to Bayesian Methods">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./16-survival-analysis.html" class="pagination-link" aria-label="Survival Analysis of Time-to-Event Data in Botanical Epidemiology">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/15-bayesian-methods.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+</body></html>

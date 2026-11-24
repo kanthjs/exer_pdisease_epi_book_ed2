@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>25&nbsp; Yield Loss Estimation – Exercise in Plant Disease Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./27-modeling-yield-loss.html" rel="next">
+<link href="./25-intrarater-interrater-agreement.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./26-yield-loss-estimation.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exercise in Plant Disease Epidemiology</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Exercise-in-Plant-Disease-Epidemiology.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-key-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Key Distributions and Models in Epidemiology with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-models-of-disease-progress.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-visualizing-describing-dpc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-analysis-of-spatial-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-patterns-distributions-and-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-chaotic-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-natural-enemies-virus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-distance-based-point-patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Distance-Based Statistics for Analyzing Spatial Point Pattern Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-disease-spread-focus-expansion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulation of Disease Spread and Focus Expansion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-small-directed-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generation and Comparative Topological Analysis of Small-Size Directed Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-airborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Quantification of Airborne Plant Pathogens</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-soilborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Quantification of Soilborne Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-epidemiology-games.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Epidemiology Simulation Games</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-bayesian-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-bayesian-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-sequential-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sequential Sampling for Disease Incidence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-life-cycle-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measure of Life-Cycle Traits of a Biotrophic Pathogen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-population-genetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-gene-deployment-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-natural-plant-populations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Disease Influence on the Growth and Structure of Natural Plant Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pathogen-induced-mortality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-disease-severity-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Disease Severity Assessment Training Using DiseasePro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-intrarater-interrater-agreement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-yield-loss-estimation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-modeling-yield-loss.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-crop-growth-yield-simulator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-sanitation-vectors-susceptibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-spatial-autocorrelation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./31-binary-decision-risk-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./32-roc-action-thresholds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./33-economics-and-decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Economics and Decision Making</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">ในบทนี้</h2>
+   
+  <ul>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
+  <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">25.1</span> บทนำ</a></li>
+  <li><a href="#sec-errors-in-variables" id="toc-sec-errors-in-variables" class="nav-link" data-scroll-target="#sec-errors-in-variables"><span class="header-section-number">25.2</span> ความคลาดเคลื่อนในตัวแปรอิสระ</a></li>
+  <li><a href="#sec-sim-attenuation" id="toc-sec-sim-attenuation" class="nav-link" data-scroll-target="#sec-sim-attenuation"><span class="header-section-number">25.3</span> การจำลองผลของการแก้ความชัน</a></li>
+  <li><a href="#sec-layout" id="toc-sec-layout" class="nav-link" data-scroll-target="#sec-layout"><span class="header-section-number">25.4</span> การออกแบบการทดลอง: ผังแปลงแบบเป็นระบบกับแบบสุ่ม</a></li>
+  <li><a href="#sec-disease-measurement" id="toc-sec-disease-measurement" class="nav-link" data-scroll-target="#sec-disease-measurement"><span class="header-section-number">25.5</span> การวัดโรค: วันเดียวหรือตลอดฤดู</a></li>
+  <li><a href="#sec-plot-design" id="toc-sec-plot-design" class="nav-link" data-scroll-target="#sec-plot-design"><span class="header-section-number">25.6</span> หลักการออกแบบแปลงทดลองประเมินความสูญเสียผลผลิต</a></li>
+  <li><a href="#sec-ch26-exercises" id="toc-sec-ch26-exercises" class="nav-link" data-scroll-target="#sec-ch26-exercises"><span class="header-section-number">25.7</span> แบบฝึกหัดท้ายบท</a></li>
+  <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/26-yield-loss-estimation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title"><span id="sec-yield-loss-estimation" class="quarto-section-identifier"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><!-- เรียบเรียงจาก Chapter 26: Yield Loss Estimation (Michael W. Shaw), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     พี่ต้นข้าว (22 พ.ย. 2026): ข้อมูลใน tbl-layout-data และ tbl-septoria-data พิมพ์ตาม Table 26.1 และ 26.2 ของต้นฉบับ
+     (ไฟล์ yle1.txt และ yle2.txt มีข้อมูลชุดเดียวกับในตาราง) Table 26.1 เป็นข้อมูลจำลองของผู้เขียนต้นฉบับ
+     Table 26.2 มาจากการทดลองจริงที่ปรับผลผลิตปลอดโรคให้เท่ากันทุกปี
+     AUDPC ใน Table 26.2 คิดช่วงห่างระหว่างการประเมินแต่ละครั้งเป็น 1 หน่วย ค่าของแปลง 4 ปี 1986 ในต้นฉบับ (3) คำนวณได้ 2.5
+     ร่างก่อนหน้าใช้ข้อมูลจำลองแทนตารางของต้นฉบับ และพิมพ์ค่าความชันที่แก้แล้วผิด (-5.15) --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
+<p>บทนี้ใช้ <code>tidyverse</code> วิเคราะห์ความสัมพันธ์ระหว่างปริมาณโรคกับผลผลิต ข้อมูลมาจากตาราง 26.1 และ 26.2 ของต้นฉบับ ซึ่งมีให้ในไฟล์ <code>yle1.txt</code> และ <code>yle2.txt</code> ด้วย ผู้อ่านควรคุ้นเคยกับการถดถอยเชิงเส้นและการถดถอยพหุคูณ ต้นฉบับแนะนำให้ลองพล็อตข้อมูลด้วยมือบนกระดาษกราฟก่อน เพราะทำให้ต้องดูข้อมูลทีละจุด</p>
+<p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
+<ul>
+<li>แยกความสูญเสียผลผลิตโดยตรง (direct loss) ออกจากความสูญเสียโดยอ้อม (indirect loss)</li>
+<li>อธิบายปัญหาความคลาดเคลื่อนในตัวแปรอิสระ (errors-in-variables) และเหตุที่การถดถอยแบบกำลังสองน้อยที่สุด (ordinary least squares; OLS) ประเมินความเสียหายจากโรคต่ำกว่าจริง</li>
+<li>แก้ความชันด้วย reliability ratio (<span class="math inline">\(\lambda_{rel}\)</span>) และเข้าใจราคาที่ต้องจ่ายสำหรับการแก้นี้</li>
+<li>อธิบายว่าทำไมผังแปลงแบบเป็นระบบ (systematic layout) จึงให้ความสัมพันธ์ระหว่างโรคกับผลผลิตที่ผิดได้</li>
+<li>เปรียบเทียบการใช้ severity ณ วันเดียวกับ AUDPC เป็นตัวแทนปริมาณโรคตลอดฤดู</li>
+</ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="25.1"><h2 data-number="25.1" class="anchored" data-anchor-id="บทนำ">
+<span class="header-section-number">25.1</span> บทนำ</h2>
+<p>โรคทำให้ผลผลิตสูญเสียได้ทั้งโดยตรงและโดยอ้อม ความสูญเสียโดยอ้อมขึ้นกับปัจจัยทางสังคมและเศรษฐกิจ เช่น รอยตำหนิบนผลไม้อาจไม่มีผลเลยถ้าผลผลิตนั้นส่งโรงงานทำน้ำผลไม้ แต่ทำให้เสียหายมากถ้าส่งขายผ่านห้างค้าปลีก ความสูญเสียโดยตรงมักเกิดจากการที่โรคทำลายเนื้อเยื่อพืชหรือดึงผลผลิตจากการสังเคราะห์แสงไปใช้ ผลผลิตที่เก็บเกี่ยวได้จึงลดลง การรู้ว่าโรคลดผลผลิตเท่าใดช่วยให้ตัดสินใจจัดการโรคได้เหมาะสม เช่น ต้นทุนกับผลตอบแทนของการพ่นสารประเมินไม่ได้ ถ้าไม่รู้ว่าการพ่นสารเพิ่มผลผลิตได้เท่าใด <span class="citation" data-cites="shaw2015 teng1987">(<a href="references.html#ref-shaw2015" role="doc-biblioref">Shaw 2015</a>; <a href="references.html#ref-teng1987" role="doc-biblioref">Teng 1987</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>ความสัมพันธ์ระหว่างโรคกับผลผลิตประมาณได้จากการทดลองในกระถาง ในแปลงทดลองขนาดเล็กหรือใหญ่ หรือจากข้อมูลสำรวจ การทดลองในกระถางช่วยให้เข้าใจสรีรวิทยา แต่ผลอาจนำไปใช้กับแปลงปลูกไม่ได้โดยตรงเพราะการชดเชยและการแข่งขันระหว่างต้น ส่วนข้อมูลสำรวจใช้กับการจัดการได้ทันที แต่แปลผลยาก เพราะปัจจัยการจัดการและปัจจัยอื่นจำนวนมากปนกัน บทนี้จึงเน้นการทดลองในแปลงขนาดกลาง</p>
+<p>ถ้าใช้สารป้องกันกำจัดเชื้อราสร้างระดับโรคที่ต่างกัน ก็มีปัญหาเรื่องกรรมวิธีควบคุม เพราะสารบางชนิดมีผลทางสรีรวิทยาต่อพืชแม้ไม่มีโรค เช่น ช่วยให้ใบเขียวนานขึ้น หรือมีผลต่อเชื้อราไมคอร์ไรซา เอนโดไฟต์ และจุลินทรีย์บนผิวใบ ผลของสารจึงปนกับผลของโรค ในทางทฤษฎี วิธีที่สอดคล้องที่สุดคือใช้แบบจำลองการเจริญเติบโตของพืชที่รวมผลของเชื้อต่อสรีรวิทยา (ดู <a href="28-crop-growth-yield-simulator.html" class="quarto-xref"><span>Chapter 27</span></a>) แต่วิธีนั้นซับซ้อนเกินไปสำหรับงานส่วนใหญ่ บทนี้จึงใช้การถดถอยเชิงประจักษ์ ซึ่ง <span class="citation" data-cites="pfender2009">Pfender (<a href="references.html#ref-pfender2009" role="doc-biblioref">2009</a>)</span> เป็นตัวอย่างงานเต็มรูปแบบที่ใช้แนวทางนี้</p>
+<div class="no-row-height column-margin column-container"></div><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com">patchwork</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"R"</span>, <span class="st">"prose-helpers.R"</span><span class="op">)</span><span class="op">)</span> <span class="co"># sig_word(): Thai wording for P values</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-errors-in-variables" class="level2 page-columns page-full" data-number="25.2"><h2 data-number="25.2" class="anchored" data-anchor-id="sec-errors-in-variables">
+<span class="header-section-number">25.2</span> ความคลาดเคลื่อนในตัวแปรอิสระ</h2>
+<p>การถดถอยเชิงเส้นแบบมาตรฐาน</p>
+<p><span id="eq-ols-standard"><span class="math display">\[
+Y = \alpha + \beta X + \varepsilon
+\tag{25.1}\]</span></span></p>
+<p>สมมติว่าตัวแปรอิสระ <span class="math inline">\(X\)</span> (ปริมาณโรค) วัดได้โดยไม่มีความคลาดเคลื่อน และความคลาดเคลื่อน <span class="math inline">\(\varepsilon\)</span> อยู่ในตัวแปรตาม <span class="math inline">\(Y\)</span> (ผลผลิต) เท่านั้น แต่ปริมาณโรควัดได้ยาก (ดู <a href="24-disease-severity-assessment.html" class="quarto-xref"><span>Chapter 23</span></a> และ <a href="25-intrarater-interrater-agreement.html" class="quarto-xref"><span>Chapter 24</span></a>) ค่าประมาณโรคในแปลงหนึ่งจากการสุ่มตัวอย่างมักมีสัมประสิทธิ์ความแปรผัน (CV) สูง และความคลาดเคลื่อนมักแปรผันตามค่าเฉลี่ย ขณะที่ผลผลิตจากแปลงที่สม่ำเสมอและเก็บเกี่ยวอย่างดีอาจมี CV เพียงราว 5% <span class="citation" data-cites="shaw2015">(<a href="references.html#ref-shaw2015" role="doc-biblioref">Shaw 2015</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>ถ้าค่าที่สังเกตได้คือ <span class="math inline">\(X_{obs} = X_{true} + u\)</span> โดย <span class="math inline">\(u\)</span> คือความคลาดเคลื่อนในการวัดโรค ความชันจาก OLS (<span class="math inline">\(b_{OLS}\)</span>) จะเข้าใกล้ศูนย์กว่าความชันจริง (<span class="math inline">\(b_{true}\)</span>) เกือบเสมอ เรียกว่า attenuation bias หรือ regression dilution</p>
+<p><span id="eq-reliability-ratio"><span class="math display">\[
+\operatorname{E}(b_{OLS}) \approx \lambda_{rel} \, b_{true}, \qquad \lambda_{rel} = \frac{\operatorname{Var}(X_{true})}{\operatorname{Var}(X_{obs})} = \frac{\operatorname{Var}(X_{obs}) - \operatorname{Var}(u)}{\operatorname{Var}(X_{obs})}
+\tag{25.2}\]</span></span></p>
+<p><span class="math inline">\(\lambda_{rel}\)</span> คือ reliability ratio ซึ่งมีค่าน้อยกว่า 1 เมื่อ <span class="math inline">\(\operatorname{Var}(u) &gt; 0\)</span> การถดถอยแบบธรรมดาจึงประเมินความเสียหายจากโรคต่ำกว่าจริง และอาจต่ำกว่ามาก ถ้ารู้ <span class="math inline">\(\operatorname{Var}(u)\)</span> จากการประเมินซ้ำโดยผู้ประเมินอิสระ ก็แก้ความชันได้ <span class="citation" data-cites="shaw2015">(<a href="references.html#ref-shaw2015" role="doc-biblioref">Shaw 2015</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p><span id="eq-b-corrected"><span class="math display">\[
+b_{corrected} = \frac{b_{OLS}}{\lambda_{rel}}
+\tag{25.3}\]</span></span></p>
+<p>มีวิธีลัดที่น่าใช้แต่ผิด คือถดถอยโรคบนผลผลิต (เพราะผลผลิตวัดได้แม่นกว่า) แล้วกลับส่วนความชัน วิธีนี้อาจประเมินความเสียหายสูงเกินจริงอย่างมาก (ดูแบบฝึกหัดข้อ 2) ทางที่ถูกต้องเมื่อรู้ความคลาดเคลื่อนของทั้งสองตัวแปรคือใช้วิธีภาวะน่าจะเป็นสูงสุดสำหรับ errors-in-variables models เช่น Deming regression <span class="citation" data-cites="deming1943">(<a href="references.html#ref-deming1943" role="doc-biblioref">Deming 1943</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div></section><section id="sec-sim-attenuation" class="level2 page-columns page-full" data-number="25.3"><h2 data-number="25.3" class="anchored" data-anchor-id="sec-sim-attenuation">
+<span class="header-section-number">25.3</span> การจำลองผลของการแก้ความชัน</h2>
+<p>เพื่อให้เห็นทั้งผลของ attenuation bias และผลของการแก้ เราจำลองการทดลอง 1,000 ครั้งแบบเดียวกับ Fig. 26.2 ของต้นฉบับ แต่ละครั้งมี 20 แปลง ผลผลิตจริงลดลง 0.1 หน่วยต่อโรคทุก 1% (หน่วยสมมติ) ผลผลิตวัดได้ด้วย CV 5% และโรควัดได้จากการแจกแจงแบบ log-normal ที่มีค่าเฉลี่ยเท่ากับค่าจริงและ CV 50% ตามวิธีที่ต้นฉบับใช้สร้างข้อมูล ความแปรปรวนของความคลาดเคลื่อนในแต่ละการทดลองประมาณจาก CV ที่รู้ ข้อมูลทั้งหมดเป็นข้อมูลจำลอง</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2601</span><span class="op">)</span></span>
+<span><span class="va">b_true</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fl">0.1</span></span>
+<span><span class="va">cv_x</span> <span class="op">&lt;-</span> <span class="fl">0.5</span> <span class="co"># coefficient of variation of disease measurement</span></span>
+<span><span class="va">cv_y</span> <span class="op">&lt;-</span> <span class="fl">0.05</span> <span class="co"># coefficient of variation of yield measurement</span></span>
+<span></span>
+<span><span class="va">simulate_experiment</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span> <span class="op">=</span> <span class="fl">20</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">x_true</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">5</span>, <span class="fl">60</span><span class="op">)</span></span>
+<span>  <span class="va">y_true</span> <span class="op">&lt;-</span> <span class="fl">10</span> <span class="op">+</span> <span class="va">b_true</span> <span class="op">*</span> <span class="va">x_true</span></span>
+<span>  <span class="va">y_obs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">y_true</span>, <span class="va">cv_y</span> <span class="op">*</span> <span class="va">y_true</span><span class="op">)</span></span>
+<span>  <span class="co"># Log-normal measurement error with mean x_true and CV = cv_x</span></span>
+<span>  <span class="va">s2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">cv_x</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="va">x_obs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Lognormal.html">rlnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">x_true</span><span class="op">)</span> <span class="op">-</span> <span class="va">s2</span> <span class="op">/</span> <span class="fl">2</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">s2</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">b_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y_obs</span> <span class="op">~</span> <span class="va">x_obs</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
+<span>  <span class="co"># Error variance from the known CV: E[(cv * x_true)^2], estimated from x_obs</span></span>
+<span>  <span class="va">var_u</span> <span class="op">&lt;-</span> <span class="va">cv_x</span><span class="op">^</span><span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x_obs</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">cv_x</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="va">lambda</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">x_obs</span><span class="op">)</span> <span class="op">-</span> <span class="va">var_u</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">x_obs</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>OLS <span class="op">=</span> <span class="va">b_ols</span>, lambda <span class="op">=</span> <span class="va">lambda</span>,</span>
+<span>         Corrected <span class="op">=</span> <span class="kw">if</span> <span class="op">(</span><span class="va">lambda</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="va">b_ols</span> <span class="op">/</span> <span class="va">lambda</span> <span class="kw">else</span> <span class="cn">NA_real_</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">sims</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html">map_dfr</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">1000</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="fu">simulate_experiment</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">sim_summary</span> <span class="op">&lt;-</span> <span class="va">sims</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>    med_ols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">OLS</span><span class="op">)</span>, share_attenuated <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">OLS</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">b_true</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    med_corr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">Corrected</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>    share_double <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">Corrected</span> <span class="op">&lt;</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">b_true</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>    share_no_corr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">Corrected</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plot_sims</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">df</span>, <span class="va">var</span>, <span class="va">title</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="op">{</span><span class="op">{</span> <span class="va">var</span> <span class="op">}</span><span class="op">}</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">40</span>, fill <span class="op">=</span> <span class="st">"grey70"</span>, colour <span class="op">=</span> <span class="st">"black"</span>, linewidth <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">b_true</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian</a></span><span class="op">(</span>xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.6</span>, <span class="fl">0.02</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Estimated slope"</span>, y <span class="op">=</span> <span class="st">"Number of experiments"</span>, title <span class="op">=</span> <span class="va">title</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">plot_sims</span><span class="op">(</span><span class="va">sims</span>, <span class="va">OLS</span>, <span class="st">"A. OLS"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">plot_sims</span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">sims</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">Corrected</span><span class="op">)</span><span class="op">)</span>, <span class="va">Corrected</span>, <span class="st">"B. Corrected"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-attenuation-sims" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-attenuation-sims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="26-yield-loss-estimation_files/figure-html/fig-attenuation-sims-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-attenuation-sims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;25.1: Slopes estimated from 1,000 simulated experiments with 20 plots each, in which yield declined by 0.1 units per 1% disease (vertical dashed line) and disease was measured with a coefficient of variation of 50%. A: ordinary least squares; B: corrected with the reliability ratio. Experiments with a non-positive reliability ratio are omitted from B.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>ใน <a href="#fig-attenuation-sims" class="quarto-xref">รูปที่&nbsp;<span>25.1</span></a> A ความชันจาก OLS เข้าใกล้ศูนย์กว่าค่าจริงใน 99% ของการทดลอง และค่ามัธยฐานเท่ากับ -0.049 หรือราวครึ่งหนึ่งของความชันจริง เมื่อแก้ด้วย reliability ratio (<a href="#fig-attenuation-sims" class="quarto-xref">รูปที่&nbsp;<span>25.1</span></a> B) ค่ามัธยฐานขยับเป็น -0.123 ซึ่งใกล้ค่าจริงขึ้นมาก แต่การกระจายกว้างขึ้นมาก ร้อยละ 24 ของการทดลองให้ความชันที่แก้แล้วชันกว่าค่าจริงเกินสองเท่า และอีก 3.2% แก้ไม่ได้เลยเพราะ <span class="math inline">\(\lambda_{rel} \le 0\)</span> (ความแปรปรวนที่สังเกตได้น้อยกว่าความแปรปรวนของความคลาดเคลื่อนที่ประมาณไว้) การแก้จึงได้คำตอบที่ถูกโดยเฉลี่ย แต่การทดลองแต่ละครั้งอาจได้ค่าที่สูงเกินจริงมาก ทางแก้ที่ดีกว่าคือลดความคลาดเคลื่อนของการวัดโรค และสร้างช่วงของปริมาณโรคให้กว้าง</p>
+</section><section id="sec-layout" class="level2 page-columns page-full" data-number="25.4"><h2 data-number="25.4" class="anchored" data-anchor-id="sec-layout">
+<span class="header-section-number">25.4</span> การออกแบบการทดลอง: ผังแปลงแบบเป็นระบบกับแบบสุ่ม</h2>
+<p>เราควบคุมปริมาณโรค ซึ่งเป็นตัวแปรอิสระของการศึกษา ได้ไม่ดีนัก กรรมวิธีพ่นสารเดียวกันไม่ได้ให้ปริมาณโรคเท่ากันเสมอ จุดมุ่งหมายของการทดลองจึงควรเป็นการสร้างปริมาณโรคให้มีช่วงกว้างและมีกรรมวิธีจำนวนมาก แต่ยังต้องรักษาหลักการออกแบบที่ดีไว้ ต้นฉบับสร้างข้อมูลจำลองสองชุดเพื่อแสดงเรื่องนี้ ทั้งสองชุดมีความอุดมสมบูรณ์ของดินเพิ่มขึ้นตามลำดับแปลง และผลผลิตจริงลดลง 2 หน่วยต่อโรคทุก 1 หน่วย ปริมาณโรคที่สังเกตได้มีความคลาดเคลื่อนแบบ log-normal ที่มี CV 50% และผลผลิตมี CV 5% (หน่วยสมมติ)</p>
+<ul>
+<li>
+<strong>ผังแบบเป็นระบบ:</strong> แปลงเรียงเป็นแถว และเริ่มกรรมวิธีของแต่ละแปลงช้ากว่าแปลงก่อนหน้าหนึ่งสัปดาห์ ผังนี้สะดวกและลดการปนเปื้อนข้ามแปลง เพราะแปลงที่โรคน้อยไม่ได้อยู่ติดแปลงที่โรคมาก</li>
+<li>
+<strong>ผังแบบสุ่ม:</strong> ความสัมพันธ์ระหว่างตำแหน่งแปลงกับความอุดมสมบูรณ์ และระหว่างโรคกับผลผลิตเหมือนเดิม แต่สุ่มกรรมวิธีให้แปลง</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">layout_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>layout <span class="op">=</span> <span class="st">"Systematic"</span>, plot <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">20</span>,</span>
+<span>         disease <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">1.0</span>, <span class="fl">1.0</span>, <span class="fl">2.7</span>, <span class="fl">1.0</span>, <span class="fl">1.0</span>, <span class="fl">1.6</span>, <span class="fl">3.0</span>, <span class="fl">1.3</span>,</span>
+<span>                     <span class="fl">2.8</span>, <span class="fl">3.4</span>, <span class="fl">3.0</span>, <span class="fl">1.7</span>, <span class="fl">2.2</span>, <span class="fl">4.4</span>, <span class="fl">2.2</span>, <span class="fl">3.4</span>, <span class="fl">7.5</span>, <span class="fl">2.5</span><span class="op">)</span>,</span>
+<span>         yield <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">20.5</span>, <span class="fl">21.2</span>, <span class="fl">21.9</span>, <span class="fl">22.3</span>, <span class="fl">22.9</span>, <span class="fl">23.6</span>, <span class="fl">24.2</span>, <span class="fl">24.9</span>, <span class="fl">25.4</span>, <span class="fl">26.0</span>,</span>
+<span>                   <span class="fl">26.6</span>, <span class="fl">27.3</span>, <span class="fl">27.8</span>, <span class="fl">28.6</span>, <span class="fl">28.9</span>, <span class="fl">29.6</span>, <span class="fl">30.3</span>, <span class="fl">30.8</span>, <span class="fl">31.4</span>, <span class="fl">32.0</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>layout <span class="op">=</span> <span class="st">"Randomized"</span>, plot <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">20</span>,</span>
+<span>         disease <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="fl">0.3</span>, <span class="fl">8.1</span>, <span class="fl">5.2</span>, <span class="fl">1.8</span>, <span class="fl">3.5</span>, <span class="fl">1.2</span>, <span class="fl">1.4</span>, <span class="fl">1.5</span>, <span class="fl">0.9</span>,</span>
+<span>                     <span class="fl">7.1</span>, <span class="fl">0.7</span>, <span class="fl">1.8</span>, <span class="fl">1.1</span>, <span class="fl">2.0</span>, <span class="fl">1.8</span>, <span class="fl">2.9</span>, <span class="fl">2.3</span>, <span class="fl">1.3</span>, <span class="fl">2.3</span><span class="op">)</span>,</span>
+<span>         yield <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">18.2</span>, <span class="fl">21.6</span>, <span class="fl">17.1</span>, <span class="fl">16.8</span>, <span class="fl">24.2</span>, <span class="fl">19.2</span>, <span class="fl">21.5</span>, <span class="fl">23.2</span>, <span class="fl">25.1</span>, <span class="fl">28.4</span>,</span>
+<span>                   <span class="fl">24.6</span>, <span class="fl">30.1</span>, <span class="fl">29.4</span>, <span class="fl">29.7</span>, <span class="fl">27.4</span>, <span class="fl">33.6</span>, <span class="fl">31.7</span>, <span class="fl">34.8</span>, <span class="fl">37.8</span>, <span class="fl">32.0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>layout <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">layout</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Systematic"</span>, <span class="st">"Randomized"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">layout_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">layout</span>, values_from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">disease</span>, <span class="va">yield</span><span class="op">)</span>, names_glue <span class="op">=</span> <span class="st">"{layout} {.value}"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">plot</span>, <span class="va">`Systematic disease`</span>, <span class="va">`Systematic yield`</span>, <span class="va">`Randomized disease`</span>, <span class="va">`Randomized yield`</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-layout-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-layout-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;25.1: Yield and measured disease severity in two simulated experiments with a systematic and a randomized layout (Table 26.1 of the original exercise; arbitrary units).
+</figcaption><div aria-describedby="tbl-layout-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 24%">
+<col style="width: 22%">
+<col style="width: 24%">
+<col style="width: 22%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: right;">plot</th>
+<th style="text-align: right;">Systematic disease</th>
+<th style="text-align: right;">Systematic yield</th>
+<th style="text-align: right;">Randomized disease</th>
+<th style="text-align: right;">Randomized yield</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">20.5</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">18.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">21.2</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">21.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">21.9</td>
+<td style="text-align: right;">8.1</td>
+<td style="text-align: right;">17.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">22.3</td>
+<td style="text-align: right;">5.2</td>
+<td style="text-align: right;">16.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">22.9</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">24.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">23.6</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">19.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">24.2</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">21.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">24.9</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">23.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">25.4</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">25.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">26.0</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">28.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">26.6</td>
+<td style="text-align: right;">7.1</td>
+<td style="text-align: right;">24.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">27.3</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">30.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">27.8</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">29.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">28.6</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">29.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">28.9</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">27.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">29.6</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">33.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">30.3</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">31.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">30.8</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">34.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">7.5</td>
+<td style="text-align: right;">31.4</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">37.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">32.0</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">32.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">layout_fits</span> <span class="op">&lt;-</span> <span class="va">layout_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/nest.html">nest</a></span><span class="op">(</span>.by <span class="op">=</span> <span class="va">layout</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    simple <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">data</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">yield</span> <span class="op">~</span> <span class="va">disease</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="st">"disease"</span>, <span class="op">]</span><span class="op">)</span>,</span>
+<span>    with_plot <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">data</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">yield</span> <span class="op">~</span> <span class="va">disease</span> <span class="op">+</span> <span class="va">plot</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="st">"disease"</span>, <span class="op">]</span><span class="op">)</span>,</span>
+<span>    r_disease_plot <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">data</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">disease</span>, <span class="va">d</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">lf</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">lay</span>, <span class="va">model</span>, <span class="va">stat</span><span class="op">)</span> <span class="va">layout_fits</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">layout</span> <span class="op">==</span> <span class="va">lay</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html">pull</a></span><span class="op">(</span><span class="op">{</span><span class="op">{</span> <span class="va">model</span> <span class="op">}</span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">stat</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Approximate reliability ratio for the randomized experiment (question 2c of the original)</span></span>
+<span><span class="va">rnd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">layout_df</span>, <span class="va">layout</span> <span class="op">==</span> <span class="st">"Randomized"</span><span class="op">)</span></span>
+<span><span class="va">var_obs_rnd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">rnd</span><span class="op">$</span><span class="va">disease</span><span class="op">)</span></span>
+<span><span class="va">var_u_rnd</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">cv_x</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">rnd</span><span class="op">$</span><span class="va">disease</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span></span>
+<span><span class="va">lambda_rnd</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">var_obs_rnd</span> <span class="op">-</span> <span class="va">var_u_rnd</span><span class="op">)</span> <span class="op">/</span> <span class="va">var_obs_rnd</span></span>
+<span><span class="va">b_rnd</span> <span class="op">&lt;-</span> <span class="fu">lf</span><span class="op">(</span><span class="st">"Randomized"</span>, <span class="va">with_plot</span>, <span class="st">"Estimate"</span><span class="op">)</span></span>
+<span><span class="va">b_rnd_corr</span> <span class="op">&lt;-</span> <span class="va">b_rnd</span> <span class="op">/</span> <span class="va">lambda_rnd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">layout_df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">disease</span>, <span class="va">yield</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, colour <span class="op">=</span> <span class="st">"black"</span>, linewidth <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">plot</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">layout</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Measured disease severity"</span>, y <span class="op">=</span> <span class="st">"Yield"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-layout" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-layout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="26-yield-loss-estimation_files/figure-html/fig-layout-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-layout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;25.2: Yield against measured disease severity in the two simulated experiments of the original exercise (arbitrary units). Point labels are plot numbers; lines are simple least-squares fits.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>ในผังแบบเป็นระบบ (<a href="#fig-layout" class="quarto-xref">รูปที่&nbsp;<span>25.2</span></a> ซ้าย) ผลผลิตเพิ่มขึ้นตามปริมาณโรค ความชันจากการถดถอยอย่างง่ายเท่ากับ +1.50 (<span class="math inline">\(P = 6.1\times 10^{-4}\)</span>) ซึ่งเป็นความสัมพันธ์ที่ดีแต่ผิดทิศ สาเหตุคือในผังนี้ทั้งโรคและความอุดมสมบูรณ์เพิ่มขึ้นตามลำดับแปลง (สหสัมพันธ์ระหว่างโรคกับลำดับแปลง <span class="math inline">\(r = 0.70\)</span>) เมื่อใส่ลำดับแปลงในการถดถอยพหุคูณ ความชันของโรคเหลือ -0.013 (<span class="math inline">\(P = 0.41\)</span>) ผลของโรคกับผลของตำแหน่งแปลงจึงแยกออกจากกันไม่ได้ ผังแบบนี้ดูสะดวก แต่ให้ผลที่หลอกได้มาก</p>
+<p>ในผังแบบสุ่ม (<a href="#fig-layout" class="quarto-xref">รูปที่&nbsp;<span>25.2</span></a> ขวา) ความชันจากการถดถอยอย่างง่ายเท่ากับ -1.11 และไม่มีนัยสำคัญ (<span class="math inline">\(P = 0.098\)</span>) เพราะความต่างของความอุดมสมบูรณ์ยังรวมอยู่ในความคลาดเคลื่อน เมื่อใส่ลำดับแปลง ความชันเป็น -0.68 และมีนัยสำคัญ (<span class="math inline">\(P = 0.008\)</span>) แต่ยังห่างจากความชันจริงที่ใช้สร้างข้อมูล (<span class="math inline">\(-2\)</span>) มาก ถ้าประมาณ <span class="math inline">\(\operatorname{Var}(u)\)</span> อย่างหยาบจาก CV 50% กับค่าเฉลี่ยของโรค (<span class="math inline">\((0.5 \times 2.40)^2 = 1.44\)</span>) จะได้ <span class="math inline">\(\lambda_{rel} \approx 0.67\)</span> และความชันที่แก้แล้วประมาณ -1.00 ซึ่งใกล้ค่าจริงขึ้นแต่ยังไม่ถึง ส่วนหนึ่งเพราะการประมาณนี้หยาบ (ความคลาดเคลื่อนแปรผันตามค่าจริงของแต่ละแปลง ไม่ใช่ตามค่าเฉลี่ย) และส่วนหนึ่งเพราะข้อมูล 20 แปลงให้ความชันที่ไม่แน่นอนสูง ดังที่เห็นใน <a href="#fig-attenuation-sims" class="quarto-xref">รูปที่&nbsp;<span>25.1</span></a> ความเสียหายที่ประเมินต่ำไปเช่นนี้ทำให้การควบคุมโรคดูไม่คุ้มค่า ทั้งที่จริงอาจคุ้มค่า</p>
+</section><section id="sec-disease-measurement" class="level2 page-columns page-full" data-number="25.5"><h2 data-number="25.5" class="anchored" data-anchor-id="sec-disease-measurement">
+<span class="header-section-number">25.5</span> การวัดโรค: วันเดียวหรือตลอดฤดู</h2>
+<p>ปัญหาต่อมาคือ ปริมาณโรคเปลี่ยนไปตลอดฤดู แต่ผลผลิตมีค่าเดียว เราจะใช้ปริมาณโรคแบบใดแทนทั้งฤดู ทางแรกคือใช้การประเมินครั้งเดียว ณ วันหรือระยะการเจริญที่ “เป็นตัวแทน” ซึ่งใช้ได้ถ้ารูปร่างของเส้นการพัฒนาของโรคคงที่มาก หรือระยะนั้นสำคัญทางสรีรวิทยาต่อผลผลิต ทางนี้คือ critical-point model (ดู <a href="27-modeling-yield-loss.html" class="quarto-xref"><span>Chapter 26</span></a>) ปัญหาคือ ในปีเดียวกันเส้นการพัฒนาของโรคมักมีรูปร่างคล้ายกัน แต่ต่างกันมากระหว่างปี ข้อมูลปีเดียวจึงมักให้ความสัมพันธ์ที่ดีแต่ทำนายปีอื่นไม่ได้ ทางที่สองคือรวมปริมาณโรคตลอดฤดูเป็นพื้นที่ใต้เส้นการพัฒนาของโรค (AUDPC) ซึ่งเป็นค่าเฉลี่ยถ่วงน้ำหนักของปริมาณโรค</p>
+<p><a href="#tbl-septoria-data" class="quarto-xref">ตารางที่&nbsp;<span>25.2</span></a> แสดงผลผลิตข้าวสาลีและ severity ของโรค Septoria tritici blotch บนใบธง (ร้อยละของพื้นที่ใบ) ในสองปี ข้อมูลมาจากการทดลองจริง แต่ต้นฉบับปรับผลผลิตให้ผลผลิตปลอดโรคเท่ากันทุกปี และแก้ความเอนเอียงของการประเมินเท่าที่ทำได้ AUDPC ในต้นฉบับคิดช่วงห่างระหว่างการประเมินแต่ละครั้ง (ราว 2 สัปดาห์) เป็น 1 หน่วย และเว้นค่าของแปลง 5 ปี 1986 กับแปลง 3 และ 8 ปี 1987 ไว้ให้ผู้เรียนคำนวณ</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">septoria</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">year</span>, <span class="op">~</span><span class="va">plot</span>, <span class="op">~</span><span class="va">yield</span>, <span class="op">~</span><span class="va">`1 Jun`</span>, <span class="op">~</span><span class="va">`15 Jun`</span>, <span class="op">~</span><span class="va">`30 Jun`</span>, <span class="op">~</span><span class="va">`14 Jul`</span>, <span class="op">~</span><span class="va">`28 Jul`</span>, <span class="op">~</span><span class="va">audpc_table</span>,</span>
+<span>  <span class="fl">1986</span>, <span class="fl">1</span>, <span class="fl">8.6</span>, <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">1</span>,    <span class="fl">5</span>,  <span class="fl">5</span>,  <span class="fl">8.5</span>,</span>
+<span>  <span class="fl">1986</span>, <span class="fl">2</span>, <span class="fl">5.6</span>, <span class="fl">0.01</span>, <span class="fl">0.05</span>, <span class="fl">20</span>,   <span class="fl">95</span>, <span class="fl">95</span>, <span class="fl">162.5</span>,</span>
+<span>  <span class="fl">1986</span>, <span class="fl">3</span>, <span class="fl">5.7</span>, <span class="fl">0</span>,    <span class="fl">0.02</span>, <span class="fl">6</span>,    <span class="fl">95</span>, <span class="fl">95</span>, <span class="fl">148.5</span>,</span>
+<span>  <span class="fl">1986</span>, <span class="fl">4</span>, <span class="fl">9.0</span>, <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">1</span>,  <span class="fl">3</span>,  <span class="fl">3</span>,</span>
+<span>  <span class="fl">1986</span>, <span class="fl">5</span>, <span class="fl">5.6</span>, <span class="fl">0.02</span>, <span class="fl">1</span>,    <span class="fl">25</span>,   <span class="fl">95</span>, <span class="fl">95</span>, <span class="cn">NA</span>,</span>
+<span>  <span class="fl">1986</span>, <span class="fl">6</span>, <span class="fl">6.8</span>, <span class="fl">0</span>,    <span class="fl">0.01</span>, <span class="fl">4</span>,    <span class="fl">30</span>, <span class="fl">50</span>, <span class="fl">59</span>,</span>
+<span>  <span class="fl">1986</span>, <span class="fl">7</span>, <span class="fl">7.7</span>, <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">0.05</span>, <span class="fl">10</span>, <span class="fl">25</span>, <span class="fl">22.5</span>,</span>
+<span>  <span class="fl">1986</span>, <span class="fl">8</span>, <span class="fl">7.1</span>, <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">0.05</span>, <span class="fl">25</span>, <span class="fl">30</span>, <span class="fl">40</span>,</span>
+<span>  <span class="fl">1987</span>, <span class="fl">1</span>, <span class="fl">9.0</span>, <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">0</span>,  <span class="fl">0</span>,  <span class="fl">0</span>,</span>
+<span>  <span class="fl">1987</span>, <span class="fl">2</span>, <span class="fl">8.4</span>, <span class="fl">0</span>,    <span class="fl">0.01</span>, <span class="fl">1</span>,    <span class="fl">2</span>,  <span class="fl">15</span>, <span class="fl">10.5</span>,</span>
+<span>  <span class="fl">1987</span>, <span class="fl">3</span>, <span class="fl">8.0</span>, <span class="fl">0</span>,    <span class="fl">0.08</span>, <span class="fl">3</span>,    <span class="fl">5</span>,  <span class="fl">30</span>, <span class="cn">NA</span>,</span>
+<span>  <span class="fl">1987</span>, <span class="fl">4</span>, <span class="fl">8.9</span>, <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">0</span>,  <span class="fl">0</span>,  <span class="fl">0</span>,</span>
+<span>  <span class="fl">1987</span>, <span class="fl">5</span>, <span class="fl">8.5</span>, <span class="fl">0</span>,    <span class="fl">0.01</span>, <span class="fl">2</span>,    <span class="fl">4</span>,  <span class="fl">10</span>, <span class="fl">11</span>,</span>
+<span>  <span class="fl">1987</span>, <span class="fl">6</span>, <span class="fl">7.8</span>, <span class="fl">0</span>,    <span class="fl">0.03</span>, <span class="fl">5</span>,    <span class="fl">8</span>,  <span class="fl">25</span>, <span class="fl">25.5</span>,</span>
+<span>  <span class="fl">1987</span>, <span class="fl">7</span>, <span class="fl">9.1</span>, <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">0</span>,  <span class="fl">1</span>,  <span class="fl">0.5</span>,</span>
+<span>  <span class="fl">1987</span>, <span class="fl">8</span>, <span class="fl">8.8</span>, <span class="fl">0</span>,    <span class="fl">0</span>,    <span class="fl">1</span>,    <span class="fl">1</span>,  <span class="fl">5</span>,  <span class="cn">NA</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Trapezoidal AUDPC with each sampling interval counted as one unit</span></span>
+<span><span class="va">audpc_unit</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">y</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="va">y</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">septoria</span> <span class="op">&lt;-</span> <span class="va">septoria</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rowwise.html">rowwise</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>audpc <span class="op">=</span> <span class="fu">audpc_unit</span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/c_across.html">c_across</a></span><span class="op">(</span><span class="va">`1 Jun`</span><span class="op">:</span><span class="va">`28 Jul`</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">ungroup</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">septoria</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>`AUDPC (table)` <span class="op">=</span> <span class="va">audpc_table</span>, `AUDPC (calculated)` <span class="op">=</span> <span class="va">audpc</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-septoria-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-septoria-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;25.2: Wheat yield and severity of Septoria tritici blotch (% flag leaf area) in two years (Table 26.2 of the original exercise), with AUDPC from the original table and recalculated with each sampling interval counted as one unit. Missing values in the original were left for students to calculate.
+</figcaption><div aria-describedby="tbl-septoria-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 16%">
+<col style="width: 22%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">year</th>
+<th style="text-align: right;">plot</th>
+<th style="text-align: right;">yield</th>
+<th style="text-align: right;">1 Jun</th>
+<th style="text-align: right;">15 Jun</th>
+<th style="text-align: right;">30 Jun</th>
+<th style="text-align: right;">14 Jul</th>
+<th style="text-align: right;">28 Jul</th>
+<th style="text-align: right;">AUDPC (table)</th>
+<th style="text-align: right;">AUDPC (calculated)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1986</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8.6</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.5</td>
+<td style="text-align: right;">8.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1986</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">162.5</td>
+<td style="text-align: right;">162.56</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1986</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5.7</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">6.00</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">148.5</td>
+<td style="text-align: right;">148.52</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1986</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">2.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1986</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">25.00</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">168.51</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1986</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6.8</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">59.0</td>
+<td style="text-align: right;">59.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1986</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7.7</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">22.55</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1986</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7.1</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">40.0</td>
+<td style="text-align: right;">40.05</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1987</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1987</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">10.51</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1987</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8.0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">23.08</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1987</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8.9</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1987</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.5</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11.0</td>
+<td style="text-align: right;">11.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1987</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7.8</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">25.53</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1987</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9.1</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1987</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">4.50</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">septoria_fits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>measure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"30 Jun"</span>, <span class="st">"14 Jul"</span>, <span class="st">"audpc"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    pooled <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">measure</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/delete.response.html">reformulate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"`%s`"</span>, <span class="va">m</span><span class="op">)</span>, <span class="st">"yield"</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">septoria</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    with_year <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">measure</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/delete.response.html">reformulate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"`%s`"</span>, <span class="va">m</span><span class="op">)</span>, <span class="st">"year"</span><span class="op">)</span>, <span class="st">"yield"</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">septoria</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    R2 <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">pooled</span>, \<span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span><span class="op">$</span><span class="va">r.squared</span><span class="op">)</span>,</span>
+<span>    P_year <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">with_year</span>, \<span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="st">"year1987"</span>, <span class="fl">4</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    slope_1986 <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">measure</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/delete.response.html">reformulate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"`%s`"</span>, <span class="va">m</span><span class="op">)</span>, <span class="st">"yield"</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">septoria</span>, <span class="va">year</span> <span class="op">==</span> <span class="st">"1986"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    slope_1987 <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">measure</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/delete.response.html">reformulate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"`%s`"</span>, <span class="va">m</span><span class="op">)</span>, <span class="st">"yield"</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">septoria</span>, <span class="va">year</span> <span class="op">==</span> <span class="st">"1987"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">sf</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">septoria_fits</span>, <span class="va">measure</span> <span class="op">==</span> <span class="va">m</span><span class="op">)</span></span>
+<span><span class="va">audpc_missing</span> <span class="op">&lt;-</span> <span class="va">septoria</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">audpc_table</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html">pull</a></span><span class="op">(</span><span class="va">audpc</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plot_sep</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">xvar</span>, <span class="va">xlab</span>, <span class="va">title</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">septoria</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="op">{</span><span class="op">{</span> <span class="va">xvar</span> <span class="op">}</span><span class="op">}</span>, <span class="va">yield</span>, shape <span class="op">=</span> <span class="va">year</span>, linetype <span class="op">=</span> <span class="va">year</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, colour <span class="op">=</span> <span class="st">"black"</span>, linewidth <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_shape_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>`1986` <span class="op">=</span> <span class="fl">1</span>, `1987` <span class="op">=</span> <span class="fl">17</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">xlab</span>, y <span class="op">=</span> <span class="st">"Yield"</span>, shape <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="va">title</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="op">(</span><span class="fu">plot_sep</span><span class="op">(</span><span class="va">`30 Jun`</span>, <span class="st">"Severity on 30 June (%)"</span>, <span class="st">"A"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">plot_sep</span><span class="op">(</span><span class="va">`14 Jul`</span>, <span class="st">"Severity on 14 July (%)"</span>, <span class="st">"B"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">plot_sep</span><span class="op">(</span><span class="va">audpc</span>, <span class="st">"AUDPC (% x interval)"</span>, <span class="st">"C"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://patchwork.data-imaginist.com/reference/plot_layout.html">plot_layout</a></span><span class="op">(</span>guides <span class="op">=</span> <span class="st">"collect"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-septoria" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-septoria-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="26-yield-loss-estimation_files/figure-html/fig-septoria-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-septoria-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;25.3: Wheat yield against Septoria tritici blotch severity on 30 June (A), on 14 July (B), and against AUDPC (C) in 1986 (circles) and 1987 (triangles); data from Table 26.2 of the original exercise. Lines are least-squares fits for each year.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>AUDPC ที่หายไปคำนวณได้เป็น 168.5, 23.1, 4.5 สำหรับแปลง 5 ปี 1986 แปลง 3 ปี 1987 และแปลง 8 ปี 1987 ตามลำดับ (ค่าของแปลง 4 ปี 1986 ในตารางของต้นฉบับคือ 3 แต่คำนวณได้ 2.5)</p>
+<p>จาก <a href="#fig-septoria" class="quarto-xref">รูปที่&nbsp;<span>25.3</span></a> ปีทั้งสองต่างกันชัดเจน ปี 1986 โรคพัฒนาเร็วจนใบธงของหลายแปลงเป็นโรค 95% ภายในกลางเดือนกรกฎาคม ส่วนปี 1987 โรคน้อยและมาช้า ความชันระหว่างผลผลิตกับ severity ณ วันที่ 30 มิถุนายนจึงต่างกันมากระหว่างปี (-0.103 ในปี 1986 เทียบกับ -0.252 ในปี 1987) และผลของปีในการถดถอยที่รวมสองปีมีนัยสำคัญ (<span class="math inline">\(P = 0.023\)</span>) เมื่อใช้ severity วันที่ 14 กรกฎาคม หรือ AUDPC <span class="math inline">\(R^2\)</span> ของข้อมูลรวมสองปีเพิ่มเป็น 0.88 และ 0.91 ตามลำดับ (เทียบกับ 0.62 ของวันที่ 30 มิถุนายน) และผลของปีกลายไม่มีนัยสำคัญสำหรับ AUDPC (<span class="math inline">\(P = 0.21\)</span>)</p>
+<p>AUDPC จึงให้ความสัมพันธ์ที่คงที่ข้ามปีมากกว่า เพราะรวมทั้งเวลาที่โรคเริ่มและความเร็วของการพัฒนาไว้ด้วย ขณะที่การประเมินวันเดียวสะท้อนเพียงจุดเดียวบนเส้นโค้งที่ต่างกันในแต่ละปี อย่างไรก็ตาม ความชันของ AUDPC ในแต่ละปียังต่างกันราว 2.6 เท่า (-0.0179 เทียบกับ -0.0458) ข้อมูลสองปีกับ 16 แปลงจึงยังไม่พอสร้างแบบจำลองทำนายที่ใช้ได้ทั่วไป AUDPC ยังสมมติว่าผลของโรคแปรผันตามพื้นที่ใบที่ถูกทำลายเท่ากันทุกช่วงเวลา ซึ่งอาจไม่จริงเสมอ</p>
+</section><section id="sec-plot-design" class="level2 page-columns page-full" data-number="25.6"><h2 data-number="25.6" class="anchored" data-anchor-id="sec-plot-design">
+<span class="header-section-number">25.6</span> หลักการออกแบบแปลงทดลองประเมินความสูญเสียผลผลิต</h2>
+<p>จากตัวอย่างในบทนี้ สรุปหลักการออกแบบได้ดังนี้ <span class="citation" data-cites="shaw2015">(<a href="references.html#ref-shaw2015" role="doc-biblioref">Shaw 2015</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><ol type="1">
+<li>
+<strong>สร้างช่วงของปริมาณโรคให้กว้าง:</strong> เป้าหมายของงาน yield loss ไม่ใช่การเปรียบเทียบค่าเฉลี่ยของกรรมวิธีด้วย ANOVA แต่คือการได้ปริมาณโรคที่ต่อเนื่องตั้งแต่ไม่มีโรคจนถึงระบาดรุนแรง การใช้สารหลายอัตรา พ่นต่างเวลา หรือปลูกเชื้อต่างปริมาณ ให้ข้อมูลที่ดีกว่าการมีแค่แปลงพ่นกับแปลงไม่พ่น ช่วงที่กว้างยังเพิ่ม <span class="math inline">\(\operatorname{Var}(X_{true})\)</span> จึงเพิ่ม <span class="math inline">\(\lambda_{rel}\)</span> และลด attenuation bias</li>
+<li>
+<strong>สุ่มกรรมวิธีและทำซ้ำเท่าที่ทำได้:</strong> ผังแบบเป็นระบบอาจทำให้ผลของโรคปนกับความแปรผันของดินจนสรุปผิดทิศ (<a href="#sec-layout" class="quarto-xref"><span>Section 25.4</span></a>) ถ้าสร้างปริมาณโรคซ้ำได้ ก็ควรทำซ้ำ เพื่อตรวจว่าแบบจำลองเหมาะกับข้อมูลหรือไม่</li>
+<li>
+<strong>วัดความคลาดเคลื่อนของการประเมินโรค:</strong> ให้ผู้ประเมินอิสระประเมินแปลงเดียวกันซ้ำ เพื่อประมาณ <span class="math inline">\(\operatorname{Var}(u)\)</span>
+</li>
+<li>
+<strong>ระวังผลของสารที่ไม่เกี่ยวกับโรค:</strong> สารป้องกันกำจัดเชื้อราบางชนิดช่วยให้ใบเขียวนานขึ้นแม้ไม่มีโรค ผลผลิตที่เพิ่มขึ้นจึงอาจไม่ได้มาจากการควบคุมโรคทั้งหมด</li>
+<li>
+<strong>ทดสอบข้ามปีและข้ามแหล่ง:</strong> ความสัมพันธ์ที่ได้จากที่เดียวปีเดียวต้องทดสอบกับปีอื่น แหล่งอื่น และการจัดการแบบอื่น แบบจำลองที่น่าเชื่อถือที่สุดมาจากการทดลองหลายแหล่งหลายปีที่ใส่ตัวแปรร่วม (covariates) สำหรับความต่างระหว่างแหล่งและปี</li>
+</ol></section><section id="sec-ch26-exercises" class="level2" data-number="25.7"><h2 data-number="25.7" class="anchored" data-anchor-id="sec-ch26-exercises">
+<span class="header-section-number">25.7</span> แบบฝึกหัดท้ายบท</h2>
+<ol type="1">
+<li>
+<strong>ส่วนเหลือของผังแบบเป็นระบบ:</strong> ถดถอยผลผลิตบนโรคสำหรับผังแบบเป็นระบบใน <a href="#tbl-layout-data" class="quarto-xref">ตารางที่&nbsp;<span>25.1</span></a> แล้วพล็อต standardized residuals เทียบกับค่าทำนายและเทียบกับลำดับแปลง ส่วนเหลือกระจายแบบสุ่มหรือไม่ และบอกอะไรเกี่ยวกับตัวแปรที่ขาดไปจากแบบจำลอง</li>
+<li>
+<strong>ทำไมจึงไม่ควรกลับความชัน:</strong> ใช้ข้อมูลผังแบบสุ่มถดถอยโรคบนผลผลิตและลำดับแปลง แล้วคำนวณ <span class="math inline">\(1 / c\)</span> จากความชัน <span class="math inline">\(c\)</span> ของผลผลิต เทียบกับความชันจริง (<span class="math inline">\(-2\)</span>) และความชันจาก <a href="#sec-layout" class="quarto-xref"><span>Section 25.4</span></a> แล้วอธิบายว่าทำไมวิธีนี้จึงประเมินความเสียหายสูงเกินจริง</li>
+<li>
+<strong>Deming regression:</strong> ให้ <span class="math inline">\(\delta = \operatorname{Var}(\varepsilon_Y) / \operatorname{Var}(u)\)</span> เป็นอัตราส่วนของความแปรปรวนของความคลาดเคลื่อนในผลผลิตกับในโรค ความชันของ Deming regression คือ <span class="math inline">\(b = \left[s_{yy} - \delta s_{xx} + \sqrt{(s_{yy} - \delta s_{xx})^2 + 4 \delta s_{xy}^2}\right] / (2 s_{xy})\)</span> ใช้ส่วนเหลือของโรคและผลผลิตหลังถดถอยบนลำดับแปลงในผังแบบสุ่ม และประมาณ <span class="math inline">\(\delta\)</span> จาก CV 5% ของผลผลิตกับ CV 50% ของโรค แล้วเทียบความชันที่ได้กับ <a href="#sec-layout" class="quarto-xref"><span>Section 25.4</span></a>
+</li>
+<li>
+<strong>การวางแผนประเมินโรคซ้ำ:</strong> ถ้าท่านวางแผนประเมินความเสียหายจากโรคกาบใบแห้งของข้าวใน 30 แปลงย่อย ท่านจะจัดผู้ประเมิน จำนวนครั้ง และจำนวนตัวอย่างต่อแปลงอย่างไร เพื่อประมาณ <span class="math inline">\(\operatorname{Var}(u)\)</span> และ <span class="math inline">\(\lambda_{rel}\)</span> ได้</li>
+<li>
+<strong>การปนเปื้อนข้ามแปลง:</strong> โรคที่แพร่ทางอากาศ เช่น โรคไหม้ข้าว สปอร์จากแปลงที่เป็นโรคมากปลิวไปยังแปลงที่พ่นสารข้างเคียงได้ (interplot interference) ปรากฏการณ์นี้มีผลต่อช่วงของปริมาณโรคและความชันที่ประเมินได้อย่างไร และควรวางผังแปลงอย่างไร</li>
+</ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
+<p><span class="citation" data-cites="shaw2015">Shaw (<a href="references.html#ref-shaw2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="gaunt1995">Gaunt (<a href="references.html#ref-gaunt1995" role="doc-biblioref">1995</a>)</span> ทบทวนความสัมพันธ์ระหว่าง severity กับผลผลิต <span class="citation" data-cites="teng1987">Teng (<a href="references.html#ref-teng1987" role="doc-biblioref">1987</a>)</span> เป็นตำราคลาสสิกด้านการประเมินและสร้างแบบจำลองการสูญเสียผลผลิตจากศัตรูพืช <span class="citation" data-cites="deming1943">Deming (<a href="references.html#ref-deming1943" role="doc-biblioref">1943</a>)</span> เสนอการปรับแก้ข้อมูลเมื่อตัวแปรทั้งสองมีความคลาดเคลื่อน <span class="citation" data-cites="madden2007">Madden et al. (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 12 สรุปการสร้างแบบจำลอง yield loss และ <span class="citation" data-cites="pfender2009">Pfender (<a href="references.html#ref-pfender2009" role="doc-biblioref">2009</a>)</span> สาธิตการสร้าง damage function ของโรคราสนิมลำต้นในหญ้า perennial ryegrass ที่ปลูกเพื่อผลิตเมล็ดพันธุ์จากการทดลองภาคสนาม</p>
+
+
+<div class="no-row-height column-margin column-container"><div id="ref-shaw2015" class="csl-entry" role="listitem">
+Shaw, Michael W. 2015. <span>“Yield Loss Estimation.”</span> In <em>Exercises in Plant Disease Epidemiology</em>, 2nd ed., edited by K. L. Stevenson and M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.026">https://doi.org/10.1094/9780890544426.026</a>.
+</div><div id="ref-gaunt1995" class="csl-entry" role="listitem">
+Gaunt, R. E. 1995. <span>“The Relationship Between Plant Disease Severity and Yield.”</span> <em>Annual Review of Phytopathology</em> 33: 119–44. <a href="https://doi.org/10.1146/annurev.py.33.090195.001003">https://doi.org/10.1146/annurev.py.33.090195.001003</a>.
+</div><div id="ref-teng1987" class="csl-entry" role="listitem">
+Teng, Paul S., ed. 1987. <em>Crop Loss Assessment and Pest Management</em>. APS Press.
+</div><div id="ref-deming1943" class="csl-entry" role="listitem">
+Deming, W. Edwards. 1943. <em>Statistical Adjustment of Data</em>. John Wiley &amp; Sons.
+</div><div id="ref-madden2007" class="csl-entry" role="listitem">
+Madden, Laurence V., Gareth Hughes, and Frank van den Bosch. 2007. <em>The Study of Plant Disease Epidemics</em>. The American Phytopathological Society.
+</div><div id="ref-pfender2009" class="csl-entry" role="listitem">
+Pfender, William F. 2009. <span>“A Damage Function for Stem Rust of Perennial Ryegrass Seed Crops.”</span> <em>Phytopathology</em> 99 (5): 498–505. <a href="https://doi.org/10.1094/PHYTO-99-5-0498">https://doi.org/10.1094/PHYTO-99-5-0498</a>.
+</div></div>
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./25-intrarater-interrater-agreement.html" class="pagination-link" aria-label="Intrarater and Interrater Agreement in Disease Assessment">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./27-modeling-yield-loss.html" class="pagination-link" aria-label="Modeling Yield Loss">
+        <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/26-yield-loss-estimation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+</body></html>

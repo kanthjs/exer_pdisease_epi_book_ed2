@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>6&nbsp; Chaotic Dynamics of Pathosystems – Exercise in Plant Disease Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./07-natural-enemies-virus.html" rel="next">
+<link href="./05-patterns-distributions-and-sampling.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-chaotic-dynamics.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exercise in Plant Disease Epidemiology</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Exercise-in-Plant-Disease-Epidemiology.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-key-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Key Distributions and Models in Epidemiology with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-models-of-disease-progress.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-visualizing-describing-dpc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-analysis-of-spatial-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-patterns-distributions-and-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-chaotic-dynamics.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-natural-enemies-virus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-distance-based-point-patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Distance-Based Statistics for Analyzing Spatial Point Pattern Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-disease-spread-focus-expansion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulation of Disease Spread and Focus Expansion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-small-directed-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generation and Comparative Topological Analysis of Small-Size Directed Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-airborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Quantification of Airborne Plant Pathogens</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-soilborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Quantification of Soilborne Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-epidemiology-games.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Epidemiology Simulation Games</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-bayesian-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-bayesian-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-sequential-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sequential Sampling for Disease Incidence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-life-cycle-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measure of Life-Cycle Traits of a Biotrophic Pathogen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-population-genetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-gene-deployment-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-natural-plant-populations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Disease Influence on the Growth and Structure of Natural Plant Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pathogen-induced-mortality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-disease-severity-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Disease Severity Assessment Training Using DiseasePro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-intrarater-interrater-agreement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-yield-loss-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-modeling-yield-loss.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-crop-growth-yield-simulator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-sanitation-vectors-susceptibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-spatial-autocorrelation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./31-binary-decision-risk-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./32-roc-action-thresholds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./33-economics-and-decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Economics and Decision Making</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">ในบทนี้</h2>
+   
+  <ul>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
+  <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">6.1</span> บทนำ</a></li>
+  <li>
+<a href="#sec-hyperparasite-model" id="toc-sec-hyperparasite-model" class="nav-link" data-scroll-target="#sec-hyperparasite-model"><span class="header-section-number">6.2</span> แบบจำลองเชื้อโรคกับ hyperparasite</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%99-r" id="toc-การเขยนแบบจำลองใน-r" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%99-r"><span class="header-section-number">6.2.1</span> การเขียนแบบจำลองใน R</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-within-season" id="toc-sec-within-season" class="nav-link" data-scroll-target="#sec-within-season"><span class="header-section-number">6.3</span> พลวัตภายในหนึ่งฤดู</a>
+  <ul class="collapse">
+<li><a href="#%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%B2%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AA%E0%B8%87%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%94%E0%B8%AA%E0%B8%87%E0%B8%AA%E0%B8%94" id="toc-เวลาและความสงของจดสงสด" class="nav-link" data-scroll-target="#%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%B2%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AA%E0%B8%87%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%94%E0%B8%AA%E0%B8%87%E0%B8%AA%E0%B8%94"><span class="header-section-number">6.3.1</span> เวลาและความสูงของจุดสูงสุด</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-across-years" id="toc-sec-across-years" class="nav-link" data-scroll-target="#sec-across-years"><span class="header-section-number">6.4</span> พลวัตข้ามปี: สมดุล การแกว่ง และ chaos</a></li>
+  <li>
+<a href="#sec-sensitivity" id="toc-sec-sensitivity" class="nav-link" data-scroll-target="#sec-sensitivity"><span class="header-section-number">6.5</span> ความไวต่อค่าเริ่มต้น</a>
+  <ul class="collapse">
+<li><a href="#lyapunov-exponent" id="toc-lyapunov-exponent" class="nav-link" data-scroll-target="#lyapunov-exponent"><span class="header-section-number">6.5.1</span> Lyapunov exponent</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-bifurcation" id="toc-sec-bifurcation" class="nav-link" data-scroll-target="#sec-bifurcation"><span class="header-section-number">6.6</span> Bifurcation diagram: จากสมดุลสู่ chaos</a></li>
+  <li><a href="#sec-short-series" id="toc-sec-short-series" class="nav-link" data-scroll-target="#sec-short-series"><span class="header-section-number">6.7</span> อนุกรมเวลาสั้นซ่อนโครงสร้างไว้</a></li>
+  <li><a href="#sec-ch6-exercises" id="toc-sec-ch6-exercises" class="nav-link" data-scroll-target="#sec-ch6-exercises"><span class="header-section-number">6.8</span> แบบฝึกหัดท้ายบท</a></li>
+  <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/06-chaotic-dynamics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title"><span id="sec-chaotic-dynamics" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><!-- เรียบเรียงจาก Chapter 6: Chaotic Dynamics of Pathosystems (M. W. Shaw), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     ต้นฉบับใช้ Mathematica demonstration สองไฟล์ เล่มนี้เขียนแบบจำลองเดียวกันใหม่ด้วย deSolve ใน R ตามข้อตกลง R ก่อนเสมอ
+     พี่ต้นข้าว (22 พ.ย. 2026): ต้นฉบับไม่ได้ระบุความยาวฤดู T ที่ใช้ใน demonstration จึงตั้ง T = 150 วัน
+     ซึ่งทำให้ค่าตั้งต้นของต้นฉบับ (rh = 0.1, b = 0.15, a = 0.02) ให้พลวัตแบบ chaos ตรงตามที่ต้นฉบับบรรยาย น้องกันต์ควรเทียบกับ Shaw (1994) อีกครั้ง --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
+<p>บทนี้ใช้แพ็กเกจ <code>tidyverse</code> และ <code>deSolve</code> สำหรับแก้สมการเชิงอนุพันธ์ ต้นฉบับใช้ Mathematica demonstration สองไฟล์ เล่มนี้เขียนแบบจำลองเดียวกันใหม่ใน R ทั้งหมด ผู้อ่านจึงเปลี่ยนค่าพารามิเตอร์และเก็บผลเป็นตารางได้เอง การทำแบบฝึกหัด คิด และอภิปรายใช้เวลาราว 2 ชั่วโมง</p>
+<p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
+<ul>
+<li>อธิบายความต่างระหว่างสมดุล (equilibrium) การแกว่งเป็นรอบ (periodic oscillation) และ chaos ของระบบประชากรสองชนิด</li>
+<li>อ่านกราฟอนุกรมเวลา (time series) คู่กับ phase plane และบอกได้ว่ากราฟแต่ละแบบให้ข้อมูลอะไร</li>
+<li>จำลองแบบจำลองเชื้อโรค–hyperparasite ทั้งภายในฤดูและข้ามปีด้วย <code>deSolve</code>
+</li>
+<li>ประเมินความไวต่อค่าเริ่มต้นด้วย Lyapunov exponent และอธิบายว่าทำไมข้อมูลอนุกรมเวลาสั้น ๆ จึงอาจหลอกเราได้</li>
+</ul></section><section id="บทนำ" class="level2" data-number="6.1"><h2 data-number="6.1" class="anchored" data-anchor-id="บทนำ">
+<span class="header-section-number">6.1</span> บทนำ</h2>
+<p>ระบบโรคพืช (pathosystem) แทบทุกระบบมีความแปรปรวน ภายในฤดูปลูกหนึ่ง ๆ มักมีรอบที่ค่อนข้างสม่ำเสมอ ซึ่งผูกอยู่กับสามเรื่อง คือ การมีพืชอาศัยให้เชื้อเข้าทำลาย การฟื้นตัวของประชากรเชื้อหลังผ่านช่วงที่ไม่เหมาะสม (สภาพอากาศไม่เอื้อหรือไม่มีพืชอาศัย) และช่วงที่สภาพอากาศหรือแมลงพาหะเอื้อต่อการระบาด แต่ถ้าวัดประชากรเชื้อ ณ เวลาเดียวกันของทุกปี ค่าที่ได้มักผันผวนจากปีหนึ่งไปอีกปีหนึ่งมาก</p>
+<p>เรามักโยนความผันผวนนี้ให้สภาพอากาศ ซึ่งบ่อยครั้งก็ถูก แต่ชีววิทยาของเชื้อเองก็สร้างความผันผวนแบบนี้ได้ แม้สภาพแวดล้อมจะคงที่ทุกปี บทนี้ใช้แบบจำลองอุดมคติหนึ่งแบบเพื่อแสดงว่าเรื่องนี้เกิดขึ้นได้อย่างไร</p>
+<p>แบบจำลองติดตามประชากรสองชนิดไปตามเวลา เนื่องจากสมมติให้สภาพแวดล้อมคงที่ การทำนายปีถัดไปจึงต้องรู้แค่ขนาดของสองประชากรในปีนี้ ผลการจำลองแสดงได้สองแบบที่เสริมกัน แบบแรกคือกราฟประชากรแต่ละชนิดเทียบกับเวลา แบบที่สองคือ <strong>phase plane</strong> (ระนาบเฟส) ซึ่งวางประชากรชนิดหนึ่งบนแกนนอนและอีกชนิดบนแกนตั้ง แต่ละจุดคือคู่ค่าที่เกิดพร้อมกันในเวลาหนึ่ง phase plane บอกว่าคู่ค่าใดเกิดร่วมกัน แต่ไม่บอกว่าเกิดเมื่อใด ส่วนอนุกรมเวลาบอกเวลาแต่ไม่บอกความสัมพันธ์ระหว่างสองชนิดโดยตรง</p>
+<p>ในระยะยาว ระบบแบบนี้มีทางเป็นไปได้สามแบบ แบบแรกคือเข้าสู่ <strong>สมดุล</strong> ประชากรหยุดเปลี่ยน แบบที่สองคือ <strong>แกว่งเป็นรอบ</strong> วนอยู่ระหว่างสถานะจำนวนจำกัด เช่น สลับสองค่าปีเว้นปี แบบที่สามคือ <strong>chaos</strong> ระบบไม่หยุดนิ่งและไม่ซ้ำรอยเดิมเลย ตำแหน่งของระบบ ณ เวลาใดขึ้นกับค่าเริ่มต้นอย่างละเอียด การจำลองสองครั้งที่เริ่มจากค่าต่างกันเพียงเล็กน้อยจะแยกห่างกันมากเมื่อเวลาผ่านไป</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/tpetzoldt/deSolve/">deSolve</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr></section><section id="sec-hyperparasite-model" class="level2" data-number="6.2"><h2 data-number="6.2" class="anchored" data-anchor-id="sec-hyperparasite-model">
+<span class="header-section-number">6.2</span> แบบจำลองเชื้อโรคกับ hyperparasite</h2>
+<p>พืชอาศัยในแบบจำลองเป็นพืชฤดูเดียว เมื่อสิ้นฤดูพืชถูกเก็บเกี่ยวออกเกือบทั้งหมด ประชากรเชื้อจึงถูกนำออกไปพร้อมพืชเกือบหมด ฤดูถัดไปเมื่อปลูกพืชใหม่ ประชากรเชื้อจึงเริ่มเพิ่มขึ้นอีกครั้งจากส่วนที่เหลือรอด สถานการณ์นี้คล้ายนาข้าวที่ตัดตอซังแล้วเว้นช่วงก่อนปลูกรอบใหม่</p>
+<p>ภายในฤดู เชื้อเพิ่มขึ้นตาม logistic model แต่ relative rate ลดลงเป็นเส้นตรงจนเป็นศูนย์เมื่อสิ้นฤดู การลดลงนี้แทนผลรวมของหลายปัจจัย เช่น เนื้อเยื่อพืชแก่ขึ้น ความต้านทานที่ถูกชักนำ สภาพอากาศที่ค่อย ๆ ไม่เอื้อ และศัตรูธรรมชาติที่ไม่ได้อยู่ในแบบจำลอง ทั้งหมดนี้เพิ่มความสมจริงโดยไม่ทำให้แบบจำลองซับซ้อนขึ้น และทำให้เส้นการพัฒนาของโรคคล้ายการระบาดจริงส่วนใหญ่มากขึ้น</p>
+<p>เชื้อไม่ได้เพิ่มอย่างอิสระ เพราะถูก <strong>hyperparasite</strong> (ปรสิตซ้อน) ซึ่งเป็นสิ่งมีชีวิตที่เข้าทำลายเชื้อโรคพืชโดยเฉพาะ เช่น <em>Ampelomyces quisqualis</em> บนราแป้ง และ <em>Eudarluca caricis</em> บนราสนิม แบบจำลองไม่ติดตามพลวัตของพืชอาศัยเพื่อให้เรียบง่าย</p>
+<p>ให้ <span class="math inline">\(t\)</span> คือเวลาภายในฤดู (วัน) ตั้งแต่ <span class="math inline">\(0\)</span> ถึงความยาวฤดู <span class="math inline">\(T\)</span> ให้ <span class="math inline">\(h(t)\)</span> คือความหนาแน่นของประชากรเชื้อเทียบกับค่าสูงสุดที่เป็นไปได้ (<span class="math inline">\(0 \le h \le 1\)</span>) และ <span class="math inline">\(s(t)\)</span> คือความหนาแน่นของ hyperparasite ภายในฤดูพลวัตเป็นไปตาม</p>
+<p><span id="eq-hyper-within"><span class="math display">\[
+\begin{aligned}
+\frac{1}{h}\frac{dh}{dt} &amp;= r_h\,(1 - h)\left(1 - \frac{t}{T}\right) - b\,s \\
+\frac{1}{s}\frac{ds}{dt} &amp;= b\,h
+\end{aligned}
+\tag{6.1}\]</span></span></p>
+<p>เมื่อ <span class="math inline">\(r_h\)</span> คือ relative rate เริ่มต้นของเชื้อ (ต่อวัน) และ <span class="math inline">\(b\)</span> คืออัตราที่ hyperparasite เข้าทำลายเชื้อต่อหน่วยประชากร hyperparasite และหน่วยประชากรเชื้อ (ต่อวัน) พจน์ <span class="math inline">\(b\,s\)</span> ในสมการแรกคืออัตราที่เชื้อถูกทำลาย ส่วนพจน์ <span class="math inline">\(b\,h\)</span> ในสมการที่สองคืออัตราที่ hyperparasite เพิ่มขึ้นจากการกินเชื้อ hyperparasite จึงเพิ่มได้เฉพาะเมื่อมีเชื้อ</p>
+<p>เมื่อสิ้นฤดู ทั้งเชื้อและ hyperparasite ลดลงเหลือสัดส่วน <span class="math inline">\(a\)</span> จากการเก็บเกี่ยวและจากการตายในช่วงไม่มีพืชอาศัย ให้ <span class="math inline">\(h_k\)</span> และ <span class="math inline">\(s_k\)</span> คือความหนาแน่นเมื่อสิ้นฤดูของปีที่ <span class="math inline">\(k\)</span> ค่าเริ่มต้นของปีถัดไปคือ</p>
+<p><span id="eq-hyper-between"><span class="math display">\[
+h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
+\tag{6.2}\]</span></span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>ทำไมเขียน <span class="math inline">\((1 - t/T)\)</span> ไม่ใช่ <span class="math inline">\((1 - t)\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ต้นฉบับเขียนพจน์ลดอัตราเป็น <span class="math inline">\((1 - t)\)</span> โดยวัดเวลาเป็นสัดส่วนของฤดู แต่กำหนด <span class="math inline">\(r_h\)</span> และ <span class="math inline">\(b\)</span> เป็นหน่วยต่อวัน เล่มนี้จึงเขียนเวลาเป็นวันและหารด้วยความยาวฤดู <span class="math inline">\(T\)</span> ซึ่งให้ความหมายเดียวกัน ต้นฉบับไม่ได้ระบุ <span class="math inline">\(T\)</span> ที่ใช้ใน demonstration เล่มนี้ตั้ง <span class="math inline">\(T = 150\)</span> วัน ซึ่งทำให้ค่าตั้งต้นของต้นฉบับให้พลวัตแบบ chaos ตามที่ต้นฉบับบรรยาย ผู้อ่านลองเปลี่ยน <span class="math inline">\(T\)</span> ได้ในแบบฝึกหัด จะเห็นว่าพฤติกรรมเปลี่ยนไปมาก</p>
+<p>การอินทิเกรต relative rate ของเชื้อเมื่อไม่มี hyperparasite และ <span class="math inline">\(h\)</span> ยังเล็ก (<span class="math inline">\(1 - h \approx 1\)</span>) ให้ <span class="math inline">\(\int_0^T r_h(1 - t/T)\,dt = r_h T/2\)</span> เชื้อจึงเพิ่มได้ไม่เกิน <span class="math inline">\(e^{r_h T/2}\)</span> เท่าต่อฤดู ถ้าตัวเลขนี้น้อยกว่า <span class="math inline">\(1/a\)</span> เชื้อจะลดลงทุกปีจนสูญพันธุ์ เงื่อนไข <span class="math inline">\(a\,e^{r_h T/2} &gt; 1\)</span> จึงเป็นเงื่อนไขขั้นต่ำที่เชื้อจะอยู่รอดข้ามปี</p>
+</div>
+</div>
+<section id="การเขยนแบบจำลองใน-r" class="level3" data-number="6.2.1"><h3 data-number="6.2.1" class="anchored" data-anchor-id="การเขยนแบบจำลองใน-r">
+<span class="header-section-number">6.2.1</span> การเขียนแบบจำลองใน R</h3>
+<p>ความหนาแน่นในแบบจำลองนี้อาจลดลงจนเหลือค่าเล็กมาก เช่น <span class="math inline">\(10^{-20}\)</span> การแก้สมการบนสเกลเดิมจึงมีปัญหาเชิงตัวเลข เราแก้ปัญหาด้วยการเปลี่ยนตัวแปรเป็น <span class="math inline">\(u = \ln h\)</span> และ <span class="math inline">\(v = \ln s\)</span> เพราะ <span class="math inline">\(du/dt = (1/h)(dh/dt)\)</span> ด้านขวาของ <a href="#eq-hyper-within" class="quarto-xref">สมการ&nbsp;<span>6.1</span></a> จึงเป็นสมการของ <span class="math inline">\(u\)</span> และ <span class="math inline">\(v\)</span> ได้ทันที และการลดลงข้ามปีกลายเป็นการบวก <span class="math inline">\(\ln a\)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Right-hand side of the within-season model on the log scale (u = log h, v = log s)</span></span>
+<span><span class="va">hyper_rhs</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">t</span>, <span class="va">y</span>, <span class="va">p</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">h</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">y</span><span class="op">[[</span><span class="st">"u"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">y</span><span class="op">[[</span><span class="st">"v"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="va">du</span> <span class="op">&lt;-</span> <span class="va">p</span><span class="op">$</span><span class="va">rh</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">h</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">t</span> <span class="op">/</span> <span class="va">p</span><span class="op">$</span><span class="cn">T</span><span class="op">)</span> <span class="op">-</span> <span class="va">p</span><span class="op">$</span><span class="va">b</span> <span class="op">*</span> <span class="va">s</span></span>
+<span>  <span class="va">dv</span> <span class="op">&lt;-</span> <span class="va">p</span><span class="op">$</span><span class="va">b</span> <span class="op">*</span> <span class="va">h</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">du</span>, <span class="va">dv</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co"># One season: returns pathogen (h) and hyperparasite (s) densities by day</span></span>
+<span><span class="va">simulate_season</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">h0</span>, <span class="va">s0</span>, <span class="va">p</span>, <span class="va">by</span> <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/deSolve/man/ode.html">ode</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>u <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">h0</span><span class="op">)</span>, v <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">s0</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">p</span><span class="op">$</span><span class="cn">T</span>, by <span class="op">=</span> <span class="va">by</span><span class="op">)</span>,</span>
+<span>             <span class="va">hyper_rhs</span>, <span class="va">p</span>, method <span class="op">=</span> <span class="st">"lsoda"</span>, rtol <span class="op">=</span> <span class="fl">1e-9</span>, atol <span class="op">=</span> <span class="fl">1e-11</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>day <span class="op">=</span> <span class="va">out</span><span class="op">[</span>, <span class="st">"time"</span><span class="op">]</span>, h <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">out</span><span class="op">[</span>, <span class="st">"u"</span><span class="op">]</span><span class="op">)</span>, s <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">out</span><span class="op">[</span>, <span class="st">"v"</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co"># Many seasons: returns end-of-season densities for each year</span></span>
+<span><span class="va">simulate_years</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span>, <span class="va">n_years</span>, <span class="va">h0</span> <span class="op">=</span> <span class="fl">0.01</span>, <span class="va">s0</span> <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>u <span class="op">=</span> <span class="va">h0</span>, v <span class="op">=</span> <span class="va">s0</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="cn">NA_real_</span>, <span class="va">n_years</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">k</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">n_years</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/deSolve/man/ode.html">ode</a></span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">p</span><span class="op">$</span><span class="cn">T</span><span class="op">)</span>, <span class="va">hyper_rhs</span>, <span class="va">p</span>, method <span class="op">=</span> <span class="st">"lsoda"</span>,</span>
+<span>             rtol <span class="op">=</span> <span class="fl">1e-9</span>, atol <span class="op">=</span> <span class="fl">1e-11</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"u"</span>, <span class="st">"v"</span><span class="op">)</span><span class="op">]</span></span>
+<span>    <span class="va">res</span><span class="op">[</span><span class="va">k</span>, <span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span>    <span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">a</span><span class="op">)</span>          <span class="co"># harvest and off-season survival</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">n_years</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">res</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, s <span class="op">=</span> <span class="va">res</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr></section></section><section id="sec-within-season" class="level2 page-columns page-full" data-number="6.3"><h2 data-number="6.3" class="anchored" data-anchor-id="sec-within-season">
+<span class="header-section-number">6.3</span> พลวัตภายในหนึ่งฤดู</h2>
+<p>เริ่มจากดูว่าแบบจำลองทำงานอย่างไรในฤดูเดียว ก่อนจะไปดูข้ามหลายปี <a href="#fig-within-season" class="quarto-xref">รูปที่&nbsp;<span>6.1</span></a> แสดงเชื้อที่ relative rate เริ่มต้นสามระดับ เมื่อไม่มี hyperparasite (ตั้ง <span class="math inline">\(b = 0\)</span>) เทียบกับเมื่อมี hyperparasite (<span class="math inline">\(b = 0.15\)</span> ต่อวัน) โดยเริ่มที่ <span class="math inline">\(h(0) = s(0) = 0.001\)</span></p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">within</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span><span class="op">)</span>, b <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.15</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>out <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map2.html">map2</a></span><span class="op">(</span><span class="va">rh</span>, <span class="va">b</span>, \<span class="op">(</span><span class="va">r</span>, <span class="va">bb</span><span class="op">)</span></span>
+<span>    <span class="fu">simulate_season</span><span class="op">(</span><span class="fl">0.001</span>, <span class="fl">0.001</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="va">r</span>, b <span class="op">=</span> <span class="va">bb</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Hyperparasite <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">b</span> <span class="op">==</span> <span class="fl">0</span>, <span class="st">"Absent (b = 0)"</span>, <span class="st">"Present (b = 0.15)"</span><span class="op">)</span>,</span>
+<span>         rh <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">rh</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p_nat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">within</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">day</span>, <span class="va">h</span>, linetype <span class="op">=</span> <span class="va">rh</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">Hyperparasite</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Pathogen density h"</span>, linetype <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">r</span><span class="op">[</span><span class="va">h</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">p_logit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">within</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">day</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">qlogis</a></span><span class="op">(</span><span class="va">h</span><span class="op">)</span>, linetype <span class="op">=</span> <span class="va">rh</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">Hyperparasite</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Day of season"</span>, y <span class="op">=</span> <span class="st">"logit(h)"</span>, linetype <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">r</span><span class="op">[</span><span class="va">h</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">patchwork_ok</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html">requireNamespace</a></span><span class="op">(</span><span class="st">"patchwork"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">patchwork_ok</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">p_nat</span>, <span class="va">p_logit</span>, ncol <span class="op">=</span> <span class="fl">1</span>, guides <span class="op">=</span> <span class="st">"collect"</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="va">p_nat</span></span>
+<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-within-season" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-within-season-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-chaotic-dynamics_files/figure-html/fig-within-season-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-within-season-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;6.1: Pathogen density h within one 150-day season for three initial relative rates r_h, without (b = 0) and with (b = 0.15 per day) a hyperparasite. Initial densities h(0) = s(0) = 0.001. Top: natural scale; bottom: logit scale.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>เมื่อไม่มี hyperparasite การเพิ่ม <span class="math inline">\(r_h\)</span> ทำให้เชื้อขึ้นถึงระดับสูงเร็วขึ้นและสูงขึ้นเมื่อสิ้นฤดู บนสเกล logit เส้นไม่ตรงแม้ไม่มี hyperparasite เพราะ logistic model ให้เส้นตรงบนสเกล logit ก็ต่อเมื่อ relative rate คงที่ แต่แบบจำลองนี้คูณอัตราด้วย <span class="math inline">\((1 - t/T)\)</span> ความชันบนสเกล logit จึงลดลงเรื่อย ๆ จนเป็นศูนย์เมื่อสิ้นฤดู เส้นจึงโค้งลงและแบนในช่วงท้าย</p>
+<p>เมื่อมี hyperparasite เชื้อขึ้นถึงจุดสูงสุดแล้วลดลง เพราะ hyperparasite เพิ่มตามเชื้อ และเมื่อ <span class="math inline">\(b\,s\)</span> มากกว่าอัตราการเพิ่มของเชื้อ เชื้อก็ลดลง การตั้ง <span class="math inline">\(b = 0\)</span> หรือ <span class="math inline">\(s(0) = 0\)</span> ให้ผลเหมือนกัน เพราะทั้งสองทางทำให้พจน์ <span class="math inline">\(b\,s\)</span> เป็นศูนย์ตลอดฤดู ถ้า <span class="math inline">\(s(0) = 0\)</span> อัตราการเพิ่มของ <span class="math inline">\(s\)</span> คือ <span class="math inline">\(b\,h\,s = 0\)</span> hyperparasite จึงไม่มีทางเกิดขึ้นเอง</p>
+<section id="เวลาและความสงของจดสงสด" class="level3" data-number="6.3.1"><h3 data-number="6.3.1" class="anchored" data-anchor-id="เวลาและความสงของจดสงสด">
+<span class="header-section-number">6.3.1</span> เวลาและความสูงของจุดสูงสุด</h3>
+<p>ต้นฉบับให้ผู้อ่านทำตารางความสัมพันธ์ระหว่างพารามิเตอร์ของ hyperparasite กับวันที่โรคถึงจุดสูงสุดและระดับโรคสูงสุด ใน R เราสร้างตารางนี้ได้ทีละหลายกรณีพร้อมกัน (<a href="#tbl-peak" class="quarto-xref">ตารางที่&nbsp;<span>6.1</span></a>)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">peak_tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid</a></span><span class="op">(</span>s0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.0001</span>, <span class="fl">0.001</span>, <span class="fl">0.01</span><span class="op">)</span>, b <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>out <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map2.html">map2</a></span><span class="op">(</span><span class="va">s0</span>, <span class="va">b</span>, \<span class="op">(</span><span class="va">s</span>, <span class="va">bb</span><span class="op">)</span></span>
+<span>    <span class="fu">simulate_season</span><span class="op">(</span><span class="fl">0.001</span>, <span class="va">s</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="fl">0.1</span>, b <span class="op">=</span> <span class="va">bb</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span>, by <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>peak_day <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">out</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="va">d</span><span class="op">$</span><span class="va">day</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">h</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>         peak_h <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">out</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">h</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>         end_h <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">out</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/nth.html">last</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">h</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">out</span><span class="op">)</span></span>
+<span><span class="va">peak_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span>,</span>
+<span>               col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"s(0)"</span>, <span class="st">"b (per day)"</span>, <span class="st">"Peak day"</span>, <span class="st">"Peak h"</span>, <span class="st">"End-of-season h"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-peak" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-peak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;6.1: Day and height of the within-season peak of pathogen density for combinations of initial hyperparasite density s(0) and attack rate b (r_h = 0.1 per day, h(0) = 0.001, T = 150 days).
+</figcaption><div aria-describedby="tbl-peak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: right;">s(0)</th>
+<th style="text-align: right;">b (per day)</th>
+<th style="text-align: right;">Peak day</th>
+<th style="text-align: right;">Peak h</th>
+<th style="text-align: right;">End-of-season h</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1e-04</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">150.0</td>
+<td style="text-align: right;">0.643</td>
+<td style="text-align: right;">0.6434</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1e-04</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">140.0</td>
+<td style="text-align: right;">0.619</td>
+<td style="text-align: right;">0.6001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1e-04</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">115.5</td>
+<td style="text-align: right;">0.511</td>
+<td style="text-align: right;">0.0198</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1e-03</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">148.5</td>
+<td style="text-align: right;">0.637</td>
+<td style="text-align: right;">0.6368</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1e-03</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">126.5</td>
+<td style="text-align: right;">0.553</td>
+<td style="text-align: right;">0.3766</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1e-03</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">104.5</td>
+<td style="text-align: right;">0.408</td>
+<td style="text-align: right;">0.0033</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1e-02</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">140.5</td>
+<td style="text-align: right;">0.587</td>
+<td style="text-align: right;">0.5773</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1e-02</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">112.0</td>
+<td style="text-align: right;">0.401</td>
+<td style="text-align: right;">0.1013</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1e-02</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">0.242</td>
+<td style="text-align: right;">0.0021</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>ทั้งการเพิ่ม <span class="math inline">\(s(0)\)</span> และการเพิ่ม <span class="math inline">\(b\)</span> ทำให้โรคถึงจุดสูงสุดเร็วขึ้นและต่ำลง แต่ทำงานต่างกัน <span class="math inline">\(s(0)\)</span> เปลี่ยนจุดเริ่มต้นของ hyperparasite เท่านั้น ส่วน <span class="math inline">\(b\)</span> เปลี่ยนทั้งอัตราที่ hyperparasite ทำลายเชื้อและอัตราที่ hyperparasite เพิ่มจำนวน ผลของ <span class="math inline">\(b\)</span> จึงทบกันสองทาง ในแบบฝึกหัดข้อ 1 ผู้อ่านจะเทียบผลของสองพารามิเตอร์นี้ต่อการลดระดับโรคสูงสุด</p>
+<hr></section></section><section id="sec-across-years" class="level2 page-columns page-full" data-number="6.4"><h2 data-number="6.4" class="anchored" data-anchor-id="sec-across-years">
+<span class="header-section-number">6.4</span> พลวัตข้ามปี: สมดุล การแกว่ง และ chaos</h2>
+<p>ต่อไปจำลองหลายปีต่อกัน โดยบันทึกความหนาแน่นเมื่อสิ้นฤดูของแต่ละปี ใช้ค่าตั้งต้นของต้นฉบับ <span class="math inline">\(r_h = 0.1\)</span>, <span class="math inline">\(b = 0.15\)</span> และ <span class="math inline">\(a = 0.02\)</span> แล้วเทียบกับสองกรณีที่ลด <span class="math inline">\(b\)</span> เหลือ 0.05 ที่ <span class="math inline">\(a = 0.02\)</span> และ <span class="math inline">\(a = 0.001\)</span> จำลอง 200 ปีแล้วตัด 100 ปีแรกทิ้ง เพื่อให้เห็นพฤติกรรมระยะยาวที่ไม่ขึ้นกับค่าเริ่มต้น</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">scenario</span>,                          <span class="op">~</span><span class="va">rh</span>, <span class="op">~</span><span class="va">b</span>,   <span class="op">~</span><span class="va">a</span>,</span>
+<span>  <span class="st">"A: b = 0.15, a = 0.02 (default)"</span>,  <span class="fl">0.1</span>, <span class="fl">0.15</span>, <span class="fl">0.02</span>,</span>
+<span>  <span class="st">"B: b = 0.05, a = 0.02"</span>,            <span class="fl">0.1</span>, <span class="fl">0.05</span>, <span class="fl">0.02</span>,</span>
+<span>  <span class="st">"C: b = 0.05, a = 0.001"</span>,           <span class="fl">0.1</span>, <span class="fl">0.05</span>, <span class="fl">0.001</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">years</span> <span class="op">&lt;-</span> <span class="va">scenarios</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>out <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pmap.html">pmap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">rh</span>, <span class="va">b</span>, <span class="va">a</span><span class="op">)</span>, \<span class="op">(</span><span class="va">r</span>, <span class="va">bb</span>, <span class="va">aa</span><span class="op">)</span></span>
+<span>    <span class="fu">simulate_years</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="va">r</span>, b <span class="op">=</span> <span class="va">bb</span>, a <span class="op">=</span> <span class="va">aa</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span>, n_years <span class="op">=</span> <span class="fl">200</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&gt;</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="va">year</span> <span class="op">-</span> <span class="fl">100</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p_ts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">years</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">h</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">scenario</span>, ncol <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Year"</span>, y <span class="op">=</span> <span class="st">"End-of-season pathogen h"</span><span class="op">)</span></span>
+<span><span class="va">p_phase</span> <span class="op">&lt;-</span> <span class="va">years</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_starts.html">str_starts</a></span><span class="op">(</span><span class="va">scenario</span>, <span class="st">"C"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span>   <span class="co"># hyperparasite extinct in C</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log10</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span>, <span class="va">h</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_path</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"grey70"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">scenario</span>, ncol <span class="op">=</span> <span class="fl">1</span>, scales <span class="op">=</span> <span class="st">"free_x"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">log</span><span class="op">[</span><span class="fl">10</span><span class="op">]</span><span class="op">~</span><span class="st">"hyperparasite s"</span><span class="op">)</span>, y <span class="op">=</span> <span class="st">"End-of-season pathogen h"</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">patchwork_ok</span><span class="op">)</span> <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">p_ts</span>, <span class="va">p_phase</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="kw">else</span> <span class="va">p_ts</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-across-years" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-across-years-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-chaotic-dynamics_files/figure-html/fig-across-years-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-across-years-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;6.2: End-of-season pathogen density over 100 years (left) and the corresponding phase plane of pathogen against log10 hyperparasite density (right), with lines joining successive years. The phase plane of scenario C is omitted because the hyperparasite goes extinct. r_h = 0.1 per day, T = 150 days; the first 100 simulated years are discarded.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>สามกรณีนี้ให้พฤติกรรมต่างกันชัดเจน (<a href="#fig-across-years" class="quarto-xref">รูปที่&nbsp;<span>6.2</span></a>)</p>
+<p>กรณี A ใช้ค่าตั้งต้นของต้นฉบับ ระดับเชื้อเมื่อสิ้นฤดูไม่หยุดนิ่ง ใน 100 ปีที่แสดงมีค่าไม่ซ้ำกันถึง 96 ค่า และแกว่งตั้งแต่ 0.0069 ถึง 0.19 ระดับเชื้อสลับสูงต่ำปีเว้นปีเกือบตลอด แต่ค่าสูงและค่าต่ำไม่ซ้ำเดิมเลย แม้แบบจำลองไม่มีสภาพอากาศหรือปัจจัยสุ่มใดเลย บน phase plane จุดไม่กระจายทั่วระนาบแต่เรียงตัวเป็นโครงสร้างที่ชัดเจน ลักษณะนี้คือ <strong>strange attractor</strong> ระบบวนอยู่ในบริเวณจำกัด แต่ไม่กลับมาซ้ำจุดเดิม</p>
+<p>กรณี B ลดอัตราการทำลายของ hyperparasite เหลือ 0.05 ระบบเข้าสู่สมดุลที่ <span class="math inline">\(h \approx\)</span> 0.52 ทุกปีเหมือนกัน บน phase plane จึงเหลือจุดเดียว</p>
+<p>กรณี C ลดการรอดข้ามฤดูลงเหลือ <span class="math inline">\(a = 0.001\)</span> hyperparasite ลดลงทุกปีจนเป็นศูนย์ในทางปฏิบัติ คือสูญพันธุ์ เหลือแต่เชื้อซึ่งเข้าสู่สมดุลที่ <span class="math inline">\(h \approx\)</span> 0.447 ซึ่ง<strong>สูงกว่า</strong>กรณี B ทั้งที่การรอดข้ามฤดูต่ำกว่า 20 เท่า เหตุผลคือ hyperparasite เพิ่มจำนวนได้ก็ต่อเมื่อมีเชื้อให้กิน ภายในฤดูมันจึงเพิ่มได้ช้ากว่าเชื้อ เมื่อทั้งสองถูกตัดลงในสัดส่วนเดียวกันทุกปี hyperparasite ฟื้นกลับไม่ทันและหายไปก่อน การลดการรอดข้ามฤดูของ “ทุกอย่าง” จึงไม่ได้ลดโรคเสมอไป ข้อนี้เกี่ยวกับการจัดการโรคจริง มาตรการสุขอนามัยที่ทำลายเชื้อในตอซังอาจทำลายศัตรูธรรมชาติของเชื้อไปด้วย</p>
+<hr></section><section id="sec-sensitivity" class="level2 page-columns page-full" data-number="6.5"><h2 data-number="6.5" class="anchored" data-anchor-id="sec-sensitivity">
+<span class="header-section-number">6.5</span> ความไวต่อค่าเริ่มต้น</h2>
+<p>ลักษณะสำคัญของ chaos คือความไวต่อค่าเริ่มต้น (sensitive dependence on initial conditions) ทดลองโดยจำลองกรณี A สองครั้ง ครั้งแรกเริ่มที่ <span class="math inline">\(h(0) = 0.01\)</span> ครั้งที่สองเริ่มที่ <span class="math inline">\(h(0) = 0.01 \times (1 + 10^{-6})\)</span> ซึ่งต่างกันน้อยกว่าที่เครื่องมือวัดโรคใด ๆ จะแยกได้</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pA</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="fl">0.1</span>, b <span class="op">=</span> <span class="fl">0.15</span>, a <span class="op">=</span> <span class="fl">0.02</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span></span>
+<span><span class="va">twin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu">simulate_years</span><span class="op">(</span><span class="va">pA</span>, <span class="fl">60</span>, h0 <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Run <span class="op">=</span> <span class="st">"h(0) = 0.01"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">simulate_years</span><span class="op">(</span><span class="va">pA</span>, <span class="fl">60</span>, h0 <span class="op">=</span> <span class="fl">0.01</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fl">1e-6</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Run <span class="op">=</span> <span class="st">"h(0) = 0.01 x (1 + 1e-6)"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">twin</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">h</span>, linetype <span class="op">=</span> <span class="va">Run</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Year"</span>, y <span class="op">=</span> <span class="st">"End-of-season pathogen h"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-divergence" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-divergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-chaotic-dynamics_files/figure-html/fig-divergence-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-divergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;6.3: Two simulations of scenario A (r_h = 0.1, b = 0.15, a = 0.02) whose initial pathogen densities differ by one part in a million. Solid line: h(0) = 0.01; dashed line: h(0) = 0.01 x (1 + 1e-6).
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>สองเส้นทับกันสนิทในช่วงแรก แต่แยกจากกันจนต่างเกิน 0.05 ตั้งแต่ปีที่ 47 และหลังจากนั้นไม่สัมพันธ์กันเลย ถ้าเราต้องการทำนายระดับเชื้อในปีที่ 40 ล่วงหน้า เราต้องรู้ค่าเริ่มต้นแม่นถึงหลักที่หกขึ้นไป ซึ่งเป็นไปไม่ได้ในทางปฏิบัติ</p>
+<section id="lyapunov-exponent" class="level3" data-number="6.5.1"><h3 data-number="6.5.1" class="anchored" data-anchor-id="lyapunov-exponent">
+<span class="header-section-number">6.5.1</span> Lyapunov exponent</h3>
+<p>ความไวต่อค่าเริ่มต้นวัดเป็นตัวเลขได้ด้วย <strong>Lyapunov exponent</strong> (<span class="math inline">\(\lambda\)</span>) ซึ่งเป็นอัตราเฉลี่ยที่ระยะห่างระหว่างสองเส้นทางที่เริ่มใกล้กันเพิ่มขึ้นต่อปีบนสเกลลอการิทึม ให้ <span class="math inline">\(d_0\)</span> คือระยะห่างเริ่มต้นที่เล็กมาก และ <span class="math inline">\(d_k\)</span> คือระยะห่างหลังจำลองไปอีกหนึ่งปีจากจุดที่ห่างกัน <span class="math inline">\(d_0\)</span> ในปีที่ <span class="math inline">\(k\)</span></p>
+<p><span id="eq-lyapunov"><span class="math display">\[
+\lambda = \lim_{n \to \infty} \frac{1}{n} \sum_{k=1}^{n} \ln\frac{d_k}{d_0}
+\tag{6.3}\]</span></span></p>
+<p>ถ้า <span class="math inline">\(\lambda &lt; 0\)</span> เส้นทางที่ใกล้กันจะลู่เข้าหากัน ระบบเข้าสู่สมดุลหรือรอบที่เสถียร ถ้า <span class="math inline">\(\lambda = 0\)</span> ระยะห่างคงที่โดยเฉลี่ย ถ้า <span class="math inline">\(\lambda &gt; 0\)</span> ระยะห่างเพิ่มแบบเอกซ์โพเนนเชียล ซึ่งเป็นนิยามเชิงปฏิบัติของ chaos ค่า <span class="math inline">\(1/\lambda\)</span> บอกโดยประมาณว่าความคลาดเคลื่อนเริ่มต้นจะขยายขึ้น <span class="math inline">\(e\)</span> เท่าในกี่ปี</p>
+<p>การคำนวณใช้วิธีของ Benettin คือจำลองสองเส้นทางคู่กันทีละปี วัดระยะห่าง <span class="math inline">\(d_k\)</span> แล้วดึงเส้นทางที่สองกลับมาให้ห่างจากเส้นแรกเท่า <span class="math inline">\(d_0\)</span> ในทิศเดิมก่อนจำลองปีถัดไป เพื่อไม่ให้ระยะห่างโตจนเกินช่วงที่การประมาณเชิงเส้นใช้ได้ เราวัดระยะห่างบนสเกล <span class="math inline">\((\ln h, \ln s)\)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lyapunov</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span>, <span class="va">n</span> <span class="op">=</span> <span class="fl">300</span>, <span class="va">burn</span> <span class="op">=</span> <span class="fl">100</span>, <span class="va">d0</span> <span class="op">=</span> <span class="fl">1e-7</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">step</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/pkg/deSolve/man/ode.html">ode</a></span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">p</span><span class="op">$</span><span class="cn">T</span><span class="op">)</span>, <span class="va">hyper_rhs</span>, <span class="va">p</span>, method <span class="op">=</span> <span class="st">"lsoda"</span>,</span>
+<span>                          rtol <span class="op">=</span> <span class="fl">1e-9</span>, atol <span class="op">=</span> <span class="fl">1e-11</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"u"</span>, <span class="st">"v"</span><span class="op">)</span><span class="op">]</span></span>
+<span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>u <span class="op">=</span> <span class="fl">0.01</span>, v <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">k</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">burn</span><span class="op">)</span><span class="op">)</span> <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/step.html">step</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">a</span><span class="op">)</span></span>
+<span>  <span class="va">y</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">d0</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span>  <span class="va">total</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">k</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/step.html">step</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>; <span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/step.html">step</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span></span>
+<span>    <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="op">(</span><span class="va">x</span> <span class="op">-</span> <span class="va">y</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="va">total</span> <span class="op">&lt;-</span> <span class="va">total</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">d</span> <span class="op">/</span> <span class="va">d0</span><span class="op">)</span></span>
+<span>    <span class="va">y</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">+</span> <span class="op">(</span><span class="va">y</span> <span class="op">-</span> <span class="va">x</span><span class="op">)</span> <span class="op">*</span> <span class="va">d0</span> <span class="op">/</span> <span class="va">d</span>          <span class="co"># renormalise the separation</span></span>
+<span>    <span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">a</span><span class="op">)</span>; <span class="va">y</span> <span class="op">&lt;-</span> <span class="va">y</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">a</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="va">total</span> <span class="op">/</span> <span class="va">n</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">lyap_tbl</span> <span class="op">&lt;-</span> <span class="va">scenarios</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>lambda <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pmap.html">pmap_dbl</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">rh</span>, <span class="va">b</span>, <span class="va">a</span><span class="op">)</span>, \<span class="op">(</span><span class="va">r</span>, <span class="va">bb</span>, <span class="va">aa</span><span class="op">)</span></span>
+<span>    <span class="fu">lyapunov</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="va">r</span>, b <span class="op">=</span> <span class="va">bb</span>, a <span class="op">=</span> <span class="va">aa</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">lyap_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Scenario"</span>, <span class="st">"r_h"</span>, <span class="st">"b"</span>, <span class="st">"a"</span>, <span class="st">"Lyapunov exponent"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Scenario</th>
+<th style="text-align: right;">r_h</th>
+<th style="text-align: right;">b</th>
+<th style="text-align: right;">a</th>
+<th style="text-align: right;">Lyapunov exponent</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A: b = 0.15, a = 0.02 (default)</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.262</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B: b = 0.05, a = 0.02</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">-1.407</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C: b = 0.05, a = 0.001</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>กรณี A ได้ <span class="math inline">\(\lambda \approx\)</span> 0.26 ต่อปี ความคลาดเคลื่อนเริ่มต้นจึงขยายราว <span class="math inline">\(e\)</span> เท่าทุก 3.8 ปี ซึ่งยืนยันว่าเป็น chaos กรณี B ได้ค่าลบชัดเจน เพราะเข้าสู่สมดุลที่เสถียร กรณี C ได้ค่าใกล้ศูนย์ เพราะเมื่อ hyperparasite สูญพันธุ์ ระยะห่างในทิศของ <span class="math inline">\(\ln s\)</span> ไม่ขยายและไม่หดอย่างมีนัยสำคัญ ส่วนทิศของ <span class="math inline">\(\ln h\)</span> หดเข้าหาสมดุลของเชื้อ ค่านี้จึงไม่ได้แปลว่าเป็น chaos</p>
+<hr></section></section><section id="sec-bifurcation" class="level2 page-columns page-full" data-number="6.6"><h2 data-number="6.6" class="anchored" data-anchor-id="sec-bifurcation">
+<span class="header-section-number">6.6</span> Bifurcation diagram: จากสมดุลสู่ chaos</h2>
+<p>กรณี A และ B ต่างกันแค่ค่า <span class="math inline">\(b\)</span> คำถามที่ตามมาคือ ระบบเปลี่ยนจากสมดุลไปเป็น chaos ทันทีหรือค่อยเป็นค่อยไป <strong>bifurcation diagram</strong> ตอบคำถามนี้ได้ โดยไล่ค่า <span class="math inline">\(b\)</span> ทีละน้อย ที่แต่ละค่าจำลองให้ผ่านช่วงเริ่มต้นไปก่อน แล้วพล็อตระดับเชื้อเมื่อสิ้นฤดูของทุกปีที่เหลือบนแกนตั้งเดียวกัน ถ้าระบบอยู่ในสมดุลจะเห็นจุดเดียว ถ้าแกว่งเป็นรอบสองปีจะเห็นสองจุด ถ้าเป็น chaos จะเห็นจุดกระจายเป็นแถบ</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bif</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>b <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.20</span>, by <span class="op">=</span> <span class="fl">0.0025</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>out <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">b</span>, \<span class="op">(</span><span class="va">bb</span><span class="op">)</span></span>
+<span>    <span class="fu">simulate_years</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="fl">0.1</span>, b <span class="op">=</span> <span class="va">bb</span>, a <span class="op">=</span> <span class="fl">0.02</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span>, n_years <span class="op">=</span> <span class="fl">300</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&gt;</span> <span class="fl">200</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">bif</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">b</span>, <span class="va">h</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.3</span>, alpha <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Hyperparasite attack rate b (per day)"</span>, y <span class="op">=</span> <span class="st">"End-of-season pathogen h"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-bifurcation" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-bifurcation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-chaotic-dynamics_files/figure-html/fig-bifurcation-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-bifurcation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;6.4: Bifurcation diagram of end-of-season pathogen density against the hyperparasite attack rate b (r_h = 0.1 per day, a = 0.02, T = 150 days). Each column shows years 201-300 of one simulation.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>ที่ <span class="math inline">\(b\)</span> ต่ำ ระบบมีสมดุลเดียว และระดับเชื้อที่สมดุลลดลงเมื่อ <span class="math inline">\(b\)</span> เพิ่ม ตามที่คาด เมื่อ <span class="math inline">\(b\)</span> ถึงราว 0.095 สมดุลแตกออกเป็นการแกว่งรอบสองปี (ปีสูงสลับปีต่ำ) ที่ราว 0.1275 แตกเป็นรอบสี่ปี จากนั้นช่วงห่างระหว่างการแตกแต่ละครั้งแคบลงเรื่อย ๆ จนเข้าสู่ chaos ที่ <span class="math inline">\(b\)</span> ราว 0.145 (ค่าเหล่านี้หยาบตามช่วงห่าง 0.0025 ของ <span class="math inline">\(b\)</span> ที่ใช้) รูปแบบนี้เรียกว่า <strong>period-doubling route to chaos</strong> ซึ่ง <span class="citation" data-cites="may1976">May (<a href="references.html#ref-may1976" role="doc-biblioref">1976</a>)</span> แสดงให้เห็นในแบบจำลองประชากรอย่างง่ายแบบ logistic map ภายในช่วง chaos ยังมี “หน้าต่าง” ที่ระบบกลับมาแกว่งเป็นรอบไม่กี่ปีได้อีก เช่น ช่วง <span class="math inline">\(b\)</span> ราว 0.15–0.16 ที่ระดับเชื้อแกว่งกว้างมาก จากเกือบศูนย์จนเกิน 0.6</p>
+<div class="no-row-height column-margin column-container"></div><p>จาก <a href="#fig-bifurcation" class="quarto-xref">รูปที่&nbsp;<span>6.4</span></a> จะเห็นว่าการเพิ่ม <span class="math inline">\(b\)</span> ไม่ได้ลดโรคเมื่อสิ้นฤดูเสมอไป ในช่วง chaos บางปีเชื้อสูงกว่าระดับสมดุลที่ <span class="math inline">\(b\)</span> ต่ำ ข้อนี้เป็นคำถามในแบบฝึกหัดข้อ 4 ด้วย</p>
+<hr></section><section id="sec-short-series" class="level2 page-columns page-full" data-number="6.7"><h2 data-number="6.7" class="anchored" data-anchor-id="sec-short-series">
+<span class="header-section-number">6.7</span> อนุกรมเวลาสั้นซ่อนโครงสร้างไว้</h2>
+<p>ข้อมูลการระบาดของโรคพืชที่มีจริงส่วนใหญ่ยาวแค่ 5–20 ปี ลองนึกว่าเรามีข้อมูลระดับเชื้อเมื่อสิ้นฤดูของกรณี A เพียง 12 ปี สิ่งที่เห็นคือระดับเชื้อสลับสูงต่ำปีเว้นปีเกือบตลอด แต่ค่าสูงและค่าต่ำไม่เท่ากันในแต่ละรอบ ผู้วิเคราะห์ส่วนใหญ่จะสรุปว่ามีรอบสองปีซึ่งอาจมาจากชีววิทยาของเชื้อ และส่วนที่ผันผวนรอบ ๆ รอบนั้นมาจากสภาพอากาศที่สุ่มแปรไปแต่ละปี ข้อสรุปครึ่งหลังผิด เพราะแบบจำลองไม่มีส่วนสุ่มเลย</p>
+<p>เครื่องมือง่าย ๆ ที่ช่วยแยกสองกรณีนี้คือ <strong>return map</strong> ซึ่งพล็อตระดับเชื้อปีถัดไป (<span class="math inline">\(h_{k+1}\)</span>) เทียบกับปีนี้ (<span class="math inline">\(h_k\)</span>) ถ้าระดับเชื้อปีหน้าถูกกำหนดโดยปีนี้ จุดจะเรียงตัวเป็นเส้นหรือแถบบาง ๆ ถ้าความผันผวนเป็นการสุ่มอิสระแต่ละปี จุดจะกระจายเป็นกลุ่มก้อน <a href="#fig-return-map" class="quarto-xref">รูปที่&nbsp;<span>6.5</span></a> เทียบสามชุด คือ 12 ปีของกรณี A, 500 ปีของกรณี A และ 500 ปีเดิมที่สลับลำดับปีแบบสุ่ม ชุดสุดท้ายมีค่าชุดเดียวกันทุกค่า ต่างกันแค่ลำดับ จึงแทนข้อมูลที่ผันผวนแบบสุ่มโดยไม่มีพลวัตเชื่อมปีต่อปี</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">long_A</span> <span class="op">&lt;-</span> <span class="fu">simulate_years</span><span class="op">(</span><span class="va">pA</span>, n_years <span class="op">=</span> <span class="fl">600</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&gt;</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="va">year</span> <span class="op">-</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">6</span><span class="op">)</span></span>
+<span><span class="va">return_map</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="va">long_A</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&lt;=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Series <span class="op">=</span> <span class="st">"Model, 12 years"</span><span class="op">)</span>,</span>
+<span>  <span class="va">long_A</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Series <span class="op">=</span> <span class="st">"Model, 500 years"</span><span class="op">)</span>,</span>
+<span>  <span class="va">long_A</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">h</span><span class="op">)</span>, Series <span class="op">=</span> <span class="st">"Shuffled, 500 years"</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Series <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">Series</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">Series</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>h_next <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/lead-lag.html">lead</a></span><span class="op">(</span><span class="va">h</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">ungroup</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na</a></span><span class="op">(</span><span class="va">h_next</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">return_map</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">h</span>, <span class="va">h_next</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">Series</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">h</span><span class="op">[</span><span class="va">k</span><span class="op">]</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">h</span><span class="op">[</span><span class="va">k</span> <span class="op">+</span> <span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-return-map" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-return-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-chaotic-dynamics_files/figure-html/fig-return-map-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-return-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;6.5: Return maps of end-of-season pathogen density (h in year k + 1 against h in year k) for scenario A: the first 12 years, 500 years, and the same 500 values in a randomly shuffled order.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>เมื่อมีข้อมูล 500 ปี return map ของแบบจำลองเป็นเส้นโค้งบาง ๆ ที่ชัดเจน ระดับเชื้อปีหน้าจึงถูกกำหนดโดยระดับเชื้อปีนี้เกือบทั้งหมด ส่วนชุดที่สลับลำดับเป็นกลุ่มจุดที่ไม่มีโครงสร้าง แม้ทั้งสองชุดมีค่าเฉลี่ยและความแปรปรวนเท่ากันทุกประการ ส่วนข้อมูล 12 ปีมีเพียง 11 จุด มองไม่ออกว่าเป็นเส้นหรือเป็นกลุ่มก้อน ค่าสถิติพื้นฐานอย่าง autocorrelation ที่ lag 1 (-0.92) ก็บอกได้แค่ว่ามีรอบสลับปีเว้นปี ไม่ได้บอกว่าส่วนที่เหลือเป็นการสุ่มหรือเป็นพลวัตที่กำหนดได้</p>
+<p>ข้อสังเกตอีกข้อคือ แม้ return map จะบอกว่าระบบกำหนดได้ แต่ความไวต่อค่าเริ่มต้นใน <a href="#sec-sensitivity" class="quarto-xref"><span>Section 6.5</span></a> ทำให้การทำนายล่วงหน้าหลายปียังทำไม่ได้ เราทำนายปีหน้าได้ดีถ้ารู้ปีนี้แม่น แต่ความแม่นนั้นหายไปเร็วเมื่อทำนายไกลขึ้น การทดสอบที่ใช้ลักษณะนี้แยก chaos ออกจากความคลาดเคลื่อนแบบสุ่มในข้อมูลจริงคือ nonlinear forecasting ซึ่งดูว่าความแม่นของการทำนายลดลงตามระยะทำนายอย่างไร <span class="citation" data-cites="sugihara1990">(<a href="references.html#ref-sugihara1990" role="doc-biblioref">Sugihara et al. 1990</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>ข้อสรุปของบทนี้มีสองข้อ ข้อแรก พลวัตที่ซับซ้อนเกิดได้จากเหตุผลทางชีววิทยาล้วน ๆ เราจึงควรระวังการโยนความแปรปรวนให้สภาพอากาศโดยไม่มีหลักฐานชัดเจน และระวังมากเป็นพิเศษเมื่อวิเคราะห์อนุกรมเวลาสั้น ๆ ซึ่งมักเป็นข้อมูลเดียวที่มี ข้อสอง อนุกรมเวลาสั้นที่เรามีสำหรับเชื้อโรคพืชส่วนใหญ่อาจทำให้เข้าใจพลวัตของประชากรเชื้อได้ไม่ครบเลย การแยก chaos ออกจากความคลาดเคลื่อนแบบสุ่มในข้อมูลจริงต้องใช้วิธีเฉพาะและข้อมูลยาวพอ แบบจำลองในบทนี้เป็นภาพล้อของระบบจริง ระบบจริงซับซ้อนกว่ามาก แต่ภาพล้อนี้แสดงพฤติกรรมที่ต้องคิดถึงเสมอเมื่อศึกษาระบบจริง รายละเอียดของแบบจำลองและผลต่อการทำนายโรคอยู่ใน <span class="citation" data-cites="shaw1994chaos">Shaw (<a href="references.html#ref-shaw1994chaos" role="doc-biblioref">1994</a>)</span></p>
+<hr></section><section id="sec-ch6-exercises" class="level2" data-number="6.8"><h2 data-number="6.8" class="anchored" data-anchor-id="sec-ch6-exercises">
+<span class="header-section-number">6.8</span> แบบฝึกหัดท้ายบท</h2>
+<ol type="1">
+<li>
+<strong>พลวัตภายในฤดู:</strong> ใช้ <code>simulate_season()</code> กับ <span class="math inline">\(b = 0\)</span> (หรือ <span class="math inline">\(s(0)\)</span> ที่เล็กมาก) แล้วเปลี่ยน <span class="math inline">\(r_h\)</span> จาก 0.02 ถึง 0.3 ต่อวัน
+<ul>
+<li>ผลหลักของการเพิ่ม <span class="math inline">\(r_h\)</span> จากต่ำไปสูงคืออะไร ดูทั้งสเกลปกติและสเกล logit</li>
+<li>ทำไมเส้นบนสเกล logit จึงไม่ตรง</li>
+<li>ตั้งค่า <span class="math inline">\(s(0)\)</span> และ <span class="math inline">\(b\)</span> ไม่เป็นศูนย์ แล้วขยาย <a href="#tbl-peak" class="quarto-xref">ตารางที่&nbsp;<span>6.1</span></a> ให้มีค่ามากขึ้น ค่า <span class="math inline">\(s(0)\)</span> ที่สูงมีผลต่อรูปแบบในฤดูอย่างไร และค่า <span class="math inline">\(b\)</span> สูงหรือต่ำมีผลอย่างไร</li>
+<li>ระหว่างการเพิ่มสัดส่วน hyperparasite ที่รอดข้ามฤดู (เพิ่ม <span class="math inline">\(s(0)\)</span> เป็นสองเท่า) กับการเพิ่มอัตราการเพิ่มจำนวนของ hyperparasite (เพิ่ม <span class="math inline">\(b\)</span> เป็นสองเท่า) แบบใดลดระดับโรคสูงสุดได้มากกว่า ตอบบนสเกลปกติ</li>
+</ul>
+</li>
+<li>
+<strong>พลวัตระยะยาวของกรณี A:</strong> จำลองกรณี A (<span class="math inline">\(r_h = 0.1\)</span>, <span class="math inline">\(b = 0.15\)</span>, <span class="math inline">\(a = 0.02\)</span>) นาน 1,000 ปี ระบบเข้าสู่สมดุลหรือไม่ ค่าที่คล้ายกันเกิดซ้ำหรือไม่ ถ้าเกิดซ้ำ ทำไมระบบจึงยังไม่เข้าสู่สมดุล ในอนุกรมเวลามีรูปแบบอะไรให้เห็นหรือไม่ และรูปแบบนั้นเชื่อถือได้แค่ไหน จุดบน phase plane เรียงตัวเป็นรูปแบบใด</li>
+<li>
+<strong>เปรียบเทียบกรณี B และ C:</strong> อธิบายด้วยชีววิทยาว่าทำไมการลด <span class="math inline">\(a\)</span> จาก 0.02 เหลือ 0.001 จึงทำให้ระดับเชื้อที่สมดุลสูงขึ้น ใช้ <code>simulate_years()</code> ดูความหนาแน่นของ hyperparasite ทุกปีประกอบคำตอบ แล้วคำนวณเงื่อนไข <span class="math inline">\(a\,e^{r_h T/2} &gt; 1\)</span> ว่าที่ <span class="math inline">\(a = 0.001\)</span> เชื้อยังรอดได้ที่ <span class="math inline">\(r_h\)</span> ต่ำสุดเท่าใด</li>
+<li>
+<strong>ทดลองอย่างเป็นระบบ:</strong> ทำ bifurcation diagram เทียบกับ <span class="math inline">\(a\)</span> (เช่น 0.001–0.05) ที่ <span class="math inline">\(b = 0.15\)</span> และเทียบกับ <span class="math inline">\(r_h\)</span> (0.05–0.2) ที่ <span class="math inline">\(a = 0.02\)</span> แล้วตอบว่า
+<ul>
+<li>ช่วงค่าพารามิเตอร์ใดให้รูปแบบที่ทำนายได้</li>
+<li>การเพิ่มความสามารถในการทำลายของ hyperparasite (<span class="math inline">\(b\)</span>) ลดโรคเมื่อสิ้นฤดูเสมอหรือไม่ (แนะ: คำนวณค่าเฉลี่ยของ <span class="math inline">\(h\)</span> จาก <code>bif</code> ที่แต่ละค่า <span class="math inline">\(b\)</span>)</li>
+<li>การลดการรอดข้ามฤดูของทั้งเชื้อและ hyperparasite เพิ่มโรคเสมอหรือไม่</li>
+<li>จริงหรือไม่ที่แม้รายละเอียดแต่ละปีจะแปรผัน แต่รูปแบบในช่วงหลายสิบปีจะคงที่</li>
+</ul>
+</li>
+<li>
+<strong>ความยาวฤดู:</strong> เปลี่ยน <span class="math inline">\(T\)</span> เป็น 100 และ 200 วันโดยคงพารามิเตอร์อื่นของกรณี A แล้วคำนวณ Lyapunov exponent ผลที่ได้บอกอะไรเกี่ยวกับความไวของข้อสรุปต่อสมมติฐานที่ดูเหมือนเป็นรายละเอียดเล็ก ๆ ของแบบจำลอง</li>
+<li>
+<strong>อภิปรายหรือโต้วาที:</strong> เห็นด้วยกับข้อความใดมากกว่ากัน พร้อมให้เหตุผล
+<ol type="a">
+<li>แบบจำลองนี้ง่ายเกินจริงมาก ในโลกจริงยังมีความเชื่อมโยงและปัจจัยอื่นอีกมากที่ช่วยให้ระบบเสถียร เราจึงคาดหวังแนวโน้มระยะยาวที่เชื่อถือได้ เว้นแต่มีปัจจัยขับเคลื่อนอย่างสภาพภูมิอากาศเปลี่ยนไปอย่างเป็นระบบ ยิ่งกว่านั้นยังไม่มีใครเคยเห็นรูปแบบแบบนี้ในระบบจริง และการเปลี่ยนแปลงส่วนใหญ่ที่เรารู้ก็เป็นผลจากเขตกรรมหรือการปรับปรุงพันธุ์</li>
+<li>ถ้าแบบจำลองง่ายขนาดนี้ยังมีพฤติกรรมซับซ้อนได้ รูปแบบในโลกจริงย่อมซับซ้อนยิ่งกว่า เราไม่ควรคาดหวังว่าจะทำนายความสำคัญของโรคพืชในระยะยาวได้ และหลักฐานก็บอกว่าเราทำไม่ได้ หลายโรคเกิดเป็นปัญหาใหม่โดยไม่คาดคิด ขณะที่บางโรค “หายไป” หรือกลายเป็นปัญหาเล็กน้อย</li>
+</ol>
+</li>
+</ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
+<p><span class="citation" data-cites="shaw1994chaos">Shaw (<a href="references.html#ref-shaw1994chaos" role="doc-biblioref">1994</a>)</span> อธิบายแบบจำลองในบทนี้และผลต่อการทำนายโรค <span class="citation" data-cites="may1976">May (<a href="references.html#ref-may1976" role="doc-biblioref">1976</a>)</span> เป็นบทความคลาสสิกที่แสดง period doubling และ chaos ในแบบจำลองประชากรอย่างง่าย <span class="citation" data-cites="allen1990chaos">Allen (<a href="references.html#ref-allen1990chaos" role="doc-biblioref">1990</a>)</span> วิเคราะห์ปัจจัยที่ทำให้ระบบ feedback ของประชากรเกิด chaos และ <span class="citation" data-cites="sugihara1990">Sugihara et al. (<a href="references.html#ref-sugihara1990" role="doc-biblioref">1990</a>)</span> เสนอวิธีแยก chaos ออกจากความคลาดเคลื่อนในอนุกรมเวลาทางนิเวศวิทยา</p>
+
+
+<div class="no-row-height column-margin column-container"><div id="ref-shaw1994chaos" class="csl-entry" role="listitem">
+Shaw, M. W. 1994. <span>“Seasonally Induced Chaotic Dynamics and Their Implications in Models of Plant Disease.”</span> <em>Plant Pathology</em> 43 (5): 790–801. <a href="https://doi.org/10.1111/j.1365-3059.1994.tb01623.x">https://doi.org/10.1111/j.1365-3059.1994.tb01623.x</a>.
+</div><div id="ref-may1976" class="csl-entry" role="listitem">
+May, Robert M. 1976. <span>“Simple Mathematical Models with Very Complicated Dynamics.”</span> <em>Nature</em> 261: 459–67. <a href="https://doi.org/10.1038/261459a0">https://doi.org/10.1038/261459a0</a>.
+</div><div id="ref-allen1990chaos" class="csl-entry" role="listitem">
+Allen, J. C. 1990. <span>“Factors Contributing to Chaos in Population Feedback Systems.”</span> <em>Ecological Modelling</em> 51: 281–98. <a href="https://doi.org/10.1016/0304-3800(90)90072-O">https://doi.org/10.1016/0304-3800(90)90072-O</a>.
+</div><div id="ref-sugihara1990" class="csl-entry" role="listitem">
+Sugihara, G., B. Grenfell, and R. M. May. 1990. <span>“Distinguishing Error from Chaos in Ecological Time Series.”</span> <em>Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences</em> 330 (1257): 235–51. <a href="https://doi.org/10.1098/rstb.1990.0195">https://doi.org/10.1098/rstb.1990.0195</a>.
+</div></div>
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./05-patterns-distributions-and-sampling.html" class="pagination-link" aria-label="Patterns, Distributions, and Sampling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./07-natural-enemies-virus.html" class="pagination-link" aria-label="Comparing the Effects of Natural Enemies on Plant Virus Epidemiology">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/06-chaotic-dynamics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+</body></html>

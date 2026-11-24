@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>2&nbsp; Models of Disease Progress with R – Exercise in Plant Disease Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./03-visualizing-describing-dpc.html" rel="next">
+<link href="./01-key-distributions.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-models-of-disease-progress.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exercise in Plant Disease Epidemiology</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Exercise-in-Plant-Disease-Epidemiology.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-key-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Key Distributions and Models in Epidemiology with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-models-of-disease-progress.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-visualizing-describing-dpc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-analysis-of-spatial-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-patterns-distributions-and-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Patterns, Distributions, and Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-chaotic-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-natural-enemies-virus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-distance-based-point-patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Distance-Based Statistics for Analyzing Spatial Point Pattern Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-disease-spread-focus-expansion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulation of Disease Spread and Focus Expansion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-small-directed-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generation and Comparative Topological Analysis of Small-Size Directed Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-airborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Quantification of Airborne Plant Pathogens</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-soilborne-pathogens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Quantification of Soilborne Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-epidemiology-games.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Epidemiology Simulation Games</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-bayesian-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-bayesian-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Use of Bayesian Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-sequential-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sequential Sampling for Disease Incidence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-life-cycle-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measure of Life-Cycle Traits of a Biotrophic Pathogen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-population-genetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Analysis of Population Genetic Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-gene-deployment-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-natural-plant-populations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Disease Influence on the Growth and Structure of Natural Plant Populations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pathogen-induced-mortality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-disease-severity-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Disease Severity Assessment Training Using DiseasePro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-intrarater-interrater-agreement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-yield-loss-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Yield Loss Estimation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-modeling-yield-loss.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-crop-growth-yield-simulator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Exploring Epidemics, Crop Growth, and Yield with a Disease-and-Fungicide-Coupled Crop Simulator</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-sanitation-vectors-susceptibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Implications of Sanitation, Vectors, and Plant Susceptibility for Epidemic Development</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-spatial-autocorrelation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./31-binary-decision-risk-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./32-roc-action-thresholds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./33-economics-and-decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Economics and Decision Making</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">ในบทนี้</h2>
+   
+  <ul>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
+  <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">2.1</span> บทนำ</a></li>
+  <li>
+<a href="#sec-four-models" id="toc-sec-four-models" class="nav-link" data-scroll-target="#sec-four-models"><span class="header-section-number">2.2</span> แบบจำลองคลาสสิกทั้งสี่แบบ</a>
+  <ul class="collapse">
+<li><a href="#%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%8B%E0%B9%82%E0%B8%9E%E0%B9%80%E0%B8%99%E0%B8%99%E0%B9%80%E0%B8%8A%E0%B8%A2%E0%B8%A5-exponential-model" id="toc-แบบจำลองเอกซโพเนนเชยล-exponential-model" class="nav-link" data-scroll-target="#%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%8B%E0%B9%82%E0%B8%9E%E0%B9%80%E0%B8%99%E0%B8%99%E0%B9%80%E0%B8%8A%E0%B8%A2%E0%B8%A5-exponential-model"><span class="header-section-number">2.2.1</span> 1. แบบจำลองเอกซ์โพเนนเชียล (Exponential Model)</a></li>
+  <li><a href="#%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%82%E0%B8%A1%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%A5%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%A3-monomolecular-model" id="toc-แบบจำลองโมโนโมเลกลาร-monomolecular-model" class="nav-link" data-scroll-target="#%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%82%E0%B8%A1%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%A5%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%A3-monomolecular-model"><span class="header-section-number">2.2.2</span> 2. แบบจำลองโมโนโมเลกุลาร์ (Monomolecular Model)</a></li>
+  <li><a href="#%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%82%E0%B8%A5%E0%B8%88%E0%B8%AA%E0%B8%95%E0%B8%81-logistic-model" id="toc-แบบจำลองโลจสตก-logistic-model" class="nav-link" data-scroll-target="#%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%82%E0%B8%A5%E0%B8%88%E0%B8%AA%E0%B8%95%E0%B8%81-logistic-model"><span class="header-section-number">2.2.3</span> 3. แบบจำลองโลจิสติก (Logistic Model)</a></li>
+  <li><a href="#%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%9E%E0%B8%A3%E0%B8%95%E0%B8%8B-gompertz-model" id="toc-แบบจำลองกอมเพรตซ-gompertz-model" class="nav-link" data-scroll-target="#%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%9E%E0%B8%A3%E0%B8%95%E0%B8%8B-gompertz-model"><span class="header-section-number">2.2.4</span> 4. แบบจำลองกอมเพิร์ตซ์ (Gompertz Model)</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-compare-sim" id="toc-sec-compare-sim" class="nav-link" data-scroll-target="#sec-compare-sim"><span class="header-section-number">2.3</span> การเปรียบเทียบพฤติกรรมของแบบจำลองด้วย R</a></li>
+  <li>
+<a href="#sec-model-modifications" id="toc-sec-model-modifications" class="nav-link" data-scroll-target="#sec-model-modifications"><span class="header-section-number">2.4</span> การปรับแบบจำลองเมื่อข้อสมมติไม่เป็นจริง (model modifications)</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%9A%E0%B9%82%E0%B8%A3%E0%B8%84%E0%B8%AA%E0%B8%87%E0%B8%AA%E0%B8%94%E0%B8%99%E0%B8%AD%E0%B8%A2%E0%B8%81%E0%B8%A7%E0%B8%B2-100" id="toc-ระดบโรคสงสดนอยกวา-100" class="nav-link" data-scroll-target="#%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%9A%E0%B9%82%E0%B8%A3%E0%B8%84%E0%B8%AA%E0%B8%87%E0%B8%AA%E0%B8%94%E0%B8%99%E0%B8%AD%E0%B8%A2%E0%B8%81%E0%B8%A7%E0%B8%B2-100"><span class="header-section-number">2.4.1</span> ระดับโรคสูงสุดน้อยกว่า 100%</a></li>
+  <li><a href="#%E0%B8%AD%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%84%E0%B8%A1%E0%B8%84%E0%B8%87%E0%B8%97" id="toc-อตราการเพมไมคงท" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%84%E0%B8%A1%E0%B8%84%E0%B8%87%E0%B8%97"><span class="header-section-number">2.4.2</span> อัตราการเพิ่มไม่คงที่</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-linearization" id="toc-sec-linearization" class="nav-link" data-scroll-target="#sec-linearization"><span class="header-section-number">2.5</span> การแปลงรูปเชิงเส้น (Linearization)</a></li>
+  <li>
+<a href="#sec-fitting-example" id="toc-sec-fitting-example" class="nav-link" data-scroll-target="#sec-fitting-example"><span class="header-section-number">2.6</span> การวิเคราะห์ข้อมูลโรคพืชด้วย R</a>
+  <ul class="collapse">
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%9A%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%8A%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%99%E0%B8%94%E0%B8%A7%E0%B8%A2-epifitterfit_lin" id="toc-การปรบแบบจำลองเชงเสนดวย-epifitterfit_lin" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%9A%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%8A%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%99%E0%B8%94%E0%B8%A7%E0%B8%A2-epifitterfit_lin"><span class="header-section-number">2.6.1</span> 1. การปรับแบบจำลองเชิงเส้นด้วย <code>epifitter::fit_lin</code></a></li>
+  <li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%9A%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%80%E0%B8%8A%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%99%E0%B8%94%E0%B8%A7%E0%B8%A2-epifitterfit_nlin" id="toc-การปรบแบบจำลองไมเชงเสนดวย-epifitterfit_nlin" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%9A%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%80%E0%B8%8A%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%99%E0%B8%94%E0%B8%A7%E0%B8%A2-epifitterfit_nlin"><span class="header-section-number">2.6.2</span> 2. การปรับแบบจำลองไม่เชิงเส้นด้วย <code>epifitter::fit_nlin</code></a></li>
+  </ul>
+</li>
+  <li><a href="#sec-ch2-exercises" id="toc-sec-ch2-exercises" class="nav-link" data-scroll-target="#sec-ch2-exercises"><span class="header-section-number">2.7</span> แบบฝึกหัดท้ายบท</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/02-models-of-disease-progress.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title"><span id="sec-models-of-disease-progress" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Models of Disease Progress with R</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><!-- เรียบเรียงจากหัวข้อของ Garrett, Esker & Sparks, Chapter 2: Models of Disease Progress, Exercises in Plant Disease Epidemiology 2nd ed. (APS)
+     เนื้อหาและโค้ดเขียนใหม่ ไม่ได้แปลตรงตัว เน้นบริบทโรคข้าวและการวิเคราะห์ด้วย R --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
+<p>แบบฝึกหัดนี้ใช้ต่อยอดจาก <a href="01-key-distributions.html" class="quarto-xref"><span>Chapter 1</span></a> โดยเน้นการจำลองและการปรับแบบจำลองทางคณิตศาสตร์เข้ากับข้อมูลการพัฒนาของโรคตามเวลา (disease progress curve) ต้องติดตั้งแพ็กเกจ <code>tidyverse</code> และ <code>epifitter</code> ใน R ก่อนเริ่ม</p>
+<p>เมื่อจบบทนี้ ผู้อ่านควร</p>
+<ol type="1">
+<li>แยกรูปแบบของการพัฒนาของโรคตามเวลาได้ และบอกได้ว่ารูปแบบใดสอดคล้องกับโรควงจรเดียวหรือหลายวงจร</li>
+<li>อธิบายได้ว่าการเปลี่ยนค่า <span class="math inline">\(y_0\)</span> และ <span class="math inline">\(r\)</span> ทำให้รูปร่างของเส้นโค้งเปลี่ยนไปอย่างไร และเชื่อมกับวิธีจัดการโรคที่ลดค่าแต่ละตัวได้</li>
+<li>รู้ข้อสมมติของแบบจำลองพื้นฐาน และวิธีปรับแบบจำลองเมื่อข้อสมมติไม่เป็นจริง เช่น โรคไม่ถึง 100% หรืออัตราการเพิ่มไม่คงที่</li>
+</ol></section><section id="บทนำ" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="บทนำ">
+<span class="header-section-number">2.1</span> บทนำ</h2>
+<p>การระบาดของโรคพืชคือการเปลี่ยนแปลงของระดับโรคในประชากรพืชอาศัยตามเวลาและพื้นที่ การติดตามระดับโรคตามเวลาทำให้เราได้ <strong>เส้นการพัฒนาของโรค</strong> (disease progress curve; DPC) ซึ่งเป็นข้อมูลพื้นฐานที่สุดในการศึกษาระบาดวิทยาเชิงเวลา (temporal epidemiology)</p>
+<p>อย่างไรก็ดี ข้อมูลดิบที่บันทึกจากการสำรวจหรือการทดลอง เช่น ระดับความรุนแรงของโรค (disease severity) หรืออุบัติการณ์ของโรค (disease incidence) ในแต่ละวันหลังปลูก มีความผันแปรและยากต่อการนำมาเปรียบเทียบระหว่างกรรมวิธี การใช้ <strong>แบบจำลองการเติบโตของประชากร</strong> (growth curve models) ช่วยให้เรา:</p>
+<ol type="1">
+<li>ย่อข้อมูลตลอดช่วงเวลาการระบาดให้เหลือพารามิเตอร์ทางชีววิทยาเพียงไม่กี่ตัว เช่น ระดับโรคเริ่มต้น (<span class="math inline">\(y_0\)</span>) และอัตราการเพิ่มของโรค (<span class="math inline">\(r\)</span>)</li>
+<li>ตีความและเปรียบเทียบกลไกการระบาดระหว่างแปลง พันธุ์พืช สภาพอากาศ หรือสารควบคุมโรค</li>
+<li>พยากรณ์ระดับโรคในอนาคตเพื่อวางแผนการบริหารจัดการโรคได้อย่างทันท่วงที</li>
+</ol>
+<p>ในบทนี้ เราจะศึกษาแบบจำลองคลาสสิก 4 แบบที่ใช้บ่อยที่สุดในทางระบาดวิทยาโรคพืช (<a href="#tbl-models-summary" class="quarto-xref">ตารางที่&nbsp;<span>2.1</span></a>) การแปลงรูปเชิงเส้น (linear transformation) และการปรับแบบจำลองด้วย R ทั้งวิธีเชิงเส้น (<code>lm</code>) และวิธีไม่เชิงเส้น (<code>nls</code> และ <code>epifitter</code>)</p>
+<div id="tbl-models-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-models-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;2.1: สรุปแบบจำลองการพัฒนาของโรคหลัก 4 แบบ
+</figcaption><div aria-describedby="tbl-models-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead><tr class="header">
+<th>แบบจำลอง</th>
+<th>อัตราการเพิ่มสัมบูรณ์ (<span class="math inline">\(dy/dt\)</span>)</th>
+<th>สมการปริพันธ์ <span class="math inline">\(y(t)\)</span>
+</th>
+<th>รูปร่างของเส้นโค้ง</th>
+<th>ตัวอย่างระบบโรคที่พบบ่อย</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Monomolecular</td>
+<td><span class="math inline">\(r_M (1 - y)\)</span></td>
+<td><span class="math inline">\(1 - (1 - y_0)e^{-r_M t}\)</span></td>
+<td>เว้าลง (concave) ไม่มีจุดเปลี่ยนเว้า</td>
+<td>โรควงจรเดี่ยว (monocyclic), โรคในดิน, ไวรัสแมลงพาหะ</td>
+</tr>
+<tr class="even">
+<td>Exponential</td>
+<td><span class="math inline">\(r_E y\)</span></td>
+<td><span class="math inline">\(y_0 e^{r_E t}\)</span></td>
+<td>ชันขึ้นต่อเนื่องรูปตัว J</td>
+<td>ช่วงต้นของการระบาดแบบหลายวงจร</td>
+</tr>
+<tr class="odd">
+<td>Logistic</td>
+<td><span class="math inline">\(r_L y(1 - y)\)</span></td>
+<td><span class="math inline">\(\frac{1}{1 + \left(\frac{1 - y_0}{y_0}\right)e^{-r_L t}}\)</span></td>
+<td>รูปตัว S สมมาตร (จุดเปลี่ยนเว้า <span class="math inline">\(y = 0.5\)</span>)</td>
+<td>โรคหลายวงจร (polycyclic) เช่น ใบไหม้ข้าว</td>
+</tr>
+<tr class="even">
+<td>Gompertz</td>
+<td><span class="math inline">\(r_G y \ln(1/y)\)</span></td>
+<td><span class="math inline">\(\exp[\ln(y_0)e^{-r_G t}]\)</span></td>
+<td>รูปตัว S ไม่สมมาตร (จุดเปลี่ยนเว้า <span class="math inline">\(y = 1/e \approx 0.37\)</span>)</td>
+<td>โรคหลายวงจรที่อัตราสัมพัทธ์ลดลงต่อเนื่องตลอดการระบาด</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/AlvesKS/epifitter">epifitter</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># กำหนดสไตล์กราฟมาตรฐาน</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr></section><section id="sec-four-models" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="sec-four-models">
+<span class="header-section-number">2.2</span> แบบจำลองคลาสสิกทั้งสี่แบบ</h2>
+<p>ให้ <span class="math inline">\(y\)</span> แทนสัดส่วนของโรค (proportion of disease โดย <span class="math inline">\(0 \le y \le 1\)</span>) และ <span class="math inline">\(t\)</span> แทนเวลา (วัน, สัปดาห์ หรือปี)</p>
+<section id="แบบจำลองเอกซโพเนนเชยล-exponential-model" class="level3" data-number="2.2.1"><h3 data-number="2.2.1" class="anchored" data-anchor-id="แบบจำลองเอกซโพเนนเชยล-exponential-model">
+<span class="header-section-number">2.2.1</span> 1. แบบจำลองเอกซ์โพเนนเชียล (Exponential Model)</h3>
+<p>แบบจำลองเอกซ์โพเนนเชียลตั้งอยู่บนสมมติฐานว่า อัตราการเพิ่มของโรคสัมบูรณ์ (<span class="math inline">\(dy/dt\)</span>) แปรผันตรงกับปริมาณโรคที่มีอยู่แล้ว ณ เวลานั้น (<span class="math inline">\(y\)</span>)</p>
+<p><span id="eq-expo-diff"><span class="math display">\[
+\frac{dy}{dt} = r_E y
+\tag{2.1}\]</span></span></p>
+<p>เมื่ออินทิเกรตจะได้ระดับโรค ณ เวลา <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-expo-int"><span class="math display">\[
+y(t) = y_0 e^{r_E t}
+\tag{2.2}\]</span></span></p>
+<p>เมื่อ <span class="math inline">\(r_E\)</span> คือพารามิเตอร์อัตราการเพิ่มแบบเอกซ์โพเนนเชียล (หน่วยคือ <span class="math inline">\(t^{-1}\)</span>) และ <span class="math inline">\(y_0\)</span> คือระดับโรคเริ่มต้น (<span class="math inline">\(y(0)\)</span>)</p>
+<p>จุดเด่นของแบบจำลองนี้คือ <strong>อัตราการเพิ่มสัมพัทธ์</strong> (relative rate: <span class="math inline">\(\frac{1}{y}\frac{dy}{dt} = r_E\)</span>) มีค่าคงที่ตลอดเวลา และมีค่าเวลาเพิ่มเป็นสองเท่า (doubling time; <span class="math inline">\(t_D\)</span>) เท่ากับ:</p>
+<p><span class="math display">\[
+t_D = \frac{\ln(2)}{r_E} \approx \frac{0.693}{r_E}
+\]</span></p>
+<p>อย่างไรก็ดี แบบจำลองเอกซ์โพเนนเชียลมีข้อจำกัดอย่างยิ่งคือ ค่า <span class="math inline">\(y\)</span> จะเพิ่มขึ้นอย่างไม่มีที่สิ้นสุด จึงใช้ได้เฉพาะ <strong>ช่วงแรกของการระบาดแบบหลายวงจร</strong> ที่เนื้อเยื่อพืชส่วนใหญ่ยังปลอดโรค (<span class="math inline">\(y &lt; 0.05\)</span>) เท่านั้น</p>
+<hr></section><section id="แบบจำลองโมโนโมเลกลาร-monomolecular-model" class="level3" data-number="2.2.2"><h3 data-number="2.2.2" class="anchored" data-anchor-id="แบบจำลองโมโนโมเลกลาร-monomolecular-model">
+<span class="header-section-number">2.2.2</span> 2. แบบจำลองโมโนโมเลกุลาร์ (Monomolecular Model)</h3>
+<p>แบบจำลองโมโนโมเลกุลาร์เหมาะกับโรคที่ไม่มีการติดเชื้อทุติยภูมิ (secondary infection) ระหว่างฤดูปลูก หรือ <strong>โรควงจรเดี่ยว (monocyclic diseases)</strong> เช่น โรคที่เกิดจากเชื้อก่อโรคในดิน (soilborne pathogens) การติดเชื้อเกิดจากแหล่งเชื้อเริ่มต้น (primary inoculum) เพียงอย่างเดียว อัตราการเกิดโรคจึงแปรผันตรงกับสัดส่วนของเนื้อเยื่อหรือต้นพืชที่ยังปลอดโรค (<span class="math inline">\(1 - y\)</span>):</p>
+<p><span id="eq-mono-diff"><span class="math display">\[
+\frac{dy}{dt} = r_M (1 - y)
+\tag{2.3}\]</span></span></p>
+<p>เมื่ออินทิเกรตจะได้:</p>
+<p><span id="eq-mono-int"><span class="math display">\[
+y(t) = 1 - (1 - y_0)e^{-r_M t}
+\tag{2.4}\]</span></span></p>
+<p>อัตราการเพิ่มของโรค <span class="math inline">\(dy/dt\)</span> มีค่าสูงสุด ณ จุดเริ่มต้น (<span class="math inline">\(t = 0, y = y_0\)</span>) แล้วค่อย ๆ ลดลงสู่ 0 เมื่อเนื้อเยื่อปกติหมดไป เส้นโค้งจึงมีลักษณะเว้าลงตั้งแต่ต้นโดยไม่มีจุดเปลี่ยนเว้า (inflection point)</p>
+<hr></section><section id="แบบจำลองโลจสตก-logistic-model" class="level3" data-number="2.2.3"><h3 data-number="2.2.3" class="anchored" data-anchor-id="แบบจำลองโลจสตก-logistic-model">
+<span class="header-section-number">2.2.3</span> 3. แบบจำลองโลจิสติก (Logistic Model)</h3>
+<p>แบบจำลองโลจิสติกคือหัวใจของการศึกษาระบาดวิทยาของ <strong>โรคหลายวงจร (polycyclic diseases)</strong> เช่น โรคไหม้ข้าว (rice blast) ซึ่งเชื้อสร้างสปอร์รุ่นใหม่มาระบาดซ้ำในแปลงได้ตลอดฤดู</p>
+<p>แบบจำลองนี้รวมปัจจัยของทั้งปริมาณโรคที่มีอยู่ (<span class="math inline">\(y\)</span>) และเนื้อเยื่อปกติที่เหลือให้ติดเชื้อ (<span class="math inline">\(1 - y\)</span>):</p>
+<p><span id="eq-logi-diff"><span class="math display">\[
+\frac{dy}{dt} = r_L y (1 - y)
+\tag{2.5}\]</span></span></p>
+<p>เมื่ออินทิเกรตจะได้:</p>
+<p><span id="eq-logi-int"><span class="math display">\[
+y(t) = \frac{1}{1 + \left(\frac{1 - y_0}{y_0}\right)e^{-r_L t}}
+\tag{2.6}\]</span></span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>จาก <span class="math inline">\(dy/dt\)</span> ไปเป็น <span class="math inline">\(y(t)\)</span>: การอินทิเกรต logistic model (สำหรับผู้สนใจ)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>แยกตัวแปร <span class="math inline">\(y\)</span> ไว้ข้างหนึ่งและ <span class="math inline">\(t\)</span> ไว้อีกข้าง แล้วใช้ partial fractions <span class="math inline">\(\frac{1}{y(1-y)} = \frac{1}{y} + \frac{1}{1-y}\)</span></p>
+<p><span class="math display">\[
+\int \left(\frac{1}{y} + \frac{1}{1-y}\right) dy = \int r_L\, dt
+\;\;\Longrightarrow\;\;
+\ln\!\left(\frac{y}{1-y}\right) = r_L t + C
+\]</span></p>
+<p>ที่ <span class="math inline">\(t = 0\)</span> ได้ <span class="math inline">\(C = \ln[y_0/(1-y_0)]\)</span> ซึ่งคือ logit ของ <span class="math inline">\(y_0\)</span> ด้านซ้ายคือ logit ของ <span class="math inline">\(y\)</span> นี่คือที่มาของการแปลงรูปเชิงเส้นใน <a href="#tbl-transformations" class="quarto-xref">ตารางที่&nbsp;<span>2.2</span></a> เมื่อแก้สมการหา <span class="math inline">\(y\)</span> จะได้ <a href="#eq-logi-int" class="quarto-xref">สมการ&nbsp;<span>2.6</span></a> แบบจำลองอื่นอินทิเกรตด้วยวิธีเดียวกัน</p>
+</div>
+</div>
+</div>
+<p>เส้นโค้ง <span class="math inline">\(y(t)\)</span> เป็นรูปตัว S (sigmoid curve) ที่มีความสมมาตรรอบ <strong>จุดเปลี่ยนเว้า</strong> (inflection point) ที่ระดับโรค <span class="math inline">\(y = 0.5\)</span> ซึ่งเป็นจุดที่อัตราการเพิ่มของโรคสูงสุด (<span class="math inline">\(dy/dt = r_L/4\)</span>)</p>
+<hr></section><section id="แบบจำลองกอมเพรตซ-gompertz-model" class="level3" data-number="2.2.4"><h3 data-number="2.2.4" class="anchored" data-anchor-id="แบบจำลองกอมเพรตซ-gompertz-model">
+<span class="header-section-number">2.2.4</span> 4. แบบจำลองกอมเพิร์ตซ์ (Gompertz Model)</h3>
+<p>แบบจำลองกอมเพิร์ตซ์เป็นอีกหนึ่งแบบจำลองสำหรับโรคหลายวงจร แต่ต่างจากโลจิสติกตรงที่ <strong>เส้นโค้งรูปตัว S ไม่สมมาตร</strong> โดยอัตราการเพิ่มของโรคจะพุ่งขึ้นสูงสุดเร็วกว่า:</p>
+<p><span id="eq-gomp-diff"><span class="math display">\[
+\frac{dy}{dt} = r_G y \ln\left(\frac{1}{y}\right) = -r_G y \ln(y)
+\tag{2.7}\]</span></span></p>
+<p>เมื่ออินทิเกรตจะได้:</p>
+<p><span id="eq-gomp-int"><span class="math display">\[
+y(t) = \exp\left[\ln(y_0) e^{-r_G t}\right]
+\tag{2.8}\]</span></span></p>
+<p>จุดเปลี่ยนเว้าของแบบจำลองกอมเพิร์ตซ์เกิดขึ้นที่ระดับโรคต่ำกว่าโลจิสติก คือ <span class="math inline">\(y = 1/e \approx 0.368\)</span> เหมาะกับการระบาดที่อัตราการเพิ่มสัมพัทธ์ (<span class="math inline">\(\frac{1}{y}\frac{dy}{dt} = -r_G \ln y\)</span>) สูงในช่วงแรกแล้วลดลงเรื่อย ๆ เส้นโค้งจึงขึ้นชันเร็วกว่า logistic ในช่วงต้นและค่อย ๆ ทอดยาวในช่วงท้าย ในทางปฏิบัติ Gompertz model มัก fit ข้อมูลโรคหลายวงจรได้ดีกว่า logistic model ซึ่งต้องตัดสินจากข้อมูลแต่ละชุด (<a href="03-visualizing-describing-dpc.html#sec-model-selection" class="quarto-xref"><span>Section 3.5</span></a>) ไม่ใช่จากชนิดของโรคล่วงหน้า</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>ค่า <span class="math inline">\(r\)</span> เทียบข้ามแบบจำลองไม่ได้
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(r_M\)</span>, <span class="math inline">\(r_E\)</span>, <span class="math inline">\(r_L\)</span> และ <span class="math inline">\(r_G\)</span> มีหน่วยเดียวกัน (ต่อหน่วยเวลา) แต่เป็นความชันบนสเกลที่แปลงรูปต่างกัน ข้อมูลชุดเดียวกันจึงให้ค่า <span class="math inline">\(r\)</span> ต่างกันมากตามแบบจำลองที่ใช้ เช่น ใน <a href="#sec-fitting-example" class="quarto-xref"><span>Section 2.6</span></a> ข้อมูลโรคราแป้งชุดเดียวกันให้ <span class="math inline">\(r_L\)</span> ราว 0.06 แต่ <span class="math inline">\(r_G\)</span> ราว 0.025 ต่อวัน ซึ่งไม่ได้แปลว่าโรคเพิ่มเร็วต่างกัน การเปรียบเทียบอัตราการเพิ่มระหว่างกรรมวิธีจึงต้องใช้แบบจำลองเดียวกันกับทุกกรรมวิธีเสมอ</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>แบบจำลองที่ยืดหยุ่นกว่า: Richards และ Weibull (สำหรับผู้สนใจ)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Richards model</strong> เพิ่มพารามิเตอร์รูปร่าง <span class="math inline">\(m\)</span> เข้ามาหนึ่งตัว ทำให้ตำแหน่งของ inflection point เลื่อนได้อย่างอิสระ เขียนในรูปอัตราได้ว่า</p>
+<p><span class="math display">\[
+\frac{dy}{dt} = \frac{r_R\, y\,(1 - y^{m-1})}{m - 1}, \qquad m \neq 1
+\]</span></p>
+<p>โดย <span class="math inline">\(r_R\)</span> คืออัตราการเพิ่มของ Richards model แบบจำลองสามแบบในบทนี้เป็นกรณีพิเศษของ Richards model คือ <span class="math inline">\(m = 0\)</span> ได้ monomolecular, <span class="math inline">\(m = 2\)</span> ได้ logistic และเมื่อ <span class="math inline">\(m \to 1\)</span> จะได้ Gompertz ข้อดีคือไม่ต้องเลือกรูปร่างล่วงหน้า แต่ต้องการข้อมูลมากและครอบคลุมทั้งเส้นโค้งจึงจะประมาณ <span class="math inline">\(m\)</span> ได้แม่น</p>
+<p><strong>Weibull model</strong> มีพารามิเตอร์ตำแหน่ง (<span class="math inline">\(a\)</span>) ขนาด (<span class="math inline">\(b\)</span>) และรูปร่าง (<span class="math inline">\(c\)</span>) จึงยืดหยุ่นพอ ๆ กัน และใช้มากในงานวิเคราะห์เวลาจนเกิดเหตุการณ์ (time-to-event) สองแบบจำลองนี้ไม่มีใน <code>epifitter</code> แต่ปรับเข้ากับข้อมูลได้ด้วย <code><a href="https://rdrr.io/r/stats/nls.html">nls()</a></code> ของ base R ตามหลักการเดียวกับ <a href="#sec-fitting-example" class="quarto-xref"><span>Section 2.6</span></a></p>
+</div>
+</div>
+</div>
+<hr></section></section><section id="sec-compare-sim" class="level2 page-columns page-full" data-number="2.3"><h2 data-number="2.3" class="anchored" data-anchor-id="sec-compare-sim">
+<span class="header-section-number">2.3</span> การเปรียบเทียบพฤติกรรมของแบบจำลองด้วย R</h2>
+<p>เราสามารถเขียนฟังก์ชันใน R เพื่อเปรียบเทียบรูปร่างของเส้นการพัฒนาของโรคและอัตราการเพิ่มสัมบูรณ์ของแบบจำลองทั้ง 4 แบบที่ค่าพารามิเตอร์ต่าง ๆ ดัง <a href="#fig-sim-curves" class="quarto-xref">รูปที่&nbsp;<span>2.1</span></a></p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">50</span>, by <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span><span class="va">y0</span> <span class="op">&lt;-</span> <span class="fl">0.01</span></span>
+<span></span>
+<span><span class="co"># ฟังก์ชันคำนวณ y(t) และ dy/dt</span></span>
+<span><span class="va">df_sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>t <span class="op">=</span> <span class="va">time</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    <span class="co"># Monomolecular (r = 0.08)</span></span>
+<span>    Monomolecular_y <span class="op">=</span> <span class="fl">1</span> <span class="op">-</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">y0</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.08</span> <span class="op">*</span> <span class="va">t</span><span class="op">)</span>,</span>
+<span>    Monomolecular_rate <span class="op">=</span> <span class="fl">0.08</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">Monomolecular_y</span><span class="op">)</span>,</span>
+<span>    </span>
+<span>    <span class="co"># Exponential (r = 0.10)</span></span>
+<span>    Exponential_y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="va">y0</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fl">0.10</span> <span class="op">*</span> <span class="va">t</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>    Exponential_rate <span class="op">=</span> <span class="fl">0.10</span> <span class="op">*</span> <span class="va">Exponential_y</span>,</span>
+<span>    </span>
+<span>    <span class="co"># Logistic (r = 0.18)</span></span>
+<span>    Logistic_y <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="op">(</span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">y0</span><span class="op">)</span> <span class="op">/</span> <span class="va">y0</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.18</span> <span class="op">*</span> <span class="va">t</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    Logistic_rate <span class="op">=</span> <span class="fl">0.18</span> <span class="op">*</span> <span class="va">Logistic_y</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">Logistic_y</span><span class="op">)</span>,</span>
+<span>    </span>
+<span>    <span class="co"># Gompertz (r = 0.12)</span></span>
+<span>    Gompertz_y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">y0</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.12</span> <span class="op">*</span> <span class="va">t</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    Gompertz_rate <span class="op">=</span> <span class="op">-</span><span class="fl">0.12</span> <span class="op">*</span> <span class="va">Gompertz_y</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">Gompertz_y</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="va">df_y</span> <span class="op">&lt;-</span> <span class="va">df_sim</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">t</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">ends_with</a></span><span class="op">(</span><span class="st">"_y"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">t</span>, names_to <span class="op">=</span> <span class="st">"Model"</span>, values_to <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_remove.html">str_remove</a></span><span class="op">(</span><span class="va">Model</span>, <span class="st">"_y"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">df_rate</span> <span class="op">&lt;-</span> <span class="va">df_sim</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">t</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">ends_with</a></span><span class="op">(</span><span class="st">"_rate"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">t</span>, names_to <span class="op">=</span> <span class="st">"Model"</span>, values_to <span class="op">=</span> <span class="st">"rate"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_remove.html">str_remove</a></span><span class="op">(</span><span class="va">Model</span>, <span class="st">"_rate"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">df_y</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">t</span>, y <span class="op">=</span> <span class="va">y</span>, color <span class="op">=</span> <span class="va">Model</span>, linetype <span class="op">=</span> <span class="va">Model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Disease Progress: y(t)"</span>, x <span class="op">=</span> <span class="st">"Time (days)"</span>, y <span class="op">=</span> <span class="st">"Disease intensity (y)"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">df_rate</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">t</span>, y <span class="op">=</span> <span class="va">rate</span>, color <span class="op">=</span> <span class="va">Model</span>, linetype <span class="op">=</span> <span class="va">Model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Absolute Rate: dy/dt"</span>, x <span class="op">=</span> <span class="st">"Time (days)"</span>, y <span class="op">=</span> <span class="st">"Rate of increase (dy/dt)"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"right"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">gridExtra</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'gridExtra'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:dplyr':
+
+    combine</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/gridExtra/man/arrangeGrob.html">grid.arrange</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">p2</span>, ncol <span class="op">=</span> <span class="fl">2</span>, widths <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1.3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-sim-curves" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sim-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-models-of-disease-progress_files/figure-html/fig-sim-curves-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-sim-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;2.1: เปรียบเทียบเส้นการพัฒนาของโรค y(t) (ซ้าย) และอัตราการเพิ่มสัมบูรณ์ dy/dt (ขวา) ของแบบจำลองทั้ง 4 แบบ เมื่อกำหนด y0 = 0.01 และเวลา 0 ถึง 50 วัน
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>จาก <a href="#fig-sim-curves" class="quarto-xref">รูปที่&nbsp;<span>2.1</span></a> จะเห็นข้อแตกต่างชัดเจน: - <strong>Monomolecular:</strong> อัตรา <span class="math inline">\(dy/dt\)</span> สูงสุดตั้งแต่วันแรกแล้วลดลงอย่างต่อเนื่อง - <strong>Exponential:</strong> อัตรา <span class="math inline">\(dy/dt\)</span> พุ่งสูงขึ้นเรื่อย ๆ จนกระทั่งโรคเต็มแปลง (<span class="math inline">\(y = 1\)</span>) - <strong>Logistic:</strong> อัตรา <span class="math inline">\(dy/dt\)</span> เพิ่มขึ้นจนถึงจุดกึ่งกลาง (<span class="math inline">\(y = 0.5\)</span>) แล้วลดลงอย่างสมมาตร - <strong>Gompertz:</strong> อัตรา <span class="math inline">\(dy/dt\)</span> ขึ้นถึงจุดสูงสุดเร็วกว่า logistic (<span class="math inline">\(y \approx 0.37\)</span>) แล้วค่อย ๆ ทอดยาวลง</p>
+<hr></section><section id="sec-model-modifications" class="level2 page-columns page-full" data-number="2.4"><h2 data-number="2.4" class="anchored" data-anchor-id="sec-model-modifications">
+<span class="header-section-number">2.4</span> การปรับแบบจำลองเมื่อข้อสมมติไม่เป็นจริง (model modifications)</h2>
+<p>แบบจำลองทั้งสี่แบบตั้งอยู่บนข้อสมมติสองข้อที่ในแปลงจริงมักไม่เป็นจริง ข้อแรกคือโรคเพิ่มได้จนถึง 100% ข้อที่สองคือ <span class="math inline">\(r\)</span> คงที่ตลอดการระบาด ซึ่งเท่ากับสมมติว่าสภาพแวดล้อมและความอ่อนแอของพืชคงที่</p>
+<section id="ระดบโรคสงสดนอยกวา-100" class="level3 page-columns page-full" data-number="2.4.1"><h3 data-number="2.4.1" class="anchored" data-anchor-id="ระดบโรคสงสดนอยกวา-100">
+<span class="header-section-number">2.4.1</span> ระดับโรคสูงสุดน้อยกว่า 100%</h3>
+<p>โรคหลายชนิดไม่เคยถึง 100% เช่น โรคราสนิมที่พื้นที่ใบซึ่งถูก pustule ปกคลุมสูงสุดเพียงราว 37% เราแก้ได้โดยแทน 1 ด้วยระดับโรคสูงสุด <span class="math inline">\(K\)</span> (หรือ <span class="math inline">\(y_{max}\)</span>, <span class="math inline">\(0 &lt; K \le 1\)</span>) เช่น logistic model กลายเป็น</p>
+<p><span id="eq-logi-K"><span class="math display">\[
+\frac{dy}{dt} = r_L\, y \left(1 - \frac{y}{K}\right), \qquad
+y(t) = \frac{K}{1 + \left(\frac{K - y_0}{y_0}\right) e^{-r_L t}}
+\tag{2.9}\]</span></span></p>
+<p>เมื่อ <span class="math inline">\(K = 1\)</span> สมการนี้กลับเป็น <a href="#eq-logi-int" class="quarto-xref">สมการ&nbsp;<span>2.6</span></a> ตามเดิม <a href="#fig-logi-K" class="quarto-xref">รูปที่&nbsp;<span>2.2</span></a> เทียบเส้นสองแบบที่ปลายฤดูมีโรคราว 30% เท่ากัน</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">logi_K</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">t</span>, <span class="va">y0</span>, <span class="va">r</span>, <span class="va">K</span> <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="va">K</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="op">(</span><span class="op">(</span><span class="va">K</span> <span class="op">-</span> <span class="va">y0</span><span class="op">)</span> <span class="op">/</span> <span class="va">y0</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">-</span><span class="va">r</span> <span class="op">*</span> <span class="va">t</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># find r for K = 0.30 that gives the same disease level at t = 14 as the standard model</span></span>
+<span><span class="va">y14</span> <span class="op">&lt;-</span> <span class="fu">logi_K</span><span class="op">(</span><span class="fl">14</span>, y0 <span class="op">=</span> <span class="fl">0.02</span>, r <span class="op">=</span> <span class="fl">0.22</span><span class="op">)</span></span>
+<span><span class="va">r_K</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/uniroot.html">uniroot</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="fu">logi_K</span><span class="op">(</span><span class="fl">14</span>, <span class="fl">0.02</span>, <span class="va">r</span>, K <span class="op">=</span> <span class="fl">0.30</span><span class="op">)</span> <span class="op">-</span> <span class="fl">0.95</span> <span class="op">*</span> <span class="fl">0.30</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">root</span></span>
+<span></span>
+<span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>t <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">14</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    `K = 1 (standard)` <span class="op">=</span> <span class="fu">logi_K</span><span class="op">(</span><span class="va">t</span>, <span class="fl">0.02</span>, <span class="fl">0.22</span><span class="op">)</span>,</span>
+<span>    `K = 0.30` <span class="op">=</span> <span class="fu">logi_K</span><span class="op">(</span><span class="va">t</span>, <span class="fl">0.02</span>, <span class="va">r_K</span>, K <span class="op">=</span> <span class="fl">0.30</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">t</span>, names_to <span class="op">=</span> <span class="st">"Model"</span>, values_to <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">y</span>, linetype <span class="op">=</span> <span class="va">Model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time"</span>, y <span class="op">=</span> <span class="st">"Disease proportion (y)"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-logi-K" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-logi-K-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-models-of-disease-progress_files/figure-html/fig-logi-K-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-logi-K-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;2.2: Two logistic curves reaching about 30% disease at t = 14: the standard model (K = 1, r = 0.22) and a model with K = 0.30. Hypothetical parameters.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>เส้นมาตรฐาน (<span class="math inline">\(K = 1\)</span>) ยังอยู่ในช่วงชันขึ้นเมื่อถึง 0.31 ที่ <span class="math inline">\(t = 14\)</span> แปลว่าถ้าการระบาดดำเนินต่อ โรคจะเพิ่มต่อไปได้อีก ส่วนเส้น <span class="math inline">\(K = 0.30\)</span> เริ่มชันเร็วกว่าแล้วแบนราบเข้าหาเพดาน ถ้าข้อมูลจริงมีลักษณะแบบหลัง แต่เราปรับด้วยแบบจำลองที่ <span class="math inline">\(K = 1\)</span> จะได้ <span class="math inline">\(r\)</span> ต่ำกว่าความจริงและทำนายว่าโรคจะยังเพิ่มอยู่ ซึ่งผิด</p>
+<p><code>epifitter</code> มีฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin2.html">fit_nlin2()</a></code> ที่ประมาณ <span class="math inline">\(K\)</span> ไปพร้อมกับ <span class="math inline">\(y_0\)</span> และ <span class="math inline">\(r\)</span> แต่ในรุ่นที่ใช้เขียนบทนี้ ค่า <span class="math inline">\(K\)</span> ของ logistic model จาก <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin2.html">fit_nlin2()</a></code> มักติดอยู่ที่ขอบบน 1 แม้ข้อมูลจะมีเพดานต่ำกว่านั้นชัดเจน (ส่วน Gompertz model ประมาณได้ปกติ) จึงสาธิตด้วย <code><a href="https://rdrr.io/r/stats/nls.html">nls()</a></code> ของ base R ซึ่งเห็นกลไกชัดกว่าด้วย ลองกับข้อมูลสมมติที่สร้างจาก <a href="#eq-logi-K" class="quarto-xref">สมการ&nbsp;<span>2.9</span></a> โดยกำหนด <span class="math inline">\(K = 0.37\)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
+<span><span class="va">sim_K</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">60</span>, by <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>sev <span class="op">=</span> <span class="fu">logi_K</span><span class="op">(</span><span class="va">time</span>, y0 <span class="op">=</span> <span class="fl">0.005</span>, r <span class="op">=</span> <span class="fl">0.15</span>, K <span class="op">=</span> <span class="fl">0.37</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">0.01</span><span class="op">)</span>,</span>
+<span>         sev <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="va">sev</span>, <span class="fl">0.001</span><span class="op">)</span><span class="op">)</span>   <span class="co"># hypothetical data: true y0 = 0.005, r = 0.15, K = 0.37</span></span>
+<span></span>
+<span><span class="va">fit_K_sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/nls.html">nls</a></span><span class="op">(</span><span class="va">sev</span> <span class="op">~</span> <span class="fu">logi_K</span><span class="op">(</span><span class="va">time</span>, <span class="va">y0</span>, <span class="va">r</span>, <span class="va">K</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">sim_K</span>,</span>
+<span>                 start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>y0 <span class="op">=</span> <span class="fl">0.01</span>, r <span class="op">=</span> <span class="fl">0.1</span>, K <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">sim_K</span><span class="op">$</span><span class="va">sev</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span>estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_K_sim</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/confint.html">confint.default</a></span><span class="op">(</span><span class="va">fit_K_sim</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     estimate       2.5 %      97.5 %
+y0 0.00371406 0.002376136 0.005051984
+r  0.15616975 0.143138290 0.169201203
+K  0.36614322 0.357581695 0.374704736</code></pre>
+</div>
+</div>
+<p>ค่าเริ่มต้นของ <span class="math inline">\(K\)</span> ใช้ค่าสูงสุดของข้อมูล ซึ่งเป็นการเดาที่สมเหตุสมผล ค่าประมาณ <span class="math inline">\(K\)</span> ที่ได้คือ 0.366 ใกล้ค่าจริง 0.37 และช่วงความเชื่อมั่นแคบ แต่ใช้กับข้อมูลจริงต้องระวัง <span class="math inline">\(K\)</span> จะประมาณได้แม่นก็ต่อเมื่อข้อมูลไปถึงช่วงที่เส้นโค้งเริ่มแบนแล้ว ลองกับข้อมูลโรคราแป้งใน <a href="#sec-fitting-example" class="quarto-xref"><span>Section 2.6</span></a> ซึ่งโรคยังเพิ่มอยู่ในวันประเมินสุดท้าย</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pm_drip1</span> <span class="op">&lt;-</span> <span class="va">PowderyMildew</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">irrigation_type</span> <span class="op">==</span> <span class="st">"Drip"</span>, <span class="va">moisture</span> <span class="op">==</span> <span class="st">"High moisture"</span>, <span class="va">block</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">fit_K_pm</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/try.html">try</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/nls.html">nls</a></span><span class="op">(</span><span class="va">sev</span> <span class="op">~</span> <span class="fu">logi_K</span><span class="op">(</span><span class="va">time</span>, <span class="va">y0</span>, <span class="va">r</span>, <span class="va">K</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">pm_drip1</span>,</span>
+<span>      start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>y0 <span class="op">=</span> <span class="fl">0.02</span>, r <span class="op">=</span> <span class="fl">0.05</span>, K <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">pm_drip1</span><span class="op">$</span><span class="va">sev</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  silent <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/class.html">inherits</a></span><span class="op">(</span><span class="va">fit_K_pm</span>, <span class="st">"try-error"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"nls() did not converge:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/conditions.html">conditionMessage</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">fit_K_pm</span>, <span class="st">"condition"</span><span class="op">)</span><span class="op">)</span>, <span class="st">"</span></span>
+<span><span class="st">"</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span>estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_K_pm</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/confint.html">confint.default</a></span><span class="op">(</span><span class="va">fit_K_pm</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     estimate      2.5 %     97.5 %
+y0 0.03477731 0.01550270 0.05405192
+r  0.06464265 0.04243343 0.08685186
+K  0.54100202 0.37870872 0.70329532</code></pre>
+</div>
+</div>
+<p>ได้ <span class="math inline">\(K\)</span> ประมาณ 0.54 (ช่วงความเชื่อมั่น 95% ราว 0.38 ถึง 0.7) ช่วงนี้กว้างกว่าของข้อมูลสมมติราว 20 เท่า และขอบบนเกินค่าสูงสุดที่สังเกตได้ (0.434) ไปมาก เพราะข้อมูลยังไม่ถึงเพดาน ข้อมูลแบบนี้จึงบอกได้เพียงคร่าว ๆ ว่าโรคจะหยุดที่ระดับใด และในข้อมูลบางชุด algorithm อาจไม่ converge เลย ข้อสรุปเชิงปฏิบัติคือ ใช้แบบจำลองที่มี <span class="math inline">\(K\)</span> เมื่อมีเหตุผลทางชีววิทยาว่าโรคมีเพดาน และข้อมูลครอบคลุมถึงช่วงที่เส้นแบนแล้วเท่านั้น</p>
+</section><section id="อตราการเพมไมคงท" class="level3 page-columns page-full" data-number="2.4.2"><h3 data-number="2.4.2" class="anchored" data-anchor-id="อตราการเพมไมคงท">
+<span class="header-section-number">2.4.2</span> อัตราการเพิ่มไม่คงที่</h3>
+<p>ในแปลงจริง <span class="math inline">\(r\)</span> เปลี่ยนไปตามสภาพอากาศ อายุพืช และการจัดการ เช่น ช่วงฝนตกชุก <span class="math inline">\(r\)</span> สูงขึ้น ช่วงแล้ง <span class="math inline">\(r\)</span> ลดลง หรือพ่นสารแล้ว <span class="math inline">\(r\)</span> ลดลงชั่วคราว เราเขียนให้ <span class="math inline">\(r\)</span> เป็นฟังก์ชันของเวลา <span class="math inline">\(r(t)\)</span> ได้ แต่สมการ <a href="#eq-logi-diff" class="quarto-xref">สมการ&nbsp;<span>2.5</span></a> ที่มี <span class="math inline">\(r(t)\)</span> มักไม่มีคำตอบรูปปิด จึงต้องคำนวณทีละช่วงเวลาสั้น ๆ (numerical integration) ตัวอย่างข้างล่างใช้วิธี Euler ซึ่งบวกส่วนเพิ่ม <span class="math inline">\(r(t)\,y(1-y)\,\Delta t\)</span> ทีละขั้น และให้ <span class="math inline">\(r\)</span> ลดจาก 0.20 เหลือ 0.05 ในวันที่ 20–30 (<a href="#fig-logi-rt" class="quarto-xref">รูปที่&nbsp;<span>2.3</span></a>)</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">euler_logistic</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">r_fun</span>, <span class="va">y0</span> <span class="op">=</span> <span class="fl">0.005</span>, <span class="va">t_max</span> <span class="op">=</span> <span class="fl">60</span>, <span class="va">dt</span> <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">t_max</span>, by <span class="op">=</span> <span class="va">dt</span><span class="op">)</span></span>
+<span>  <span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">y</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">y0</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">y</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">y</span><span class="op">[</span><span class="va">i</span> <span class="op">-</span> <span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="fu">r_fun</span><span class="op">(</span><span class="va">t</span><span class="op">[</span><span class="va">i</span> <span class="op">-</span> <span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="va">y</span><span class="op">[</span><span class="va">i</span> <span class="op">-</span> <span class="fl">1</span><span class="op">]</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">y</span><span class="op">[</span><span class="va">i</span> <span class="op">-</span> <span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="va">dt</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>t <span class="op">=</span> <span class="va">t</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">r_const</span> <span class="op">&lt;-</span> \<span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="fl">0.20</span></span>
+<span><span class="va">r_drop</span>  <span class="op">&lt;-</span> \<span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">t</span> <span class="op">&gt;=</span> <span class="fl">20</span> <span class="op">&amp;</span> <span class="va">t</span> <span class="op">&lt;</span> <span class="fl">30</span>, <span class="fl">0.05</span>, <span class="fl">0.20</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu">euler_logistic</span><span class="op">(</span><span class="va">r_const</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Rate <span class="op">=</span> <span class="st">"Constant r"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">euler_logistic</span><span class="op">(</span><span class="va">r_drop</span><span class="op">)</span>  <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Rate <span class="op">=</span> <span class="st">"r reduced on days 20-30"</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">y</span>, linetype <span class="op">=</span> <span class="va">Rate</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html">annotate</a></span><span class="op">(</span><span class="st">"rect"</span>, xmin <span class="op">=</span> <span class="fl">20</span>, xmax <span class="op">=</span> <span class="fl">30</span>, ymin <span class="op">=</span> <span class="fl">0</span>, ymax <span class="op">=</span> <span class="fl">1</span>, alpha <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (days)"</span>, y <span class="op">=</span> <span class="st">"Disease proportion (y)"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-logi-rt" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-logi-rt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-models-of-disease-progress_files/figure-html/fig-logi-rt-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-logi-rt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;2.3: Logistic disease progress with a constant rate (r = 0.20) and with the rate reduced to 0.05 between days 20 and 30, e.g., a dry spell or a fungicide application. Hypothetical parameters; Euler integration with a time step of 0.1 day.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>ช่วงที่ <span class="math inline">\(r\)</span> ลดลง เส้นโค้งแทบหยุดนิ่ง เมื่อ <span class="math inline">\(r\)</span> กลับมาเท่าเดิม เส้นก็ชันขึ้นอีกครั้ง การระบาดทั้งหมดจึงถูกเลื่อนออกไปราวสิบวัน ถ้าปรับข้อมูลแบบนี้ด้วย logistic model ที่ <span class="math inline">\(r\)</span> คงที่ จะได้ <span class="math inline">\(r\)</span> เฉลี่ยที่ต่ำกว่าช่วงระบาดจริงและเส้นที่ไม่ตรงกับข้อมูลเป็นระบบ ซึ่งจะเห็นได้ชัดจาก residual (<a href="03-visualizing-describing-dpc.html" class="quarto-xref"><span>Chapter 3</span></a>) สำหรับงานจริงที่ต้องการแบบจำลองแบบนี้ แพ็กเกจ <code>deSolve</code> ใน R มีวิธีคำนวณที่แม่นกว่า Euler</p>
+<hr></section></section><section id="sec-linearization" class="level2" data-number="2.5"><h2 data-number="2.5" class="anchored" data-anchor-id="sec-linearization">
+<span class="header-section-number">2.5</span> การแปลงรูปเชิงเส้น (Linearization)</h2>
+<p>ในอดีตก่อนมีคอมพิวเตอร์และอัลกอริทึมการคำนวณแบบไม่เชิงเส้น นักระบาดวิทยาใช้วิธี <strong>แปลงรูปตัวแปรตอบสนอง (<span class="math inline">\(y\)</span>)</strong> ให้เป็นค่าเชิงเส้น (<span class="math inline">\(y^*\)</span>) เพื่อให้ความสัมพันธ์ระหว่าง <span class="math inline">\(y^*\)</span> กับเวลา <span class="math inline">\(t\)</span> อยู่ในรูปสมการเส้นตรง:</p>
+<p><span class="math display">\[
+y^* = \beta_0 + \beta_1 t
+\]</span></p>
+<p>เมื่อ <span class="math inline">\(\beta_1\)</span> คือพารามิเตอร์อัตรา (<span class="math inline">\(r\)</span>) และ <span class="math inline">\(\beta_0\)</span> คือจุดตัดแกนที่สัมพันธ์กับ <span class="math inline">\(y_0\)</span> (<a href="#tbl-transformations" class="quarto-xref">ตารางที่&nbsp;<span>2.2</span></a>)</p>
+<div id="tbl-transformations" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transformations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;2.2: การแปลงรูปเชิงเส้นของแบบจำลองการพัฒนาของโรคทั้งสี่แบบ
+</figcaption><div aria-describedby="tbl-transformations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead><tr class="header">
+<th>แบบจำลอง</th>
+<th>การแปลงรูป <span class="math inline">\(y^*\)</span>
+</th>
+<th>รูปสมการเชิงเส้น</th>
+<th>พารามิเตอร์ความชัน</th>
+<th>พารามิเตอร์จุดตัด</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Monomolecular</td>
+<td><span class="math inline">\(\ln\left(\frac{1}{1 - y}\right)\)</span></td>
+<td><span class="math inline">\(\ln\left(\frac{1}{1 - y_0}\right) + r_M t\)</span></td>
+<td><span class="math inline">\(r_M\)</span></td>
+<td><span class="math inline">\(\ln\left(\frac{1}{1 - y_0}\right)\)</span></td>
+</tr>
+<tr class="even">
+<td>Exponential</td>
+<td><span class="math inline">\(\ln(y)\)</span></td>
+<td><span class="math inline">\(\ln(y_0) + r_E t\)</span></td>
+<td><span class="math inline">\(r_E\)</span></td>
+<td><span class="math inline">\(\ln(y_0)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Logistic</td>
+<td>
+<span class="math inline">\(\ln\left(\frac{y}{1 - y}\right)\)</span> (Logit)</td>
+<td><span class="math inline">\(\text{logit}(y_0) + r_L t\)</span></td>
+<td><span class="math inline">\(r_L\)</span></td>
+<td><span class="math inline">\(\text{logit}(y_0)\)</span></td>
+</tr>
+<tr class="even">
+<td>Gompertz</td>
+<td>
+<span class="math inline">\(-\ln(-\ln(y))\)</span> (Gomit)</td>
+<td><span class="math inline">\(-\ln(-\ln(y_0)) + r_G t\)</span></td>
+<td><span class="math inline">\(r_G\)</span></td>
+<td><span class="math inline">\(-\ln(-\ln(y_0))\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>ข้อจำกัดทางคณิตศาสตร์ของการแปลงรูป
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>สังเกตว่า: - การแปลงรูป Exponential และ Gompertz ไม่นิยามเมื่อ <span class="math inline">\(y = 0\)</span> (เพราะ <span class="math inline">\(\ln(0)\)</span> หาค่าไม่ได้) - การแปลงรูป Monomolecular และ Logistic ไม่นิยามเมื่อ <span class="math inline">\(y = 1\)</span> (เพราะส่วนเป็น 0) - Logit และ Gomit ไม่นิยามทั้งที่ <span class="math inline">\(y = 0\)</span> และ <span class="math inline">\(y = 1\)</span></p>
+<p>ในการวิเคราะห์ข้อมูลจริงที่มีค่า <span class="math inline">\(0\)</span> หรือ <span class="math inline">\(1\)</span> จำเป็นต้องตัดทิ้ง หรือแทนค่าด้วยค่าเล็ก ๆ เช่น <span class="math inline">\(0.001\)</span> หรือใช้การปรับแบบจำลองแบบไม่เชิงเส้นโดยตรง</p>
+</div>
+</div>
+<hr></section><section id="sec-fitting-example" class="level2 page-columns page-full" data-number="2.6"><h2 data-number="2.6" class="anchored" data-anchor-id="sec-fitting-example">
+<span class="header-section-number">2.6</span> การวิเคราะห์ข้อมูลโรคพืชด้วย R</h2>
+<p>เพื่อสาธิตการใช้งานจริง เราจะใช้ชุดข้อมูลการระบาดของโรคราแป้ง (<code>PowderyMildew</code>) ที่มีอยู่ในแพ็กเกจ <code>epifitter</code> ซึ่งบันทึกค่าความรุนแรงของโรคตามเวลา (วัน) ภายใต้ระบบการให้น้ำแบบต่าง ๆ</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"PowderyMildew"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># คัดเลือกเฉพาะแปลง Drip ชนิด High moisture ซ้ำที่ 1 มาสาธิต</span></span>
+<span><span class="va">df_demo</span> <span class="op">&lt;-</span> <span class="va">PowderyMildew</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">irrigation_type</span> <span class="op">==</span> <span class="st">"Drip"</span>, <span class="va">moisture</span> <span class="op">==</span> <span class="st">"High moisture"</span>, <span class="va">block</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">sev</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">df_demo</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   time   sev
+1     0 0.011
+4     7 0.034
+7    14 0.114
+10   21 0.126
+13   28 0.160
+16   35 0.183
+19   42 0.297
+22   49 0.331
+25   56 0.389
+28   63 0.434</code></pre>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">df_demo</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">sev</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span>, color <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"steelblue"</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/percent_format.html">percent</a></span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (days)"</span>, y <span class="op">=</span> <span class="st">"Disease severity (%)"</span>, title <span class="op">=</span> <span class="st">"Powdery Mildew Epidemic"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-pm-raw" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-pm-raw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-models-of-disease-progress_files/figure-html/fig-pm-raw-1.png" class="img-fluid figure-img" width="576">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-pm-raw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;2.4: ความรุนแรงของโรคราแป้งตามเวลาในแปลงสาธิต
+</figcaption></figure>
+</div>
+</div>
+</div>
+<section id="การปรบแบบจำลองเชงเสนดวย-epifitterfit_lin" class="level3 page-columns page-full" data-number="2.6.1"><h3 data-number="2.6.1" class="anchored" data-anchor-id="การปรบแบบจำลองเชงเสนดวย-epifitterfit_lin">
+<span class="header-section-number">2.6.1</span> 1. การปรับแบบจำลองเชิงเส้นด้วย <code>epifitter::fit_lin</code>
+</h3>
+<p>แพ็กเกจ <code>epifitter</code> มีฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> ที่คำนวณการแปลงรูปทั้ง 4 แบบและปรับสมการถดถอยเชิงเส้นให้อัตโนมัติ:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_all_lin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">time</span>, y <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">sev</span><span class="op">)</span></span>
+<span><span class="va">fit_all_lin</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Results of fitting population models 
+
+Stats:
+                 CCC r_squared    RSE
+Gompertz      0.9809    0.9625 0.1120
+Monomolecular 0.9797    0.9603 0.0408
+Logistic      0.9386    0.8844 0.4819
+Exponential   0.9115    0.8374 0.4989
+
+ Infection rate:
+                 Estimate    Std.error       Lower      Upper
+Gompertz      0.025252583 0.0017621896 0.021188967 0.02931620
+Monomolecular 0.008930708 0.0006423307 0.007449491 0.01041193
+Logistic      0.059297061 0.0075799400 0.041817688 0.07677643
+Exponential   0.050366353 0.0078464951 0.032272303 0.06846040
+
+ Initial inoculum:
+                 Estimate  Linearized     lin.SE       Lower      Upper
+Gompertz       0.02216409 -1.33744063 0.06585263  0.01186719 0.03790781
+Monomolecular -0.03242962 -0.03191488 0.02400375 -0.09118868 0.02316534
+Logistic       0.02673135 -3.59482323 0.28326064  0.01409106 0.05013393
+Exponential    0.02835623 -3.56290835 0.29322175  0.01442087 0.05575781</code></pre>
+</div>
+</div>
+<p>จากผลลัพธ์ Gompertz และ monomolecular model ให้ <span class="math inline">\(R^2\)</span> (coefficient of determination) สูงที่สุด (ราว 0.96) ส่วน logistic model ได้ต่ำกว่าชัดเจน (ราว 0.88) แต่ <span class="math inline">\(R^2\)</span> และ RSE ในที่นี้คำนวณบนสเกลที่แปลงรูปแล้ว ซึ่งแต่ละแบบจำลองใช้สเกลต่างกัน จึงใช้เทียบข้ามแบบจำลองได้เพียงคร่าว ๆ (ดูหัวข้อถัดไป) เราพล็อตเส้นตรงบนสเกลที่แปลงรูปแล้วได้ด้วย <code><a href="https://alvesks.github.io/epifitter/reference/plot_fit.html">plot_fit()</a></code>:</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://alvesks.github.io/epifitter/reference/plot_fit.html">plot_fit</a></span><span class="op">(</span><span class="va">fit_all_lin</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-fit-lin-plot" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-fit-lin-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-models-of-disease-progress_files/figure-html/fig-fit-lin-plot-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-fit-lin-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;2.5: การฟิตเส้นตรงบนสเกลแปลงรูปของแบบจำลองทั้ง 4 แบบ
+</figcaption></figure>
+</div>
+</div>
+</div>
+<hr></section><section id="การปรบแบบจำลองไมเชงเสนดวย-epifitterfit_nlin" class="level3 page-columns page-full" data-number="2.6.2"><h3 data-number="2.6.2" class="anchored" data-anchor-id="การปรบแบบจำลองไมเชงเสนดวย-epifitterfit_nlin">
+<span class="header-section-number">2.6.2</span> 2. การปรับแบบจำลองไม่เชิงเส้นด้วย <code>epifitter::fit_nlin</code>
+</h3>
+<p>แม้ว่าการแปลงรูปเชิงเส้นจะคำนวณง่าย แต่มีข้อเสียสำคัญสามข้อ</p>
+<ol type="1">
+<li>
+<strong>ความแปรปรวนไม่คงที่ (heteroscedasticity):</strong> การแปลงรูปยืดสเกลตรงปลายทั้งสองข้าง เช่น logit ของ 0.01 กับ 0.02 ต่างกันราว 0.7 หน่วย แต่ logit ของ 0.50 กับ 0.51 ต่างกันเพียง 0.04 ความคลาดเคลื่อนของการประเมินโรคที่เท่ากันบนสเกลเดิม จึงกลายเป็นความคลาดเคลื่อนขนาดต่างกันบนสเกลแปลงรูป ซึ่งขัดกับข้อสมมติของ regression</li>
+<li>
+<strong>จุดปลายมีอิทธิพลสูง:</strong> จุดที่ <span class="math inline">\(y\)</span> ใกล้ 0 หรือ 1 ถูกยืดออกไปไกลบนสเกลแปลงรูป จึงดึงเส้นถดถอยได้มากกว่าจุดอื่น ทั้งที่เป็นจุดที่ประเมินด้วยตาได้แม่นน้อยที่สุด</li>
+<li>
+<strong>เทียบ <span class="math inline">\(R^2\)</span> ข้ามแบบจำลองไม่ได้:</strong> แต่ละแบบจำลองมีสเกลแปลงรูปของตัวเอง <span class="math inline">\(R^2\)</span> ของแต่ละแบบจึงวัดบนสเกลต่างกัน</li>
+</ol>
+<p>ในปัจจุบัน วิธีที่แนะนำคือ <strong>Nonlinear Regression</strong> ซึ่งปรับสมการ <span class="math inline">\(y(t)\)</span> เข้ากับข้อมูลสเกลดั้งเดิมโดยตรงด้วยฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin()</a></code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_all_nlin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">time</span>, y <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">sev</span><span class="op">)</span></span>
+<span><span class="va">fit_all_nlin</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Results of fitting population models 
+
+Stats:
+                 CCC r_squared    RSE
+Gompertz      0.9902    0.9809 0.0216
+Logistic      0.9826    0.9680 0.0285
+Exponential   0.9706    0.9490 0.0364
+Monomolecular     NA        NA     NA
+
+ Infection rate:
+                Estimate   Std.error      Lower      Upper
+Gompertz      0.02303028 0.001444451 0.01969936 0.02636119
+Logistic      0.04361979 0.003716469 0.03504959 0.05218998
+Exponential   0.03144439 0.003386929 0.02363412 0.03925467
+Monomolecular         NA          NA         NA         NA
+
+ Initial inoculum:
+                Estimate   Std.error      Lower      Upper
+Gompertz      0.03166257 0.007051786 0.01540112 0.04792401
+Logistic      0.05202998 0.009005426 0.03126343 0.07279653
+Exponential   0.06500619 0.011670853 0.03809316 0.09191923
+Monomolecular         NA          NA         NA         NA</code></pre>
+</div>
+</div>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://alvesks.github.io/epifitter/reference/plot_fit.html">plot_fit</a></span><span class="op">(</span><span class="va">fit_all_nlin</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 101 rows containing missing values or values outside the scale range
+(`geom_line()`).</code></pre>
+</div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-fit-nlin-plot" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-fit-nlin-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02-models-of-disease-progress_files/figure-html/fig-fit-nlin-plot-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-fit-nlin-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;2.6: การฟิตเส้นโค้งแบบจำลองไม่เชิงเส้นบนสเกลเดิม (0-1)
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>บนสเกลเดิม Gompertz model ให้ CCC สูงสุดและ RSE ต่ำสุด ตามด้วย logistic model สังเกตว่าลำดับต่างจากผลของ <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> monomolecular model ที่ดูดีบนสเกลแปลงรูปกลับประมาณค่าแบบไม่เชิงเส้นไม่สำเร็จ (ไม่ converge จึงได้ค่า <code>NA</code> และมีคำเตือนใน output) การที่ algorithm ไม่ converge มักบอกว่ารูปร่างของข้อมูลไม่เข้ากับแบบจำลองนั้น หรือค่าเริ่มต้นของพารามิเตอร์ไม่เหมาะ ตัวอย่างนี้จึงชี้ว่าการเลือกแบบจำลองจาก <span class="math inline">\(R^2\)</span> บนสเกลแปลงรูปอย่างเดียวอาจพาไปผิดทาง</p>
+<hr></section></section><section id="sec-ch2-exercises" class="level2" data-number="2.7"><h2 data-number="2.7" class="anchored" data-anchor-id="sec-ch2-exercises">
+<span class="header-section-number">2.7</span> แบบฝึกหัดท้ายบท</h2>
+<ol type="1">
+<li>
+<strong>การคำนวณ Doubling Time:</strong> หากการระบาดของโรคไหม้ข้าวในช่วง 14 วันแรกเป็นไปตามแบบจำลอง Exponential โดยมีอัตราการเพิ่ม <span class="math inline">\(r_E = 0.15 \text{ วัน}^{-1}\)</span>
+<ul>
+<li>จงคำนวณว่าโรคจะเพิ่มขึ้นเป็น 2 เท่าทุก ๆ กี่วัน</li>
+<li>ถ้าระดับโรคเริ่มต้น <span class="math inline">\(y_0 = 0.002\)</span> เมื่อผ่านไป 20 วัน ระดับโรคที่ทำนายได้จะเป็นเท่าใด</li>
+</ul>
+</li>
+<li>
+<strong>การวิเคราะห์จุดเปลี่ยนเว้า:</strong> จงอธิบายความหมายทางชีววิทยาและระบาดวิทยาว่า เหตุใดแบบจำลอง Gompertz จึงมีจุดเปลี่ยนเว้าที่ระดับโรคต่ำกว่า (<span class="math inline">\(y \approx 0.37\)</span>) เมื่อเทียบกับแบบจำลอง Logistic (<span class="math inline">\(y = 0.50\)</span>)</li>
+<li>
+<strong>การฟิตโมเดลเปรียบเทียบกรรมวิธี:</strong> ใช้ชุดข้อมูล <code>PowderyMildew</code> ใน R:
+<ul>
+<li>กรองข้อมูลเฉพาะ <code>moisture == "High moisture"</code> แล้วเปรียบเทียบ <code>irrigation_type == "Drip"</code> กับ <code>irrigation_type == "Overhead"</code> (Drip มีเฉพาะ High moisture ถ้าไม่กรองความชื้นจะเทียบไม่ยุติธรรม)</li>
+<li>ใช้ฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin()</a></code> ปรับแบบจำลอง Logistic กับทั้งสองกลุ่ม</li>
+<li>พารามิเตอร์อัตราการเพิ่มของโรค (<span class="math inline">\(r_L\)</span>) ของระบบการให้น้ำแบบใดมีค่าสูงกว่า และมีนัยสำคัญต่อการจัดการโรคอย่างไร</li>
+</ul>
+</li>
+<li>
+<strong>ค่า <span class="math inline">\(y_0\)</span> ที่สมเหตุสมผล:</strong> ใช้ฟังก์ชัน <code>logi_K()</code> ใน <a href="#sec-model-modifications" class="quarto-xref"><span>Section 2.4</span></a> ลองเปลี่ยน <span class="math inline">\(y_0\)</span> ระหว่าง 0.0001 ถึง 0.1 แล้วเสนอช่วงของ <span class="math inline">\(y_0\)</span> ที่สมเหตุสมผลสำหรับ
+<ul>
+<li>โรคที่เชื้อมาทางอากาศ ขยายพันธุ์เร็ว และมี latent period สั้น เช่น โรคราแป้ง</li>
+<li>โรคที่เชื้ออยู่ในดินและสร้างโครงสร้างพักตัวได้ดี</li>
+<li>โรคหลายวงจรเทียบกับโรควงจรเดียว</li>
+</ul>
+</li>
+<li>
+<strong>แบบจำลองที่หน้าตาคล้ายกัน:</strong> จาก <a href="#fig-sim-curves" class="quarto-xref">รูปที่&nbsp;<span>2.1</span></a> แบบจำลองคู่ใดให้ระดับโรคใกล้กันในช่วงต้นการระบาด และคู่ใดใกล้กันในช่วงปลาย ที่ระดับโรคประมาณเท่าใด (แนะ: พิจารณาว่าเมื่อ <span class="math inline">\(y\)</span> เล็กมาก พจน์ <span class="math inline">\((1 - y)\)</span> ใน logistic model มีค่าเท่าใด)</li>
+<li>
+<strong>ลด <span class="math inline">\(y_0\)</span> หรือลด <span class="math inline">\(r\)</span>:</strong> ถ้าการระบาดเป็นไปตาม logistic model ที่ <span class="math inline">\(y_0 = 0.01\)</span>, <span class="math inline">\(r_L = 0.2\)</span> ต่อวัน และเก็บเกี่ยวที่วันที่ 30
+<ul>
+<li>คำนวณระดับโรค ณ วันเก็บเกี่ยว เมื่อลด <span class="math inline">\(y_0\)</span> ลงครึ่งหนึ่ง เทียบกับเมื่อลด <span class="math inline">\(r_L\)</span> ลงครึ่งหนึ่ง</li>
+<li>วิธีจัดการโรคข้าวแบบใดลด <span class="math inline">\(y_0\)</span> (เช่น การใช้เมล็ดพันธุ์ปลอดโรค การกำจัดตอซังและพืชอาศัย) และแบบใดลด <span class="math inline">\(r\)</span> (เช่น พันธุ์ต้านทานแบบ partial resistance การพ่นสาร การลดปุ๋ยไนโตรเจน)</li>
+<li>ในการระบาดที่มี <span class="math inline">\(r\)</span> สูงและฤดูยาว วิธีกลุ่มใดได้ผลมากกว่า เพราะเหตุใด</li>
+</ul>
+</li>
+<li>
+<strong>เพดานของโรค:</strong> ปรับ <code><a href="https://rdrr.io/r/stats/nls.html">nls()</a></code> แบบใน <a href="#sec-model-modifications" class="quarto-xref"><span>Section 2.4</span></a> กับข้อมูลสมมติ <code>sim_K</code> อีกครั้ง แต่ตัดข้อมูลให้เหลือเฉพาะ <code>time &lt;= 30</code> ค่าประมาณ <span class="math inline">\(K\)</span> และช่วงความเชื่อมั่นเปลี่ยนไปอย่างไร และบอกอะไรเกี่ยวกับการวางแผนเก็บข้อมูล</li>
+<li>
+<strong>การเลือกระหว่าง Linearization และ Nonlinear Regression:</strong> อธิบายข้อดีและข้อจำกัดของการวิเคราะห์ด้วย <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> เทียบกับ <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin()</a></code> เมื่อข้อมูลในแปลงมีค่า <span class="math inline">\(y = 0\)</span> หลายจุด</li>
+</ol>
+
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./01-key-distributions.html" class="pagination-link" aria-label="Key Distributions and Models in Epidemiology with R">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Key Distributions and Models in Epidemiology with R</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./03-visualizing-describing-dpc.html" class="pagination-link" aria-label="Visualizing, Describing, and Modeling Disease Progress Curves">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/02-models-of-disease-progress.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+</body></html>
