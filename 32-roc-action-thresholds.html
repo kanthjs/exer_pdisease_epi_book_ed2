@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -635,7 +641,7 @@ window.Quarto = {
 <li>เปรียบเทียบการใช้ตัวพยากรณ์กับการพ่นทุกครั้ง (treat all) และการไม่พ่นเลย (treat never)</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="31.1"><h2 data-number="31.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">31.1</span> บทนำ</h2>
-<p>ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค (<span class="math inline">\(p\)</span>; 0 ถึง 1) ไม่ใช่คำตอบว่าใช่หรือไม่ใช่ ตัวอย่างคือแบบจำลองการถดถอยลอจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู <span class="citation" data-cites="dewolf2003">(<a href="references.html#ref-dewolf2003" role="doc-biblioref">De Wolf et al. 2003</a>)</span> ข้อมูลที่ใช้สร้างแบบจำลองแบบนี้แบ่งเป็น “กรณี” (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ “กรณีควบคุม” (controls) คือกรณีที่ไม่เป็นเช่นนั้น สถานะของแต่ละกรณีรู้แล้วและไม่ขึ้นกับ <span class="math inline">\(p_T\)</span></p>
+<p>ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค (<span class="math inline">\(p\)</span>; 0 ถึง 1) ไม่ใช่คำตอบว่าใช่หรือไม่ใช่ ตัวอย่างคือแบบจำลองการถดถอยลอจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู <span class="citation" data-cites="dewolf2003">(<a href="references.html#ref-dewolf2003" role="doc-biblioref">De Wolf et al. 2003</a>)</span> ข้อมูลที่ใช้สร้างแบบจำลองแบบนี้แบ่งเป็น “กรณี” (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ “กรณีควบคุม” (controls) คือกรณีที่ไม่เป็นเช่นนั้น ตาราง <span class="math inline">\(2 \times 2\)</span>, sensitivity, specificity และ ROC curve ที่ใช้ในบทนี้อธิบายไว้แล้วใน <a href="31-binary-decision-risk-indicators.html#sec-confusion-matrix" class="quarto-xref"><span>Section 30.2</span></a> และ <a href="31-binary-decision-risk-indicators.html#sec-roc-analysis" class="quarto-xref"><span>Section 30.5</span></a> สถานะของแต่ละกรณีรู้แล้วและไม่ขึ้นกับ <span class="math inline">\(p_T\)</span></p>
 <div class="no-row-height column-margin column-container"></div><p>คำถามในทางปฏิบัติคือ ความน่าจะเป็นเท่าใดจึงควรตัดสินใจพ่นสาร เกณฑ์ <span class="math inline">\(p_T = 0.5\)</span> เป็นเพียงทางเลือกหนึ่ง และมักไม่ใช่ทางเลือกที่ดีที่สุด <span class="citation" data-cites="madden2006 gent2015">(<a href="references.html#ref-madden2006" role="doc-biblioref">Madden 2006</a>; <a href="references.html#ref-gent2015" role="doc-biblioref">Gent and Turechek 2015</a>)</span> ผลลบเท็จ (ไม่พ่นแล้วโรคระบาด) มักมีต้นทุนสูงกว่าผลบวกเท็จ (พ่นโดยไม่จำเป็น) ถ้าเป็นเช่นนั้น เราควรเลือก <span class="math inline">\(p_T\)</span> ที่ให้ sensitivity สูงขึ้น โดยยอมให้ specificity ลดลง ซึ่งหมายถึง <span class="math inline">\(p_T\)</span> ที่ต่ำลง</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -834,7 +840,10 @@ window.Quarto = {
 <span class="header-section-number">31.3</span> ต้นทุนคาดหมาย</h2>
 <p>ต้นทุนเฉลี่ยของการตัดสินใจด้วยตัวพยากรณ์สรุปได้ด้วยต้นทุนสี่ค่า คือ <span class="math inline">\(C_{TP}\)</span> (พยากรณ์บวกและเป็นโรคจริง) <span class="math inline">\(C_{FP}\)</span> (พยากรณ์บวกแต่ไม่เป็นโรค ซึ่งคือพ่นสารโดยไม่จำเป็น) <span class="math inline">\(C_{FN}\)</span> (พยากรณ์ลบแต่เป็นโรค ซึ่งคือผลผลิตที่สูญเสียเพราะไม่ได้พ่น) และ <span class="math inline">\(C_{TN}\)</span> (พยากรณ์ลบและไม่เป็นโรค) ต้นทุนคาดหมายที่เกณฑ์ <span class="math inline">\(p_T\)</span> คือ <span class="citation" data-cites="gent2015">(<a href="references.html#ref-gent2015" role="doc-biblioref">Gent and Turechek 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-expected-cost-formula"><span class="math display">\[
-C(p_T) = \text{Prev} \left[ Se \, C_{TP} + (1 - Se) \, C_{FN} \right] + (1 - \text{Prev}) \left[ Sp \, C_{TN} + (1 - Sp) \, C_{FP} \right]
+\begin{aligned}
+C(p_T) &amp;= \text{Prev} \left[ Se \, C_{TP} + (1 - Se) \, C_{FN} \right] \\
+&amp;\quad + (1 - \text{Prev}) \left[ Sp \, C_{TN} + (1 - Sp) \, C_{FP} \right]
+\end{aligned}
 \tag{31.2}\]</span></span></p>
 <p>โดย <span class="math inline">\(Se\)</span> และ <span class="math inline">\(Sp\)</span> เป็นฟังก์ชันของ <span class="math inline">\(p_T\)</span> และ Prev คือ prevalence ต้นฉบับใช้ข้อสมมติอย่างง่ายว่าต้นทุนของการตัดสินใจถูก (<span class="math inline">\(C_{TP}\)</span> และ <span class="math inline">\(C_{TN}\)</span>) น้อยมากเมื่อเทียบกับต้นทุนของการตัดสินใจผิด จึงให้เป็นศูนย์ ต้นทุนเปรียบเทียบสรุปได้ด้วย cost ratio</p>
 <p><span id="eq-cost-ratio"><span class="math display">\[

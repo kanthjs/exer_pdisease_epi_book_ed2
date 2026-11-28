@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -660,7 +666,7 @@ p(\theta \mid y) = \frac{p(y \mid \theta)\,p(\theta)}{p(y)} \;\propto\; p(y \mid
 </div>
 <hr></section><section id="sec-bayes-model" class="level2 page-columns page-full" data-number="14.2"><h2 data-number="14.2" class="anchored" data-anchor-id="sec-bayes-model">
 <span class="header-section-number">14.2</span> ข้อมูลและแบบจำลอง</h2>
-<p>ข้อมูลเป็นความรุนแรงของโรคใบไหม้ (late blight, <em>Phytophthora infestans</em>) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate <span class="citation" data-cites="vanderplank1963">(<a href="references.html#ref-vanderplank1963" role="doc-biblioref">Vanderplank 1963</a>)</span></p>
+<p>ข้อมูลเป็น severity (ความรุนแรงของโรค) ของโรคใบไหม้ (late blight, <em>Phytophthora infestans</em>) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) <span class="citation" data-cites="vanderplank1963">(<a href="references.html#ref-vanderplank1963" role="doc-biblioref">Vanderplank 1963</a>)</span></p>
 <div class="no-row-height column-margin column-container"><div id="ref-vanderplank1963" class="csl-entry" role="listitem">
 Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academic Press.
 </div></div><div class="cell">
@@ -1404,7 +1410,8 @@ centred   2790    2798 1580</code></pre>
 </div>
 </div>
 </div>
-<p>prior <span class="math inline">\(N(0.3,\ \text{precision } 16)\)</span> แทบไม่เปลี่ยน posterior เทียบกับ flat prior เพราะกว้างมากเมื่อเทียบกับข้อมูล prior <span class="math inline">\(N(0.45,\ \text{precision } 400)\)</span> ดึง posterior เข้าหา 0.45 อย่างชัดเจนและทำให้แคบลง เพราะ prior มีข้อมูลมากพอ ๆ กับหรือมากกว่าข้อมูล 6 จุด ยิ่ง precision ของ prior สูง prior ยิ่งมีน้ำหนักต่อ posterior ส่วนการเพิ่มข้อมูลเป็น 11 จุดทำให้ posterior แคบลงภายใต้ flat prior และลดอิทธิพลของ prior ที่แคบลง posterior ภายใต้ prior สองแบบจึงเข้าใกล้กันเมื่อข้อมูลมากขึ้น ซึ่งเป็นหลักทั่วไปของการวิเคราะห์แบบ Bayesian</p>
+<p>prior <span class="math inline">\(N(0.3,\ \text{precision } 16)\)</span> แทบไม่เปลี่ยน posterior เทียบกับ flat prior เพราะกว้างมากเมื่อเทียบกับข้อมูล prior <span class="math inline">\(N(0.45,\ \text{precision } 400)\)</span> ดึงค่าเฉลี่ยของ posterior จาก 0.215 ขึ้นไปเป็น 0.376 แต่ posterior ไม่ได้แคบลงอย่างที่อาจคาด กลับกว้างขึ้น (SD 0.06 เทียบกับ 0.037 ภายใต้ flat prior) และกว้างกว่าตัว prior เอง (SD 0.05) ด้วย นี่คืออาการของ <strong>prior–data conflict</strong> prior บอกว่าความชันควรอยู่ราว 0.45 ± 0.05 แต่ข้อมูล 6 จุดชี้ไปที่ราว 0.22 สองแหล่งขัดกันเกินกว่าที่ความไม่แน่นอนของแต่ละฝั่งจะรองรับได้ แบบจำลองจึงอธิบายความไม่เข้ากันด้วยการเพิ่มความแปรปรวนของ residual ค่ามัธยฐานของ <span class="math inline">\(\sigma = 1/\sqrt{\tau}\)</span> เพิ่มจาก 0.9 เป็น 2.52 ซึ่งทำให้ likelihood แบนลงและ posterior กว้างขึ้น ในงานจริง ถ้าพบว่า posterior ภายใต้ prior ที่มีข้อมูลกว้างกว่าภายใต้ flat prior ต้องย้อนกลับไปถามว่า prior มาจากระบบที่เทียบกันได้จริงหรือไม่</p>
+<p>ส่วนการเพิ่มข้อมูลเป็น 11 จุดทำให้ posterior แคบลงภายใต้ flat prior (SD 0.017) และลดอิทธิพลของ prior ที่ขัดกับข้อมูล ค่าเฉลี่ยของ posterior ภายใต้ prior สองแบบจึงเข้าใกล้กัน (0.222 และ 0.256) เมื่อข้อมูลมากขึ้น ข้อมูลจะมีน้ำหนักเหนือ prior ซึ่งเป็นหลักทั่วไปของการวิเคราะห์แบบ Bayesian</p>
 <p>ข้อควรสังเกตคือ ข้อมูล 11 จุดเป็นการประเมินที่ปะปนจากสองชุด จุดที่เพิ่มเข้ามาอยู่ในช่วงต้นการระบาด และความสัมพันธ์บนสเกล logit อาจไม่เป็นเส้นตรงตลอดช่วง การเพิ่มข้อมูลจึงเปลี่ยนค่าประมาณด้วย ไม่ใช่แค่ทำให้แคบลง</p>
 <hr></section><section id="sec-bayes-ex4" class="level2" data-number="14.6"><h2 data-number="14.6" class="anchored" data-anchor-id="sec-bayes-ex4">
 <span class="header-section-number">14.6</span> แบบฝึกหัดที่ 4: เทียบกับการวิเคราะห์แบบ frequentist</h2>
@@ -1473,7 +1480,7 @@ centred   2790    2798 1580</code></pre>
 </table>
 </div>
 </div>
-<p>ค่าประมาณแบบจุดของสองวิธีเกือบเท่ากัน เพราะ prior แทบไม่มีข้อมูล posterior จึงถูกกำหนดโดย likelihood ซึ่งเป็นสิ่งเดียวกับที่ least squares ใช้ (ภายใต้ความคลาดเคลื่อนแบบ normal) ช่วงทั้งสองก็ใกล้กัน posterior SD อาจกว้างกว่า standard error เล็กน้อย เพราะการวิเคราะห์แบบ Bayesian รวมความไม่แน่นอนของ <span class="math inline">\(\tau\)</span> เข้าไปด้วย</p>
+<p>ค่าประมาณแบบจุดของสองวิธีเกือบเท่ากัน เพราะ prior แทบไม่มีข้อมูล posterior จึงถูกกำหนดโดย likelihood ซึ่งเป็นสิ่งเดียวกับที่ least squares ใช้ (ภายใต้ความคลาดเคลื่อนแบบ normal) ช่วงทั้งสองก็แทบเท่ากัน แต่ posterior SD (0.037) กว้างกว่า standard error (0.026) ราว <span class="math inline">\(\sqrt{2}\)</span> เท่า เหตุผลคือภายใต้ flat prior posterior ของความชันมีรูปใกล้ t-distribution ที่ degrees of freedom <span class="math inline">\(\nu = n - 2 = 4\)</span> ซึ่งมี scale เท่ากับ standard error แต่หางหนา ส่วนเบี่ยงเบนมาตรฐานของ t-distribution คือ scale คูณ <span class="math inline">\(\sqrt{\nu/(\nu - 2)} = \sqrt{2}\)</span> ส่วน confidence interval แบบ frequentist ก็ใช้ t-distribution ที่ 4 degrees of freedom เช่นกัน ช่วงทั้งสองจึงตรงกัน ข้อนี้เตือนว่าเมื่อข้อมูลน้อย posterior SD กับ standard error เทียบกันตรง ๆ ไม่ได้ ให้เทียบช่วงแทน</p>
 <p>ตัวเลขใกล้กัน แต่ความหมายต่างกัน confidence interval 95% แปลว่า ถ้าทำการทดลองซ้ำหลายครั้งภายใต้สภาพเดิมทุกประการ แล้วสร้างช่วงด้วยวิธีเดียวกัน ช่วง 95% ของทั้งหมดจะครอบค่า apparent infection rate จริง ส่วน credibility interval 95% แปลว่า มีโอกาส 95% ที่ apparent infection rate อยู่ในช่วงนี้ เมื่อพิจารณาจากข้อมูลและ prior ข้อความแบบหลังคือสิ่งที่คนส่วนใหญ่อยากพูดถึงช่วงความเชื่อมั่น แต่ใช้ได้กับ credibility interval เท่านั้น</p>
 <p>ข้อสังเกตอีกข้อคือ ข้อมูลชุดนี้มีจุดที่ระดับโรคสูงมาก (96.9% และ 99.1%) ซึ่งบนสเกล logit ไวต่อความคลาดเคลื่อนเล็กน้อยของการประเมิน การสมมติว่าความคลาดเคลื่อนบนสเกล logit มีความแปรปรวนเท่ากันทุกจุดจึงอาจไม่เป็นจริง ข้อนี้เป็นปัญหาของแบบจำลอง ไม่ใช่ของวิธี Bayesian หรือ frequentist และเป็นเหตุผลหนึ่งที่ <a href="03-visualizing-describing-dpc.html" class="quarto-xref"><span>Chapter 3</span></a> แนะนำให้ฟิตแบบจำลองไม่เชิงเส้นบนสเกลเดิม</p>
 <hr></section><section id="sec-ch14-exercises" class="level2" data-number="14.7"><h2 data-number="14.7" class="anchored" data-anchor-id="sec-ch14-exercises">

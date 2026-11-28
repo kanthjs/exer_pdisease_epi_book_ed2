@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -648,7 +654,7 @@ window.Quarto = {
 <li>
 <strong>ตัวชี้วัดจากแบบจำลองพลวัต (dynamic simulation models):</strong> จำลองวงจรชีวิตของเชื้ออย่างละเอียด ตั้งแต่การพักตัวของโอโอสปอร์ การงอก การสร้างสปอแรนเจียม จนถึงการปลดปล่อยซูโอสปอร์ เช่น แบบจำลอง UCSC</li>
 </ol>
-<p>คำถามสำคัญคือ เราจะประเมินความน่าเชื่อถือ (reliability) และ accuracy ของตัวชี้วัดเหล่านี้ได้อย่างไร</p>
+<p>คำถามสำคัญคือ เราจะประเมิน reliability (ความน่าเชื่อถือ) และ accuracy ของตัวชี้วัดเหล่านี้ได้อย่างไร</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span></span>
@@ -656,7 +662,7 @@ window.Quarto = {
 </div>
 </section><section id="sec-confusion-matrix" class="level2" data-number="30.2"><h2 data-number="30.2" class="anchored" data-anchor-id="sec-confusion-matrix">
 <span class="header-section-number">30.2</span> ตาราง <span class="math inline">\(2 \times 2\)</span> และดัชนีวินิจฉัย</h2>
-<p>การประเมินตัวชี้วัดเปรียบเทียบ “ผลการพยากรณ์” (<span class="math inline">\(P+\)</span>, <span class="math inline">\(P-\)</span>) กับ “สภาพจริงในแปลง” (<span class="math inline">\(O+\)</span>, <span class="math inline">\(O-\)</span>) โดย <span class="math inline">\(O+\)</span> (cases) คือกรณีที่โรคเกินระดับความเสียหาย (damage threshold) และ <span class="math inline">\(O-\)</span> (controls) คือกรณีที่โรคต่ำกว่าระดับนั้น (<a href="#tbl-confusion-layout" class="quarto-xref">ตารางที่&nbsp;<span>30.1</span></a>)</p>
+<p>การประเมินตัวชี้วัดเปรียบเทียบ “ผลการพยากรณ์” (<span class="math inline">\(P+\)</span>, <span class="math inline">\(P-\)</span>) กับ “สภาพจริงในแปลง” (<span class="math inline">\(O+\)</span>, <span class="math inline">\(O-\)</span>) โดย <span class="math inline">\(O+\)</span> (cases) คือกรณีที่โรคเกิน damage threshold (ระดับความเสียหาย) และ <span class="math inline">\(O-\)</span> (controls) คือกรณีที่โรคต่ำกว่าระดับนั้น (<a href="#tbl-confusion-layout" class="quarto-xref">ตารางที่&nbsp;<span>30.1</span></a>)</p>
 <div id="tbl-confusion-layout" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-confusion-layout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;30.1: Layout of the 2 × 2 contingency table used to evaluate a binary disease risk indicator.
@@ -705,10 +711,10 @@ window.Quarto = {
 <p>ดัชนีที่คำนวณได้จากตารางนี้ ได้แก่</p>
 <ul>
 <li>
-<strong>Sensitivity (<span class="math inline">\(Se\)</span>; ความไว):</strong> สัดส่วนของกรณีที่โรคเกินระดับความเสียหายซึ่งตัวชี้วัดพยากรณ์ถูก <span class="math inline">\(= a / (a + c)\)</span>
+<strong>Sensitivity (<span class="math inline">\(Se\)</span>; ความไว):</strong> สัดส่วนของกรณีที่โรคเกิน damage threshold ซึ่งตัวชี้วัดพยากรณ์ถูก <span class="math inline">\(= a / (a + c)\)</span>
 </li>
 <li>
-<strong>Specificity (<span class="math inline">\(Sp\)</span>; ความจำเพาะ):</strong> สัดส่วนของกรณีที่โรคไม่เกินระดับความเสียหายซึ่งตัวชี้วัดพยากรณ์ถูก <span class="math inline">\(= d / (b + d)\)</span>
+<strong>Specificity (<span class="math inline">\(Sp\)</span>; ความจำเพาะ):</strong> สัดส่วนของกรณีที่โรคไม่เกิน damage threshold ซึ่งตัวชี้วัดพยากรณ์ถูก <span class="math inline">\(= d / (b + d)\)</span>
 </li>
 <li>
 <strong>สัดส่วนผลบวกเท็จ:</strong> <span class="math inline">\(1 - Sp = b / (b + d)\)</span>
@@ -807,7 +813,7 @@ LR+ = \frac{Se}{1 - Sp}, \qquad LR- = \frac{1 - Se}{Sp}
 <p><span class="math inline">\(LR+ = 1.15\)</span> หมายความว่าผลพยากรณ์บวกเพิ่มออดส์ของการเกิดโรคเพียง 15% (ต้นฉบับเขียนว่า 115% ซึ่งคลาดเคลื่อน) และ <span class="math inline">\(LR- = 0.83\)</span> หมายความว่าผลพยากรณ์ลบลดออดส์ลงราว 17% เมื่อใช้ prevalence ของตารางนี้ (0.618) เป็นความน่าจะเป็นก่อน ความน่าจะเป็นภายหลังเมื่อพยากรณ์บวกเท่ากับ 0.65 ซึ่งก็คือ PPV นั่นเอง ตัวชี้วัดนี้จึงแทบไม่ได้เพิ่มข้อมูลจากที่รู้อยู่แล้ว</p>
 </section></section><section id="sec-sardinia-case" class="level2 page-columns page-full" data-number="30.4"><h2 data-number="30.4" class="anchored" data-anchor-id="sec-sardinia-case">
 <span class="header-section-number">30.4</span> กรณีศึกษา: ตัวชี้วัด 3 แบบในแปลงองุ่นที่ Siniscola เกาะซาร์ดิเนีย</h2>
-<p>ต้นฉบับให้นักศึกษารันตัวชี้วัดทั้งสามกับข้อมูลอากาศรายชั่วโมงของแปลงองุ่นที่ Siniscola เกาะซาร์ดิเนีย ประเทศอิตาลี ระหว่างปี 1998–2000 แล้วเทียบวันที่พยากรณ์การติดเชื้อครั้งแรก (primary infection) กับวันที่น่าจะติดเชื้อจริง ซึ่งคำนวณย้อนจากวันที่พบอาการครั้งแรกด้วยระยะฟักตัว <a href="#tbl-sardinia-dates" class="quarto-xref">ตารางที่&nbsp;<span>30.3</span></a> สรุปข้อมูลวันที่จาก Table 31.3 และ 31.5 ของ <span class="citation" data-cites="carisse2015">Carisse et al. (<a href="references.html#ref-carisse2015" role="doc-biblioref">2015</a>)</span></p>
+<p>ต้นฉบับให้นักศึกษารันตัวชี้วัดทั้งสามกับข้อมูลอากาศรายชั่วโมงของแปลงองุ่นที่ Siniscola เกาะซาร์ดิเนีย ประเทศอิตาลี ระหว่างปี 1998–2000 แล้วเทียบวันที่พยากรณ์การติดเชื้อครั้งแรก (primary infection) กับวันที่น่าจะติดเชื้อจริง ซึ่งคำนวณย้อนจากวันที่พบอาการครั้งแรกด้วย incubation period (ระยะฟักตัว) <a href="#tbl-sardinia-dates" class="quarto-xref">ตารางที่&nbsp;<span>30.3</span></a> สรุปข้อมูลวันที่จาก Table 31.3 และ 31.5 ของ <span class="citation" data-cites="carisse2015">Carisse et al. (<a href="references.html#ref-carisse2015" role="doc-biblioref">2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sardinia_dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">Year</span>, <span class="op">~</span><span class="va">`Bud break`</span>, <span class="op">~</span><span class="va">`Host susceptible`</span>, <span class="op">~</span><span class="va">`First symptoms`</span>, <span class="op">~</span><span class="va">`Probable infection`</span>,</span>

@@ -320,7 +320,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -628,16 +634,16 @@ window.Quarto = {
 </ol></section><section id="บทนำ" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">2.1</span> บทนำ</h2>
 <p>การระบาดของโรคพืชคือการเปลี่ยนแปลงของระดับโรคในประชากรพืชอาศัยตามเวลาและพื้นที่ การติดตามระดับโรคตามเวลาทำให้เราได้ <strong>เส้นการพัฒนาของโรค</strong> (disease progress curve; DPC) ซึ่งเป็นข้อมูลพื้นฐานที่สุดในการศึกษาระบาดวิทยาเชิงเวลา (temporal epidemiology)</p>
-<p>อย่างไรก็ดี ข้อมูลดิบที่บันทึกจากการสำรวจหรือการทดลอง เช่น ระดับความรุนแรงของโรค (disease severity) หรืออุบัติการณ์ของโรค (disease incidence) ในแต่ละวันหลังปลูก มีความผันแปรและยากต่อการนำมาเปรียบเทียบระหว่างกรรมวิธี การใช้ <strong>แบบจำลองการเติบโตของประชากร</strong> (growth curve models) ช่วยให้เรา:</p>
+<p>อย่างไรก็ดี ข้อมูลดิบที่บันทึกจากการสำรวจหรือการทดลอง เช่น ระดับ disease severity (ความรุนแรงของโรค) หรือ disease incidence (อุบัติการณ์ของโรค) ในแต่ละวันหลังปลูก มีความผันแปรและยากต่อการนำมาเปรียบเทียบระหว่างกรรมวิธี การใช้ <strong>แบบจำลองการเติบโตของประชากร</strong> (growth curve models) ช่วยให้เรา:</p>
 <ol type="1">
 <li>ย่อข้อมูลตลอดช่วงเวลาการระบาดให้เหลือพารามิเตอร์ทางชีววิทยาเพียงไม่กี่ตัว เช่น ระดับโรคเริ่มต้น (<span class="math inline">\(y_0\)</span>) และอัตราการเพิ่มของโรค (<span class="math inline">\(r\)</span>)</li>
 <li>ตีความและเปรียบเทียบกลไกการระบาดระหว่างแปลง พันธุ์พืช สภาพอากาศ หรือสารควบคุมโรค</li>
 <li>พยากรณ์ระดับโรคในอนาคตเพื่อวางแผนการบริหารจัดการโรคได้อย่างทันท่วงที</li>
 </ol>
-<p>ในบทนี้ เราจะศึกษาแบบจำลองคลาสสิก 4 แบบที่ใช้บ่อยที่สุดในทางระบาดวิทยาโรคพืช (<a href="#tbl-models-summary" class="quarto-xref">ตารางที่&nbsp;<span>2.1</span></a>) การแปลงรูปเชิงเส้น (linear transformation) และการปรับแบบจำลองด้วย R ทั้งวิธีเชิงเส้น (<code>lm</code>) และวิธีไม่เชิงเส้น (<code>nls</code> และ <code>epifitter</code>)</p>
+<p>ในบทนี้ เราจะศึกษาแบบจำลองคลาสสิก 4 แบบที่ใช้บ่อยที่สุดในทางระบาดวิทยาโรคพืช (<a href="#tbl-models-summary" class="quarto-xref">ตารางที่&nbsp;<span>2.1</span></a>) การแปลงรูปเชิงเส้น (linear transformation) และการปรับแบบจำลองด้วย R ทั้งวิธีเชิงเส้น (<code>lm</code>) และวิธีไม่เชิงเส้น (<code>nls</code> และ <code>epifitter</code>) ในตาราง <span class="math inline">\(y\)</span> คือสัดส่วนของโรคที่เวลา <span class="math inline">\(t\)</span>, <span class="math inline">\(y_0\)</span> คือค่าเริ่มต้นของ <span class="math inline">\(y\)</span> และ <span class="math inline">\(r_M\)</span>, <span class="math inline">\(r_E\)</span>, <span class="math inline">\(r_L\)</span>, <span class="math inline">\(r_G\)</span> คืออัตราของแต่ละแบบจำลอง ซึ่งจะอธิบายใน <a href="#sec-four-models" class="quarto-xref"><span>Section 2.2</span></a></p>
 <div id="tbl-models-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-models-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;2.1: สรุปแบบจำลองการพัฒนาของโรคหลัก 4 แบบ
+ตารางที่&nbsp;2.1: The four main disease progress models.
 </figcaption><div aria-describedby="tbl-models-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
@@ -648,41 +654,41 @@ window.Quarto = {
 <col style="width: 20%">
 </colgroup>
 <thead><tr class="header">
-<th>แบบจำลอง</th>
-<th>อัตราการเพิ่มสัมบูรณ์ (<span class="math inline">\(dy/dt\)</span>)</th>
-<th>สมการปริพันธ์ <span class="math inline">\(y(t)\)</span>
+<th>Model</th>
+<th>Absolute rate (<span class="math inline">\(dy/dt\)</span>)</th>
+<th>Integrated form <span class="math inline">\(y(t)\)</span>
 </th>
-<th>รูปร่างของเส้นโค้ง</th>
-<th>ตัวอย่างระบบโรคที่พบบ่อย</th>
+<th>Curve shape</th>
+<th>Typical pathosystems</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td>Monomolecular</td>
 <td><span class="math inline">\(r_M (1 - y)\)</span></td>
 <td><span class="math inline">\(1 - (1 - y_0)e^{-r_M t}\)</span></td>
-<td>เว้าลง (concave) ไม่มีจุดเปลี่ยนเว้า</td>
-<td>โรควงจรเดี่ยว (monocyclic), โรคในดิน, ไวรัสแมลงพาหะ</td>
+<td>concave, no inflection point</td>
+<td>monocyclic diseases, soilborne diseases, vector-borne viruses</td>
 </tr>
 <tr class="even">
 <td>Exponential</td>
 <td><span class="math inline">\(r_E y\)</span></td>
 <td><span class="math inline">\(y_0 e^{r_E t}\)</span></td>
-<td>ชันขึ้นต่อเนื่องรูปตัว J</td>
-<td>ช่วงต้นของการระบาดแบบหลายวงจร</td>
+<td>J-shaped, ever steeper</td>
+<td>early phase of polycyclic epidemics</td>
 </tr>
 <tr class="odd">
 <td>Logistic</td>
 <td><span class="math inline">\(r_L y(1 - y)\)</span></td>
 <td><span class="math inline">\(\frac{1}{1 + \left(\frac{1 - y_0}{y_0}\right)e^{-r_L t}}\)</span></td>
-<td>รูปตัว S สมมาตร (จุดเปลี่ยนเว้า <span class="math inline">\(y = 0.5\)</span>)</td>
-<td>โรคหลายวงจร (polycyclic) เช่น ใบไหม้ข้าว</td>
+<td>symmetric S-shape (inflection at <span class="math inline">\(y = 0.5\)</span>)</td>
+<td>polycyclic diseases such as rice blast</td>
 </tr>
 <tr class="even">
 <td>Gompertz</td>
 <td><span class="math inline">\(r_G y \ln(1/y)\)</span></td>
 <td><span class="math inline">\(\exp[\ln(y_0)e^{-r_G t}]\)</span></td>
-<td>รูปตัว S ไม่สมมาตร (จุดเปลี่ยนเว้า <span class="math inline">\(y = 1/e \approx 0.37\)</span>)</td>
-<td>โรคหลายวงจรที่อัตราสัมพัทธ์ลดลงต่อเนื่องตลอดการระบาด</td>
+<td>asymmetric S-shape (inflection at <span class="math inline">\(y = 1/e \approx 0.37\)</span>)</td>
+<td>polycyclic diseases whose relative rate declines throughout the epidemic</td>
 </tr>
 </tbody>
 </table>
@@ -693,7 +699,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/AlvesKS/epifitter">epifitter</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># กำหนดสไตล์กราฟมาตรฐาน</span></span>
+<span><span class="co"># default plot style</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="sec-four-models" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="sec-four-models">
@@ -701,7 +707,7 @@ window.Quarto = {
 <p>ให้ <span class="math inline">\(y\)</span> แทนสัดส่วนของโรค (proportion of disease โดย <span class="math inline">\(0 \le y \le 1\)</span>) และ <span class="math inline">\(t\)</span> แทนเวลา (วัน, สัปดาห์ หรือปี)</p>
 <section id="แบบจำลองเอกซโพเนนเชยล-exponential-model" class="level3" data-number="2.2.1"><h3 data-number="2.2.1" class="anchored" data-anchor-id="แบบจำลองเอกซโพเนนเชยล-exponential-model">
 <span class="header-section-number">2.2.1</span> 1. แบบจำลองเอกซ์โพเนนเชียล (Exponential Model)</h3>
-<p>แบบจำลองเอกซ์โพเนนเชียลตั้งอยู่บนสมมติฐานว่า อัตราการเพิ่มของโรคสัมบูรณ์ (<span class="math inline">\(dy/dt\)</span>) แปรผันตรงกับปริมาณโรคที่มีอยู่แล้ว ณ เวลานั้น (<span class="math inline">\(y\)</span>)</p>
+<p>แบบจำลองเอกซ์โพเนนเชียลตั้งอยู่บนสมมติฐานว่า อัตราการเพิ่มของโรคสัมบูรณ์ (<span class="math inline">\(dy/dt\)</span>) แปรผันตรงกับ disease intensity (ปริมาณโรค) ที่มีอยู่แล้ว ณ เวลานั้น (<span class="math inline">\(y\)</span>)</p>
 <p><span id="eq-expo-diff"><span class="math display">\[
 \frac{dy}{dt} = r_E y
 \tag{2.1}\]</span></span></p>
@@ -717,7 +723,7 @@ t_D = \frac{\ln(2)}{r_E} \approx \frac{0.693}{r_E}
 <p>อย่างไรก็ดี แบบจำลองเอกซ์โพเนนเชียลมีข้อจำกัดอย่างยิ่งคือ ค่า <span class="math inline">\(y\)</span> จะเพิ่มขึ้นอย่างไม่มีที่สิ้นสุด จึงใช้ได้เฉพาะ <strong>ช่วงแรกของการระบาดแบบหลายวงจร</strong> ที่เนื้อเยื่อพืชส่วนใหญ่ยังปลอดโรค (<span class="math inline">\(y &lt; 0.05\)</span>) เท่านั้น</p>
 <hr></section><section id="แบบจำลองโมโนโมเลกลาร-monomolecular-model" class="level3" data-number="2.2.2"><h3 data-number="2.2.2" class="anchored" data-anchor-id="แบบจำลองโมโนโมเลกลาร-monomolecular-model">
 <span class="header-section-number">2.2.2</span> 2. แบบจำลองโมโนโมเลกุลาร์ (Monomolecular Model)</h3>
-<p>แบบจำลองโมโนโมเลกุลาร์เหมาะกับโรคที่ไม่มีการติดเชื้อทุติยภูมิ (secondary infection) ระหว่างฤดูปลูก หรือ <strong>โรควงจรเดี่ยว (monocyclic diseases)</strong> เช่น โรคที่เกิดจากเชื้อก่อโรคในดิน (soilborne pathogens) การติดเชื้อเกิดจากแหล่งเชื้อเริ่มต้น (primary inoculum) เพียงอย่างเดียว อัตราการเกิดโรคจึงแปรผันตรงกับสัดส่วนของเนื้อเยื่อหรือต้นพืชที่ยังปลอดโรค (<span class="math inline">\(1 - y\)</span>):</p>
+<p>แบบจำลองโมโนโมเลกุลาร์เหมาะกับโรคที่ไม่มีการติดเชื้อทุติยภูมิ (secondary infection) ระหว่างฤดูปลูก หรือ <strong>โรควงจรเดี่ยว (monocyclic diseases)</strong> เช่น โรคที่เกิดจากเชื้อก่อโรคในดิน (soilborne pathogens) การติดเชื้อเกิดจาก primary inoculum (แหล่งเชื้อเริ่มต้น) เพียงอย่างเดียว อัตราการเกิดโรคจึงแปรผันตรงกับสัดส่วนของเนื้อเยื่อหรือต้นพืชที่ยังปลอดโรค (<span class="math inline">\(1 - y\)</span>):</p>
 <p><span id="eq-mono-diff"><span class="math display">\[
 \frac{dy}{dt} = r_M (1 - y)
 \tag{2.3}\]</span></span></p>
@@ -729,7 +735,7 @@ y(t) = 1 - (1 - y_0)e^{-r_M t}
 <hr></section><section id="แบบจำลองโลจสตก-logistic-model" class="level3" data-number="2.2.3"><h3 data-number="2.2.3" class="anchored" data-anchor-id="แบบจำลองโลจสตก-logistic-model">
 <span class="header-section-number">2.2.3</span> 3. แบบจำลองโลจิสติก (Logistic Model)</h3>
 <p>แบบจำลองโลจิสติกคือหัวใจของการศึกษาระบาดวิทยาของ <strong>โรคหลายวงจร (polycyclic diseases)</strong> เช่น โรคไหม้ข้าว (rice blast) ซึ่งเชื้อสร้างสปอร์รุ่นใหม่มาระบาดซ้ำในแปลงได้ตลอดฤดู</p>
-<p>แบบจำลองนี้รวมปัจจัยของทั้งปริมาณโรคที่มีอยู่ (<span class="math inline">\(y\)</span>) และเนื้อเยื่อปกติที่เหลือให้ติดเชื้อ (<span class="math inline">\(1 - y\)</span>):</p>
+<p>แบบจำลองนี้รวมปัจจัยของทั้ง disease intensity ที่มีอยู่ (<span class="math inline">\(y\)</span>) และเนื้อเยื่อปกติที่เหลือให้ติดเชื้อ (<span class="math inline">\(1 - y\)</span>):</p>
 <p><span id="eq-logi-diff"><span class="math display">\[
 \frac{dy}{dt} = r_L y (1 - y)
 \tag{2.5}\]</span></span></p>
@@ -812,7 +818,7 @@ y(t) = \exp\left[\ln(y_0) e^{-r_G t}\right]
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">50</span>, by <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
 <span><span class="va">y0</span> <span class="op">&lt;-</span> <span class="fl">0.01</span></span>
 <span></span>
-<span><span class="co"># ฟังก์ชันคำนวณ y(t) และ dy/dt</span></span>
+<span><span class="co"># compute y(t) and dy/dt</span></span>
 <span><span class="va">df_sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>t <span class="op">=</span> <span class="va">time</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    <span class="co"># Monomolecular (r = 0.08)</span></span>
@@ -869,7 +875,7 @@ Attaching package: 'gridExtra'</code></pre>
 <img src="02-models-of-disease-progress_files/figure-html/fig-sim-curves-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-sim-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;2.1: เปรียบเทียบเส้นการพัฒนาของโรค y(t) (ซ้าย) และอัตราการเพิ่มสัมบูรณ์ dy/dt (ขวา) ของแบบจำลองทั้ง 4 แบบ เมื่อกำหนด y0 = 0.01 และเวลา 0 ถึง 50 วัน
+รูปที่&nbsp;2.1: Disease progress y(t) (left) and absolute rate dy/dt (right) of the four models with y0 = 0.01 over 0 to 50 days
 </figcaption></figure>
 </div>
 </div>
@@ -1000,7 +1006,7 @@ y^* = \beta_0 + \beta_1 t
 <p>เมื่อ <span class="math inline">\(\beta_1\)</span> คือพารามิเตอร์อัตรา (<span class="math inline">\(r\)</span>) และ <span class="math inline">\(\beta_0\)</span> คือจุดตัดแกนที่สัมพันธ์กับ <span class="math inline">\(y_0\)</span> (<a href="#tbl-transformations" class="quarto-xref">ตารางที่&nbsp;<span>2.2</span></a>)</p>
 <div id="tbl-transformations" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transformations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;2.2: การแปลงรูปเชิงเส้นของแบบจำลองการพัฒนาของโรคทั้งสี่แบบ
+ตารางที่&nbsp;2.2: Linearizing transformations of the four disease progress models.
 </figcaption><div aria-describedby="tbl-transformations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
@@ -1011,12 +1017,12 @@ y^* = \beta_0 + \beta_1 t
 <col style="width: 20%">
 </colgroup>
 <thead><tr class="header">
-<th>แบบจำลอง</th>
-<th>การแปลงรูป <span class="math inline">\(y^*\)</span>
+<th>Model</th>
+<th>Transformation <span class="math inline">\(y^*\)</span>
 </th>
-<th>รูปสมการเชิงเส้น</th>
-<th>พารามิเตอร์ความชัน</th>
-<th>พารามิเตอร์จุดตัด</th>
+<th>Linear form</th>
+<th>Slope</th>
+<th>Intercept</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -1070,11 +1076,11 @@ y^* = \beta_0 + \beta_1 t
 </div>
 <hr></section><section id="sec-fitting-example" class="level2 page-columns page-full" data-number="2.6"><h2 data-number="2.6" class="anchored" data-anchor-id="sec-fitting-example">
 <span class="header-section-number">2.6</span> การวิเคราะห์ข้อมูลโรคพืชด้วย R</h2>
-<p>เพื่อสาธิตการใช้งานจริง เราจะใช้ชุดข้อมูลการระบาดของโรคราแป้ง (<code>PowderyMildew</code>) ที่มีอยู่ในแพ็กเกจ <code>epifitter</code> ซึ่งบันทึกค่าความรุนแรงของโรคตามเวลา (วัน) ภายใต้ระบบการให้น้ำแบบต่าง ๆ</p>
+<p>เพื่อสาธิตการใช้งานจริง เราจะใช้ชุดข้อมูลการระบาดของโรคราแป้ง (<code>PowderyMildew</code>) ที่มีอยู่ในแพ็กเกจ <code>epifitter</code> ซึ่งบันทึกค่า severity ของโรคตามเวลา (วัน) ภายใต้ระบบการให้น้ำแบบต่าง ๆ</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"PowderyMildew"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># คัดเลือกเฉพาะแปลง Drip ชนิด High moisture ซ้ำที่ 1 มาสาธิต</span></span>
+<span><span class="co"># demo: Drip, High moisture, block 1 only</span></span>
 <span><span class="va">df_demo</span> <span class="op">&lt;-</span> <span class="va">PowderyMildew</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">irrigation_type</span> <span class="op">==</span> <span class="st">"Drip"</span>, <span class="va">moisture</span> <span class="op">==</span> <span class="st">"High moisture"</span>, <span class="va">block</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">sev</span><span class="op">)</span></span>
@@ -1106,7 +1112,7 @@ y^* = \beta_0 + \beta_1 t
 <img src="02-models-of-disease-progress_files/figure-html/fig-pm-raw-1.png" class="img-fluid figure-img" width="576">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-pm-raw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;2.4: ความรุนแรงของโรคราแป้งตามเวลาในแปลงสาธิต
+รูปที่&nbsp;2.4: Powdery mildew severity over time in the demonstration plot
 </figcaption></figure>
 </div>
 </div>
@@ -1152,7 +1158,7 @@ Exponential    0.02835623 -3.56290835 0.29322175  0.01442087 0.05575781</code></
 <img src="02-models-of-disease-progress_files/figure-html/fig-fit-lin-plot-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-fit-lin-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;2.5: การฟิตเส้นตรงบนสเกลแปลงรูปของแบบจำลองทั้ง 4 แบบ
+รูปที่&nbsp;2.5: Straight-line fits on the transformed scales of the four models
 </figcaption></figure>
 </div>
 </div>
@@ -1171,8 +1177,12 @@ Exponential    0.02835623 -3.56290835 0.29322175  0.01442087 0.05575781</code></
 </ol>
 <p>ในปัจจุบัน วิธีที่แนะนำคือ <strong>Nonlinear Regression</strong> ซึ่งปรับสมการ <span class="math inline">\(y(t)\)</span> เข้ากับข้อมูลสเกลดั้งเดิมโดยตรงด้วยฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin()</a></code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_all_nlin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">time</span>, y <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">sev</span><span class="op">)</span></span>
-<span><span class="va">fit_all_nlin</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_all_nlin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">time</span>, y <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">sev</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: The following nonlinear model(s) did not converge and will be returned
+as NA: Monomolecular.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_all_nlin</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Results of fitting population models 
 
@@ -1199,9 +1209,9 @@ Monomolecular         NA          NA         NA         NA</code></pre>
 </div>
 </div>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://alvesks.github.io/epifitter/reference/plot_fit.html">plot_fit</a></span><span class="op">(</span><span class="va">fit_all_nlin</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://alvesks.github.io/epifitter/reference/plot_fit.html">plot_fit</a></span><span class="op">(</span><span class="va">fit_all_nlin</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 101 rows containing missing values or values outside the scale range
+<pre><code>Warning: Removed 100 rows containing missing values or values outside the scale range
 (`geom_line()`).</code></pre>
 </div>
 <div class="cell-output-display page-columns page-full">
@@ -1210,12 +1220,12 @@ Monomolecular         NA          NA         NA         NA</code></pre>
 <img src="02-models-of-disease-progress_files/figure-html/fig-fit-nlin-plot-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-fit-nlin-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;2.6: การฟิตเส้นโค้งแบบจำลองไม่เชิงเส้นบนสเกลเดิม (0-1)
+รูปที่&nbsp;2.6: Nonlinear model fits on the original scale (0-1)
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>บนสเกลเดิม Gompertz model ให้ CCC สูงสุดและ RSE ต่ำสุด ตามด้วย logistic model สังเกตว่าลำดับต่างจากผลของ <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> monomolecular model ที่ดูดีบนสเกลแปลงรูปกลับประมาณค่าแบบไม่เชิงเส้นไม่สำเร็จ (ไม่ converge จึงได้ค่า <code>NA</code> และมีคำเตือนใน output) การที่ algorithm ไม่ converge มักบอกว่ารูปร่างของข้อมูลไม่เข้ากับแบบจำลองนั้น หรือค่าเริ่มต้นของพารามิเตอร์ไม่เหมาะ ตัวอย่างนี้จึงชี้ว่าการเลือกแบบจำลองจาก <span class="math inline">\(R^2\)</span> บนสเกลแปลงรูปอย่างเดียวอาจพาไปผิดทาง</p>
+<p>บนสเกลเดิม Gompertz model ให้ CCC (Lin’s concordance correlation coefficient ซึ่งวัดความตรงกันระหว่างค่าสังเกตกับค่าทำนาย) สูงสุดและ RSE (residual standard error) ต่ำสุด ตามด้วย logistic model สังเกตว่าลำดับต่างจากผลของ <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> monomolecular model ที่ดูดีบนสเกลแปลงรูปกลับประมาณค่าแบบไม่เชิงเส้นไม่สำเร็จ (ไม่ converge จึงได้ค่า <code>NA</code> และมีคำเตือนใน output) การที่ algorithm ไม่ converge มักบอกว่ารูปร่างของข้อมูลไม่เข้ากับแบบจำลองนั้น หรือค่าเริ่มต้นของพารามิเตอร์ไม่เหมาะ ตัวอย่างนี้จึงชี้ว่าการเลือกแบบจำลองจาก <span class="math inline">\(R^2\)</span> บนสเกลแปลงรูปอย่างเดียวอาจพาไปผิดทาง</p>
 <hr></section></section><section id="sec-ch2-exercises" class="level2" data-number="2.7"><h2 data-number="2.7" class="anchored" data-anchor-id="sec-ch2-exercises">
 <span class="header-section-number">2.7</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">

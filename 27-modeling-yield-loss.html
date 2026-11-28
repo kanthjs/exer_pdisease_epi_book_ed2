@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -631,20 +637,20 @@ window.Quarto = {
 <p>บทนี้ใช้ <code>tidyverse</code> และ <code>broom</code> สร้างและเปรียบเทียบแบบจำลองความสัมพันธ์ระหว่างโรคกับผลผลิต ต้นฉบับใช้ SAS กับข้อมูลจริงของโรคสะแคบของพีแคน (pecan scab) ซึ่งเราไม่มีไฟล์ข้อมูล จึงจำลองข้อมูลที่มีโครงสร้างเดียวกัน ผู้อ่านควรมีพื้นฐานการถดถอยเชิงเส้น</p>
 <p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
 <ul>
-<li>สร้างและแปลผล single-point (critical-point) model ของความสูญเสียผลผลิต</li>
+<li>สร้างและแปลผล single-point (critical-point) model ของ yield loss (ความสูญเสียผลผลิต)</li>
 <li>สร้าง multiple-point model และอธิบายปัญหาภาวะร่วมเส้นตรงพหุ (multicollinearity) ของการวัดโรคต่อเนื่องกัน</li>
-<li>สร้าง integral model จากพื้นที่ใต้เส้นการพัฒนาของโรค (AUDPC)</li>
+<li>สร้าง integral model จาก AUDPC (พื้นที่ใต้เส้นการพัฒนาของโรค)</li>
 <li>เปรียบเทียบแบบจำลองด้วย <span class="math inline">\(R^2\)</span>, สัมประสิทธิ์ความแปรผัน (CV), AIC และการตรวจส่วนเหลือ</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="26.1"><h2 data-number="26.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">26.1</span> บทนำ</h2>
-<p>โรคพืชเป็นสาขาวิชาได้ก็เพราะโรคทำให้ผลผลิตสูญเสีย การลดความสูญเสียให้อยู่ในระดับที่ยอมรับได้ต้องรู้ก่อนว่าสูญเสียเท่าใด และการระบาดสัมพันธ์กับผลผลิตอย่างไร ความรู้นี้ใช้ประเมินวิธีจัดการโรค จัดลำดับความสำคัญของงานวิจัย และเป็นข้อมูลประกอบการตัดสินใจเชิงนโยบาย <span class="citation" data-cites="gaunt1995 madden2007">(<a href="references.html#ref-gaunt1995" role="doc-biblioref">Gaunt 1995</a>; <a href="references.html#ref-madden2007" role="doc-biblioref">Madden et al. 2007</a>)</span> วิธีสร้างแบบจำลองความสูญเสียผลผลิตมีหลายแบบ ได้แก่ single-point model, multiple-point model, integral model (เช่น จาก AUDPC), แบบจำลองจำลองสถานการณ์เชิงกลไก (simulation model) และ synoptic model แต่ละแบบมีข้อดีข้อเสีย และยังไม่มีแบบใดดีกว่าแบบอื่นอย่างสม่ำเสมอ <span class="citation" data-cites="stevenson2015">(<a href="references.html#ref-stevenson2015" role="doc-biblioref">Stevenson and Bowen 2015</a>)</span></p>
+<p>โรคพืชเป็นสาขาวิชาได้ก็เพราะโรคทำให้ผลผลิตสูญเสีย การลดความสูญเสียให้อยู่ในระดับที่ยอมรับได้ต้องรู้ก่อนว่าสูญเสียเท่าใด และการระบาดสัมพันธ์กับผลผลิตอย่างไร ความรู้นี้ใช้ประเมินวิธีจัดการโรค จัดลำดับความสำคัญของงานวิจัย และเป็นข้อมูลประกอบการตัดสินใจเชิงนโยบาย <span class="citation" data-cites="gaunt1995 madden2007">(<a href="references.html#ref-gaunt1995" role="doc-biblioref">Gaunt 1995</a>; <a href="references.html#ref-madden2007" role="doc-biblioref">Madden et al. 2007</a>)</span> วิธีสร้างแบบจำลอง yield loss มีหลายแบบ ได้แก่ single-point model, multiple-point model, integral model (เช่น จาก AUDPC), แบบจำลองจำลองสถานการณ์เชิงกลไก (simulation model) และ synoptic model แต่ละแบบมีข้อดีข้อเสีย และยังไม่มีแบบใดดีกว่าแบบอื่นอย่างสม่ำเสมอ <span class="citation" data-cites="stevenson2015">(<a href="references.html#ref-stevenson2015" role="doc-biblioref">Stevenson and Bowen 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><ol type="1">
 <li>
-<strong>Single-point (critical-point) model:</strong> ใช้ปริมาณโรคที่วัดครั้งเดียว มักเป็นช่วงปลายฤดูหรือระยะการเจริญที่สำคัญ แบบจำลองนี้ใช้ง่ายและอธิบายความสูญเสียได้ดีอย่างน่าประหลาดใจในหลายพืช แต่ปริมาณโรค ณ วันเดียวอาจสัมพันธ์กับผลผลิตไม่คงที่ข้ามปีหรือข้ามสภาพแวดล้อม (ดู <a href="26-yield-loss-estimation.html#sec-disease-measurement" class="quarto-xref"><span>Section 25.5</span></a>)</li>
+<strong>Single-point (critical-point) model:</strong> ใช้ disease intensity (ปริมาณโรค) ที่วัดครั้งเดียว มักเป็นช่วงปลายฤดูหรือระยะการเจริญที่สำคัญ แบบจำลองนี้ใช้ง่ายและอธิบายความสูญเสียได้ดีอย่างน่าประหลาดใจในหลายพืช แต่ disease intensity ณ วันเดียวอาจสัมพันธ์กับผลผลิตไม่คงที่ข้ามปีหรือข้ามสภาพแวดล้อม (ดู <a href="26-yield-loss-estimation.html#sec-disease-measurement" class="quarto-xref"><span>Section 25.5</span></a>)</li>
 <li>
-<strong>Multiple-point model:</strong> ใช้ปริมาณโรคหลายช่วงเวลา จึงเหมาะกับพืชที่สะสมผลผลิตนาน แต่ปริมาณโรคต่างวันมักมีสหสัมพันธ์กันสูง ทำให้แยกผลของแต่ละช่วงได้ยาก</li>
+<strong>Multiple-point model:</strong> ใช้ disease intensity หลายช่วงเวลา จึงเหมาะกับพืชที่สะสมผลผลิตนาน แต่ disease intensity ต่างวันมักมีสหสัมพันธ์กันสูง ทำให้แยกผลของแต่ละช่วงได้ยาก</li>
 <li>
-<strong>Integral model:</strong> รวมปริมาณโรคตลอดฤดูเป็นค่าเดียว เช่น AUDPC ซึ่งใช้ได้ดีเป็นพิเศษกับการระบาดช่วงปลายฤดูที่สั้น แต่แยกผลของโรคระยะต้นกับระยะปลายออกจากกันไม่ได้ เว้นแต่จะถ่วงน้ำหนักการประเมินแต่ละครั้ง</li>
+<strong>Integral model:</strong> รวม disease intensity ตลอดฤดูเป็นค่าเดียว เช่น AUDPC ซึ่งใช้ได้ดีเป็นพิเศษกับการระบาดช่วงปลายฤดูที่สั้น แต่แยกผลของโรคระยะต้นกับระยะปลายออกจากกันไม่ได้ เว้นแต่จะถ่วงน้ำหนักการประเมินแต่ละครั้ง</li>
 </ol>
 <p>โรคสะแคบของพีแคน (pecan scab) เกิดจากเชื้อรา <em>Fusicladium effusum</em> เป็นโรคทางใบที่สำคัญของพีแคน เชื้อเข้าทำลายส่วนที่เจริญในฤดูนั้น สร้างแผลสีเข้มค่อนข้างกลมบนใบ ก้านใบ และเปลือกนอกของผล (shuck) แผลบนเปลือกผลมีผลต่อผลผลิตมากที่สุด การติดเชื้อตั้งแต่ผลยังเล็กทำให้ผลร่วงก่อนกำหนด ส่วนการติดเชื้อภายหลังทำให้ผลเล็ก น้ำหนักและคุณภาพลดลง <span class="citation" data-cites="stevenson2015">(<a href="references.html#ref-stevenson2015" role="doc-biblioref">Stevenson and Bowen 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
@@ -779,7 +785,7 @@ window.Quarto = {
 </figure>
 </div>
 </div>
-<p>AUDPC ในที่นี้คำนวณด้วยวิธีสี่เหลี่ยมคางหมู (<a href="#eq-audpc-pecan" class="quarto-xref">สมการ&nbsp;<span>26.1</span></a>) โดยถือว่าวันที่ 1 มิถุนายนมี severity เป็นศูนย์ ตามที่ต้นฉบับกำหนด หน่วยจึงเป็น %-วัน</p>
+<p>AUDPC ในที่นี้คำนวณด้วยวิธีสี่เหลี่ยมคางหมู (<a href="#eq-audpc-pecan" class="quarto-xref">สมการ&nbsp;<span>26.1</span></a>) โดยถือว่าวันที่ 1 มิถุนายนมี severity เป็นศูนย์ ตามที่ต้นฉบับกำหนด หน่วยจึงเป็น %-วัน (หลักการเดียวกับ <a href="03-visualizing-describing-dpc.html#sec-audpc-audps" class="quarto-xref"><span>Section 3.4</span></a>)</p>
 <p><span id="eq-audpc-pecan"><span class="math display">\[
 \text{AUDPC} = \sum_{i=1}^{n-1} \frac{y_i + y_{i+1}}{2} (t_{i+1} - t_i)
 \tag{26.1}\]</span></span></p>

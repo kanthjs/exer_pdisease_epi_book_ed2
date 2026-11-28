@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -634,12 +640,12 @@ window.Quarto = {
 
 </header><!-- เรียบเรียงจากหัวข้อของ Chapter 5: Patterns, Distributions, and Sampling, Exercises in Plant Disease Epidemiology 2nd ed. (APS)
      เน้นการวิเคราะห์การแจกแจงเชิงพื้นที่ (Binomial vs Beta-Binomial), Taylor's / Binary Power Law และการวางแผนสุ่มตัวอย่าง --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
-<p>แบบฝึกหัดนี้ต่อยอดจาก <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>Chapter 4</span></a> โดยเชื่อมโยงระหว่างรูปแบบเชิงพื้นที่ (spatial pattern) เข้ากับ <strong>การแจกแจงทางสถิติ (probability distributions)</strong> และ <strong>การออกแบบแผนการสุ่มตัวอย่าง (sampling plans)</strong> ในแปลงปลูก ต้องติดตั้งแพ็กเกจ <code>tidyverse</code> และ <code>epiphy</code> ใน R ก่อนเริ่ม</p>
+<p>แบบฝึกหัดนี้ต่อยอดจาก <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>Chapter 4</span></a> โดยเชื่อมโยงระหว่าง spatial pattern (รูปแบบเชิงพื้นที่) เข้ากับ <strong>การแจกแจงทางสถิติ (probability distributions)</strong> และ <strong>การออกแบบแผนการสุ่มตัวอย่าง (sampling plans)</strong> ในแปลงปลูก ต้องติดตั้งแพ็กเกจ <code>tidyverse</code> และ <code>epiphy</code> ใน R ก่อนเริ่ม</p>
 </section><section id="บทนำ" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">5.1</span> บทนำ</h2>
-<p>ในการสำรวจโรคพืชในแปลงเกษตรกรหรือแปลงทดลองขนาดใหญ่ เช่น การประเมินอุบัติการณ์ของโรคใบขีดสีน้ำตาล (narrow brown leaf spot) หรือโรคไหม้ข้าว (rice blast) เราไม่สามารถตรวจนับข้าวได้ทุกกอทั้งทุ่ง การสุ่มตัวอย่าง (sampling) จึงเป็นหัวใจสำคัญของการเก็บข้อมูล</p>
-<p>อย่างไรก็ดี ประสิทธิภาพและความแม่นยำของแผนการสุ่มตัวอย่างขึ้นอยู่กับ <strong>รูปแบบเชิงพื้นที่ของโรค (spatial pattern)</strong> อย่างแยกไม่ออก: 1. หากโรคกระจายตัว <strong>แบบสุ่ม (random)</strong>: จำนวนหน่วยเป็นโรคต่อแปลงย่อยจะเป็นไปตาม <strong>Binomial distribution</strong> (สำหรับข้อมูลอุบัติการณ์) หรือ <strong>Poisson distribution</strong> (สำหรับข้อมูลการนับ) ความแปรปรวนจะถูกกำหนดด้วยค่าเฉลี่ยโดยตรง 2. หากโรคมี <strong>การเกาะกลุ่ม (aggregation)</strong>: ความแปรปรวนจริงในแปลงจะสูงกว่าที่คาดหมายตามแบบสุ่มอย่างมาก (เรียกว่า <strong>Overdispersion</strong>) ข้อมูลจะสอดคล้องกับ <strong>Beta-Binomial distribution</strong> หรือ <strong>Negative Binomial distribution</strong></p>
-<p>หากนักวิจัยเข้าใจการกระจายตัวผิดพลาดและคิดว่าโรคกระจายแบบสุ่ม ทั้งที่ในแปลงจริงโรคเกิดเป็นหย่อม (aggregated) ตัวอย่างที่สุ่มมาจะไม่เพียงพอ ทำให้ค่าประมาณความรุนแรงของโรคคลาดเคลื่อนสูงมาก</p>
+<p>ในการสำรวจโรคพืชในแปลงเกษตรกรหรือแปลงทดลองขนาดใหญ่ เช่น การประเมิน incidence (อุบัติการณ์) ของโรคใบขีดสีน้ำตาล (narrow brown leaf spot) หรือโรคไหม้ข้าว (rice blast) เราไม่สามารถตรวจนับข้าวได้ทุกกอทั้งทุ่ง การสุ่มตัวอย่าง (sampling) จึงเป็นหัวใจสำคัญของการเก็บข้อมูล</p>
+<p>อย่างไรก็ดี ประสิทธิภาพและ precision ของแผนการสุ่มตัวอย่างขึ้นอยู่กับ <strong>spatial pattern ของโรค</strong> อย่างแยกไม่ออก: 1. หากโรคกระจายตัว <strong>แบบสุ่ม (random)</strong>: จำนวนหน่วยเป็นโรคต่อแปลงย่อยจะเป็นไปตาม <strong>Binomial distribution</strong> (สำหรับข้อมูล incidence) หรือ <strong>Poisson distribution</strong> (สำหรับข้อมูลการนับ) ความแปรปรวนจะถูกกำหนดด้วยค่าเฉลี่ยโดยตรง 2. หากโรคมี <strong>การเกาะกลุ่ม (aggregation)</strong>: ความแปรปรวนจริงในแปลงจะสูงกว่าที่คาดหมายตามแบบสุ่มอย่างมาก (เรียกว่า <strong>Overdispersion</strong>) ข้อมูลจะสอดคล้องกับ <strong>Beta-Binomial distribution</strong> หรือ <strong>Negative Binomial distribution</strong></p>
+<p>หากนักวิจัยเข้าใจ spatial pattern ผิดพลาดและคิดว่าโรคกระจายแบบสุ่ม ทั้งที่ในแปลงจริงโรคเกิดเป็นหย่อม (aggregated) ตัวอย่างที่สุ่มมาจะไม่เพียงพอ ทำให้ค่าประมาณ severity (ความรุนแรงของโรค) ของโรค คลาดเคลื่อนสูงมาก</p>
 <p>ในบทนี้ เราจะศึกษา: - การเปรียบเทียบและฟิตการแจกแจงแบบสุ่มเทียบกับการแจกแจงแบบเกาะกลุ่มด้วยฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr()</a></code> - กฎยกกำลังของความแปรปรวน (Taylor’s Power Law และ Binary Power Law) ด้วย <code><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law()</a></code> - การคำนวณขนาดตัวอย่างที่เหมาะสม (optimum sample size) ตามระดับการเกาะกลุ่มของโรค</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -654,7 +660,7 @@ window.Quarto = {
 <li><p><strong>Binomial distribution (สมมติฐานแบบสุ่ม):</strong> <span class="math display">\[
 P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x}
 \]</span> ความแปรปรวนทางทฤษฎีคือ <span class="math inline">\(V_{bin} = n p (1 - p)\)</span></p></li>
-<li><p><strong>Beta-Binomial distribution (สมมติฐานแบบเกาะกลุ่ม):</strong> สมมติให้ค่าความน่าจะเป็นที่ต้นจะเป็นโรค (<span class="math inline">\(p\)</span>) มีความผันแปรระหว่างจุดสุ่มตามการแจกแจงแบบ Beta (<span class="math inline">\(\alpha, \beta\)</span>): <span class="math display">\[
+<li><p><strong>Beta-Binomial distribution (สมมติฐานแบบเกาะกลุ่ม):</strong> สมมติให้ค่าความน่าจะเป็นที่ต้นจะเป็นโรค (<span class="math inline">\(p\)</span>) มีความผันแปรระหว่างจุดสุ่มตามการแจกแจงแบบ Beta (<span class="math inline">\(\alpha, \beta\)</span>; <a href="01-key-distributions.html#sec-beta" class="quarto-xref"><span>Section 1.7</span></a>): <span class="math display">\[
 P(X = x) = \binom{n}{x} \frac{B(x + \alpha, n - x + \beta)}{B(\alpha, \beta)}
 \]</span> ความแปรปรวนของ beta-binomial สูงกว่า binomial เสมอ (เมื่อ <span class="math inline">\(n &gt; 1\)</span>) โดยมีพารามิเตอร์ที่เกี่ยวข้องกันสองตัว คือ <span class="math inline">\(\theta = 1/(\alpha + \beta)\)</span> และ intra-cluster correlation <span class="math inline">\(\rho = 1/(\alpha + \beta + 1) = \theta/(1 + \theta)\)</span> ซึ่งเป็นสหสัมพันธ์ของสถานะโรคระหว่างต้นในหน่วยตัวอย่างเดียวกัน ทั้งสองค่าไม่เท่ากัน แต่ใกล้กันเมื่อ <span class="math inline">\(\theta\)</span> เล็ก: <span class="math display">\[
 V_{bb} = n p (1 - p) [1 + (n - 1)\rho]
@@ -667,7 +673,7 @@ V_{bb} = n p (1 - p) [1 + (n - 1)\rho]
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"citrus_ctv"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># จัดกลุ่มแปลงย่อยขนาด 2x2 ต้น ในปี 1991</span></span>
+<span><span class="co"># 2 x 2 quadrats, 1991</span></span>
 <span><span class="va">ctv_1991</span> <span class="op">&lt;-</span> <span class="va">citrus_ctv</span><span class="op">$</span><span class="va">IVI3and4</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">t</span> <span class="op">==</span> <span class="fl">1991</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
@@ -676,12 +682,12 @@ V_{bb} = n p (1 - p) [1 + (n - 1)\rho]
 <span>  <span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">quad_x</span>, <span class="va">quad_y</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
-<span>    i <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">i</span><span class="op">)</span>,   <span class="co"># จำนวนต้นเป็นโรคในแปลงย่อย</span></span>
-<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,       <span class="co"># จำนวนต้นทั้งหมดในแปลงย่อย</span></span>
+<span>    i <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">i</span><span class="op">)</span>,   <span class="co"># diseased plants per quadrat</span></span>
+<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,       <span class="co"># plants per quadrat</span></span>
 <span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
-<span><span class="co"># สร้าง object incidence และฟิตการแจกแจงทั้งสองแบบ</span></span>
+<span><span class="co"># build the incidence object and fit both distributions</span></span>
 <span><span class="va">ctv_inc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/intensity.html">incidence</a></span><span class="op">(</span><span class="va">ctv_1991</span><span class="op">)</span></span>
 <span><span class="va">distr_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr</a></span><span class="op">(</span><span class="va">ctv_inc</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -740,7 +746,7 @@ data:  freq$observed
 X-squared = 2.6773, df = 2, p-value = 0.2622</code></pre>
 </div>
 </div>
-<p>ผลสองชุดนี้ชี้ไปคนละทาง goodness of fit ปฏิเสธ binomial (<span class="math inline">\(p = 0.02\)</span>) แต่ไม่ปฏิเสธ beta-binomial (<span class="math inline">\(p = 0.26\)</span>) ขณะที่ likelihood ratio test ไม่พบว่า beta-binomial ดีกว่า binomial อย่างมีนัยสำคัญ (<span class="math inline">\(p = 0.18\)</span>) คำเตือน “Chi-squared approximation may be incorrect” ที่ขึ้นตอนฟิตบอกว่าบางคลาสมีความถี่คาดหมายต่ำ (ราวต่ำกว่า 5) ค่า p ของ goodness of fit จึงเชื่อได้น้อย ข้อสรุปที่ระมัดระวังสำหรับข้อมูลชุดนี้คือ มีสัญญาณของการเกาะกลุ่มเล็กน้อย แต่ด้วยหน่วยตัวอย่างขนาด <span class="math inline">\(n = 4\)</span> ต้น หลักฐานยังไม่หนักแน่นพอจะยืนยัน ถ้าใช้หน่วยตัวอย่างใหญ่ขึ้น (เช่น <span class="math inline">\(3 \times 3\)</span> ต้น) หรือใช้ข้อมูลปีที่อุบัติการณ์สูงกว่า ผลอาจชัดขึ้น ซึ่งผู้อ่านลองได้เอง</p>
+<p>ผลสองชุดนี้ชี้ไปคนละทาง goodness of fit ปฏิเสธ binomial (<span class="math inline">\(p = 0.02\)</span>) แต่ไม่ปฏิเสธ beta-binomial (<span class="math inline">\(p = 0.26\)</span>) ขณะที่ likelihood ratio test ไม่พบว่า beta-binomial ดีกว่า binomial อย่างมีนัยสำคัญ (<span class="math inline">\(p = 0.18\)</span>) คำเตือน “Chi-squared approximation may be incorrect” ที่ขึ้นตอนฟิตบอกว่าบางคลาสมีความถี่คาดหมายต่ำ (ราวต่ำกว่า 5) ค่า p ของ goodness of fit จึงเชื่อได้น้อย ข้อสรุปที่ระมัดระวังสำหรับข้อมูลชุดนี้คือ มีสัญญาณของการเกาะกลุ่มเล็กน้อย แต่ด้วยหน่วยตัวอย่างขนาด <span class="math inline">\(n = 4\)</span> ต้น หลักฐานยังไม่หนักแน่นพอจะยืนยัน ถ้าใช้หน่วยตัวอย่างใหญ่ขึ้น (เช่น <span class="math inline">\(3 \times 3\)</span> ต้น) หรือใช้ข้อมูลปีที่ incidence สูงกว่า ผลอาจชัดขึ้น ซึ่งผู้อ่านลองได้เอง</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -751,7 +757,7 @@ X-squared = 2.6773, df = 2, p-value = 0.2622</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>เมื่อต้องการเปรียบเทียบอุบัติการณ์ระหว่างกรรมวิธี (เช่น พันธุ์หรือสารป้องกันกำจัด) เรามักใช้ GLM แบบ binomial (<code>glm(cbind(i, n - i) ~ treatment, family = binomial)</code>) ซึ่งสมมติว่าความแปรปรวนระหว่างหน่วยตัวอย่างเป็นไปตาม binomial ถ้าโรคเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่านั้นตามตัวคูณ <span class="math inline">\(1 + (n-1)\rho\)</span> แต่แบบจำลองไม่รู้ ผลคือ standard error ของผลต่างระหว่างกรรมวิธีต่ำเกินจริงและค่า p เล็กเกินไป เราจึงสรุปว่ากรรมวิธีต่างกันบ่อยกว่าที่ควร</p>
+<p>เมื่อต้องการเปรียบเทียบ incidence ระหว่างกรรมวิธี (เช่น พันธุ์หรือสารป้องกันกำจัด) เรามักใช้ GLM แบบ binomial (<code>glm(cbind(i, n - i) ~ treatment, family = binomial)</code>) ซึ่งสมมติว่าความแปรปรวนระหว่างหน่วยตัวอย่างเป็นไปตาม binomial ถ้าโรคเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่านั้นตามตัวคูณ <span class="math inline">\(1 + (n-1)\rho\)</span> แต่แบบจำลองไม่รู้ ผลคือ standard error ของผลต่างระหว่างกรรมวิธีต่ำเกินจริงและค่า p เล็กเกินไป เราจึงสรุปว่ากรรมวิธีต่างกันบ่อยกว่าที่ควร</p>
 <p>วิธีแก้ที่ใช้ใน R มีสองทาง ทางแรกคือ <code>family = quasibinomial</code> ซึ่งประมาณตัวคูณความแปรปรวน (dispersion parameter) จากข้อมูลแล้วขยาย standard error ตาม ทางที่สองคือใช้ beta-binomial regression โดยตรง เช่น ฟังก์ชัน <code>glmmTMB()</code> ใน <code>glmmTMB</code> ที่ <code>family = betabinomial</code> วิธีตรวจเบื้องต้นว่ามีปัญหาหรือไม่ คือหาร residual deviance ด้วย residual degrees of freedom ถ้าได้ค่ามากกว่า 1 ชัดเจน แสดงว่ามี overdispersion</p>
 </div>
 </div>
@@ -773,31 +779,31 @@ Ignoring unknown parameters: `size`</code></pre>
 <img src="05-patterns-distributions-and-sampling_files/figure-html/fig-distr-plot-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-distr-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;5.1: เปรียบเทียบความถี่สังเกตจริงกับค่าคาดหมายจาก Binomial และ Beta-Binomial distribution
+รูปที่&nbsp;5.1: Observed frequencies versus frequencies expected under the binomial and beta-binomial distributions
 </figcaption></figure>
 </div>
 </div>
 </div>
 <hr></section></section><section id="sec-binary-power-law" class="level2 page-columns page-full" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="sec-binary-power-law">
 <span class="header-section-number">5.3</span> Binary Power Law (BPL)</h2>
-<p><span class="citation" data-cites="hughes1992bpl">Hughes and Madden (<a href="references.html#ref-hughes1992bpl" role="doc-biblioref">1992</a>)</span> ได้พัฒนากฎยกกำลังสำหรับข้อมูลอุบัติการณ์ (Binary Power Law; BPL) ซึ่งดัดแปลงมาจากกฎของ Taylor <span class="citation" data-cites="taylor1961">(<a href="references.html#ref-taylor1961" role="doc-biblioref">Taylor 1961</a>)</span> เพื่ออธิบายความสัมพันธ์ระหว่างความแปรปรวนจริงที่สังเกตได้ (<span class="math inline">\(V\)</span>) กับความแปรปรวนทางทฤษฎีของการกระจายแบบสุ่ม (<span class="math inline">\(V_{bin}\)</span>):</p>
+<p><span class="citation" data-cites="hughes1992bpl">Hughes and Madden (<a href="references.html#ref-hughes1992bpl" role="doc-biblioref">1992</a>)</span> ได้พัฒนากฎยกกำลังสำหรับข้อมูล incidence (Binary Power Law; BPL) ซึ่งดัดแปลงมาจากกฎของ Taylor <span class="citation" data-cites="taylor1961">(<a href="references.html#ref-taylor1961" role="doc-biblioref">Taylor 1961</a>)</span> เพื่ออธิบายความสัมพันธ์ระหว่างความแปรปรวนจริงที่สังเกตได้ (<span class="math inline">\(V\)</span>) กับความแปรปรวนทางทฤษฎีของการกระจายแบบสุ่ม (<span class="math inline">\(V_{bin}\)</span>):</p>
 <div class="no-row-height column-margin column-container"><div id="ref-hughes1992bpl" class="csl-entry" role="listitem">
 Hughes, G., and L. V. Madden. 1992. <span>“Aggregation and Incidence of Disease.”</span> <em>Plant Pathology</em> 41: 657–60. <a href="https://doi.org/10.1111/j.1365-3059.1992.tb02549.x">https://doi.org/10.1111/j.1365-3059.1992.tb02549.x</a>.
 </div></div><p><span class="math display">\[
 V = A \, (V_{bin})^b
 \]</span></p>
-<p>เมื่อใส่ลอการิทึมธรรมชาติทั้งสองข้าง จะได้สมการเชิงเส้น:</p>
+<p>เมื่อ <span class="math inline">\(V\)</span> คือความแปรปรวนที่สังเกตได้ของ incidence ระหว่างหน่วยตัวอย่าง <span class="math inline">\(V_{bin}\)</span> คือความแปรปรวนที่คาดไว้ถ้าโรคเกิดแบบสุ่ม (binomial) และ <span class="math inline">\(A\)</span> กับ <span class="math inline">\(b\)</span> คือพารามิเตอร์ของ power law (<span class="math inline">\(A = b = 1\)</span> เมื่อโรคเกิดแบบสุ่ม) เมื่อใส่ลอการิทึมธรรมชาติทั้งสองข้าง จะได้สมการเชิงเส้น:</p>
 <p><span id="eq-bpl"><span class="math display">\[
 \ln(V) = \ln(A) + b \ln(V_{bin})
 \tag{5.1}\]</span></span></p>
 <p>การตีความพารามิเตอร์: - ถ้า <span class="math inline">\(A = 1\)</span> และ <span class="math inline">\(b = 1\)</span>: การระบาดเป็นแบบสุ่มสมบูรณ์ในทุกระดับความรุนแรง - ถ้า <span class="math inline">\(A &gt; 1\)</span> และ <span class="math inline">\(b = 1\)</span>: โรคเกาะกลุ่มในระดับคงที่ คือความแปรปรวนจริงสูงกว่า <span class="math inline">\(V_{bin}\)</span> ด้วยสัดส่วนเท่ากันทุกระดับ - ถ้า <span class="math inline">\(b &gt; 1\)</span>: ระดับการเกาะกลุ่ม (อัตราส่วน <span class="math inline">\(V/V_{bin}\)</span>) เพิ่มขึ้นเมื่อ <span class="math inline">\(V_{bin}\)</span> เพิ่มขึ้น</p>
-<p>ข้อควรระวังคือ <span class="math inline">\(V_{bin} = p(1-p)/n\)</span> ไม่ได้เพิ่มตามอุบัติการณ์ไปตลอด แต่สูงสุดที่ <span class="math inline">\(p = 0.5\)</span> แล้วลดลง ดังนั้น <span class="math inline">\(b &gt; 1\)</span> จึงหมายความว่าการเกาะกลุ่มเด่นชัดขึ้นเมื่ออุบัติการณ์เข้าใกล้ 0.5 ไม่ใช่ว่ายิ่งโรคมากยิ่งเกาะกลุ่มมาก</p>
+<p>ข้อควรระวังคือ <span class="math inline">\(V_{bin} = p(1-p)/n\)</span> ไม่ได้เพิ่มตาม incidence ไปตลอด แต่สูงสุดที่ <span class="math inline">\(p = 0.5\)</span> แล้วลดลง ดังนั้น <span class="math inline">\(b &gt; 1\)</span> จึงหมายความว่าการเกาะกลุ่มเด่นชัดขึ้นเมื่อ incidence เข้าใกล้ 0.5 ไม่ใช่ว่ายิ่งโรคมากยิ่งเกาะกลุ่มมาก</p>
 <section id="การวเคราะห-binary-power-law-ดวย-epiphypower_law" class="level3 page-columns page-full" data-number="5.3.1"><h3 data-number="5.3.1" class="anchored" data-anchor-id="การวเคราะห-binary-power-law-ดวย-epiphypower_law">
 <span class="header-section-number">5.3.1</span> การวิเคราะห์ Binary Power Law ด้วย <code>epiphy::power_law</code>
 </h3>
 <p>เราสามารถติดตามการระบาดของโรคไวรัสข้ามหลายช่วงเวลา (เช่น ปี 1991 ถึง 1995) เพื่อประเมินพารามิเตอร์ <span class="math inline">\(A\)</span> และ <span class="math inline">\(b\)</span>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># จัดกลุ่มข้อมูลรายปีให้อยู่ในรูป list ของ incidence objects</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># one incidence object per year, in a list</span></span>
 <span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">citrus_ctv</span><span class="op">$</span><span class="va">IVI3and4</span><span class="op">$</span><span class="va">t</span><span class="op">)</span></span>
 <span><span class="va">ctv_multi_year</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">years</span>, <span class="kw">function</span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="va">citrus_ctv</span><span class="op">$</span><span class="va">IVI3and4</span> <span class="op">|&gt;</span> </span>
@@ -809,7 +815,7 @@ V = A \, (V_{bin})^b
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ctv_multi_year</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"Year_"</span>, <span class="va">years</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># วิเคราะห์ Binary Power Law</span></span>
+<span><span class="co"># binary power law</span></span>
 <span><span class="va">bpl_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law</a></span><span class="op">(</span><span class="va">ctv_multi_year</span><span class="op">)</span></span>
 <span><span class="va">bpl_fit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -829,12 +835,12 @@ Coefficients:
 <img src="05-patterns-distributions-and-sampling_files/figure-html/fig-bpl-plot-1.png" class="img-fluid figure-img" width="576">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-bpl-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;5.2: Binary power law: ความสัมพันธ์เชิงเส้นระหว่าง ln(V) กับ ln(V_bin) ตลอดหลายปีการระบาด
+รูปที่&nbsp;5.2: Binary power law: linear relationship between ln(V) and ln(V_bin) across epidemic years
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>จาก <a href="#fig-bpl-plot" class="quarto-xref">รูปที่&nbsp;<span>5.2</span></a> ได้ <span class="math inline">\(\ln(A) = 1.39\)</span> (<span class="math inline">\(A \approx 4\)</span>) และ <span class="math inline">\(b = 1.36\)</span> (SE 0.18) ค่า <span class="math inline">\(A &gt; 1\)</span> บ่งว่าข้อมูลชุดนี้เกาะกลุ่ม แต่เมื่อทดสอบว่า <span class="math inline">\(b\)</span> ต่างจาก 1 หรือไม่ ได้ <span class="math inline">\(t = 2.03\)</span> (<span class="math inline">\(p = 0.18\)</span>) เพราะกราฟมีเพียง 4 จุด (หนึ่งจุดต่อปี) ข้อมูลนี้จึงยังสรุปไม่ได้ว่าการเกาะกลุ่มเปลี่ยนไปตาม <span class="math inline">\(V_{bin}\)</span> การประมาณ BPL ให้เชื่อถือได้ต้องใช้ข้อมูลหลายชุด (หลายแปลงหรือหลายวันประเมิน) ที่ครอบคลุมอุบัติการณ์กว้าง</p>
+<p>จาก <a href="#fig-bpl-plot" class="quarto-xref">รูปที่&nbsp;<span>5.2</span></a> ได้ <span class="math inline">\(\ln(A) = 1.39\)</span> (<span class="math inline">\(A \approx 4\)</span>) และ <span class="math inline">\(b = 1.36\)</span> (SE 0.18) ค่า <span class="math inline">\(A &gt; 1\)</span> บ่งว่าข้อมูลชุดนี้เกาะกลุ่ม แต่เมื่อทดสอบว่า <span class="math inline">\(b\)</span> ต่างจาก 1 หรือไม่ ได้ <span class="math inline">\(t = 2.03\)</span> (<span class="math inline">\(p = 0.18\)</span>) เพราะกราฟมีเพียง 4 จุด (หนึ่งจุดต่อปี) ข้อมูลนี้จึงยังสรุปไม่ได้ว่าการเกาะกลุ่มเปลี่ยนไปตาม <span class="math inline">\(V_{bin}\)</span> การประมาณ BPL ให้เชื่อถือได้ต้องใช้ข้อมูลหลายชุด (หลายแปลงหรือหลายวันประเมิน) ที่ครอบคลุม incidence กว้าง</p>
 <hr></section></section><section id="sec-count-nb-taylor" class="level2 page-columns page-full" data-number="5.4"><h2 data-number="5.4" class="anchored" data-anchor-id="sec-count-nb-taylor">
 <span class="header-section-number">5.4</span> ข้อมูล count: negative binomial และ Taylor’s power law</h2>
 <p>หัวข้อที่ผ่านมาเป็นข้อมูล incidence ส่วนข้อมูล count ที่ไม่มีขีดบน เช่น จำนวนแผลต่อใบหรือจำนวนแมลงพาหะต่อต้น ใช้ Poisson เป็นแบบจำลองของรูปแบบสุ่ม และ negative binomial เป็นแบบจำลองของรูปแบบเกาะกลุ่ม (<a href="04-analysis-of-spatial-pattern.html#sec-count-data" class="quarto-xref"><span>Section 4.6</span></a>) หัวข้อนี้ขยายความเรื่องพารามิเตอร์ <span class="math inline">\(k\)</span> และกฎยกกำลังของ Taylor ซึ่งเป็นคู่ของ BPL สำหรับข้อมูล count</p>
@@ -904,18 +910,18 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <span>  unit_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1 x 1"</span>, <span class="st">"2 x 2"</span><span class="op">)</span>,</span>
 <span>  n_units   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">$</span><span class="va">data</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">aph_2x2</span><span class="op">$</span><span class="va">data</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  mean      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">i</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">aph_2x2</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">i</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  D         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">)</span><span class="op">$</span><span class="va">index</span>, <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">aph_2x2</span><span class="op">)</span><span class="op">$</span><span class="va">index</span><span class="op">)</span>,</span>
+<span>  I_D       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">)</span><span class="op">$</span><span class="va">index</span>, <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">aph_2x2</span><span class="op">)</span><span class="op">$</span><span class="va">index</span><span class="op">)</span>,</span>
 <span>  k         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">k_aph</span>, <span class="va">fit_aph_2x2</span><span class="op">$</span><span class="va">param</span><span class="op">$</span><span class="va">aggregated</span><span class="op">[</span><span class="st">"k"</span>, <span class="st">"Estimate"</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
-  unit_size n_units  mean     D     k
+  unit_size n_units  mean   I_D     k
   &lt;chr&gt;       &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
 1 1 x 1          63  8.79  32.6 0.393
 2 2 x 2          12 28.2   28.9 1.55 </code></pre>
 </div>
 </div>
-<p><code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> ต้องตัดหน่วยที่เหลือเศษทิ้งเพื่อให้ได้กลุ่มขนาดเท่ากัน (มีคำเตือนบอกจำนวนหน่วยที่ตัด) การเปรียบเทียบ <span class="math inline">\(k\)</span> หรือ <span class="math inline">\(D\)</span> ระหว่างการศึกษาจึงทำได้เฉพาะเมื่อใช้หน่วยตัวอย่างขนาดเดียวกัน</p>
+<p><code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> ต้องตัดหน่วยที่เหลือเศษทิ้งเพื่อให้ได้กลุ่มขนาดเท่ากัน (มีคำเตือนบอกจำนวนหน่วยที่ตัด) การเปรียบเทียบ <span class="math inline">\(k\)</span> หรือ <span class="math inline">\(I_D\)</span> ระหว่างการศึกษาจึงทำได้เฉพาะเมื่อใช้หน่วยตัวอย่างขนาดเดียวกัน</p>
 </section><section id="taylors-power-law" class="level3 page-columns page-full" data-number="5.4.3"><h3 data-number="5.4.3" class="anchored" data-anchor-id="taylors-power-law">
 <span class="header-section-number">5.4.3</span> Taylor’s power law</h3>
 <p><span class="citation" data-cites="taylor1961">Taylor (<a href="references.html#ref-taylor1961" role="doc-biblioref">1961</a>)</span> พบว่าในข้อมูล count หลายชุด ความแปรปรวนสัมพันธ์กับค่าเฉลี่ยแบบยกกำลัง</p>
@@ -956,7 +962,7 @@ log(x): b                 1.171002  0.2566057 4.563428 0.01031201</code></pre>
 <p><span id="eq-var-mean"><span class="math display">\[
 \mathrm{Var}(\bar{x}) = \frac{\sigma^2}{N}, \qquad \mathrm{SE}(\bar{x}) = \frac{\sigma}{\sqrt{N}}
 \tag{5.3}\]</span></span></p>
-<p>เพิ่มจำนวนหน่วยสี่เท่า SE จึงลดลงเพียงครึ่งเดียว และที่สำคัญคือ <span class="math inline">\(\sigma^2\)</span> ขึ้นกับรูปแบบเชิงพื้นที่ แปลงที่เกาะกลุ่มมี <span class="math inline">\(\sigma^2\)</span> สูงกว่า จึงต้องใช้ <span class="math inline">\(N\)</span> มากกว่าเพื่อให้ได้ความแม่นเท่ากัน สูตรขนาดตัวอย่างทั้งหมดในหัวข้อนี้มาจากการกำหนดให้ <span class="math inline">\(\mathrm{SE}(\bar{x})\)</span> หรือช่วงความเชื่อมั่นของค่าเฉลี่ยไม่เกินสัดส่วน <span class="math inline">\(D\)</span> ของค่าเฉลี่ย แล้วแก้สมการหา <span class="math inline">\(N\)</span> ตัวอย่างการจำลองข้างล่างยืนยัน <a href="#eq-var-mean" class="quarto-xref">สมการ&nbsp;<span>5.3</span></a> ด้วยข้อมูล <code>aphids</code></p>
+<p>เพิ่มจำนวนหน่วยสี่เท่า SE จึงลดลงเพียงครึ่งเดียว และที่สำคัญคือ <span class="math inline">\(\sigma^2\)</span> ขึ้นกับ spatial pattern แปลงที่เกาะกลุ่มมี <span class="math inline">\(\sigma^2\)</span> สูงกว่า จึงต้องใช้ <span class="math inline">\(N\)</span> มากกว่าเพื่อให้ได้ precision เท่ากัน สูตรขนาดตัวอย่างทั้งหมดในหัวข้อนี้มาจากการกำหนดให้ <span class="math inline">\(\mathrm{SE}(\bar{x})\)</span> หรือช่วงความเชื่อมั่นของค่าเฉลี่ยไม่เกินสัดส่วน <span class="math inline">\(D\)</span> ของค่าเฉลี่ย แล้วแก้สมการหา <span class="math inline">\(N\)</span> ตัวอย่างการจำลองข้างล่างยืนยัน <a href="#eq-var-mean" class="quarto-xref">สมการ&nbsp;<span>5.3</span></a> ด้วยข้อมูล <code>aphids</code></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">aph_counts</span> <span class="op">&lt;-</span> <span class="va">aphids</span><span class="op">$</span><span class="va">i</span></span>
@@ -976,16 +982,19 @@ log(x): b                 1.171002  0.2566057 4.563428 0.01031201</code></pre>
 4    40         2.65           2.68</code></pre>
 </div>
 </div>
-<p>เป้าหมายสูงสุดของการศึกษา spatial pattern คือการกำหนด <strong>ขนาดตัวอย่างที่เหมาะสม (<span class="math inline">\(N\)</span>)</strong> เพื่อให้การประมาณอุบัติการณ์เฉลี่ยมีความคลาดเคลื่อนไม่เกินระดับที่ยอมรับได้ (เช่น relative error <span class="math inline">\(D = 0.10\)</span> หรือ 10% ของค่าเฉลี่ย)</p>
+<p>เป้าหมายสูงสุดของการศึกษา spatial pattern คือการกำหนด <strong>ขนาดตัวอย่างที่เหมาะสม (<span class="math inline">\(N\)</span>)</strong> เพื่อให้การประมาณ incidence เฉลี่ยมีความคลาดเคลื่อนไม่เกินระดับที่ยอมรับได้ (เช่น relative error <span class="math inline">\(D = 0.10\)</span> หรือ 10% ของค่าเฉลี่ย)</p>
 <p>สมการคำนวณจำนวนหน่วยตัวอย่าง (quadrats) ตาม <span class="citation" data-cites="karandinos1976">Karandinos (<a href="references.html#ref-karandinos1976" role="doc-biblioref">1976</a>)</span> และ <span class="citation" data-cites="madden2007study">Madden et al. (<a href="references.html#ref-madden2007study" role="doc-biblioref">2007</a>)</span>:</p>
 <div class="no-row-height column-margin column-container"><div id="ref-karandinos1976" class="csl-entry" role="listitem">
 Karandinos, Michael G. 1976. <span>“Optimum Sample Size and Comments on Some Published Formulae.”</span> <em>Bulletin of the Entomological Society of America</em> 22 (4): 417–21. <a href="https://doi.org/10.1093/besa/22.4.417">https://doi.org/10.1093/besa/22.4.417</a>.
 </div><div id="ref-madden2007study" class="csl-entry" role="listitem">
 Madden, L. V., G. Hughes, and F. van den Bosch. 2007. <em>The Study of Plant Disease Epidemics</em>. APS Press.
 </div></div><ol type="1">
-<li><p><strong>กรณีโรคกระจายแบบสุ่ม (Binomial):</strong> <span class="math display">\[
+<li>
+<p><strong>กรณีโรคกระจายแบบสุ่ม (Binomial):</strong> <span class="math display">\[
 N_{rand} = \frac{Z_{\alpha/2}^2}{D^2} \left( \frac{1 - p}{n p} \right)
-\]</span></p></li>
+\]</span></p>
+<p>เมื่อ <span class="math inline">\(Z_{\alpha/2}\)</span> คือค่าวิกฤตของ standard normal distribution ที่ระดับนัยสำคัญ <span class="math inline">\(\alpha\)</span> (1.96 เมื่อ <span class="math inline">\(\alpha = 0.05\)</span>)</p>
+</li>
 <li><p><strong>กรณีโรคเกาะกลุ่ม (Beta-Binomial / Binary Power Law):</strong> เมื่อโรคมีการเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่าค่าสุ่มด้วยตัวคูณ <span class="math inline">\(1 + (n - 1)\rho\)</span>: <span class="math display">\[
 N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
 \]</span></p></li>
@@ -1023,17 +1032,17 @@ N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
 <img src="05-patterns-distributions-and-sampling_files/figure-html/fig-sample-size-curve-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-sample-size-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;5.5: การเปรียบเทียบจำนวนหน่วยตัวอย่างที่ต้องสุ่ม (N) ระหว่างโรคแบบสุ่ม (rho = 0) และโรคแบบเกาะกลุ่ม (rho = 0.10 และ 0.25) ที่ระดับความคลาดเคลื่อน D = 10% (n = 10)
+รูปที่&nbsp;5.5: Required number of sampling units (N) for random (rho = 0) and aggregated (rho = 0.10 and 0.25) disease at precision D = 10% (n = 10)
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-sample-size-curve" class="quarto-xref">รูปที่&nbsp;<span>5.5</span></a> ชี้ให้เห็นหลักการที่สำคัญมากในทางปฏิบัติ: - เมื่ออุบัติการณ์ของโรคต่ำ (<span class="math inline">\(p &lt; 0.10\)</span>) ต้องใช้จำนวนตัวอย่างมหาศาลเพื่อตรวจจับโรคให้แม่นยำ - <strong>การเกาะกลุ่ม (<span class="math inline">\(\rho &gt; 0\)</span>) เพิ่มจำนวนตัวอย่างที่ต้องสุ่มอย่างทวีคูณ</strong> เช่น ที่ <span class="math inline">\(\rho = 0.25\)</span> และ <span class="math inline">\(n = 10\)</span> เราต้องสุ่มตัวอย่างเพิ่มขึ้นถึง <span class="math inline">\(1 + 9(0.25) = 3.25\)</span> เท่า เมื่อเทียบกับกรณีที่สมมติว่าโรคกระจายแบบสุ่ม</p>
+<p><a href="#fig-sample-size-curve" class="quarto-xref">รูปที่&nbsp;<span>5.5</span></a> ชี้ให้เห็นหลักการที่สำคัญมากในทางปฏิบัติ: - เมื่อ incidence ของโรคต่ำ (<span class="math inline">\(p &lt; 0.10\)</span>) ต้องใช้จำนวนตัวอย่างมหาศาลเพื่อตรวจจับโรคให้แม่นยำ - <strong>การเกาะกลุ่ม (<span class="math inline">\(\rho &gt; 0\)</span>) เพิ่มจำนวนตัวอย่างที่ต้องสุ่มอย่างทวีคูณ</strong> เช่น ที่ <span class="math inline">\(\rho = 0.25\)</span> และ <span class="math inline">\(n = 10\)</span> เราต้องสุ่มตัวอย่างเพิ่มขึ้นถึง <span class="math inline">\(1 + 9(0.25) = 3.25\)</span> เท่า เมื่อเทียบกับกรณีที่สมมติว่าโรคกระจายแบบสุ่ม</p>
 <hr></section><section id="sec-ch5-exercises" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="sec-ch5-exercises">
 <span class="header-section-number">5.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
 <li>
-<strong>การคำนวณ Overdispersion:</strong> ในการสำรวจโรคไหม้คอรวงข้าว สุ่มเก็บแปลงย่อยละ 10 รวง (<span class="math inline">\(n = 10\)</span>) พบว่าอุบัติการณ์เฉลี่ย <span class="math inline">\(p = 0.20\)</span> แต่ความแปรปรวนของสัดส่วนรวงเป็นโรคจากการสำรวจมีค่า <span class="math inline">\(V = 0.032\)</span>
+<strong>การคำนวณ Overdispersion:</strong> ในการสำรวจโรคไหม้คอรวงข้าว สุ่มเก็บแปลงย่อยละ 10 รวง (<span class="math inline">\(n = 10\)</span>) พบว่า incidence เฉลี่ย <span class="math inline">\(p = 0.20\)</span> แต่ความแปรปรวนของสัดส่วนรวงเป็นโรคจากการสำรวจมีค่า <span class="math inline">\(V = 0.032\)</span>
 <ul>
 <li>จงคำนวณความแปรปรวนทางทฤษฎีแบบ Binomial (<span class="math inline">\(V_{bin} = p(1-p)/n\)</span>)</li>
 <li>คำนวณอัตราส่วน Overdispersion (<span class="math inline">\(V / V_{bin}\)</span>) และประเมินค่าสัมประสิทธิ์สหสัมพันธ์ <span class="math inline">\(\rho\)</span>
@@ -1045,25 +1054,25 @@ N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
 <ul>
 <li>จงแปลความหมายของพารามิเตอร์ <span class="math inline">\(A = \exp(0.85)\)</span> และ <span class="math inline">\(b = 1.28\)</span>
 </li>
-<li>รูปแบบเชิงพื้นที่ของโรคกาบใบแห้งในแปลงนี้เป็นแบบสุ่มหรือเกาะกลุ่ม เพราะเหตุใด</li>
+<li>spatial pattern ของโรคกาบใบแห้งในแปลงนี้เป็นแบบสุ่มหรือเกาะกลุ่ม เพราะเหตุใด</li>
 </ul>
 </li>
 <li>
-<strong>การวางแผนสุ่มตัวอย่างในแปลงนา:</strong> หากนักวิชาการต้องการสำรวจโรคขอบใบแห้งในแปลงนา โดยยอมรับความคลาดเคลื่อนสัมพัทธ์ <span class="math inline">\(D = 0.15\)</span> ที่ระดับความเชื่อมั่น 95% (<span class="math inline">\(Z = 1.96\)</span>) และคาดว่าโรคมีอุบัติการณ์เฉลี่ยราว 15% (<span class="math inline">\(p = 0.15\)</span>) โดยสุ่มนับจุดละ 10 กอ (<span class="math inline">\(n = 10\)</span>):
+<strong>การวางแผนสุ่มตัวอย่างในแปลงนา:</strong> หากนักวิชาการต้องการสำรวจโรคขอบใบแห้งในแปลงนา โดยยอมรับความคลาดเคลื่อนสัมพัทธ์ <span class="math inline">\(D = 0.15\)</span> ที่ระดับความเชื่อมั่น 95% (<span class="math inline">\(Z = 1.96\)</span>) และคาดว่าโรคมี incidence เฉลี่ยราว 15% (<span class="math inline">\(p = 0.15\)</span>) โดยสุ่มนับจุดละ 10 กอ (<span class="math inline">\(n = 10\)</span>):
 <ul>
 <li>หากโรคกระจายแบบสุ่ม (<span class="math inline">\(\rho = 0\)</span>) ต้องสุ่มกี่จุด</li>
 <li>หากโรคมีการเกาะกลุ่มที่ <span class="math inline">\(\rho = 0.15\)</span> ต้องสุ่มเพิ่มขึ้นเป็นกี่จุด</li>
 </ul>
 </li>
 <li>
-<strong>ข้อได้เปรียบของ Beta-Binomial เทียบกับ Binomial:</strong> อธิบายข้อจำกัดของการใช้ Binomial regression (logistic GLM) เมื่อข้อมูลในแปลงมีความแปรปรวนเกิน (overdispersion) และเหตุใด Beta-Binomial จึงช่วยแก้ปัญหานี้ได้</li>
+<strong>ข้อได้เปรียบของ Beta-Binomial เทียบกับ Binomial:</strong> อธิบายข้อจำกัดของการใช้ Binomial regression (logistic GLM) เมื่อข้อมูลในแปลงมี overdispersion และเหตุใด Beta-Binomial จึงช่วยแก้ปัญหานี้ได้</li>
 <li>
 <strong>ค่า <span class="math inline">\(k\)</span> กับความแปรปรวน:</strong> ถ้าจำนวนแผลต่อใบมีค่าเฉลี่ย 4 แผล คำนวณความแปรปรวนเมื่อ <span class="math inline">\(k = 0.3\)</span>, 1 และ 5 ด้วย <a href="04-analysis-of-spatial-pattern.html#eq-nb-var" class="quarto-xref">สมการ&nbsp;<span>4.2</span></a> แล้วตรวจคำตอบด้วยการสุ่ม <code>rnbinom(10000, size = k, mu = 4)</code> และ <code><a href="https://rdrr.io/r/stats/cor.html">var()</a></code>
 </li>
 <li>
 <strong>ความน่าจะเป็นของศูนย์:</strong> ใช้ <code>dnbinom(0, size = k, mu = 4)</code> เทียบกับ <code>dpois(0, 4)</code> เมื่อโรคเกาะกลุ่มมาก (<span class="math inline">\(k = 0.3\)</span>) สัดส่วนใบที่ไม่มีแผลเลยเป็นเท่าใด ผลนี้มีความหมายอย่างไรถ้าผู้สำรวจตัดสินว่า “แปลงนี้ไม่มีโรค” จากการสุ่มดูใบเพียงไม่กี่ใบ</li>
 <li>
-<strong>ขนาดหน่วยตัวอย่าง:</strong> ใช้ <code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> กับ <code>cnt_aphids</code> ที่ขนาด <code>c(x = 3, y = 3)</code> แล้วเทียบ <span class="math inline">\(D\)</span> และ <span class="math inline">\(k\)</span> กับหน่วย 1 × 1 และ 2 × 2 ในหัวข้อ <a href="#sec-count-nb-taylor" class="quarto-xref"><span>Section 5.4</span></a> แนวโน้มเป็นอย่างไร</li>
+<strong>ขนาดหน่วยตัวอย่าง:</strong> ใช้ <code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> กับ <code>cnt_aphids</code> ที่ขนาด <code>c(x = 3, y = 3)</code> แล้วเทียบ <span class="math inline">\(I_D\)</span> และ <span class="math inline">\(k\)</span> กับหน่วย 1 × 1 และ 2 × 2 ในหัวข้อ <a href="#sec-count-nb-taylor" class="quarto-xref"><span>Section 5.4</span></a> แนวโน้มเป็นอย่างไร</li>
 <li>
 <strong>SE ของค่าเฉลี่ย:</strong> จาก <a href="#eq-var-mean" class="quarto-xref">สมการ&nbsp;<span>5.3</span></a> ถ้าต้องการลด SE ของค่าเฉลี่ยลงเหลือหนึ่งในสาม ต้องเพิ่มจำนวนหน่วยตัวอย่างกี่เท่า ตรวจคำตอบด้วยโค้ดใน chunk <code>sim-var-mean</code>
 </li>

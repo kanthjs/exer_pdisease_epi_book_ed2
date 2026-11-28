@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -642,8 +648,8 @@ window.Quarto = {
 <p>แบบฝึกหัดนี้ต่อยอดจาก <a href="02-models-of-disease-progress.html" class="quarto-xref"><span>Chapter 2</span></a> โดยมุ่งเน้นการจัดการข้อมูลการระบาดจากการทดลองจริงที่มีหลายแปลง หลายกรรมวิธี และการสรุปการระบาดตลอดฤดูปลูก ต้องติดตั้งแพ็กเกจ <code>tidyverse</code> และ <code>epifitter</code> ใน R ก่อนเริ่ม</p>
 </section><section id="บทนำ" class="level2" data-number="3.1"><h2 data-number="3.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">3.1</span> บทนำ</h2>
-<p>ในการทดลองทางโรคพืช ไม่ว่าจะเป็นการประเมินความต้านทานของพันธุ์ข้าวต่อโรคไหม้ (rice blast) หรือการทดสอบประสิทธิภาพของสารป้องกันกำจัดเชื้อราต่อโรคกาบใบแห้ง (sheath blight) นักวิจัยมักบันทึกระดับโรคซ้ำหลายช่วงเวลาจากหลายแปลงย่อย (plots) และหลายการทำซ้ำ (replications)</p>
-<p>ความท้าทายสำคัญคือ: 1. <strong>การแสดงภาพ (Visualizing):</strong> จะพล็อตเส้นการพัฒนาของโรค (disease progress curves; DPCs) จากหลายกรรมวิธีอย่างไรให้เห็นแนวโน้มชัดเจนและไม่สับสน 2. <strong>การย่อสรุปแบบไม่พึ่งแบบจำลอง (Non-parametric summary):</strong> การใช้พื้นที่ใต้เส้นการพัฒนาของโรค (<strong>AUDPC</strong> และ <strong>AUDPS</strong>) เพื่อสรุปปริมาณโรคตลอดฤดูปลูกเป็นค่าสเกลาร์ตัวเดียว 3. <strong>การปรับแบบจำลองหลายเส้นพร้อมกัน (Multi-curve modeling):</strong> การใช้ฟังก์ชันขั้นสูง เช่น <code><a href="https://alvesks.github.io/epifitter/reference/fit_multi.html">fit_multi()</a></code> ของแพ็กเกจ <code>epifitter</code> เพื่อหาพารามิเตอร์อัตราการระบาด (<span class="math inline">\(r\)</span>) แยกตามกรรมวิธีอย่างรวดเร็ว</p>
+<p>ในการทดลองทางโรคพืช ไม่ว่าจะเป็นการประเมิน resistance ของพันธุ์ข้าวต่อโรคไหม้ (rice blast) หรือการทดสอบประสิทธิภาพของสารป้องกันกำจัดเชื้อราต่อโรคกาบใบแห้ง (sheath blight) นักวิจัยมักบันทึกระดับโรคซ้ำหลายช่วงเวลาจากหลายแปลงย่อย (plots) และหลายการทำซ้ำ (replications)</p>
+<p>ความท้าทายสำคัญคือ: 1. <strong>การแสดงภาพ (Visualizing):</strong> จะพล็อตเส้นการพัฒนาของโรค (disease progress curves; DPCs) จากหลายกรรมวิธีอย่างไรให้เห็นแนวโน้มชัดเจนและไม่สับสน 2. <strong>การย่อสรุปแบบไม่พึ่งแบบจำลอง (Non-parametric summary):</strong> การใช้ <strong>AUDPC</strong> และ <strong>AUDPS</strong> (พื้นที่ใต้เส้นการพัฒนาของโรค) เพื่อสรุป disease intensity (ปริมาณโรค) ตลอดฤดูปลูกเป็นค่าสเกลาร์ตัวเดียว 3. <strong>การปรับแบบจำลองหลายเส้นพร้อมกัน (Multi-curve modeling):</strong> การใช้ฟังก์ชันขั้นสูง เช่น <code><a href="https://alvesks.github.io/epifitter/reference/fit_multi.html">fit_multi()</a></code> ของแพ็กเกจ <code>epifitter</code> เพื่อหาพารามิเตอร์อัตราการระบาด (<span class="math inline">\(r\)</span>) แยกตามกรรมวิธีอย่างรวดเร็ว</p>
 <p>บทนี้จะพาลงมือปฏิบัติการวิเคราะห์ข้อมูล DPC ตั้งแต่ขั้นตอนการสำรวจด้วยภาพ การคำนวณสถิติสรุป ไปจนถึงการเปรียบเทียบพารามิเตอร์ของแบบจำลอง</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -653,7 +659,7 @@ window.Quarto = {
 </div>
 <hr></section><section id="ชดขอมลตวอยาง-การทดลองโรคราแปง" class="level2" data-number="3.2"><h2 data-number="3.2" class="anchored" data-anchor-id="ชดขอมลตวอยาง-การทดลองโรคราแปง">
 <span class="header-section-number">3.2</span> ชุดข้อมูลตัวอย่าง: การทดลองโรคราแป้ง</h2>
-<p>เราจะใช้ชุดข้อมูล <code>PowderyMildew</code> ในแพ็กเกจ <code>epifitter</code> ซึ่งเป็นการทดลองประเมินความรุนแรงของโรคราแป้ง (severity; สัดส่วน 0 ถึง 1) ตามเวลา (<code>time</code> ในหน่วยวัน) โดยมีปัจจัยการทดลอง 2 ปัจจัยและการทำซ้ำ 3 บล็อก (<code>block</code>: 1, 2, 3) ได้แก่ ระบบการให้น้ำ (<code>irrigation_type</code>) 5 แบบ คือ Drip, Furrow, MS, MS above canopy และ Overhead กับระดับความชื้น (<code>moisture</code>) 2 ระดับ คือ High moisture และ Moderate moisture</p>
+<p>เราจะใช้ชุดข้อมูล <code>PowderyMildew</code> ในแพ็กเกจ <code>epifitter</code> ซึ่งเป็นการทดลองประเมิน severity ของโรคราแป้ง (ความรุนแรงของโรค; สัดส่วน 0 ถึง 1) ตามเวลา (<code>time</code> ในหน่วยวัน) โดยมีปัจจัยการทดลอง 2 ปัจจัยและการทำซ้ำ 3 บล็อก (<code>block</code>: 1, 2, 3) ได้แก่ ระบบการให้น้ำ (<code>irrigation_type</code>) 5 แบบ คือ Drip, Furrow, MS, MS above canopy และ Overhead กับระดับความชื้น (<code>moisture</code>) 2 ระดับ คือ High moisture และ Moderate moisture</p>
 <p>การออกแบบนี้ไม่สมดุล (<a href="#tbl-pm-design" class="quarto-xref">ตารางที่&nbsp;<span>3.1</span></a>) Drip มีเฉพาะ High moisture และ Furrow มีเฉพาะ Moderate moisture จึงรวม 8 กรรมวิธี ไม่ใช่ 10 การเปรียบเทียบผลของระบบการให้น้ำจึงควรทำภายในระดับความชื้นเดียวกัน มิฉะนั้นผลของสองปัจจัยจะปนกัน (confounded)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">PowderyMildew</span> <span class="op">|&gt;</span></span>
@@ -741,7 +747,7 @@ window.Quarto = {
 <img src="03-visualizing-describing-dpc_files/figure-html/fig-pm-all-curves-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-pm-all-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;3.1: เส้นการพัฒนาของโรคราแป้งแยกตามระบบการให้น้ำ ระดับความชื้น และบล็อกการทดลอง
+รูปที่&nbsp;3.1: Powdery mildew progress curves by irrigation system, moisture level and block
 </figcaption></figure>
 </div>
 </div>
@@ -776,16 +782,16 @@ window.Quarto = {
 <img src="03-visualizing-describing-dpc_files/figure-html/fig-pm-mean-curves-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-pm-mean-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;3.2: ค่าเฉลี่ยความรุนแรงของโรค (พร้อมส่วนเบี่ยงเบนมาตรฐาน) ตามเวลาของแต่ละกรรมวิธี
+รูปที่&nbsp;3.2: Mean disease severity (± standard deviation) over time for each treatment
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>จาก <a href="#fig-pm-mean-curves" class="quarto-xref">รูปที่&nbsp;<span>3.2</span></a> กรรมวิธีแบ่งเป็นสองกลุ่มชัดเจน Drip, Furrow และ MS มีความรุนแรงของโรคปลายฤดูราว 35–45% ขณะที่ MS above canopy และ Overhead อยู่ราว 12–17% ระบบที่ให้น้ำจากเหนือทรงพุ่มจึงมีโรคราแป้งน้อยกว่า ซึ่งสอดคล้องกับชีววิทยาของเชื้อราแป้งที่สปอร์ถูกชะล้างหรือเสียหายเมื่อใบเปียกน้ำ</p>
+<p>จาก <a href="#fig-pm-mean-curves" class="quarto-xref">รูปที่&nbsp;<span>3.2</span></a> กรรมวิธีแบ่งเป็นสองกลุ่มชัดเจน Drip, Furrow และ MS มี severity ของโรคปลายฤดูราว 35–45% ขณะที่ MS above canopy และ Overhead อยู่ราว 12–17% ระบบที่ให้น้ำจากเหนือทรงพุ่มจึงมีโรคราแป้งน้อยกว่า ซึ่งสอดคล้องกับชีววิทยาของเชื้อราแป้งที่สปอร์ถูกชะล้างหรือเสียหายเมื่อใบเปียกน้ำ</p>
 <p>ผลของความชื้นไม่สม่ำเสมอ ใน MS ระดับ Moderate กลับมีโรคสูงกว่า High เล็กน้อย ส่วนใน Overhead และ MS above canopy สองระดับแทบไม่ต่างกัน ข้อสรุปเรื่องความชื้นจึงต้องรอการวิเคราะห์ทางสถิติ ไม่ควรสรุปจากกราฟอย่างเดียว</p>
 <hr></section></section><section id="sec-audpc-audps" class="level2 page-columns page-full" data-number="3.4"><h2 data-number="3.4" class="anchored" data-anchor-id="sec-audpc-audps">
 <span class="header-section-number">3.4</span> การคำนวณ AUDPC และ AUDPS</h2>
-<p>เมื่อต้องการสรุปปริมาณโรคตลอดช่วงการระบาดเป็นค่าตัวเลขเดียวเพื่อนำไปวิเคราะห์ความแปรปรวน (ANOVA) หรือวิเคราะห์การสูญเสียผลผลิต (yield loss) วิธีที่นิยมที่สุดคือการคำนวณพื้นที่ใต้เส้นการพัฒนาของโรค</p>
+<p>เมื่อต้องการสรุป disease intensity ตลอดช่วงการระบาดเป็นค่าตัวเลขเดียวเพื่อนำไปวิเคราะห์ความแปรปรวน (ANOVA) หรือวิเคราะห์การสูญเสียผลผลิต (yield loss) วิธีที่นิยมที่สุดคือการคำนวณ AUDPC</p>
 <section id="area-under-the-disease-progress-curve-audpc" class="level3" data-number="3.4.1"><h3 data-number="3.4.1" class="anchored" data-anchor-id="area-under-the-disease-progress-curve-audpc">
 <span class="header-section-number">3.4.1</span> 1. Area Under the Disease Progress Curve (AUDPC)</h3>
 <p>AUDPC คำนวณโดยใช้กฎสี่เหลี่ยมคางหมู (trapezoidal rule) เชื่อมต่อจุดข้อมูลที่สังเกตได้ตามสมการ:</p>
@@ -812,7 +818,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span class="header-section-number">3.4.3</span> การคำนวณด้วยฟังก์ชันของ <code>epifitter</code>
 </h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># คำนวณ AUDPC และ AUDPS แยกตามแต่ละแปลงย่อย (block และ treatment)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># AUDPC and AUDPS for each plot (block x treatment)</span></span>
 <span><span class="va">pm_indices</span> <span class="op">&lt;-</span> <span class="va">PowderyMildew</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">irrigation_type</span>, <span class="va">moisture</span>, <span class="va">block</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
@@ -827,16 +833,16 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <pre><code># A tibble: 24 × 6
    irrigation_type moisture          block audpc raudpc audps
    &lt;fct&gt;           &lt;fct&gt;             &lt;int&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
- 1 Drip            High moisture         1 13.2   0.209 14.7 
- 2 Drip            High moisture         2 13.8   0.219 15.4 
- 3 Drip            High moisture         3 13.4   0.212 14.9 
- 4 Furrow          Moderate moisture     1 13.7   0.218 15.4 
- 5 Furrow          Moderate moisture     2 14.2   0.225 15.8 
+ 1 Drip            High moisture         1 13.0   0.206 14.6 
+ 2 Drip            High moisture         2 13.9   0.220 15.4 
+ 3 Drip            High moisture         3 13.3   0.211 14.8 
+ 4 Furrow          Moderate moisture     1 13.5   0.215 15.2 
+ 5 Furrow          Moderate moisture     2 14.0   0.222 15.6 
  6 Furrow          Moderate moisture     3 13.9   0.220 15.4 
- 7 MS              High moisture         1  8.30  0.132  9.60
- 8 MS              High moisture         2  9.36  0.149 10.6 
- 9 MS              High moisture         3  8.38  0.133  9.56
-10 MS              Moderate moisture     1 10.7   0.170 12.2 
+ 7 MS              High moisture         1  8.06  0.128  9.36
+ 8 MS              High moisture         2  9.24  0.147 10.5 
+ 9 MS              High moisture         3  8.26  0.131  9.44
+10 MS              Moderate moisture     1 10.5   0.167 12.0 
 # ℹ 14 more rows</code></pre>
 </div>
 </div>
@@ -855,7 +861,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <img src="03-visualizing-describing-dpc_files/figure-html/fig-pm-audpc-box-1.png" class="img-fluid figure-img" width="576">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-pm-audpc-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;3.3: การเปรียบเทียบค่า AUDPC ระหว่างระบบการให้น้ำและระดับความชื้น
+รูปที่&nbsp;3.3: AUDPC by irrigation system and moisture level
 </figcaption></figure>
 </div>
 </div>
@@ -868,7 +874,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <p>การประเมินโรคต้องมีอย่างน้อย 5 ครั้งที่ระดับโรคอยู่ระหว่าง 0 ถึง 100% (ไม่นับครั้งที่ยังไม่พบโรคหรือโรคเต็มแล้ว) จึงจะเห็นรูปร่างของเส้นโค้งพอจะเลือกแบบจำลองได้ ถ้ามีเพียง 3 จุด เส้นตรงก็ผ่านได้เกือบพอดีในทุกสเกลที่แปลงรูป จุดที่ <span class="math inline">\(y = 0\)</span> หรือ <span class="math inline">\(y = 1\)</span> ใช้ไม่ได้ในสเกลแปลงรูปส่วนใหญ่ (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) ข้อนี้จึงควรคิดตั้งแต่ตอนวางแผนว่าจะประเมินโรคบ่อยเพียงใด</p>
 </section><section id="linear-model-เปนจดเรมตน" class="level3" data-number="3.5.2"><h3 data-number="3.5.2" class="anchored" data-anchor-id="linear-model-เปนจดเรมตน">
 <span class="header-section-number">3.5.2</span> linear model เป็นจุดเริ่มต้น</h3>
-<p>นอกจากแบบจำลองสี่แบบใน <a href="02-models-of-disease-progress.html" class="quarto-xref"><span>Chapter 2</span></a> ควรลอง linear model <span class="math inline">\(y = y_0 + r t\)</span> ด้วย ซึ่งสมมติว่าโรคเพิ่มขึ้นในอัตราคงที่ (<span class="math inline">\(dy/dt = r\)</span>) ไม่ขึ้นกับปริมาณโรคหรือเนื้อเยื่อที่เหลือ เป็นแบบจำลองที่ง่ายที่สุด ถ้าแบบจำลองที่ซับซ้อนกว่าอธิบายข้อมูลได้ไม่ดีกว่า linear model ก็ไม่มีเหตุผลจะใช้</p>
+<p>นอกจากแบบจำลองสี่แบบใน <a href="02-models-of-disease-progress.html" class="quarto-xref"><span>Chapter 2</span></a> ควรลอง linear model <span class="math inline">\(y = y_0 + r t\)</span> ด้วย ซึ่งสมมติว่าโรคเพิ่มขึ้นในอัตราคงที่ (<span class="math inline">\(dy/dt = r\)</span>) ไม่ขึ้นกับ disease intensity หรือเนื้อเยื่อที่เหลือ เป็นแบบจำลองที่ง่ายที่สุด ถ้าแบบจำลองที่ซับซ้อนกว่าอธิบายข้อมูลได้ไม่ดีกว่า linear model ก็ไม่มีเหตุผลจะใช้</p>
 </section><section id="สญกรณ-y_0-และ-r" class="level3" data-number="3.5.3"><h3 data-number="3.5.3" class="anchored" data-anchor-id="สญกรณ-y_0-และ-r">
 <span class="header-section-number">3.5.3</span> สัญกรณ์ <span class="math inline">\(y_0^*\)</span> และ <span class="math inline">\(r^*\)</span>
 </h3>
@@ -1000,7 +1006,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 </h2>
 <p>แทนที่จะเขียนลูปปรับแบบจำลองทีละแปลง ฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_multi.html">fit_multi()</a></code> ของ <code>epifitter</code> ช่วยให้เราปรับแบบจำลอง Monomolecular, Exponential, Logistic หรือ Gompertz กับทุกกลุ่มการทดลองได้พร้อมกัน</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># ปรับโมเดลแบบไม่เชิงเส้น (nlin) กับทุก treatment ด้วย fit_multi</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># fit nonlinear models to every treatment with fit_multi</span></span>
 <span><span class="va">multi_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://alvesks.github.io/epifitter/reference/fit_multi.html">fit_multi</a></span><span class="op">(</span></span>
 <span>  time_col <span class="op">=</span> <span class="st">"time"</span>,</span>
 <span>  intensity_col <span class="op">=</span> <span class="st">"sev"</span>,</span>
@@ -1009,7 +1015,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span>  nlin <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># ดูตารางพารามิเตอร์ของโมเดล Logistic และ Gompertz</span></span>
+<span><span class="co"># parameter table for the Logistic and Gompertz models</span></span>
 <span><span class="va">multi_fit</span><span class="op">$</span><span class="va">Parameters</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">model</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Logistic"</span>, <span class="st">"Gompertz"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">irrigation_type</span>, <span class="va">moisture</span>, <span class="va">model</span>, <span class="va">y0</span>, <span class="va">r</span>, <span class="va">CCC</span>, <span class="va">RSE</span>, <span class="va">best_model</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1050,14 +1056,14 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 16 0.013370422          2</code></pre>
 </div>
 </div>
-<p>ผลลัพธ์จาก <code>multi_fit$Parameters</code> จะแสดงค่าประมาณของ: - <code>y0</code>: ระดับโรคเริ่มต้น - <code>r</code>: อัตราการเพิ่มของโรค (apparent infection rate, <span class="math inline">\(r_L\)</span>) - ค่าสถิติบ่งชี้ความเหมาะสม เช่น <span class="math inline">\(R^2\)</span>, CCC และ RMSE สำหรับแต่ละกรรมวิธี</p>
+<p>ผลลัพธ์จาก <code>multi_fit$Parameters</code> จะแสดงค่าประมาณของ: - <code>y0</code>: ระดับโรคเริ่มต้น - <code>r</code>: อัตราการเพิ่มของโรค (apparent infection rate, <span class="math inline">\(r_L\)</span>) - ค่าสถิติบ่งชี้ความเหมาะสม เช่น <span class="math inline">\(R^2\)</span>, CCC (concordance correlation coefficient) และ RMSE (root mean square error) สำหรับแต่ละกรรมวิธี</p>
 <p>เราสามารถนำค่าประมาณพารามิเตอร์ <span class="math inline">\(y_0\)</span> และ <span class="math inline">\(r_L\)</span> จากแบบจำลอง Logistic ของแต่ละกรรมวิธีมาสร้างเส้นโค้งทำนายเพื่อเปรียบเทียบกับจุดข้อมูลจริง:</p>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pars_logi</span> <span class="op">&lt;-</span> <span class="va">multi_fit</span><span class="op">$</span><span class="va">Parameters</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">model</span> <span class="op">==</span> <span class="st">"Logistic"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">irrigation_type</span>, <span class="va">moisture</span>, <span class="va">y0</span>, <span class="va">r</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># สร้าง grid เวลาและคำนวณ y ทำนาย</span></span>
+<span><span class="co"># time grid and predicted y</span></span>
 <span><span class="va">pred_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid</a></span><span class="op">(</span></span>
 <span>  <span class="va">pars_logi</span>,</span>
 <span>  time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">60</span>, by <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
@@ -1082,7 +1088,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <img src="03-visualizing-describing-dpc_files/figure-html/fig-multi-fit-curves-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-multi-fit-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;3.5: เส้นโค้งแบบจำลอง Logistic ที่ปรับเข้ากับแต่ละกรรมวิธีจากการทดลอง
+รูปที่&nbsp;3.5: Logistic model curves fitted to each treatment
 </figcaption></figure>
 </div>
 </div>
@@ -1091,7 +1097,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span class="header-section-number">3.7</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
 <li>
-<strong>การคำนวณ AUDPC ด้วยมือ:</strong> ข้อมูลความรุนแรงของโรคไหม้ข้าวในแปลงทดลองประเมินทุก 7 วัน ได้แก่:
+<strong>การคำนวณ AUDPC ด้วยมือ:</strong> ข้อมูล severity ของโรคไหม้ข้าวในแปลงทดลองประเมินทุก 7 วัน ได้แก่:
 <ul>
 <li>วันที่ 0: <span class="math inline">\(y = 0.01\)</span>
 </li>

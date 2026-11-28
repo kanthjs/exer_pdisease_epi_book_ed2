@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -696,7 +702,7 @@ window.Quarto = {
 y_i \sim \text{Binomial}(N_i,\; p_i), \qquad
 \text{logit}(p_i) = \alpha_0 + \alpha_1\,\text{CDD}_i + \alpha_2\,\text{rain}_i + \alpha_3\,\text{ww}_i
 \tag{15.1}\]</span></span></p>
-<p>ใน R ใช้ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> ที่มี <code>family = binomial</code> (ลิงก์ logit เป็นค่าตั้งต้น)</p>
+<p>เมื่อ <span class="math inline">\(p_i\)</span> คือความน่าจะเป็นของผลตอบสนองในหน่วยที่ <span class="math inline">\(i\)</span>, <span class="math inline">\(\alpha_0\)</span> คือจุดตัดแกน และ <span class="math inline">\(\alpha_1\)</span> ถึง <span class="math inline">\(\alpha_3\)</span> คือสัมประสิทธิ์ของ CDD, rain และ ww บนสเกล logit ใน R ใช้ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> ที่มี <code>family = binomial</code> (ลิงก์ logit เป็นค่าตั้งต้น)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_glm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">onfit</span>, <span class="va">N</span> <span class="op">-</span> <span class="va">onfit</span><span class="op">)</span> <span class="op">~</span> <span class="va">CDD</span> <span class="op">+</span> <span class="va">rain</span> <span class="op">+</span> <span class="va">ww</span>,</span>
@@ -718,7 +724,7 @@ ww          -0.006042257 0.06281964  -0.09618422 9.233743e-01</code></pre>
 </div>
 </div>
 <p>ตามผลนี้ ฝนรวมมีผลเชิงลบที่มีนัยสำคัญ และ CDD มีผลเชิงบวกเกือบมีนัยสำคัญ แต่ก่อนเชื่อตัวเลขเหล่านี้ ต้องดู residual deviance หารด้วย degrees of freedom ซึ่งได้ 22.4 ถ้าข้อมูลเป็น binomial จริง ค่านี้ควรใกล้ 1 ค่าที่ได้สูงกว่า 1 มาก แปลว่ามี <strong>overdispersion</strong> รุนแรง จำนวนผลที่ติดเชื้อแปรปรวนระหว่างสวนมากกว่าที่ binomial คาดไว้ราว 22 เท่า ซึ่งสมเหตุสมผล เพราะสวนต่างกันในหลายเรื่องที่ไม่อยู่ในแบบจำลอง (พันธุ์ อายุต้น ปริมาณ inoculum การให้น้ำ) และผลในสวนเดียวกันติดเชื้อไม่เป็นอิสระต่อกัน (ดู <a href="05-patterns-distributions-and-sampling.html" class="quarto-xref"><span>Chapter 5</span></a>)</p>
-<p>ผลของ overdispersion คือ standard error จาก binomial ต่ำเกินจริงราว <span class="math inline">\(\sqrt{22.4} \approx 4.7\)</span> เท่า วิธีแก้แบบ frequentist ที่ง่ายที่สุดคือ quasi-binomial</p>
+<p>ผลของ overdispersion คือ standard error จาก binomial ต่ำเกินจริงราวรากที่สองของ dispersion วิธีแก้แบบ frequentist ที่ง่ายที่สุดคือ quasi-binomial ซึ่งคูณ standard error ด้วย <span class="math inline">\(\sqrt{\hat{\phi}}\)</span> โดย <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> ประมาณ <span class="math inline">\(\hat{\phi}\)</span> จาก Pearson chi-square หารด้วย degrees of freedom (ได้ 25.6 ใกล้กับ 22.4 จาก deviance) standard error จึงเพิ่มราว 5.1 เท่า</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_quasi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">onfit</span>, <span class="va">N</span> <span class="op">-</span> <span class="va">onfit</span><span class="op">)</span> <span class="op">~</span> <span class="va">CDD</span> <span class="op">+</span> <span class="va">rain</span> <span class="op">+</span> <span class="va">ww</span>,</span>
@@ -1044,7 +1050,7 @@ ww          -0.006042257  0.3180838 -0.0189958 0.98518464</code></pre>
 </div>
 </div>
 </div>
-<p>posterior ของ <span class="math inline">\(\rho\)</span> มีค่าเฉลี่ยราว 0.26 ซึ่งแปลว่าตัวคูณความแปรปรวน <span class="math inline">\(1 + 99\rho\)</span> ราว 27 สอดคล้องกับ residual deviance/df ของ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> ภายใต้ beta-binomial ช่วงความน่าเชื่อของทุกสัมประสิทธิ์กว้างขึ้นมาก และช่วงของสัมประสิทธิ์ของตัวแปรสภาพอากาศทั้งสามตัวครอบศูนย์ ซึ่งตรงกับผลของ quasi-binomial ข้อสรุปที่ระมัดระวังจากข้อมูล 15 สวนนี้คือ ยังบอกไม่ได้ว่าตัวแปรสภาพอากาศใดมีผลต่อ latent infection</p>
+<p>posterior ของ <span class="math inline">\(\rho\)</span> มีค่าเฉลี่ยราว 0.26 ซึ่งแปลว่าตัวคูณความแปรปรวน <span class="math inline">\(1 + 99\rho\)</span> ราว 27 สอดคล้องกับ residual deviance/df ของ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> ภายใต้ beta-binomial credibility interval (ช่วงความน่าเชื่อ) ของทุกสัมประสิทธิ์กว้างขึ้นมาก และช่วงของสัมประสิทธิ์ของตัวแปรสภาพอากาศทั้งสามตัวครอบศูนย์ ซึ่งตรงกับผลของ quasi-binomial ข้อสรุปที่ระมัดระวังจากข้อมูล 15 สวนนี้คือ ยังบอกไม่ได้ว่าตัวแปรสภาพอากาศใดมีผลต่อ latent infection</p>
 <hr></section></section><section id="sec-bayes-updating" class="level2" data-number="15.5"><h2 data-number="15.5" class="anchored" data-anchor-id="sec-bayes-updating">
 <span class="header-section-number">15.5</span> แบบฝึกหัดที่ 5: ปรับปรุงผลด้วยข้อมูลใหม่</h2>
 <p>ข้อดีสำคัญของวิธี Bayesian คือปรับปรุงความรู้ได้เมื่อมีข้อมูลใหม่ posterior จากข้อมูลชุดแรกกลายเป็น prior ของการวิเคราะห์ชุดถัดไป สมมติว่าหลังวิจัยต่ออีกหนึ่งปี ได้ข้อมูลจากสวนใหม่อีก 6 สวน (<a href="#tbl-new-orchards" class="quarto-xref">ตารางที่&nbsp;<span>15.2</span></a> ข้อมูลสมมติที่เล่มนี้สร้างขึ้น เพราะไฟล์ข้อมูลใหม่ของต้นฉบับไม่ได้แนบมา)</p>
@@ -1218,8 +1224,8 @@ ww          -0.006042257  0.3180838 -0.0189958 0.98518464</code></pre>
 </figure>
 </div>
 </div>
-<p>ข้อมูล 6 สวนใหม่เปลี่ยน posterior ไปจากเดิมพอสมควร ผลของ CDD เพิ่มขึ้นและช่วงความน่าเชื่อแคบลงจนไม่ครอบศูนย์ ผลของฝนเป็นลบชัดขึ้น การวิเคราะห์ต่อเนื่องสองขั้น (ใช้ posterior เป็น prior) ให้ผลใกล้กับการวิเคราะห์ทั้ง 21 สวนพร้อมกัน ซึ่งเป็นสมบัติที่ควรเป็นของการวิเคราะห์แบบ Bayesian เมื่อ prior ที่ส่งต่อแทน posterior เดิมได้ดี ความต่างที่เหลือ เช่น จุดตัดแกน มาจากการประมาณ posterior ด้วย normal distribution ที่เป็นอิสระต่อกันของแต่ละสัมประสิทธิ์ ซึ่งละทิ้งสหสัมพันธ์ระหว่างสัมประสิทธิ์ไป ถ้าต้องการส่งต่อให้ครบ ควรใช้ multivariate normal ที่มี covariance ของ posterior หรือวิเคราะห์ข้อมูลทั้งหมดพร้อมกัน</p>
-<p>ในแง่ชีววิทยา ข้อมูลอีกหนึ่งปีดูเหมือนช่วยยืนยันว่า CDD และฝนมีผลต่อ latent infection แต่ความแม่นนี้เป็นภาพลวงส่วนหนึ่ง เพราะตารางนี้ใช้ likelihood แบบ binomial ซึ่งไม่รับ overdispersion ระหว่างสวน แต่ละสวนจึงถูกนับว่ามีข้อมูลเท่ากับผล 100 ผลที่เป็นอิสระต่อกัน ทั้งที่จริงมีข้อมูลน้อยกว่านั้นมาก ถ้าใช้ beta-binomial ช่วงความน่าเชื่อจะกว้างกว่าในตารางนี้ทุกแถว (แบบฝึกหัดข้อ 7) และข้อมูลสมมติ 6 สวนที่เล่มนี้สร้างขึ้นก็ไม่ควรใช้ตีความทางชีววิทยาจริง</p>
+<p>ข้อมูล 6 สวนใหม่เปลี่ยน posterior ไปจากเดิมพอสมควร ผลของ CDD เพิ่มขึ้นและ credibility interval แคบลงจนไม่ครอบศูนย์ ผลของฝนเป็นลบชัดขึ้น การวิเคราะห์ต่อเนื่องสองขั้น (ใช้ posterior เป็น prior) ให้ผลใกล้กับการวิเคราะห์ทั้ง 21 สวนพร้อมกัน ซึ่งเป็นสมบัติที่ควรเป็นของการวิเคราะห์แบบ Bayesian เมื่อ prior ที่ส่งต่อแทน posterior เดิมได้ดี ความต่างที่เหลือ เช่น จุดตัดแกน มาจากการประมาณ posterior ด้วย normal distribution ที่เป็นอิสระต่อกันของแต่ละสัมประสิทธิ์ ซึ่งละทิ้งสหสัมพันธ์ระหว่างสัมประสิทธิ์ไป ถ้าต้องการส่งต่อให้ครบ ควรใช้ multivariate normal ที่มี covariance ของ posterior หรือวิเคราะห์ข้อมูลทั้งหมดพร้อมกัน</p>
+<p>ในแง่ชีววิทยา ข้อมูลอีกหนึ่งปีดูเหมือนช่วยยืนยันว่า CDD และฝนมีผลต่อ latent infection แต่ precision นี้เป็นภาพลวงส่วนหนึ่ง เพราะตารางนี้ใช้ likelihood แบบ binomial ซึ่งไม่รับ overdispersion ระหว่างสวน แต่ละสวนจึงถูกนับว่ามีข้อมูลเท่ากับผล 100 ผลที่เป็นอิสระต่อกัน ทั้งที่จริงมีข้อมูลน้อยกว่านั้นมาก ถ้าใช้ beta-binomial credibility interval จะกว้างกว่าในตารางนี้ทุกแถว (แบบฝึกหัดข้อ 7) และข้อมูลสมมติ 6 สวนที่เล่มนี้สร้างขึ้นก็ไม่ควรใช้ตีความทางชีววิทยาจริง</p>
 <hr></section><section id="sec-ch15-exercises" class="level2" data-number="15.6"><h2 data-number="15.6" class="anchored" data-anchor-id="sec-ch15-exercises">
 <span class="header-section-number">15.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -1235,7 +1241,7 @@ ww          -0.006042257  0.3180838 -0.0189958 0.98518464</code></pre>
 <li>
 <strong>ส่งต่อ prior:</strong> จากผลของแบบฝึกหัดที่ 3 เขียน posterior ของ <span class="math inline">\(\alpha_0\)</span> ถึง <span class="math inline">\(\alpha_3\)</span> ในรูปที่ใช้เป็น prior ในภาษา BUGS ได้ (ค่าเฉลี่ยและ precision) แล้วเขียนในรูปที่ <code>brms</code> ใช้ (ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐาน)</li>
 <li>
-<strong>ข้อมูลใหม่:</strong> เครื่องมือใดใช้ตรวจการลู่เข้า ค่าสถิติจาก 1,000 รอบและจาก 10,000 รอบ (ตัด 5,000) ต่างกันอย่างไร ช่วงความน่าเชื่อ 95% หลังเพิ่มข้อมูลใหม่ต่างจากเดิมเพียงใด และข้อมูลอีกหนึ่งปีมีคุณค่าแค่ไหนในเชิงชีววิทยา</li>
+<strong>ข้อมูลใหม่:</strong> เครื่องมือใดใช้ตรวจการลู่เข้า ค่าสถิติจาก 1,000 รอบและจาก 10,000 รอบ (ตัด 5,000) ต่างกันอย่างไร credibility interval 95% หลังเพิ่มข้อมูลใหม่ต่างจากเดิมเพียงใด และข้อมูลอีกหนึ่งปีมีคุณค่าแค่ไหนในเชิงชีววิทยา</li>
 <li>
 <strong>overdispersion:</strong> ทำการปรับปรุงด้วยข้อมูลใหม่ (แบบฝึกหัดที่ 5) ซ้ำโดยใช้ likelihood แบบ beta-binomial ส่งต่อ prior ของ <span class="math inline">\(\rho\)</span> ด้วย beta distribution ที่มีค่าเฉลี่ยและความแปรปรวนเท่ากับ posterior ของ <span class="math inline">\(\rho\)</span> ผลต่างจากแบบ binomial อย่างไร</li>
 <li>

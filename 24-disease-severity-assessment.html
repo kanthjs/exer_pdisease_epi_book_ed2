@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -642,15 +648,15 @@ window.Quarto = {
 <li>คำนวณ Lin’s concordance correlation coefficient (<span class="math inline">\(\rho_c\)</span>) ซึ่งรวม accuracy และ precision ไว้ในค่าเดียว</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="23.1"><h2 data-number="23.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">23.1</span> บทนำ</h2>
-<p>การประเมินปริมาณโรคให้ได้ทั้ง accuracy และ precision เป็นเงื่อนไขพื้นฐานของงานวิจัยที่เกี่ยวกับการอารักขาพืช <span class="citation" data-cites="kranz1988">(<a href="references.html#ref-kranz1988" role="doc-biblioref">Kranz 1988</a>)</span> ถ้าข้อมูล severity คลาดเคลื่อน การทดสอบประสิทธิภาพของสารป้องกันกำจัดโรค การคัดพันธุ์ต้านทาน การสร้างแบบจำลองพยากรณ์ และความสัมพันธ์ระหว่างโรคกับผลผลิต ย่อมน่าเชื่อถือน้อยลงตามไปด้วย หลายงานวิจัยแสดงว่าการประมาณ severity ด้วยสายตาอาจคลาดเคลื่อนมาก เพราะผู้ประเมินมีความเอนเอียง (rater bias) <span class="citation" data-cites="nutter2006concepts">(<a href="references.html#ref-nutter2006concepts" role="doc-biblioref">Nutter et al. 2006</a>)</span></p>
+<p>การประเมิน disease intensity (ปริมาณโรค) ให้ได้ทั้ง accuracy และ precision เป็นเงื่อนไขพื้นฐานของงานวิจัยที่เกี่ยวกับการอารักขาพืช <span class="citation" data-cites="kranz1988">(<a href="references.html#ref-kranz1988" role="doc-biblioref">Kranz 1988</a>)</span> ถ้าข้อมูล severity คลาดเคลื่อน การทดสอบประสิทธิภาพของสารป้องกันกำจัดโรค การคัดพันธุ์ต้านทาน การสร้างแบบจำลองพยากรณ์ และความสัมพันธ์ระหว่างโรคกับผลผลิต ย่อมน่าเชื่อถือน้อยลงตามไปด้วย หลายงานวิจัยแสดงว่าการประมาณ severity ด้วยสายตาอาจคลาดเคลื่อนมาก เพราะผู้ประเมินมีความเอนเอียง (rater bias) <span class="citation" data-cites="nutter2006concepts">(<a href="references.html#ref-nutter2006concepts" role="doc-biblioref">Nutter et al. 2006</a>)</span></p>
 <div class="no-row-height column-margin column-container"><div id="ref-kranz1988" class="csl-entry" role="listitem">
 Kranz, Jürgen. 1988. <span>“Measuring Plant Disease.”</span> In <em>Experimental Techniques in Plant Disease Epidemiology</em>, edited by J. Kranz and J. Rotem. Springer-Verlag.
-</div></div><p>ปริมาณโรคที่วัดบ่อยที่สุดมีสองแบบ</p>
+</div></div><p>disease intensity ที่วัดบ่อยที่สุดมีสองแบบ</p>
 <ol type="1">
 <li>
 <strong>Incidence (%):</strong> จำนวนหน่วยตัวอย่าง (ใบ ต้น หรือกอ) ที่เป็นโรค หารด้วยจำนวนหน่วยทั้งหมด คูณ 100 เช่น ร้อยละของกอข้าวที่แสดงอาการโรคขอบใบแห้ง</li>
 <li>
-<strong>Severity (%):</strong> ปริมาณโรคบนหน่วยตัวอย่างหนึ่งหน่วย ในบทนี้นิยามเป็นพื้นที่ใบที่เป็นโรคหารด้วยพื้นที่ใบทั้งหมด คูณ 100 เช่น พื้นที่แผลโรคใบจุดสีน้ำตาลบนใบข้าว</li>
+<strong>Severity (%):</strong> disease intensity บนหน่วยตัวอย่างหนึ่งหน่วย ในบทนี้นิยามเป็นพื้นที่ใบที่เป็นโรคหารด้วยพื้นที่ใบทั้งหมด คูณ 100 เช่น พื้นที่แผลโรคใบจุดสีน้ำตาลบนใบข้าว</li>
 </ol>
 <p>การประเมิน severity เป็นงานแบบสิ่งเร้ากับการตอบสนอง (stimulus-response) ใบที่เป็นโรคคือสิ่งเร้า และค่าที่ผู้ประเมินบอกคือการตอบสนอง ในอุดมคติ เมื่อ severity จริงเพิ่ม 1% ค่าที่ประเมินควรเพิ่ม 1% ด้วย สเกล Horsfall-Barratt ตั้งอยู่บนสมมติฐานจากกฎของ Weber–Fechner ว่าคนแยกความต่างของพื้นที่ได้ยากที่สุดในช่วง severity กลาง ๆ ใกล้ 50% <span class="citation" data-cites="nutter2006psychophysics">Nutter and Esker (<a href="references.html#ref-nutter2006psychophysics" role="doc-biblioref">2006</a>)</span> ได้ทบทวนสมมติฐานนี้และพบว่าข้อมูลการประเมินจริงไม่สนับสนุนสมมติฐานนั้น จึงควรระวังการใช้สเกลที่มีช่วงกว้างไม่เท่ากันโดยอ้างเหตุผลข้อนี้</p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
@@ -988,7 +994,7 @@ y = \beta_0 + \beta_1 x + \varepsilon
 <li>
 <strong>Accuracy กับ precision:</strong> จำลองผู้ประเมินคนที่สองที่ให้ค่าสูงกว่าจริง 10 จุดร้อยละทุกใบพอดี โดยไม่มีความคลาดเคลื่อนสุ่ม คำนวณ <span class="math inline">\(R^2\)</span>, <span class="math inline">\(r\)</span>, <span class="math inline">\(C_b\)</span> และ <span class="math inline">\(\rho_c\)</span> แล้วอธิบายว่าทำไม <span class="math inline">\(R^2\)</span> จึงเท่ากับ 1 แต่ <span class="math inline">\(\rho_c\)</span> ไม่เท่ากับ 1</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="nutter2006concepts">Nutter et al. (<a href="references.html#ref-nutter2006concepts" role="doc-biblioref">2006</a>)</span> ทบทวนแนวคิดและความก้าวหน้าในการเพิ่ม accuracy และ precision ของข้อมูลโรคพืช <span class="citation" data-cites="nutter2006psychophysics">Nutter and Esker (<a href="references.html#ref-nutter2006psychophysics" role="doc-biblioref">2006</a>)</span> ทบทวนกฎ Weber–Fechner ที่เป็นฐานของสเกล Horsfall-Barratt <span class="citation" data-cites="lin1989">Lin (<a href="references.html#ref-lin1989" role="doc-biblioref">1989</a>)</span> เสนอ concordance correlation coefficient <span class="citation" data-cites="nita2003">Nita et al. (<a href="references.html#ref-nita2003" role="doc-biblioref">2003</a>)</span> ศึกษาความน่าเชื่อถือและ accuracy ของการประมาณโรคใบไหม้ Phomopsis ของสตรอว์เบอร์รีด้วยสายตา และ <span class="citation" data-cites="madden2007">Madden et al. (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 2 สรุปหลักการวัดปริมาณโรคพืชและสถิติที่ใช้ประเมินการวัด</p>
+<p><span class="citation" data-cites="nutter2006concepts">Nutter et al. (<a href="references.html#ref-nutter2006concepts" role="doc-biblioref">2006</a>)</span> ทบทวนแนวคิดและความก้าวหน้าในการเพิ่ม accuracy และ precision ของข้อมูลโรคพืช <span class="citation" data-cites="nutter2006psychophysics">Nutter and Esker (<a href="references.html#ref-nutter2006psychophysics" role="doc-biblioref">2006</a>)</span> ทบทวนกฎ Weber–Fechner ที่เป็นฐานของสเกล Horsfall-Barratt <span class="citation" data-cites="lin1989">Lin (<a href="references.html#ref-lin1989" role="doc-biblioref">1989</a>)</span> เสนอ concordance correlation coefficient <span class="citation" data-cites="nita2003">Nita et al. (<a href="references.html#ref-nita2003" role="doc-biblioref">2003</a>)</span> ศึกษา reliability และ accuracy ของการประมาณโรคใบไหม้ Phomopsis ของสตรอว์เบอร์รีด้วยสายตา และ <span class="citation" data-cites="madden2007">Madden et al. (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 2 สรุปหลักการวัด disease intensity และสถิติที่ใช้ประเมินการวัด</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-nutter2006concepts" class="csl-entry" role="listitem">

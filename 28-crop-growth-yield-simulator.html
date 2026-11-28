@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -599,7 +605,7 @@ window.Quarto = {
   <li><a href="#%E0%B8%82%E0%B8%AD%E0%B8%A5%E0%B8%94%E0%B8%A3%E0%B8%9B%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%99" id="toc-ขอลดรปของแบบจำลองน" class="nav-link" data-scroll-target="#%E0%B8%82%E0%B8%AD%E0%B8%A5%E0%B8%94%E0%B8%A3%E0%B8%9B%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%99"><span class="header-section-number">27.2.2</span> ข้อลดรูปของแบบจำลองนี้</a></li>
   </ul>
 </li>
-  <li><a href="#sec-ex1-psr" id="toc-sec-ex1-psr" class="nav-link" data-scroll-target="#sec-ex1-psr"><span class="header-section-number">27.3</span> ผลของสัมประสิทธิ์ความเสียหาย <span class="math inline">\(PSR\)</span></a></li>
+  <li><a href="#sec-ex1-psr" id="toc-sec-ex1-psr" class="nav-link" data-scroll-target="#sec-ex1-psr"><span class="header-section-number">27.3</span> ผลของ damage coefficient <span class="math inline">\(PSR\)</span></a></li>
   <li><a href="#sec-ex-epi-params" id="toc-sec-ex-epi-params" class="nav-link" data-scroll-target="#sec-ex-epi-params"><span class="header-section-number">27.4</span> ผลของเวลาเริ่มเกิดโรคและอัตราการเพิ่มของโรค</a></li>
   <li><a href="#sec-fungicide-timing" id="toc-sec-fungicide-timing" class="nav-link" data-scroll-target="#sec-fungicide-timing"><span class="header-section-number">27.5</span> ผลของเวลาพ่นสาร</a></li>
   <li><a href="#sec-ch28-exercises" id="toc-sec-ch28-exercises" class="nav-link" data-scroll-target="#sec-ch28-exercises"><span class="header-section-number">27.6</span> แบบฝึกหัดท้ายบท</a></li>
@@ -631,13 +637,13 @@ window.Quarto = {
 <div class="no-row-height column-margin column-container"></div><p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
 <ul>
 <li>อธิบายโครงสร้างของแบบจำลองที่เชื่อมระบบย่อยสามระบบ คือพืช เชื้อสาเหตุโรค และสารป้องกันกำจัดเชื้อรา</li>
-<li>อธิบายกลไกความเสียหายสองแบบ คือการลดการสังเคราะห์แสง (<span class="math inline">\(PSR\)</span>) และการเร่งการชราของใบ (<span class="math inline">\(LSA\)</span>)</li>
-<li>ประเมินผลของเวลาเริ่มเกิดโรค (<span class="math inline">\(T_0\)</span>) และอัตราการเพิ่มของโรค (<span class="math inline">\(GRDIS\)</span>) ต่อผลผลิต และเชื่อมกับการจัดการด้วยสุขอนามัย (sanitation) และความต้านทานบางส่วน (partial resistance)</li>
+<li>อธิบายdamage mechanism สองแบบ คือการลดการสังเคราะห์แสง (<span class="math inline">\(PSR\)</span>) และการเร่งการชราของใบ (<span class="math inline">\(LSA\)</span>)</li>
+<li>ประเมินผลของเวลาเริ่มเกิดโรค (<span class="math inline">\(T_0\)</span>) และอัตราการเพิ่มของโรค (<span class="math inline">\(GRDIS\)</span>) ต่อผลผลิต และเชื่อมกับการจัดการด้วยสุขอนามัย (sanitation) และ partial resistance (ความต้านทานบางส่วน)</li>
 <li>ประเมินผลของเวลาพ่นสารและอายุของสารในพืช</li>
 <li>ใช้ตัวชี้วัดสรุป ได้แก่ ผลผลิต ระยะเวลาของพื้นที่ใบเขียว (healthy area duration; HAD) และ AUDPC</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="27.1"><h2 data-number="27.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">27.1</span> บทนำ</h2>
-<p>การพัฒนาของโรคกับการเจริญของพืชเชื่อมโยงกัน และลดรูปได้เป็นสี่กระบวนการพื้นฐานที่กำหนดปริมาณโรคและพืช ณ เวลาใด ๆ คือ (1) การเจริญของพืช (2) การชราของพืช (3) การเพิ่มของโรค และ (4) การหมดไปของโรค (disease removal) เช่น แผลที่หยุดสร้างสปอร์ สำหรับโรคทางใบทั่วไป พลวัตของเชื้อขึ้นกับพื้นที่แผลที่สร้างสปอร์ได้ และพื้นที่กับความอ่อนแอของเนื้อเยื่อใบปกติ โรคลดการเจริญเติบโตและผลผลิตผ่านผลสะสมต่อการดักรับแสง ประสิทธิภาพการใช้แสง และกลไกความเสียหายอื่น ส่วนการพัฒนาของโรคถูกควบคุมได้ด้วยสุขอนามัย ความต้านทานของพันธุ์ และการพ่นสาร <span class="citation" data-cites="pinnschmidt1995">(<a href="references.html#ref-pinnschmidt1995" role="doc-biblioref">Pinnschmidt et al. 1995</a>)</span></p>
+<p>การพัฒนาของโรคกับการเจริญของพืชเชื่อมโยงกัน และลดรูปได้เป็นสี่กระบวนการพื้นฐานที่กำหนด disease intensity (ปริมาณโรค) และพืช ณ เวลาใด ๆ คือ (1) การเจริญของพืช (2) การชราของพืช (3) การเพิ่มของโรค และ (4) การหมดไปของโรค (disease removal) เช่น แผลที่หยุดสร้างสปอร์ สำหรับโรคทางใบทั่วไป พลวัตของเชื้อขึ้นกับพื้นที่แผลที่สร้างสปอร์ได้ และพื้นที่กับความอ่อนแอของเนื้อเยื่อใบปกติ โรคลดการเจริญเติบโตและผลผลิตผ่านผลสะสมต่อการดักรับแสง ประสิทธิภาพการใช้แสง และ damage mechanism อื่น ส่วนการพัฒนาของโรคถูกควบคุมได้ด้วยสุขอนามัย resistance ของพันธุ์ และการพ่นสาร <span class="citation" data-cites="pinnschmidt1995">(<a href="references.html#ref-pinnschmidt1995" role="doc-biblioref">Pinnschmidt et al. 1995</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p>แบบจำลองพืชที่ทำงานเป็นรายวันและเชื่อมกับโรค ทำให้ทดลองสถานการณ์เหล่านี้ได้อย่างเป็นระบบ ซึ่งการทดลองในแปลงทำได้ยากและใช้เวลามาก ประเด็นสำคัญคือ โรคไม่ได้ลดผลผลิตเพียงเพราะบังพื้นที่ใบที่เห็นเป็นแผล แต่ยังอาจลดการสังเคราะห์แสงของเนื้อเยื่อรอบแผล และเร่งให้ใบชราเร็วขึ้น <span class="citation" data-cites="bastians1991">(<a href="references.html#ref-bastians1991" role="doc-biblioref">Bastiaans 1991</a>)</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -653,7 +659,7 @@ window.Quarto = {
 <p><span id="eq-carbo-psr"><span class="math display">\[
 CARBO_t = CARBO_{pot} \left(1 - e^{-k \, LAI_t}\right) \left(1 - \frac{DIS_t}{LAI_t}\right)^{PSR}
 \tag{27.1}\]</span></span></p>
-<p>โดย <span class="math inline">\(CARBO_{pot}\)</span> คืออัตราการสังเคราะห์แสงสูงสุดของทรงพุ่มเมื่อดักรับแสงได้ทั้งหมด <span class="math inline">\(k\)</span> คือสัมประสิทธิ์การลดทอนแสง (extinction coefficient) ของทรงพุ่ม ในแบบจำลองนี้ใช้ <span class="math inline">\(k = 0.65\)</span> และ <span class="math inline">\(CARBO_{pot} = 22\)</span> g/m²/วัน ซึ่งเป็นค่าสมมติ ส่วน <span class="math inline">\(PSR\)</span> คือสัมประสิทธิ์ความเสียหาย (damage coefficient; <span class="math inline">\(PSR \ge 0\)</span>) ที่บรรยายการลดการสังเคราะห์แสงจากโรค ซึ่งเรียกอีกชื่อว่าอัตราส่วนของขนาดแผลเสมือนต่อขนาดแผลที่มองเห็น (ratio of virtual to visual lesion size) <span class="citation" data-cites="bastians1991">(<a href="references.html#ref-bastians1991" role="doc-biblioref">Bastiaans 1991</a>)</span></p>
+<p>โดย <span class="math inline">\(CARBO_{pot}\)</span> คืออัตราการสังเคราะห์แสงสูงสุดของทรงพุ่มเมื่อดักรับแสงได้ทั้งหมด <span class="math inline">\(k\)</span> คือสัมประสิทธิ์การลดทอนแสง (extinction coefficient) ของทรงพุ่ม ในแบบจำลองนี้ใช้ <span class="math inline">\(k = 0.65\)</span> และ <span class="math inline">\(CARBO_{pot} = 22\)</span> g/m²/วัน ซึ่งเป็นค่าสมมติ ส่วน <span class="math inline">\(PSR\)</span> คือ damage coefficient (สัมประสิทธิ์ความเสียหาย; <span class="math inline">\(PSR \ge 0\)</span>) ที่บรรยายการลดการสังเคราะห์แสงจากโรค ซึ่งเรียกอีกชื่อว่าอัตราส่วนของขนาดแผลเสมือนต่อขนาดแผลที่มองเห็น (ratio of virtual to visual lesion size) <span class="citation" data-cites="bastians1991">(<a href="references.html#ref-bastians1991" role="doc-biblioref">Bastiaans 1991</a>)</span> จึงเป็นค่าเดียวกับ <span class="math inline">\(\beta\)</span> ของ <a href="./appendix-glossary.html#gl-virtual-lesion">virtual lesion</a> ใน glossary บทนี้ใช้ชื่อ <span class="math inline">\(PSR\)</span> ตามต้นฉบับ</p>
 <div class="no-row-height column-margin column-container"></div><ul>
 <li>
 <span class="math inline">\(PSR = 1\)</span>: การสังเคราะห์แสงลดลงเป็นสัดส่วนกับ severity</li>
@@ -749,7 +755,7 @@ LAI_t = LAI_{pot, t} - S_{nat, t} - LSA \cdot DIS_t
 </div>
 <p>ถ้าไม่มีโรคเลย แบบจำลองนี้ให้ผลผลิต 6,096 kg/ha ซึ่งใช้เป็นผลผลิตอ้างอิงตลอดบท</p>
 </section></section><section id="sec-ex1-psr" class="level2 page-columns page-full" data-number="27.3"><h2 data-number="27.3" class="anchored" data-anchor-id="sec-ex1-psr">
-<span class="header-section-number">27.3</span> ผลของสัมประสิทธิ์ความเสียหาย <span class="math inline">\(PSR\)</span>
+<span class="header-section-number">27.3</span> ผลของ damage coefficient <span class="math inline">\(PSR\)</span>
 </h2>
 <p>เปรียบเทียบ <span class="math inline">\(PSR = 0.5\)</span>, 1 และ 2 โดยให้โรคเริ่มวันที่ 30 และพารามิเตอร์อื่นเท่าเดิม</p>
 <div class="cell">
@@ -826,7 +832,7 @@ LAI_t = LAI_{pot, t} - S_{nat, t} - LSA \cdot DIS_t
 <li>
 <strong>สุขอนามัย:</strong> การลดปริมาณเชื้อเริ่มต้น เช่น ใช้เมล็ดพันธุ์ปลอดโรคหรือกำจัดตอซังที่เป็นโรค ทำให้โรคเริ่มช้าลง ในที่นี้จำลองด้วยการเลื่อน <span class="math inline">\(T_0\)</span> จากวันที่ 35 เป็นวันที่ 55</li>
 <li>
-<strong>ความต้านทานบางส่วน:</strong> พันธุ์ที่มีความต้านทานเชิงปริมาณลดอัตราการเพิ่มของโรค จำลองด้วยการลด <span class="math inline">\(GRDIS\)</span> จาก 0.12 เป็น 0.06 ต่อวัน</li>
+<strong>Partial resistance:</strong> พันธุ์ที่มี partial resistance ลดอัตราการเพิ่มของโรค จำลองด้วยการลด <span class="math inline">\(GRDIS\)</span> จาก 0.12 เป็น 0.06 ต่อวัน</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">run_base</span> <span class="op">&lt;-</span> <span class="fu">simulate_rice_disease</span><span class="op">(</span>t0 <span class="op">=</span> <span class="fl">35</span>, grdis <span class="op">=</span> <span class="fl">0.12</span><span class="op">)</span></span>
@@ -917,7 +923,7 @@ LAI_t = LAI_{pot, t} - S_{nat, t} - LSA \cdot DIS_t
 </div>
 </div>
 </div>
-<p>ใน <a href="#tbl-epidemiology" class="quarto-xref">ตารางที่&nbsp;<span>27.2</span></a> สถานการณ์พื้นฐานสูญเสียผลผลิต 13.5% การเลื่อนเวลาเริ่มเกิดโรคไป 20 วันลดความสูญเสียเหลือ 2.6% และการลดอัตราการเพิ่มของโรคลงครึ่งหนึ่งลดเหลือ 0.9% (ผลผลิต 6,043 kg/ha) ทั้งสองวิธีได้ผลเพราะทำให้โรคยังน้อยในช่วงสร้างเมล็ด (<a href="#fig-epi-curves" class="quarto-xref">รูปที่&nbsp;<span>27.2</span></a>) ในโรคที่เพิ่มแบบลอจิสติก การลดอัตราการเพิ่มลงครึ่งหนึ่งชะลอการระบาดมากกว่าการเลื่อนเวลาเริ่มไป 20 วัน ถ้าฤดูปลูกยาวพอ แต่ข้อสรุปนี้ขึ้นกับค่าพารามิเตอร์ที่ใช้ (ดูแบบฝึกหัดข้อ 3)</p>
+<p>ใน <a href="#tbl-epidemiology" class="quarto-xref">ตารางที่&nbsp;<span>27.2</span></a> สถานการณ์พื้นฐานสูญเสียผลผลิต 13.5% การเลื่อนเวลาเริ่มเกิดโรคไป 20 วันลดความสูญเสียเหลือ 2.6% และการลดอัตราการเพิ่มของโรคลงครึ่งหนึ่งลดเหลือ 0.9% (ผลผลิต 6,043 kg/ha) ทั้งสองวิธีได้ผลเพราะทำให้โรคยังน้อยในช่วงสร้างเมล็ด (<a href="#fig-epi-curves" class="quarto-xref">รูปที่&nbsp;<span>27.2</span></a>) ในโรคที่เพิ่มแบบลอจิสติก การลดอัตราการเพิ่มลงครึ่งหนึ่งชะลอการระบาดมากกว่าการเลื่อนเวลาเริ่มไป 20 วัน (<a href="02-models-of-disease-progress.html" class="quarto-xref"><span>Chapter 2</span></a>) ถ้าฤดูปลูกยาวพอ แต่ข้อสรุปนี้ขึ้นกับค่าพารามิเตอร์ที่ใช้ (ดูแบบฝึกหัดข้อ 3)</p>
 </section><section id="sec-fungicide-timing" class="level2 page-columns page-full" data-number="27.5"><h2 data-number="27.5" class="anchored" data-anchor-id="sec-fungicide-timing">
 <span class="header-section-number">27.5</span> ผลของเวลาพ่นสาร</h2>
 <p>เปรียบเทียบการไม่พ่นสารกับการพ่นสารป้องกันหนึ่งครั้ง โดยให้โรคเริ่มวันที่ 35 สารมีประสิทธิภาพ 85% ทันทีหลังพ่น และครึ่งชีวิต 10 วัน แล้วลองเปลี่ยนวันพ่นตั้งแต่วันที่ 30 ถึง 75</p>
@@ -957,13 +963,13 @@ LAI_t = LAI_{pot, t} - S_{nat, t} - LSA \cdot DIS_t
 <li>
 <strong>การพ่นสองครั้ง:</strong> จำลองการพ่นวันที่ 45 และ 65 (<code>spray_days = c(45, 65)</code>) เทียบกับการพ่นครั้งเดียววันที่ 36 ถ้าต้นทุนการพ่นแต่ละครั้งเท่ากับมูลค่าผลผลิต 150 kg/ha การพ่นครั้งที่สองคุ้มค่าหรือไม่</li>
 <li>
-<strong>สุขอนามัยกับความต้านทาน:</strong> เปลี่ยน <span class="math inline">\(T_0\)</span> จาก 35 ถึง 65 และ <span class="math inline">\(GRDIS\)</span> จาก 0.04 ถึง 0.12 แล้วสร้างตารางหรือ heat map ของความสูญเสียผลผลิต ในเงื่อนไขใดที่การเลื่อนเวลาเริ่มเกิดโรคได้ผลดีกว่าการลดอัตราการเพิ่มของโรค</li>
+<strong>สุขอนามัยกับ resistance:</strong> เปลี่ยน <span class="math inline">\(T_0\)</span> จาก 35 ถึง 65 และ <span class="math inline">\(GRDIS\)</span> จาก 0.04 ถึง 0.12 แล้วสร้างตารางหรือ heat map ของ yield loss (ความสูญเสียผลผลิต) ในเงื่อนไขใดที่การเลื่อนเวลาเริ่มเกิดโรคได้ผลดีกว่าการลดอัตราการเพิ่มของโรค</li>
 <li>
 <strong>การเร่งการชราของใบ:</strong> โรคกาบใบแห้ง (<em>Rhizoctonia solani</em>) ทำให้กาบใบและใบแห้งตายเร็ว ลองเพิ่ม <span class="math inline">\(LSA\)</span> จาก 0.015 เป็น 0.05 และ 0.5 ผลผลิตเปลี่ยนไปเท่าใด ในแบบจำลองนี้ทำไมผลของ <span class="math inline">\(LSA\)</span> จึงน้อยกว่าผลของ <span class="math inline">\(PSR\)</span> มาก และสมการ <a href="#eq-lai-lsa" class="quarto-xref">สมการ&nbsp;<span>27.2</span></a> สมเหตุสมผลทางชีววิทยาหรือไม่</li>
 <li>
 <strong>อายุของสาร:</strong> เปลี่ยนครึ่งชีวิตของสารเป็น 5 และ 20 วัน แล้วหาวันพ่นที่ดีที่สุดใหม่ วันที่ดีที่สุดเปลี่ยนไปอย่างไร และอธิบายด้วยเหตุผลทางระบาดวิทยา</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="pinnschmidt1995">Pinnschmidt et al. (<a href="references.html#ref-pinnschmidt1995" role="doc-biblioref">1995</a>)</span> อธิบายการเชื่อมความเสียหายจากศัตรูพืชหลายชนิดเข้ากับ CERES-Rice <span class="citation" data-cites="bastians1991">Bastiaans (<a href="references.html#ref-bastians1991" role="doc-biblioref">1991</a>)</span> เสนอแนวคิดอัตราส่วนของขนาดแผลเสมือนต่อขนาดแผลที่มองเห็นจากโรคไหม้บนใบข้าว <span class="citation" data-cites="ritchie1998">Ritchie et al. (<a href="references.html#ref-ritchie1998" role="doc-biblioref">1998</a>)</span> อธิบายแบบจำลองการเจริญเติบโตของธัญพืชในกลุ่ม CERES <span class="citation" data-cites="madden2007">Madden et al. (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 12 สรุปความสัมพันธ์ระหว่างการระบาดกับผลผลิต และ <span class="citation" data-cites="teng1987">Teng (<a href="references.html#ref-teng1987" role="doc-biblioref">1987</a>)</span> รวบรวมหลักการประเมินความสูญเสียผลผลิตและการจัดการศัตรูพืช</p>
+<p><span class="citation" data-cites="pinnschmidt1995">Pinnschmidt et al. (<a href="references.html#ref-pinnschmidt1995" role="doc-biblioref">1995</a>)</span> อธิบายการเชื่อมความเสียหายจากศัตรูพืชหลายชนิดเข้ากับ CERES-Rice <span class="citation" data-cites="bastians1991">Bastiaans (<a href="references.html#ref-bastians1991" role="doc-biblioref">1991</a>)</span> เสนอแนวคิดอัตราส่วนของขนาดแผลเสมือนต่อขนาดแผลที่มองเห็นจากโรคไหม้บนใบข้าว <span class="citation" data-cites="ritchie1998">Ritchie et al. (<a href="references.html#ref-ritchie1998" role="doc-biblioref">1998</a>)</span> อธิบายแบบจำลองการเจริญเติบโตของธัญพืชในกลุ่ม CERES <span class="citation" data-cites="madden2007">Madden et al. (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 12 สรุปความสัมพันธ์ระหว่างการระบาดกับผลผลิต และ <span class="citation" data-cites="teng1987">Teng (<a href="references.html#ref-teng1987" role="doc-biblioref">1987</a>)</span> รวบรวมหลักการประเมิน yield loss และการจัดการศัตรูพืช</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-pinnschmidt1995" class="csl-entry" role="listitem">

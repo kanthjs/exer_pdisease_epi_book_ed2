@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -634,7 +640,7 @@ window.Quarto = {
 
 </header><!-- เรียบเรียงจาก Chapter 20: Analysis of Population Genetic Data (N. J. Grünwald and E. M. Goss), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
      ต้นฉบับใช้ TFPGA, Arlequin, SAS และ Structure กับไฟล์ข้อมูลจากงานตีพิมพ์ ซึ่งเล่มนี้ไม่มี
-     แพ็กเกจ R เฉพาะทาง (poppr, adegenet, hierfstat, pegas) ไม่ได้ติดตั้งบนเครื่องที่เขียนบทนี้
+     ตอนเขียนบทนี้ครั้งแรก แพ็กเกจ R เฉพาะทาง (poppr, adegenet, hierfstat, pegas) ยังไม่ได้ติดตั้ง (28 พ.ย. 2026: ติดตั้ง poppr แล้ว chunk เทียบรันได้ ร้อยละ AMOVA, Phi และ I_A ตรงกับที่เขียนเอง)
      เล่มนี้จึงเขียนการวิเคราะห์หลักด้วย base R + ape และใส่โค้ด poppr ที่ทำงานเมื่อติดตั้งแพ็กเกจแล้ว (eval guard)
      ข้อมูลทุกชุดเป็นข้อมูลสมมติที่จำลองให้มีโครงสร้างคล้ายข้อมูลในต้นฉบับ (AFLP ของ Aphanomyces euteiches และ microsatellite ของ Phytophthora ramorum) --><section id="การเตรยมตว" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
 <p>บทนี้ใช้ <code>tidyverse</code> และ <code>ape</code> ต้นฉบับใช้โปรแกรมสี่โปรแกรม คือ TFPGA, Arlequin, SAS และ Structure ซึ่งส่วนใหญ่ทำงานบน Windows ในงานจริงด้วย R แพ็กเกจที่นิยมคือ <code>poppr</code> <span class="citation" data-cites="kamvar2014poppr">(<a href="references.html#ref-kamvar2014poppr" role="doc-biblioref">Kamvar et al. 2014</a>)</span> และ <code>adegenet</code> ซึ่งทำการวิเคราะห์ทุกอย่างในบทนี้ได้ แต่บทนี้เขียนการวิเคราะห์หลักเองด้วย base R เพื่อให้เห็นว่าแต่ละค่าสถิติคำนวณอย่างไร แล้วแสดงคำสั่ง <code>poppr</code> ที่เทียบกันไว้ท้ายแต่ละหัวข้อ คำสั่งเหล่านั้นจะทำงานเมื่อติดตั้ง <code>poppr</code> แล้วเท่านั้น</p>
@@ -777,7 +783,7 @@ Stoddart, J. A., and J. F. Taylor. 1988. <span>“Genotypic Diversity: Estimatio
 </div>
 </div>
 <p>ตัวอย่างทั้งหมด 187 isolate มี 85 จีโนไทป์ <span class="math inline">\(G\)</span> = 44.1 (ช่วงความเชื่อมั่น 95% จาก bootstrap 2,000 ครั้ง 28.2–44.3) ช่วงนี้จะต่างกันเล็กน้อยทุกครั้งที่รัน เพราะ bootstrap สุ่มใหม่ทุกครั้ง</p>
-<p>ข้อควรระวังสำคัญคือ bootstrap ของดัชนีความหลากหลายมีความลำเอียง ตัวอย่างที่สุ่มแบบใส่คืนมีจีโนไทป์ซ้ำมากกว่าข้อมูลเดิม ค่าเฉลี่ยของ <span class="math inline">\(G\)</span> จาก bootstrap จึงต่ำกว่าค่าที่สังเกต จะเห็นว่าค่า <span class="math inline">\(G\)</span> ที่สังเกตได้อยู่ที่ขอบบนของช่วงความเชื่อมั่นข้างต้น ไม่ใช่ตรงกลาง <span class="citation" data-cites="grunwald2003diversity">Grünwald et al. (<a href="references.html#ref-grunwald2003diversity" role="doc-biblioref">2003</a>)</span> อภิปรายวิธีแก้ (bias-corrected bootstrap) และยังเตือนว่าการเปรียบเทียบดัชนีระหว่างประชากรที่ขนาดตัวอย่างต่างกัน <strong>ห้าม</strong>หารดัชนีด้วยขนาดตัวอย่าง แต่ต้องใช้ตัวปรับที่ถูกต้องตามดัชนี เช่น <span class="math inline">\(H'\)</span> หารด้วย <span class="math inline">\(\ln(g_{max})\)</span> หรือใช้ rarefaction ให้ขนาดตัวอย่างเท่ากัน</p>
+<p>ข้อควรระวังสำคัญคือ bootstrap ของดัชนีความหลากหลายมีความลำเอียง ตัวอย่างที่สุ่มแบบใส่คืนมีจีโนไทป์ซ้ำมากกว่าข้อมูลเดิม ค่าเฉลี่ยของ <span class="math inline">\(G\)</span> จาก bootstrap จึงต่ำกว่าค่าที่สังเกต จะเห็นว่าค่า <span class="math inline">\(G\)</span> ที่สังเกตได้อยู่ที่ขอบบนของช่วงความเชื่อมั่นข้างต้น ไม่ใช่ตรงกลาง <span class="citation" data-cites="grunwald2003diversity">Grünwald et al. (<a href="references.html#ref-grunwald2003diversity" role="doc-biblioref">2003</a>)</span> อภิปรายวิธีแก้ (bias-corrected bootstrap) และยังเตือนว่าการเปรียบเทียบดัชนีระหว่างประชากรที่ขนาดตัวอย่างต่างกัน <strong>ห้าม</strong>หารดัชนีด้วยขนาดตัวอย่าง แต่ต้องใช้ตัวปรับที่ถูกต้องตามดัชนี เช่น <span class="math inline">\(H'\)</span> หารด้วย <span class="math inline">\(\ln(g_{max})\)</span> เมื่อ <span class="math inline">\(g_{max}\)</span> คือจำนวนจีโนไทป์สูงสุดที่เป็นไปได้ในตัวอย่าง (เท่ากับจำนวน isolate ที่สุ่ม) หรือใช้ rarefaction ให้ขนาดตัวอย่างเท่ากัน</p>
 <div class="no-row-height column-margin column-container"></div><div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2003</span><span class="op">)</span></span>
 <span><span class="va">rarefy</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">mlg</span>, <span class="va">sizes</span>, <span class="va">B</span> <span class="op">=</span> <span class="fl">200</span><span class="op">)</span> <span class="op">{</span></span>
@@ -826,8 +832,11 @@ Nei, Masatoshi. 1972. <span>“Genetic Distance Between Populations.”</span> <
 </div><div id="ref-nei1978" class="csl-entry" role="listitem">
 Nei, Masatoshi. 1978. <span>“Estimation of Average Heterozygosity and Genetic Distance from a Small Number of Individuals.”</span> <em>Genetics</em> 89 (3): 583–90. <a href="https://doi.org/10.1093/genetics/89.3.583">https://doi.org/10.1093/genetics/89.3.583</a>.
 </div></div><p><span id="eq-nei-distance"><span class="math display">\[
-D = -\ln\frac{J_{XY}}{\sqrt{J_X J_Y}}, \qquad
-J_X = \overline{\sum_a x_{ak}^2}, \quad J_Y = \overline{\sum_a y_{ak}^2}, \quad J_{XY} = \overline{\sum_a x_{ak} y_{ak}}
+\begin{aligned}
+D &amp;= -\ln\frac{J_{XY}}{\sqrt{J_X J_Y}}, \\
+J_X &amp;= \overline{\sum_a x_{ak}^2}, \quad J_Y = \overline{\sum_a y_{ak}^2}, \\
+J_{XY} &amp;= \overline{\sum_a x_{ak} y_{ak}}
+\end{aligned}
 \tag{19.2}\]</span></span></p>
 <p>เมื่อขีดบนคือค่าเฉลี่ยทุก locus สำหรับ dominant marker ใน diploid เราไม่เห็นความถี่ของ allele โดยตรง แต่เห็นความถี่ของแถบ ถ้าสมมติ Hardy–Weinberg equilibrium ความถี่ของ allele ที่ไม่ให้แถบ (null) ประมาณได้เป็น <span class="math inline">\(q = \sqrt{1 - \text{band frequency}}\)</span> ซึ่งเป็นค่าประมาณแบบง่ายที่สุด ต้นฉบับใช้ Taylor expansion ใน TFPGA ซึ่งลดความลำเอียงเมื่อตัวอย่างเล็ก และข้อสมมติ HWE เองก็มักไม่จริงในเชื้อที่เป็น clonal ตัวเลขจึงควรตีความเชิงเปรียบเทียบ</p>
 <div class="cell">
@@ -1276,7 +1285,7 @@ Phi-state-total   0.18150797</code></pre>
 0.6912383 0.0020000 0.1730491 0.0020000 </code></pre>
 </div>
 </div>
-<p>ผล AMOVA และ <span class="math inline">\(I_A\)</span> จาก <code>poppr</code> ตรงกับฟังก์ชันที่เขียนเองใน <a href="#sec-population-structure" class="quarto-xref"><span>Section 19.4</span></a> และ <a href="#sec-linkage-disequilibrium" class="quarto-xref"><span>Section 19.5</span></a> ทุกตำแหน่ง ซึ่งยืนยันว่าสูตรที่เขียนเองถูกต้อง ในงานจริงควรใช้ <code>poppr</code> เพราะรองรับข้อมูล diploid ค่าขาดหาย และการทดสอบอื่นอีกมาก</p>
+<p>ร้อยละของ variance component และค่า <span class="math inline">\(\Phi\)</span> ทุกค่าจาก <code>poppr</code> ตรงกับฟังก์ชันที่เขียนเองใน <a href="#sec-population-structure" class="quarto-xref"><span>Section 19.4</span></a> และ <span class="math inline">\(I_A\)</span> ตรงกับ <a href="#sec-linkage-disequilibrium" class="quarto-xref"><span>Section 19.5</span></a> ส่วน sum of squares และ variance component ของ <code>poppr</code> (ซึ่งเรียก <code><a href="https://adeverse.github.io/ade4/reference/amova.html">ade4::amova()</a></code>) เป็นสองเท่าของที่เราคำนวณพอดีทุกแถว เพราะสองฝั่งนิยามค่าคงที่ของระยะห่างระหว่าง haplotype ต่างกัน ค่าคงที่นี้หักล้างกันเมื่อคิดเป็นสัดส่วน จึงไม่มีผลต่อ <span class="math inline">\(\Phi\)</span> หรือร้อยละ ซึ่งเป็นค่าที่ใช้ตีความ ผลนี้ยืนยันว่าสูตรที่เขียนเองถูกต้อง เมื่อรายงานผล AMOVA จึงควรระบุซอฟต์แวร์และนิยามของระยะห่างที่ใช้ด้วย ในงานจริงควรใช้ <code>poppr</code> เพราะรองรับข้อมูล diploid ค่าขาดหาย และการทดสอบอื่นอีกมาก</p>
 <hr></section><section id="sec-ch20-exercises" class="level2" data-number="19.7"><h2 data-number="19.7" class="anchored" data-anchor-id="sec-ch20-exercises">
 <span class="header-section-number">19.7</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">

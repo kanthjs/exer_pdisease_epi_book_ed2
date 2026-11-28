@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -597,7 +603,7 @@ window.Quarto = {
   <ul class="collapse">
 <li><a href="#%E0%B8%82%E0%B8%99%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B9%82%E0%B8%94%E0%B8%A2%E0%B8%A2%E0%B8%AD" id="toc-ขนตอนโดยยอ" class="nav-link" data-scroll-target="#%E0%B8%82%E0%B8%99%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B9%82%E0%B8%94%E0%B8%A2%E0%B8%A2%E0%B8%AD"><span class="header-section-number">12.2.1</span> ขั้นตอนโดยย่อ</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%88%E0%B8%A3%E0%B8%8D%E0%B8%9C%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B8%99" id="toc-อตราการเจรญผานดน" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%88%E0%B8%A3%E0%B8%8D%E0%B8%9C%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B8%99"><span class="header-section-number">12.2.2</span> อัตราการเจริญผ่านดิน</a></li>
-  <li><a href="#sec-crumb-density" id="toc-sec-crumb-density" class="nav-link" data-scroll-target="#sec-crumb-density"><span class="header-section-number">12.2.3</span> จากสัดส่วนเม็ดดินที่มีเชื้อสู่ความหนาแน่นของเชื้อ</a></li>
+  <li><a href="#sec-crumb-density" id="toc-sec-crumb-density" class="nav-link" data-scroll-target="#sec-crumb-density"><span class="header-section-number">12.2.3</span> จากสัดส่วนเม็ดดินที่มีเชื้อสู่ inoculum density</a></li>
   </ul>
 </li>
   <li>
@@ -649,14 +655,14 @@ window.Quarto = {
 <ul>
 <li>อธิบายความต่างระหว่าง inoculum density กับ inoculum potential และเลือกวิธีวัดให้เหมาะกับเชื้อ</li>
 <li>แปลงสัดส่วนของเม็ดดินที่มีเชื้อเป็นความหนาแน่นของหน่วยเชื้อต่อปริมาตรดิน</li>
-<li>รายงานผลการนับ sclerotium พร้อมช่วงความเชื่อมั่นและขีดจำกัดการตรวจพบ</li>
+<li>รายงานผลการนับ sclerotium พร้อมช่วงความเชื่อมั่นและ detection limit (ขีดจำกัดการตรวจพบ)</li>
 <li>สร้าง standard curve ของ qPCR คำนวณประสิทธิภาพของปฏิกิริยา และประมาณปริมาณ DNA ของตัวอย่างพร้อมความไม่แน่นอน</li>
 </ul></section><section id="ความรพนฐาน" class="level2" data-number="12.1"><h2 data-number="12.1" class="anchored" data-anchor-id="ความรพนฐาน">
 <span class="header-section-number">12.1</span> ความรู้พื้นฐาน</h2>
 <p>เชื้อโรคพืชในดินศึกษายาก เพราะอยู่รอดในดินได้นานและมักเข้าทำลายระบบราก การอยู่รอดอาศัยโครงสร้างพักตัว เช่น เส้นใยสีเข้ม chlamydospore oospore และ sclerotium หรือ microsclerotium งานนิเวศวิทยาและระบาดวิทยาของเชื้อในดินจึงต้องการวิธีวัดความหนาแน่นของหน่วยเชื้อในดินที่เร็วและมีประสิทธิภาพ ซึ่งมักนับโครงสร้างพักตัวเหล่านี้ และเป็นพื้นฐานของการประเมินผลของกรรมวิธีและการทำนายโรคและความเสียหาย ตัวอย่างในนาข้าวคือ sclerotium ของ <em>R. solani</em> AG1-IA สาเหตุโรคกาบใบแห้ง ซึ่งลอยน้ำในแปลงและเป็น inoculum หลักข้ามฤดู</p>
-<p>ผู้วิจัยอาจสนใจ <strong>inoculum density</strong> หรือ <strong>inoculum potential</strong> inoculum density คือจำนวนหน่วยเชื้อต่อหน่วยปริมาตรหรือน้ำหนักดิน inoculum potential คือปริมาณโรคที่เชื้อทำให้เกิดได้จริง ซึ่งขึ้นกับ inoculum density ปัจจัยทางชีวภาพและกายภาพของดิน และความอ่อนแอของพืชภายใต้สภาพแวดล้อมนั้น งานเชิงพาณิชย์มักวัด inoculum density เพราะการวัด inoculum potential ต้องใช้ bioassay ที่แพงและผลขึ้นกับระบบที่ใช้ บทนี้จำกัดอยู่ที่ inoculum density</p>
-<p>วิธีที่เลือกขึ้นกับลักษณะของเชื้อ ถ้าสนใจเฉพาะหน่วยเชื้อที่อยู่รอด การผึ่งดินให้แห้ง 2–3 สัปดาห์จะฆ่าโครงสร้างชั่วคราว เช่น เส้นใย conidium หรือ zoospore ถ้าสนใจหน่วยเชื้อที่ทำให้เกิดโรค ต้องทดสอบความมีชีวิต (การงอก) ด้วย ความหนาแน่นและรูปแบบเชิงพื้นที่ของเชื้อในดินกำหนดขนาดตัวอย่าง เวลาเก็บตัวอย่างก็สำคัญ หลังเก็บเกี่ยวพืชอ่อนแอใหม่ ๆ มีโอกาสตรวจพบเชื้อสูง แต่ถ้าเชื้อลดลงในช่วงไม่มีพืชอาศัย ตัวอย่างที่เก็บหลังเก็บเกี่ยวอาจทำนายสถานการณ์ในฤดูถัดไปได้ไม่ดี ไส้เดือนฝอยบางชนิดเคลื่อนลงไปลึกขึ้นในช่วงแล้ง ความลึกของการเก็บตัวอย่างจึงสำคัญด้วย</p>
-<p>ตัวอย่างดินจากแปลงมักมีปริมาณมาก การตรวจทั้งหมดไม่สะดวก จึงคลุกให้เข้ากันแล้วสุ่มตัวอย่างย่อยที่รู้น้ำหนักหรือปริมาตรมาตรวจแยกกัน แล้วเฉลี่ยผลเป็นค่าประมาณ inoculum density ผลอาจรายงานต่อน้ำหนักหรือต่อปริมาตรดิน ถ้าเปรียบเทียบดินต่างชนิด การรายงานต่อปริมาตรมีความหมายทางชีววิทยามากกว่า แต่ต้องวัดความหนาแน่นรวมของดิน (bulk density) และ<strong>ถ้าไม่พบหน่วยเชื้อเลย ให้รายงานเป็น “&lt; X” (X คือขีดจำกัดการตรวจพบ) ไม่ใช่ “0”</strong></p>
+<p>ผู้วิจัยอาจสนใจ <strong>inoculum density</strong> หรือ <strong>inoculum potential</strong> inoculum density คือจำนวนหน่วยเชื้อต่อหน่วยปริมาตรหรือน้ำหนักดิน inoculum potential คือ disease intensity (ปริมาณโรค) ที่เชื้อทำให้เกิดได้จริง ซึ่งขึ้นกับ inoculum density ปัจจัยทางชีวภาพและกายภาพของดิน และความอ่อนแอของพืชภายใต้สภาพแวดล้อมนั้น งานเชิงพาณิชย์มักวัด inoculum density เพราะการวัด inoculum potential ต้องใช้ bioassay ที่แพงและผลขึ้นกับระบบที่ใช้ บทนี้จำกัดอยู่ที่ inoculum density</p>
+<p>วิธีที่เลือกขึ้นกับลักษณะของเชื้อ ถ้าสนใจเฉพาะหน่วยเชื้อที่อยู่รอด การผึ่งดินให้แห้ง 2–3 สัปดาห์จะฆ่าโครงสร้างชั่วคราว เช่น เส้นใย conidium หรือ zoospore ถ้าสนใจหน่วยเชื้อที่ทำให้เกิดโรค ต้องทดสอบความมีชีวิต (การงอก) ด้วย ความหนาแน่นและ spatial pattern (รูปแบบเชิงพื้นที่) ของเชื้อในดินกำหนดขนาดตัวอย่าง เวลาเก็บตัวอย่างก็สำคัญ หลังเก็บเกี่ยวพืชอ่อนแอใหม่ ๆ มีโอกาสตรวจพบเชื้อสูง แต่ถ้าเชื้อลดลงในช่วงไม่มีพืชอาศัย ตัวอย่างที่เก็บหลังเก็บเกี่ยวอาจทำนายสถานการณ์ในฤดูถัดไปได้ไม่ดี ไส้เดือนฝอยบางชนิดเคลื่อนลงไปลึกขึ้นในช่วงแล้ง ความลึกของการเก็บตัวอย่างจึงสำคัญด้วย</p>
+<p>ตัวอย่างดินจากแปลงมักมีปริมาณมาก การตรวจทั้งหมดไม่สะดวก จึงคลุกให้เข้ากันแล้วสุ่มตัวอย่างย่อยที่รู้น้ำหนักหรือปริมาตรมาตรวจแยกกัน แล้วเฉลี่ยผลเป็นค่าประมาณ inoculum density ผลอาจรายงานต่อน้ำหนักหรือต่อปริมาตรดิน ถ้าเปรียบเทียบดินต่างชนิด การรายงานต่อปริมาตรมีความหมายทางชีววิทยามากกว่า แต่ต้องวัดความหนาแน่นรวมของดิน (bulk density) และ<strong>ถ้าไม่พบหน่วยเชื้อเลย ให้รายงานเป็น “&lt; X” (X คือ detection limit) ไม่ใช่ “0”</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span></span>
@@ -807,7 +813,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <p>ในข้อมูลสมมตินี้ เชื้อเจริญผ่านวัสดุพีทล้วนราว 1.3 cm ต่อวัน และผ่านวัสดุที่ผสมปุ๋ยหมักเพียงราว 0.6 cm ต่อวัน พจน์ปฏิสัมพันธ์ <code>day:Mix</code> ใน ANOVA ทดสอบว่าความชันสองแบบต่างกันหรือไม่ ข้อควรระวังคือ ระยะของแต่ละกระบะที่วัดซ้ำตามเวลาไม่เป็นอิสระต่อกัน การทดสอบที่เหมาะกว่าคือหาความชันของแต่ละกระบะก่อน แล้วเปรียบเทียบความชันหกค่า (สามกระบะต่อวัสดุ) ด้วย t-test ซึ่งผู้อ่านทำได้ในแบบฝึกหัด</p>
 </section><section id="sec-crumb-density" class="level3" data-number="12.2.3"><h3 data-number="12.2.3" class="anchored" data-anchor-id="sec-crumb-density">
-<span class="header-section-number">12.2.3</span> จากสัดส่วนเม็ดดินที่มีเชื้อสู่ความหนาแน่นของเชื้อ</h3>
+<span class="header-section-number">12.2.3</span> จากสัดส่วนเม็ดดินที่มีเชื้อสู่ inoculum density</h3>
 <p>ผล plating เป็นข้อมูลแบบมีหรือไม่มี เม็ดดิน 20 เม็ดจากแต่ละจุด มีกี่เม็ดที่มีเชื้อเจริญออกมา ค่าที่ได้โดยตรงจึงเป็นสัดส่วน <span class="math inline">\(\hat{p}\)</span> ของเม็ดดินที่มีเชื้อ พร้อมช่วงความเชื่อมั่นแบบ binomial</p>
 <p>แต่สัดส่วนไม่ใช่ความหนาแน่น เม็ดดินที่มีหน่วยเชื้อ 1 หน่วยหรือ 5 หน่วยก็ให้ผลบวกเหมือนกัน ถ้าสมมติว่าหน่วยเชื้อกระจายแบบสุ่มในดิน จำนวนหน่วยเชื้อในเม็ดดินปริมาตร <span class="math inline">\(v\)</span> มี Poisson distribution ที่ค่าเฉลี่ย <span class="math inline">\(\lambda v\)</span> เมื่อ <span class="math inline">\(\lambda\)</span> คือจำนวนหน่วยเชื้อต่อหน่วยปริมาตรดิน ความน่าจะเป็นที่เม็ดดินมีเชื้ออย่างน้อยหนึ่งหน่วยคือ</p>
 <p><span id="eq-crumb-density"><span class="math display">\[
@@ -941,7 +947,7 @@ odds ratio
 <p>ทดสอบความมีชีวิตของ sclerotium ทั้งหมด โดยผึ่งให้แห้ง 3–5 ชั่วโมง (ความชื้นของ sclerotium มีผลต่อความมีชีวิต) ฆ่าเชื้อที่ผิวด้วย sodium hypochlorite 1% นาน 3 นาที ล้างน้ำกลั่นนึ่งฆ่าเชื้อสองครั้ง วางบน water agar 2% บ่มที่ 23 ± 2 °C นาน 3–5 วัน แล้วบันทึกร้อยละของ sclerotium ที่งอก</p>
 </section><section id="precision-bias-และ-efficiency" class="level3 page-columns page-full" data-number="12.3.2"><h3 data-number="12.3.2" class="anchored" data-anchor-id="precision-bias-และ-efficiency">
 <span class="header-section-number">12.3.2</span> precision, bias และ efficiency</h3>
-<p>ความน่าเชื่อถือของวิธีตรวจดินขึ้นกับคุณสมบัติสามข้อ <span class="citation" data-cites="nicot1987">(<a href="references.html#ref-nicot1987" role="doc-biblioref">Nicot and Rouse 1987</a>)</span> <strong>precision</strong> คือความซ้ำได้ของวิธี วัดด้วยส่วนเบี่ยงเบนมาตรฐานหรือ standard error ของค่าเฉลี่ย <strong>bias</strong> คือความใกล้ของค่าประมาณกับจำนวนหน่วยเชื้อจริง ว่าวิธีนั้นประมาณต่ำหรือสูงเกินอย่างเป็นระบบหรือไม่ <strong>efficiency</strong> คือเวลาที่ใช้ต่อตัวอย่าง วิธีที่เร็วแต่ไม่แม่น หรือแม่นแต่ช้ามาก ใช้ประโยชน์ได้จำกัด วิธีที่แม่น ไม่ลำเอียง และเร็ว เป็นสิ่งที่ต้องการแต่ไม่ค่อยได้สำหรับเชื้อในดิน bias วัดได้ด้วยการเติม sclerotium จำนวนที่รู้ลงในดินปลอดเชื้อแล้วดูว่าวิธีนั้นนับคืนได้กี่เปอร์เซ็นต์ (recovery)</p>
+<p>reliability (ความน่าเชื่อถือ) ของวิธีตรวจดินขึ้นกับคุณสมบัติสามข้อ <span class="citation" data-cites="nicot1987">(<a href="references.html#ref-nicot1987" role="doc-biblioref">Nicot and Rouse 1987</a>)</span> <strong>precision</strong> คือความซ้ำได้ของวิธี วัดด้วยส่วนเบี่ยงเบนมาตรฐานหรือ standard error ของค่าเฉลี่ย <strong>bias</strong> คือความใกล้ของค่าประมาณกับจำนวนหน่วยเชื้อจริง ว่าวิธีนั้นประมาณต่ำหรือสูงเกินอย่างเป็นระบบหรือไม่ <strong>efficiency</strong> คือเวลาที่ใช้ต่อตัวอย่าง วิธีที่เร็วแต่ไม่แม่น หรือแม่นแต่ช้ามาก ใช้ประโยชน์ได้จำกัด วิธีที่แม่น ไม่ลำเอียง และเร็ว เป็นสิ่งที่ต้องการแต่ไม่ค่อยได้สำหรับเชื้อในดิน bias วัดได้ด้วยการเติม sclerotium จำนวนที่รู้ลงในดินปลอดเชื้อแล้วดูว่าวิธีนั้นนับคืนได้กี่เปอร์เซ็นต์ (recovery)</p>
 <div class="no-row-height column-margin column-container"></div></section><section id="วเคราะหผลการนบ" class="level3 page-columns page-full" data-number="12.3.3"><h3 data-number="12.3.3" class="anchored" data-anchor-id="วเคราะหผลการนบ">
 <span class="header-section-number">12.3.3</span> วิเคราะห์ผลการนับ</h3>
 <div class="cell">
@@ -1028,7 +1034,7 @@ odds ratio
 </figure>
 </div>
 </div>
-<p>ต้นฉบับถือว่า inoculum density ของ <em>S. minor</em> สูงเมื่อเกิน 7 sclerotium ต่อดิน 100 cm³ แปลง A จึงเป็นแปลงที่มีเชื้อมาก ขณะที่แปลง B มีเชื้อน้อย แต่ช่วงความเชื่อมั่นของแปลง A ครอบค่า 7 ด้วย การสรุปว่า “เกินเกณฑ์” อย่างมั่นใจจึงต้องใช้ตัวอย่างมากกว่านี้ index of dispersion ใกล้ 1 แปลว่าการคลุกดินดีพอที่ตัวอย่างย่อยจะเป็น Poisson ในแปลงจริงที่ไม่ได้คลุก sclerotium มักเกาะกลุ่ม <span class="citation" data-cites="dillard1985">(<a href="references.html#ref-dillard1985" role="doc-biblioref">Dillard and Grogan 1985</a>)</span> ความแปรปรวนระหว่างตัวอย่างจะสูงกว่านี้มาก</p>
+<p>ต้นฉบับถือว่า inoculum density ของ <em>S. minor</em> สูงเมื่อเกิน 7 sclerotium ต่อดิน 100 cm³ แปลง A จึงเป็นแปลงที่มีเชื้อมาก ขณะที่แปลง B มีเชื้อน้อย แต่ช่วงความเชื่อมั่นของแปลง A ครอบค่า 7 ด้วย การสรุปว่า “เกินเกณฑ์” อย่างมั่นใจจึงต้องใช้ตัวอย่างมากกว่านี้ index of dispersion ใกล้ 1 แปลว่าการคลุกดินดีพอที่ตัวอย่างย่อยจะเป็น Poisson (<a href="01-key-distributions.html#sec-poisson" class="quarto-xref"><span>Section 1.3</span></a>, <a href="04-analysis-of-spatial-pattern.html#sec-agg-indices" class="quarto-xref"><span>Section 4.5</span></a>) ในแปลงจริงที่ไม่ได้คลุก sclerotium มักเกาะกลุ่ม <span class="citation" data-cites="dillard1985">(<a href="references.html#ref-dillard1985" role="doc-biblioref">Dillard and Grogan 1985</a>)</span> ความแปรปรวนระหว่างตัวอย่างจะสูงกว่านี้มาก</p>
 <div class="no-row-height column-margin column-container"></div></section><section id="ตองใชดนเทาใดจงตรวจพบ" class="level3 page-columns page-full" data-number="12.3.4"><h3 data-number="12.3.4" class="anchored" data-anchor-id="ตองใชดนเทาใดจงตรวจพบ">
 <span class="header-section-number">12.3.4</span> ต้องใช้ดินเท่าใดจึงตรวจพบ</h3>
 <p>ความน่าจะเป็นที่จะพบ sclerotium อย่างน้อยหนึ่งเม็ดในดินปริมาตร <span class="math inline">\(V\)</span> (หน่วย 100 cm³) เมื่อความหนาแน่นจริงเป็น <span class="math inline">\(\lambda\)</span> ต่อ 100 cm³ คือ <span class="math inline">\(1 - e^{-\lambda V}\)</span> จากสมการนี้หาปริมาตรดินที่ต้องตรวจเพื่อให้โอกาสตรวจพบถึง 95% ได้ คือ <span class="math inline">\(V = -\ln(0.05)/\lambda \approx 3/\lambda\)</span></p>
@@ -1179,7 +1185,7 @@ E = 10^{-1/\beta_1} - 1
 </figure>
 </div>
 </div>
-<p>ในข้อมูลสมมตินี้ ความชันของ standard curve คือ -3.45 ประสิทธิภาพราว 95% อยู่ในช่วงที่ยอมรับได้ ต้นที่ 1 มี DNA ของเชื้อมากกว่าต้นที่ 3 ราว 82 เท่า ช่วง calibration ของแต่ละตัวอย่างกว้างราว ±13% บนสเกลปกติ ซึ่งมาจากความคลาดเคลื่อนของ Ct ทั้งของตัวอย่างและของ standard ข้อสังเกตสำคัญคือ การประมาณปริมาณ DNA ทำได้เฉพาะในช่วงของ standard curve ตัวอย่างที่ Ct สูงกว่า standard ที่เจือจางที่สุดควรรายงานว่าต่ำกว่าขีดจำกัดการวัดปริมาณ ไม่ใช่ประมาณจากการต่อเส้นออกไป</p>
+<p>ในข้อมูลสมมตินี้ ความชันของ standard curve คือ -3.45 ประสิทธิภาพราว 95% อยู่ในช่วงที่ยอมรับได้ ต้นที่ 1 มี DNA ของเชื้อมากกว่าต้นที่ 3 ราว 82 เท่า ช่วง calibration ของแต่ละตัวอย่างกว้างราว −11% ถึง +13% บนสเกลปกติ (ไม่สมมาตรเพราะคำนวณบนสเกล log) ซึ่งมาจากความคลาดเคลื่อนของ Ct ทั้งของตัวอย่างและของ standard ข้อสังเกตสำคัญคือ การประมาณปริมาณ DNA ทำได้เฉพาะในช่วงของ standard curve ตัวอย่างที่ Ct สูงกว่า standard ที่เจือจางที่สุดควรรายงานว่าต่ำกว่าขีดจำกัดการวัดปริมาณ ไม่ใช่ประมาณจากการต่อเส้นออกไป</p>
 <hr></section></section><section id="sec-ch12-exercises" class="level2" data-number="12.5"><h2 data-number="12.5" class="anchored" data-anchor-id="sec-ch12-exercises">
 <span class="header-section-number">12.5</span> แบบฝึกหัดท้ายบท</h2>
 <p><strong>Plating</strong></p>
@@ -1202,7 +1208,7 @@ E = 10^{-1/\beta_1} - 1
 <li>ค่า Ct ของ DNA สองส่วนจากต้นเดียวกันใกล้กันหรือไม่ ความต่างระหว่าง DNA สองส่วนเทียบกับความต่างระหว่างต้นเป็นอย่างไร ใช้ ANOVA แบบ random effect แยกความแปรปรวนสองระดับนี้</li>
 <li>ความชันของ standard curve และประสิทธิภาพของปฏิกิริยาเป็นเท่าใด ลองตัดจุดของ standard ที่เจือจางที่สุดออกแล้วคำนวณใหม่ ประสิทธิภาพเปลี่ยนไปเท่าใด และ DNA ของต้นที่ 3 ที่ประมาณได้เปลี่ยนไปเท่าใด</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="nicot1987">Nicot and Rouse (<a href="references.html#ref-nicot1987" role="doc-biblioref">1987</a>)</span> อธิบายวิธีประเมิน precision และ bias ของวิธีตรวจดิน <span class="citation" data-cites="dillard1985">Dillard and Grogan (<a href="references.html#ref-dillard1985" role="doc-biblioref">1985</a>)</span> แสดงความสัมพันธ์ระหว่างรูปแบบเชิงพื้นที่และความหนาแน่นของ sclerotium ของ <em>S. minor</em> กับโรคของผักกาดหอม <span class="citation" data-cites="atallah2007">Atallah et al. (<a href="references.html#ref-atallah2007" role="doc-biblioref">2007</a>)</span> พัฒนา qPCR ที่ใช้ในบทนี้ ส่วน <span class="citation" data-cites="bustin2009miqe">Bustin et al. (<a href="references.html#ref-bustin2009miqe" role="doc-biblioref">2009</a>)</span> เป็นแนวทางมาตรฐานในการรายงานผล qPCR</p>
+<p><span class="citation" data-cites="nicot1987">Nicot and Rouse (<a href="references.html#ref-nicot1987" role="doc-biblioref">1987</a>)</span> อธิบายวิธีประเมิน precision และ bias ของวิธีตรวจดิน <span class="citation" data-cites="dillard1985">Dillard and Grogan (<a href="references.html#ref-dillard1985" role="doc-biblioref">1985</a>)</span> แสดงความสัมพันธ์ระหว่าง spatial pattern และความหนาแน่นของ sclerotium ของ <em>S. minor</em> กับโรคของผักกาดหอม <span class="citation" data-cites="atallah2007">Atallah et al. (<a href="references.html#ref-atallah2007" role="doc-biblioref">2007</a>)</span> พัฒนา qPCR ที่ใช้ในบทนี้ ส่วน <span class="citation" data-cites="bustin2009miqe">Bustin et al. (<a href="references.html#ref-bustin2009miqe" role="doc-biblioref">2009</a>)</span> เป็นแนวทางมาตรฐานในการรายงานผล qPCR</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-nicot1987" class="csl-entry" role="listitem">

@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -598,7 +604,7 @@ window.Quarto = {
   </ul>
 </li>
   <li><a href="#sec-survivor-hazard" id="toc-sec-survivor-hazard" class="nav-link" data-scroll-target="#sec-survivor-hazard"><span class="header-section-number">16.2</span> survivor function และ hazard function</a></li>
-  <li><a href="#sec-cherry-data" id="toc-sec-cherry-data" class="nav-link" data-scroll-target="#sec-cherry-data"><span class="header-section-number">16.3</span> ข้อมูลตัวอย่าง: การร่วงของใบเชอร์รี่ที่เป็นโรคใบจุด</a></li>
+  <li><a href="#sec-cherry-data" id="toc-sec-cherry-data" class="nav-link" data-scroll-target="#sec-cherry-data"><span class="header-section-number">16.3</span> ข้อมูลตัวอย่าง: defoliation ของเชอร์รี่ที่เป็นโรคใบจุด</a></li>
   <li>
 <a href="#sec-km" id="toc-sec-km" class="nav-link" data-scroll-target="#sec-km"><span class="header-section-number">16.4</span> ขั้นที่ 1: Kaplan–Meier และการเปรียบเทียบ survivor function</a>
   <ul class="collapse">
@@ -669,9 +675,9 @@ h(t) = \lim_{\Delta t \to 0} \frac{\Pr(t \le T &lt; t + \Delta t \mid T \ge t)}{
 <p>hazard function มีได้หลายรูป คงที่ตามเวลา เพิ่มขึ้นเรื่อย ๆ ลดลงเรื่อย ๆ หรือซับซ้อนกว่านั้น เช่น hazard ของการตายของมนุษย์ตลอดช่วงชีวิตเป็นรูปตัว U สูงในปีแรกหลังเกิด แล้วต่ำ แล้วเพิ่มขึ้นเมื่อเข้าวัยชรา ลองคิดว่า hazard ของต้นกล้าที่เป็นโรคเน่าคอดินมีรูปอย่างไร และ hazard ของโรคจากเชื้อที่เข้าทำลายเนื้อเยื่อพืชที่กำลังแก่เป็นหลักมีรูปอย่างไร</p>
 <p>ค่าที่ใช้บรรยาย survival อีกค่าคือ <strong>median survival time</strong> คือเวลาที่คาดว่าหน่วยครึ่งหนึ่งเกิดเหตุการณ์แล้ว</p>
 <hr></section><section id="sec-cherry-data" class="level2" data-number="16.3"><h2 data-number="16.3" class="anchored" data-anchor-id="sec-cherry-data">
-<span class="header-section-number">16.3</span> ข้อมูลตัวอย่าง: การร่วงของใบเชอร์รี่ที่เป็นโรคใบจุด</h2>
+<span class="header-section-number">16.3</span> ข้อมูลตัวอย่าง: defoliation ของเชอร์รี่ที่เป็นโรคใบจุด</h2>
 <p>ต้นฉบับใช้ข้อมูลปี 2006 จากเพนซิลเวเนีย เป็นเวลาจนใบร่วงของใบเชอร์รี่เปรี้ยว (<em>Prunus cerasus</em>) ที่เป็นโรคใบจุด (cherry leaf spot) จาก <em>Blumeriella jaapii</em> ซึ่งข้ามฤดูบนใบที่ร่วงอยู่บนพื้น ใบที่เป็นโรคเหลืองและร่วงก่อนเวลา ทำให้ผลผลิตลดและต้นเสี่ยงต่อความเสียหายในฤดูหนาว การทดลองติดป้ายกิ่ง 3–7 กิ่งบนต้น 6 ต้นที่สุ่มเลือก ระบุตำแหน่งกิ่งในทรงพุ่มว่าต่ำ (0–1.5 m จากพื้น) หรือสูง (&gt; 1.5 m) ตรวจใบแต่ละใบทุก 5–7 วัน นับจำนวนแผลต่อใบ และบันทึกเวลาที่ใบร่วง กำหนด <span class="math inline">\(t = 0\)</span> เป็นวันที่ 30 มิถุนายน</p>
-<p>ไฟล์ข้อมูลของต้นฉบับไม่ได้แนบมากับเล่มนี้ เราจึงจำลองข้อมูลสมมติที่มีโครงสร้างเดียวกัน ใบแต่ละใบมีจำนวนแผลเริ่มต้น (<code>indis</code>) และอัตราที่แผลใหม่เกิดต่อสัปดาห์ ซึ่งสูงกว่าในทรงพุ่มต่ำที่ใกล้แหล่งเชื้อบนพื้น เวลาจนร่วงจริงมาจาก Weibull distribution ที่ร่วงเร็วขึ้นเมื่อมีแผลเริ่มต้นมากและแผลเพิ่มเร็ว เพราะตรวจเป็นรอบ เวลาที่บันทึก (<code>mnt_def</code>) จึงเป็นจุดกึ่งกลางระหว่างวันตรวจที่ใบยังอยู่กับวันตรวจที่ใบร่วงแล้ว ตามที่ต้นฉบับทำ ใบที่ยังไม่ร่วงในวันตรวจสุดท้ายถูก censor (<code>status = 0</code>)</p>
+<p>ไฟล์ข้อมูลของต้นฉบับไม่ได้แนบมากับเล่มนี้ เราจึงจำลองข้อมูลสมมติที่มีโครงสร้างเดียวกัน ใบแต่ละใบมีจำนวนแผลเริ่มต้น (<code>indis</code>) และอัตราที่แผลใหม่เกิดต่อสัปดาห์ ซึ่งสูงกว่าในทรงพุ่มต่ำที่ใกล้แหล่ง inoculum บนพื้น เวลาจนร่วงจริงมาจาก Weibull distribution ที่ร่วงเร็วขึ้นเมื่อมีแผลเริ่มต้นมากและแผลเพิ่มเร็ว เพราะตรวจเป็นรอบ เวลาที่บันทึก (<code>mnt_def</code>) จึงเป็นจุดกึ่งกลางระหว่างวันตรวจที่ใบยังอยู่กับวันตรวจที่ใบร่วงแล้ว ตามที่ต้นฉบับทำ ใบที่ยังไม่ร่วงในวันตรวจสุดท้ายถูก censor (<code>status = 0</code>)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1601</span><span class="op">)</span></span>
 <span><span class="va">assess</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">6</span>, <span class="fl">12</span>, <span class="fl">19</span>, <span class="fl">25</span>, <span class="fl">31</span>, <span class="fl">38</span>, <span class="fl">44</span>, <span class="fl">50</span>, <span class="fl">57</span>, <span class="fl">63</span><span class="op">)</span>   <span class="co"># assessment days</span></span>
@@ -819,7 +825,7 @@ indis              0.1180897 1.1253451 0.02260434  5.224204 1.749059e-07
 spotgrp&gt; 25 spots -0.2597327 0.7712578 0.13891350 -1.869744 6.151940e-02</code></pre>
 </div>
 </div>
-<p>ใน PH model hazard ratio ของ <code>indis</code> เท่ากับ 1.125 แปลว่า เมื่อแผลเริ่มต้นเพิ่มหนึ่งแผล และตัวแปรอื่นคงที่ อัตราการร่วงของใบเพิ่มขึ้น 12.5% ต้นฉบับอธิบาย hazard ratio ของตัวแปรกลุ่มเพิ่มว่า ถ้า HR = 2.17 ใบในกลุ่มหนึ่งที่ยังไม่ร่วงถึงเวลาหนึ่งมีโอกาสร่วงในช่วงถัดไปเป็น 2.17 เท่าของอีกกลุ่ม และความน่าจะเป็นที่ใบจากกลุ่มนั้นร่วงก่อนเท่ากับ HR/(1 + HR) = 0.685 ประโยคหลังนี้ถูกเฉพาะเมื่อ hazard เป็นสัดส่วนคงที่ตลอดเวลา</p>
+<p>ใน PH model hazard ratio ของ <code>indis</code> เท่ากับ 1.125 แปลว่า เมื่อแผลเริ่มต้นเพิ่มหนึ่งแผล และตัวแปรอื่นคงที่ อัตรา defoliation เพิ่มขึ้น 12.5% ต้นฉบับอธิบาย hazard ratio ของตัวแปรกลุ่มเพิ่มว่า ถ้า HR = 2.17 ใบในกลุ่มหนึ่งที่ยังไม่ร่วงถึงเวลาหนึ่งมีโอกาสร่วงในช่วงถัดไปเป็น 2.17 เท่าของอีกกลุ่ม และความน่าจะเป็นที่ใบจากกลุ่มนั้นร่วงก่อนเท่ากับ HR/(1 + HR) = 0.685 ประโยคหลังนี้ถูกเฉพาะเมื่อ hazard เป็นสัดส่วนคงที่ตลอดเวลา</p>
 <hr></section><section id="sec-ph-check" class="level2 page-columns page-full" data-number="16.6"><h2 data-number="16.6" class="anchored" data-anchor-id="sec-ph-check">
 <span class="header-section-number">16.6</span> ขั้นที่ 3: ตรวจข้อสมมติ proportional hazards</h2>
 <p>ข้อสมมติสำคัญของ PH model คือ hazard ratio ของตัวแปรอิสระคงที่ตลอดการศึกษา PH model ไม่ได้สมมติว่า hazard คงที่ แต่สมมติว่าตัวแปรอิสระคูณ hazard ด้วยค่าคงที่ ต้นฉบับตรวจโดยเพิ่ม time-dependent covariate คือผลคูณของตัวแปรอิสระกับเวลา (<code>indis × t</code>) ถ้าพจน์นี้มีนัยสำคัญ แปลว่าข้อสมมติไม่เป็นจริงสำหรับตัวแปรนั้น ใน R ทำได้สองทาง ทางแรกใช้ <code>tt()</code> ใน <code><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph()</a></code> ซึ่งคูณตัวแปรกับเวลาที่แต่ละช่วงความเสี่ยง ทางที่สองใช้ <code><a href="https://rdrr.io/pkg/survival/man/cox.zph.html">cox.zph()</a></code> ซึ่งทดสอบความสัมพันธ์ระหว่าง scaled Schoenfeld residual กับเวลา</p>
@@ -882,15 +888,17 @@ GLOBAL   7.99  2 0.018</code></pre>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>spots_now <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">indis</span> <span class="op">+</span> <span class="va">spot_rate</span> <span class="op">*</span> <span class="va">tstart</span> <span class="op">/</span> <span class="fl">7</span><span class="op">)</span><span class="op">)</span>   <span class="co"># spots counted at start of interval</span></span>
 <span><span class="va">cherry_long</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">leaf</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">leaf</span>, <span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">status</span>, <span class="va">spots_now</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  leaf tstart tstop status spots_now
-1    1      0     6      0         2
-2    1      6    12      0        12
-3    1     12    19      0        22
-4    1     19    25      0        33
-5    1     25    31      0        43
-6    1     31    38      0        53
-7    1     38    44      0        65
-8    1     44    47      1        75</code></pre>
+<pre><code># A tibble: 8 × 5
+   leaf tstart tstop status spots_now
+  &lt;int&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;     &lt;dbl&gt;
+1     1      0     6      0         2
+2     1      6    12      0        12
+3     1     12    19      0        22
+4     1     19    25      0        33
+5     1     25    31      0        43
+6     1     31    38      0        53
+7     1     38    44      0        65
+8     1     44    47      1        75</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cox_td</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">spots_now</span>, data <span class="op">=</span> <span class="va">cherry_long</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">cox_td</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -751,7 +757,7 @@ E(X) = \frac{1}{2\sqrt{\lambda}}, \qquad \mathrm{Var}(X) = \frac{4 - \pi}{4 \pi 
 <p>เหตุผลเดียวกันใช้กับ <span class="math inline">\(W\)</span> ภายใต้ CSR ด้วย ภายใต้ CSR <span class="math inline">\(G(w)\)</span> และ <span class="math inline">\(F(x)\)</span> จึงเป็นฟังก์ชันเดียวกัน ถ้า event เกาะกลุ่ม event จะมีเพื่อนบ้านอยู่ใกล้ <span class="math inline">\(\hat{G}\)</span> จึงขึ้นเร็วกว่า CSR ขณะที่จุดสุ่มจำนวนมากตกในช่องว่างระหว่างกลุ่ม <span class="math inline">\(\hat{F}\)</span> จึงขึ้นช้ากว่า CSR ถ้า event อยู่สม่ำเสมอจะได้ผลตรงข้าม</p>
 </section><section id="clarkevans-test" class="level3" data-number="8.3.2"><h3 data-number="8.3.2" class="anchored" data-anchor-id="clarkevans-test">
 <span class="header-section-number">8.3.2</span> Clark–Evans test</h3>
-<p>การทดสอบอย่างง่ายคือ Clark–Evans test ซึ่งเทียบค่าเฉลี่ยของระยะ <span class="math inline">\(W\)</span> จาก <span class="math inline">\(m\)</span> event กับ normal distribution ที่มีค่าเฉลี่ยและความแปรปรวนตาม <a href="#eq-nn-moments" class="quarto-xref">สมการ&nbsp;<span>8.3</span></a> คือ <span class="math inline">\(\bar{W} \sim N\!\left(\frac{1}{2\sqrt{\lambda}},\, \frac{4 - \pi}{4 \pi \lambda m}\right)\)</span> อัตราส่วน <span class="math inline">\(R = \bar{W}/E(W)\)</span> เท่ากับ 1 ภายใต้ CSR น้อยกว่า 1 เมื่อเกาะกลุ่ม และมากกว่า 1 เมื่อสม่ำเสมอ</p>
+<p>การทดสอบอย่างง่ายคือ Clark–Evans test ซึ่งเทียบค่าเฉลี่ยของระยะ <span class="math inline">\(W\)</span> จาก <span class="math inline">\(n\)</span> event กับ normal distribution ที่มีค่าเฉลี่ยและความแปรปรวนตาม <a href="#eq-nn-moments" class="quarto-xref">สมการ&nbsp;<span>8.3</span></a> คือ <span class="math inline">\(\bar{W} \sim N\!\left(\frac{1}{2\sqrt{\lambda}},\, \frac{4 - \pi}{4 \pi \lambda n}\right)\)</span> (ถ้าใช้ชุดย่อยของ event ตามข้อควรระวังด้านล่าง <span class="math inline">\(n\)</span> คือจำนวน event ในชุดย่อย) อัตราส่วน <span class="math inline">\(R = \bar{W}/E(W)\)</span> เมื่อ <span class="math inline">\(E(W) = 1/(2\sqrt{\lambda})\)</span> คือค่าคาดหมายของ <span class="math inline">\(W\)</span> ภายใต้ CSR เท่ากับ 1 ภายใต้ CSR น้อยกว่า 1 เมื่อเกาะกลุ่ม และมากกว่า 1 เมื่อสม่ำเสมอ</p>
 <p>ข้อควรระวังมีสองข้อ ข้อแรก การทดสอบนี้บอกแค่ว่ารูปแบบเบี่ยงจาก CSR แต่ไม่บอกว่าเบี่ยงอย่างไรที่ระยะใด ข้อสอง ทฤษฎีการแจกแจงข้างต้นสมมติว่าระยะที่ใช้เป็นอิสระต่อกัน แต่ระยะ nearest neighbor ของ event ทุกตัวไม่อิสระ (event สองตัวที่เป็นเพื่อนบ้านใกล้สุดของกันและกันนับระยะเดียวกันสองครั้ง) ต้นฉบับจึงแนะนำให้ใช้เฉพาะชุดย่อยของ event ที่ไม่มีจุดร่วมกัน <code><a href="https://rdrr.io/pkg/spatstat.explore/man/clarkevans.test.html">clarkevans.test()</a></code> ใน <code>spatstat</code> แก้ปัญหานี้อีกทางด้วยการปรับแก้ผลของขอบ หรือใช้ Monte Carlo test แทน normal approximation</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">patterns</span>, \<span class="op">(</span><span class="va">X</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/pkg/spatstat.explore/man/clarkevans.test.html">clarkevans.test</a></span><span class="op">(</span><span class="va">X</span>, correction <span class="op">=</span> <span class="st">"Donnelly"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -797,11 +803,11 @@ E(X) = \frac{1}{2\sqrt{\lambda}}, \qquad \mathrm{Var}(X) = \frac{4 - \pi}{4 \pi 
 <span class="header-section-number">8.3.3</span> Simulation envelope</h3>
 <p>สำหรับรูปแบบที่บันทึกตำแหน่งครบทุกจุด เราดู <span class="math inline">\(\hat{G}\)</span> หรือ <span class="math inline">\(\hat{F}\)</span> ทั้งฟังก์ชันได้ แทนที่จะดูตัวเลขเดียว วิธีที่นิยมคือ Monte Carlo simulation จำลองรูปแบบภายใต้สมมติฐานว่าง (null hypothesis) <span class="math inline">\(k\)</span> ครั้ง เช่น ภายใต้ CSR สุ่มวาง <span class="math inline">\(n\)</span> event ในพื้นที่ศึกษา แล้วคำนวณ <span class="math inline">\(G_i(w)\)</span> ของแต่ละรูปแบบจำลอง ขอบบนและขอบล่าง (simulation envelope) ที่ระยะ <span class="math inline">\(w\)</span> คือ</p>
 <p><span id="eq-envelope"><span class="math display">\[
-U(w) = \max_{i = 1, \ldots, k} G_i(w), \qquad L(w) = \min_{i = 1, \ldots, k} G_i(w)
+G_{up}(w) = \max_{i = 1, \ldots, k} G_i(w), \qquad G_{lo}(w) = \min_{i = 1, \ldots, k} G_i(w)
 \tag{8.4}\]</span></span></p>
 <p>ถ้า <span class="math inline">\(\hat{G}(w)\)</span> ของข้อมูลอยู่นอก envelope ที่ระยะ <span class="math inline">\(w\)</span> ใด สรุปได้ว่ารูปแบบเบี่ยงจาก CSR ที่ระยะนั้น โดยมีความน่าจะเป็นภายใต้สมมติฐานว่าง</p>
 <p><span id="eq-envelope-p"><span class="math display">\[
-\Pr\left(\hat{G}(w) &gt; U(w)\right) = \Pr\left(\hat{G}(w) &lt; L(w)\right) = \frac{1}{k + 1}
+\Pr\left(\hat{G}(w) &gt; G_{up}(w)\right) = \Pr\left(\hat{G}(w) &lt; G_{lo}(w)\right) = \frac{1}{k + 1}
 \tag{8.5}\]</span></span></p>
 <p>เมื่อ <span class="math inline">\(k = 99\)</span> แต่ละด้านจึงมีระดับนัยสำคัญ 0.01 สิ่งสำคัญที่สุดคือ <strong>สมมติฐานว่างกำหนดวิธีจำลองรูปแบบ</strong> การเลือกสมมติฐานว่างจึงเป็นหัวใจของการวิเคราะห์และการตีความ</p>
 <div class="cell page-columns page-full">
@@ -832,7 +838,7 @@ U(w) = \max_{i = 1, \ldots, k} G_i(w), \qquad L(w) = \min_{i = 1, \ldots, k} G_i
 <p>สำหรับรูปแบบเกาะกลุ่ม <span class="math inline">\(\hat{G}\)</span> อยู่เหนือ envelope เพราะ event ส่วนใหญ่มีเพื่อนบ้านอยู่ใกล้มาก ส่วน <span class="math inline">\(\hat{F}\)</span> อยู่ใต้ envelope เพราะจุดสุ่มจำนวนมากตกในพื้นที่ว่างระหว่างกลุ่ม ซึ่งต้องไปไกลกว่าจะเจอ event</p>
 <hr></section></section><section id="sec-k-function" class="level2 page-columns page-full" data-number="8.4"><h2 data-number="8.4" class="anchored" data-anchor-id="sec-k-function">
 <span class="header-section-number">8.4</span> K-function และ L-function</h2>
-<p>nearest neighbor distance ใช้เฉพาะระยะถึง event ที่ใกล้ที่สุด จึงเห็นแค่รูปแบบที่ระยะเล็กที่สุด แต่สำหรับโรคพืช หน่วยเชื้ออาจมาจากแหล่งหลายระยะ แม้ต้นเป็นโรคที่ใกล้ที่สุดจะมีโอกาสเป็นแหล่งเชื้อสูงสุดก็ตาม การสรุปความสัมพันธ์ระหว่าง event ที่หลายระยะทำได้ด้วย <strong>Ripley’s K-function</strong> ซึ่งนิยามว่า</p>
+<p>nearest neighbor distance ใช้เฉพาะระยะถึง event ที่ใกล้ที่สุด จึงเห็นแค่รูปแบบที่ระยะเล็กที่สุด แต่สำหรับโรคพืช หน่วยเชื้ออาจมาจากแหล่งหลายระยะ แม้ต้นเป็นโรคที่ใกล้ที่สุดจะมีโอกาสเป็นแหล่ง inoculum สูงสุดก็ตาม การสรุปความสัมพันธ์ระหว่าง event ที่หลายระยะทำได้ด้วย <strong>Ripley’s K-function</strong> ซึ่งนิยามว่า</p>
 <p><span id="eq-K"><span class="math display">\[
 K(r) = \lambda^{-1} E\left[\#(\text{events within distance } r \text{ of an arbitrary event})\right]
 \tag{8.6}\]</span></span></p>
@@ -867,7 +873,7 @@ L(r) = \sqrt{\frac{K(r)}{\pi}} - r
 </div>
 </div>
 </div>
-<p>รูปแบบสุ่มมี <span class="math inline">\(L(r)\)</span> อยู่ใน envelope ตลอด รูปแบบเกาะกลุ่มอยู่เหนือ envelope ทุกระยะ รูปแบบสม่ำเสมออยู่ใต้ envelope ที่ระยะสั้น ส่วนรูปแบบที่สี่อยู่ใต้ envelope ที่ระยะไม่เกินราว 3 m แล้วข้ามขึ้นเหนือ envelope ที่ระยะยาวกว่า ตรงกับวิธีที่เราสร้างข้อมูล ผลแบบนี้ตรงกับตัวอย่างในต้นฉบับที่พบการผลักกันที่ระยะน้อยกว่า 3 และการเกาะกลุ่มที่ระยะมากกว่า 3</p>
+<p>รูปแบบสุ่มมี <span class="math inline">\(L(r)\)</span> อยู่ใน envelope เกือบตลอด ยกเว้นช่วงสั้นมากที่ <span class="math inline">\(r\)</span> ราว 0.8–0.9 m ซึ่งหลุดลงใต้ envelope เล็กน้อยทั้งที่ข้อมูลมาจาก CSR จริง นี่คือการหลุดโดยบังเอิญเมื่อดูหลายระยะพร้อมกัน ซึ่งจะอธิบายใน callout ท้ายหัวข้อสองตัวแปร รูปแบบเกาะกลุ่มอยู่เหนือ envelope แทบทุกระยะ รูปแบบสม่ำเสมออยู่ใต้ envelope ตั้งแต่ราว 1 ถึง 16.9 m โดยต่ำสุดที่ 5 m ซึ่งเป็นระยะห้ามใกล้ที่ใช้สร้างข้อมูล ส่วนรูปแบบที่สี่อยู่ใต้ envelope ที่ระยะราว 1.1–3.7 m แล้วข้ามขึ้นเหนือ envelope ตั้งแต่ราว 4.3 m ตรงกับวิธีที่เราสร้างข้อมูล ผลแบบนี้ตรงกับตัวอย่างในต้นฉบับที่พบการผลักกันที่ระยะน้อยกว่า 3 และการเกาะกลุ่มที่ระยะมากกว่า 3</p>
 <hr></section><section id="sec-pcf" class="level2 page-columns page-full" data-number="8.5"><h2 data-number="8.5" class="anchored" data-anchor-id="sec-pcf">
 <span class="header-section-number">8.5</span> Pair correlation function (O-ring)</h2>
 <p>K-function บอกได้ว่ามีการเกาะกลุ่มหรือการผลักกัน “ภายในระยะ <span class="math inline">\(r\)</span>” ซึ่งเหมาะเมื่อกระบวนการที่สนใจทำงานได้ไม่เกินระยะหนึ่ง แต่ไม่บอกว่าเกิดการเกาะกลุ่ม “ที่ระยะ <span class="math inline">\(r\)</span>” พอดี สถิติที่ตอบคำถามหลังคือ neighborhood density function (NDF) ซึ่งเป็นค่าที่ไม่สะสม จึงไม่ปนผลที่ระยะยาวกับระยะสั้น ใน Programita เรียกว่า <strong>O-ring statistic</strong> <span class="math inline">\(O(r)\)</span> ซึ่งนับ event ในวงแหวนรอบ event แทนการนับในวงกลม และมีความสัมพันธ์ใกล้ชิดกับ <strong>pair correlation function</strong> <span class="math inline">\(g(r)\)</span></p>
@@ -903,7 +909,7 @@ g(r) = \frac{1}{2\pi r}\,\frac{dK(r)}{dr}, \qquad O(r) = \lambda\, g(r)
 </div>
 </div>
 </div>
-<p><span class="math inline">\(g(r)\)</span> ของรูปแบบที่สี่เป็นศูนย์ที่ระยะไม่ถึง 3 m เพราะไม่มีคู่ใดอยู่ใกล้กันกว่านั้นเลย จากนั้นพุ่งเหนือ 1 ที่ระยะไม่กี่เมตร แล้วค่อย ๆ ลดลงจนเข้า envelope ระยะที่ <span class="math inline">\(g(r)\)</span> กลับมาใกล้ 1 บอกขนาดโดยประมาณของกลุ่ม ซึ่ง <span class="math inline">\(L(r)\)</span> บอกไม่ได้ชัดเพราะเป็นค่าสะสม</p>
+<p><span class="math inline">\(g(r)\)</span> ของรูปแบบที่สี่เป็นศูนย์ที่ระยะสั้น เพราะไม่มีคู่ใดอยู่ใกล้กันกว่า 3 m เลย เส้นเริ่มขึ้นจากศูนย์ก่อน 3 m เล็กน้อย (ราว 2.1 m) เพราะ <code><a href="https://rdrr.io/pkg/spatstat.explore/man/pcf.html">pcf()</a></code> ประมาณ <span class="math inline">\(g(r)\)</span> ด้วย kernel smoothing ซึ่งเกลี่ยคู่ที่ระยะเกิน 3 m มาให้ระยะใกล้เคียงด้วย จากนั้นพุ่งเหนือ 1 ที่ระยะไม่กี่เมตร แล้วค่อย ๆ ลดลงจนเข้า envelope ระยะที่ <span class="math inline">\(g(r)\)</span> กลับมาใกล้ 1 บอกขนาดโดยประมาณของกลุ่ม ซึ่ง <span class="math inline">\(L(r)\)</span> บอกไม่ได้ชัดเพราะเป็นค่าสะสม</p>
 <hr></section><section id="sec-bivariate" class="level2 page-columns page-full" data-number="8.6"><h2 data-number="8.6" class="anchored" data-anchor-id="sec-bivariate">
 <span class="header-section-number">8.6</span> รูปแบบสองตัวแปร: โรคแพร่จากต้นเดิมหรือไม่</h2>
 <p>ในระบาดวิทยาโรคพืช เรามักอยากรู้ว่าต้นที่เป็นโรคใหม่ ณ เวลา <span class="math inline">\(t\)</span> ติดเชื้อจากต้นที่เป็นโรคอยู่แล้ว ณ เวลา <span class="math inline">\(t-1\)</span> หรือไม่ คำถามนี้เกี่ยวกับความสัมพันธ์ระหว่างรูปแบบสองชนิด จึงใช้สถิติสองตัวแปร (bivariate) ของ nearest neighbor distance, K-function และ NDF ได้ ในการวิเคราะห์สองตัวแปร <span class="math inline">\(K_{ij}(r)\)</span> คือจำนวน event ชนิด <span class="math inline">\(j\)</span> (เช่น ต้นเป็นโรคใหม่ ณ เวลา <span class="math inline">\(t\)</span>) ในรัศมี <span class="math inline">\(r\)</span> รอบ event ชนิด <span class="math inline">\(i\)</span> (ต้นที่เป็นโรค ณ เวลา <span class="math inline">\(t-1\)</span>) หารด้วย intensity ของชนิด <span class="math inline">\(j\)</span> ส่วน <span class="math inline">\(g_{ij}(r)\)</span> คือรูปไม่สะสมของมัน สองชนิดอาจเป็นตัวแปรอื่นที่เวลาเดียวกันก็ได้ เช่น ต้นไม้เป็นโรคสองชนิด</p>

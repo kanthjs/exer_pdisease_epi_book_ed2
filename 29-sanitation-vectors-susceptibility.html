@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -636,7 +642,7 @@ window.Quarto = {
 <li>
 <strong>ประชากรพาหะที่เปลี่ยนตามเวลา:</strong> เช่น เพลี้ยจักจั่น <em>Cicadulina mbila</em> ซึ่งเป็นพาหะหลักของ Maize streak virus ในแอฟริกาตะวันออกและกลาง มีน้อยในปลายฤดูแล้งแต่เพิ่มขึ้นตลอดฤดูฝน และแมลงหวี่ขาว <em>Bemisia tabaci</em> พาหะของ cassava mosaic geminiviruses มีจำนวนเปลี่ยนไปตามฤดูอย่างคาดการณ์ได้</li>
 <li>
-<strong>ความอ่อนแอของพืชที่เปลี่ยนตามอายุ:</strong> เช่น ความต้านทานเมื่อโตเต็มวัย (mature plant resistance) ต่อราสนิมและราแป้ง ใบแอปเปิลที่อ่อนแอต่อโรคสะแคบน้อยลงเมื่อเข้าฤดูร้อน มันฝรั่งที่อ่อนแอต่อไวรัสหลายชนิดซึ่งมีเพลี้ยอ่อนเป็นพาหะน้อยลงเมื่อโตขึ้น และมันสำปะหลังบางพันธุ์ที่อ่อนแอต่อ cassava mosaic geminiviruses น้อยลงเมื่อแก่ขึ้น ในทางกลับกัน ความอ่อนแออาจเพิ่มตามอายุก็ได้ เช่น เชื้อที่ก่อโรครุนแรงน้อยอย่าง <em>Phaeosphaeria nodorum</em> บนข้าวสาลีและข้าวบาร์เลย์</li>
+<strong>ความอ่อนแอของพืชที่เปลี่ยนตามอายุ:</strong> เช่น mature plant resistance (ความต้านทานเมื่อโตเต็มวัย) ต่อราสนิมและราแป้ง ใบแอปเปิลที่อ่อนแอต่อโรคสะแคบน้อยลงเมื่อเข้าฤดูร้อน มันฝรั่งที่อ่อนแอต่อไวรัสหลายชนิดซึ่งมีเพลี้ยอ่อนเป็นพาหะน้อยลงเมื่อโตขึ้น และมันสำปะหลังบางพันธุ์ที่อ่อนแอต่อ cassava mosaic geminiviruses น้อยลงเมื่อแก่ขึ้น ในทางกลับกัน ความอ่อนแออาจเพิ่มตามอายุก็ได้ เช่น เชื้อที่ก่อโรครุนแรงน้อยอย่าง <em>Phaeosphaeria nodorum</em> บนข้าวสาลีและข้าวบาร์เลย์</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -650,7 +656,7 @@ window.Quarto = {
 <p><span id="eq-logistic-basic"><span class="math display">\[
 \frac{dy}{dt} = r_L \, y \, (1 - y) \quad \Longrightarrow \quad y(t) = \frac{1}{1 + \left(\dfrac{1 - y_0}{y_0}\right) e^{-r_L t}}
 \tag{28.1}\]</span></span></p>
-<p>ในกรอบนี้ สุขอนามัยคือการลด <span class="math inline">\(y_0\)</span> เป็น <span class="math inline">\(y_0' &lt; y_0\)</span> เมื่อแปลงสมการเป็น logit จะได้ <span class="math inline">\(\ln[y/(1 - y)] = \ln[y_0/(1 - y_0)] + r_L t\)</span> ซึ่งเป็นเส้นตรงที่มีความชัน <span class="math inline">\(r_L\)</span> การลด <span class="math inline">\(y_0\)</span> จึงเลื่อนเส้นตรงนี้ไปทางขวา เวลาที่สุขอนามัยชะลอการระบาด (<span class="math inline">\(\Delta t\)</span>) คือเวลาที่ต้องใช้ให้โรคถึงระดับเดียวกับเดิม</p>
+<p>ในกรอบนี้ สุขอนามัยคือการลด <span class="math inline">\(y_0\)</span> เป็น <span class="math inline">\(y_0' &lt; y_0\)</span> เมื่อแปลงสมการเป็น logit จะได้ <span class="math inline">\(\ln[y/(1 - y)] = \ln[y_0/(1 - y_0)] + r_L t\)</span> ซึ่งเป็นเส้นตรงที่มีความชัน <span class="math inline">\(r_L\)</span> (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) การลด <span class="math inline">\(y_0\)</span> จึงเลื่อนเส้นตรงนี้ไปทางขวา เวลาที่สุขอนามัยชะลอการระบาด (<span class="math inline">\(\Delta t\)</span>) คือเวลาที่ต้องใช้ให้โรคถึงระดับเดียวกับเดิม</p>
 <p><span id="eq-vanderplank-time"><span class="math display">\[
 \Delta t = \frac{1}{r_L} \left[ \ln\left(\frac{y_0}{1 - y_0}\right) - \ln\left(\frac{y_0'}{1 - y_0'}\right) \right]
 \tag{28.2}\]</span></span></p>

@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -600,7 +606,7 @@ window.Quarto = {
 </li>
   <li><a href="#sec-disease-application" id="toc-sec-disease-application" class="nav-link" data-scroll-target="#sec-disease-application"><span class="header-section-number">32.3</span> การประยุกต์กับการควบคุมโรค</a></li>
   <li>
-<a href="#sec-eil-concept" id="toc-sec-eil-concept" class="nav-link" data-scroll-target="#sec-eil-concept"><span class="header-section-number">32.4</span> ระดับความเสียหายทางเศรษฐกิจ</a>
+<a href="#sec-eil-concept" id="toc-sec-eil-concept" class="nav-link" data-scroll-target="#sec-eil-concept"><span class="header-section-number">32.4</span> Economic injury level</a>
   <ul class="collapse">
 <li><a href="#%E0%B8%95%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%87%E0%B8%AA%E0%B8%A1%E0%B8%A1%E0%B8%95%E0%B9%83%E0%B8%99%E0%B8%99%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%A7" id="toc-ตวอยางสมมตในนาขาว" class="nav-link" data-scroll-target="#%E0%B8%95%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%87%E0%B8%AA%E0%B8%A1%E0%B8%A1%E0%B8%95%E0%B9%83%E0%B8%99%E0%B8%99%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%A7"><span class="header-section-number">32.4.1</span> ตัวอย่างสมมติในนาข้าว</a></li>
   </ul>
@@ -636,13 +642,13 @@ window.Quarto = {
 <li>นิยามและคำนวณผลผลิตรวม (total physical product; TP) ผลผลิตเฉลี่ย (average physical product; APP) และผลผลิตส่วนเพิ่ม (marginal physical product; MPP)</li>
 <li>หาระดับปัจจัยการผลิตที่ให้กำไรสูงสุดจากเงื่อนไข <span class="math inline">\(MPP = P_x / P_y\)</span>
 </li>
-<li>รวมฟังก์ชันความสูญเสียผลผลิตกับฟังก์ชันของโรคต่อมาตรการควบคุม เพื่อหาจำนวนครั้งการพ่นสารที่ให้กำไรสูงสุด</li>
-<li>คำนวณระดับความเสียหายทางเศรษฐกิจ (economic injury level; EIL)</li>
+<li>รวมฟังก์ชัน yield loss (ความสูญเสียผลผลิต) กับฟังก์ชันของโรคต่อมาตรการควบคุม เพื่อหาจำนวนครั้งการพ่นสารที่ให้กำไรสูงสุด</li>
+<li>คำนวณ economic injury level (EIL; ระดับความเสียหายทางเศรษฐกิจ)</li>
 <li>ตัดสินใจภายใต้ความไม่แน่นอนด้วยค่าคาดหมาย (expected value) และเกณฑ์อื่น เช่น maximin</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="32.1"><h2 data-number="32.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">32.1</span> บทนำ</h2>
-<p>เศรษฐศาสตร์เป็นแรงขับเคลื่อนสำคัญของความก้าวหน้าในโรคพืช เทคโนโลยีใหม่จะถูกนำไปใช้ก็ต่อเมื่อทำกำไรได้ แนวคิดสำคัญของการควบคุมโรคคือระดับความเสียหายทางเศรษฐกิจ หรือปริมาณความเสียหายที่พืชรับได้ก่อนที่ต้นทุนการควบคุมจะคุ้มค่า <span class="citation" data-cites="zadoks1985 bowen2015">(<a href="references.html#ref-zadoks1985" role="doc-biblioref">Zadoks 1985</a>; <a href="references.html#ref-bowen2015" role="doc-biblioref">Bowen 2015</a>)</span> การกำหนดระดับนี้ต้องเข้าใจการผลิตที่ทำกำไร ซึ่งบรรยายได้ด้วยฟังก์ชันการผลิต ถ้าถือว่ามาตรการควบคุมโรคเป็นปัจจัยการผลิตแปรผัน ก็หาระดับการควบคุมที่ให้กำไรสูงสุดได้ ต้นฉบับละเลยพลวัตของการระบาดเพื่อให้ตัวอย่างง่ายขึ้น บทนี้ก็เช่นกัน</p>
-<div class="no-row-height column-margin column-container"></div><p>โรคพืชยังมีความไม่แน่นอนสูง ฤดูฝนที่ชื้นผิดปกติซึ่งอาจเกิดสี่ปีครั้งอาจทำให้เกิดโรคเน่าคอดินรุนแรง แต่ในปีอื่นไม่เกิด มาตรการป้องกันทุกปีจึงอาจไม่คุ้มค่า การตัดสินใจเหล่านี้มักต้องทำก่อนรู้ปริมาณโรคในฤดูนั้น จึงต้องใช้ความน่าจะเป็นของการเกิดโรคช่วยตัดสินใจ <span class="citation" data-cites="mumford1989">(<a href="references.html#ref-mumford1989" role="doc-biblioref">Mumford and Norton 1989</a>)</span></p>
+<p>เศรษฐศาสตร์เป็นแรงขับเคลื่อนสำคัญของความก้าวหน้าในโรคพืช เทคโนโลยีใหม่จะถูกนำไปใช้ก็ต่อเมื่อทำกำไรได้ แนวคิดสำคัญของการควบคุมโรคคือ economic injury level (EIL) หรือปริมาณความเสียหายที่พืชรับได้ก่อนที่ต้นทุนการควบคุมจะคุ้มค่า <span class="citation" data-cites="zadoks1985 bowen2015">(<a href="references.html#ref-zadoks1985" role="doc-biblioref">Zadoks 1985</a>; <a href="references.html#ref-bowen2015" role="doc-biblioref">Bowen 2015</a>)</span> การกำหนดระดับนี้ต้องเข้าใจการผลิตที่ทำกำไร ซึ่งบรรยายได้ด้วยฟังก์ชันการผลิต ถ้าถือว่ามาตรการควบคุมโรคเป็นปัจจัยการผลิตแปรผัน ก็หาระดับการควบคุมที่ให้กำไรสูงสุดได้ ต้นฉบับละเลยพลวัตของการระบาดเพื่อให้ตัวอย่างง่ายขึ้น บทนี้ก็เช่นกัน</p>
+<div class="no-row-height column-margin column-container"></div><p>โรคพืชยังมีความไม่แน่นอนสูง ฤดูฝนที่ชื้นผิดปกติซึ่งอาจเกิดสี่ปีครั้งอาจทำให้เกิดโรคเน่าคอดินรุนแรง แต่ในปีอื่นไม่เกิด มาตรการป้องกันทุกปีจึงอาจไม่คุ้มค่า การตัดสินใจเหล่านี้มักต้องทำก่อนรู้ disease intensity (ปริมาณโรค) ในฤดูนั้น จึงต้องใช้ความน่าจะเป็นของการเกิดโรคช่วยตัดสินใจ <span class="citation" data-cites="mumford1989">(<a href="references.html#ref-mumford1989" role="doc-biblioref">Mumford and Norton 1989</a>)</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com">patchwork</a></span><span class="op">)</span></span>
@@ -722,7 +728,7 @@ VMP = MPP \cdot P_y = P_x \quad \Longrightarrow \quad MPP = \frac{P_x}{P_y}
 <p>ถ้าการผลิตไม่มีผลได้ลดน้อยถอยลง เช่น ฟังก์ชันเป็นเส้นตรงหรือเพิ่มขึ้นเรื่อย ๆ จะใช้ส่วนต่างของผลผลิตจริงแทน MPP คือ <span class="math inline">\(P_x / P_y = (y_n - y_{n-1}) / (x_n - x_{n-1})\)</span> โดย <span class="math inline">\(y_n\)</span> คือผลผลิตที่ระดับปัจจัย <span class="math inline">\(x_n\)</span> ทั้งหมดนี้สมมติว่ามีผลผลิตชนิดเดียวและปัจจัยแปรผันชนิดเดียว</p>
 </section></section><section id="sec-disease-application" class="level2 page-columns page-full" data-number="32.3"><h2 data-number="32.3" class="anchored" data-anchor-id="sec-disease-application">
 <span class="header-section-number">32.3</span> การประยุกต์กับการควบคุมโรค</h2>
-<p>ในการจัดการโรค ผลผลิตคือ output และมาตรการควบคุมโรคคือ input ซึ่งต้องใช้สามความสัมพันธ์ คือ (1) ผลผลิตเป็นฟังก์ชันของโรค (crop loss function) (2) โรคเป็นฟังก์ชันของมาตรการควบคุม เช่น จำนวนครั้งที่พ่นสาร และ (3) ผลผลิตเป็นฟังก์ชันของมาตรการควบคุม ซึ่งได้จากการรวมสองความสัมพันธ์แรก</p>
+<p>ในการจัดการโรค ผลผลิตคือ output และมาตรการควบคุมโรคคือ input ซึ่งต้องใช้สามความสัมพันธ์ คือ (1) ผลผลิตเป็นฟังก์ชันของโรค (crop loss function) (<a href="26-yield-loss-estimation.html" class="quarto-xref"><span>Chapter 25</span></a>, <a href="27-modeling-yield-loss.html" class="quarto-xref"><span>Chapter 26</span></a>) (2) โรคเป็นฟังก์ชันของมาตรการควบคุม เช่น จำนวนครั้งที่พ่นสาร และ (3) ผลผลิตเป็นฟังก์ชันของมาตรการควบคุม ซึ่งได้จากการรวมสองความสัมพันธ์แรก</p>
 <p>ตัวอย่างที่ 2 ของต้นฉบับใช้ถั่วลิสงที่ติดเชื้อ <em>Sclerotium rolfsii</em> ผลผลิต <span class="math inline">\(y\)</span> (kg/ha) สัมพันธ์กับจำนวนจุดที่เป็นโรค <span class="math inline">\(d\)</span> (ระหว่าง 0 ถึง 40) และจำนวนจุดที่เป็นโรคสัมพันธ์กับจำนวนครั้งที่พ่นสาร tebuconazole <span class="math inline">\(s\)</span> (<span class="math inline">\(0 &lt; s &lt; 5\)</span>) ตามสมการ <span class="citation" data-cites="bowen2015">(<a href="references.html#ref-bowen2015" role="doc-biblioref">Bowen 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-peanut-functions"><span class="math display">\[
 y = 4505.7 - 43.5 \, d, \qquad d = 18.2 - 11.6 s + 2.7 s^2 - 0.21 s^3
@@ -802,12 +808,12 @@ y = 3714 + 504.6 s - 117.45 s^2 + 9.135 s^3, \qquad MPP = \frac{dy}{ds} = 504.6 
 </div>
 <p>เมื่อ <span class="math inline">\(P_x = 44.48\)</span> ดอลลาร์ต่อการพ่นหนึ่งครั้งต่อเฮกตาร์ และ <span class="math inline">\(P_y = 0.65\)</span> ดอลลาร์ต่อกิโลกรัม จะได้ <span class="math inline">\(P_x / P_y = 68.43\)</span> สมการ <span class="math inline">\(MPP = P_x / P_y\)</span> มีสองราก คือ <span class="math inline">\(s = 2.7\)</span> และ <span class="math inline">\(5.9\)</span> แต่รากที่สองเกินขีดจำกัด 5 ครั้ง และรากแรกคือจุดที่ MPP ลดลงตัดผ่าน <span class="math inline">\(P_x/P_y\)</span> (ช่วงผลได้ลดน้อยถอยลง) เพราะพ่นสารได้เป็นจำนวนเต็มครั้งเท่านั้น ต้นฉบับจึงปัดขึ้นเป็น 3 ครั้ง <a href="#tbl-peanut" class="quarto-xref">ตารางที่&nbsp;<span>32.1</span></a> ยืนยันว่าการพ่น 3 ครั้งให้ผลตอบแทนหลังหักค่าสารสูงสุด (2737.9 ดอลลาร์ต่อเฮกตาร์) ฟังก์ชันจริงเป็นฟังก์ชันไม่ต่อเนื่อง การตรวจผลตอบแทนของจำนวนครั้งที่เป็นจำนวนเต็มโดยตรงจึงปลอดภัยกว่าการปัดเศษรากของสมการ</p>
 </section><section id="sec-eil-concept" class="level2 page-columns page-full" data-number="32.4"><h2 data-number="32.4" class="anchored" data-anchor-id="sec-eil-concept">
-<span class="header-section-number">32.4</span> ระดับความเสียหายทางเศรษฐกิจ</h2>
+<span class="header-section-number">32.4</span> Economic injury level</h2>
 <p><span class="citation" data-cites="pedigo1986">Pedigo et al. (<a href="references.html#ref-pedigo1986" role="doc-biblioref">1986</a>)</span> นิยาม economic injury level (EIL) ว่าเป็นความหนาแน่นของศัตรูพืชต่ำที่สุดที่ทำให้เกิดความเสียหายเท่ากับต้นทุนการควบคุม สำหรับโรคพืช เขียนในรูปอย่างง่ายได้ว่า</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-eil-formula"><span class="math display">\[
-\text{EIL} = \frac{C}{P \cdot D \cdot K}
+\text{EIL} = \frac{C}{P_y \cdot D \cdot K}
 \tag{32.5}\]</span></span></p>
-<p>โดย <span class="math inline">\(C\)</span> คือต้นทุนการควบคุมต่อหน่วยพื้นที่ (ค่าสาร ค่าแรง และค่าเครื่องมือ) <span class="math inline">\(P\)</span> คือราคาผลผลิตต่อหน่วย <span class="math inline">\(D\)</span> คือผลผลิตที่สูญเสียต่อปริมาณโรคหนึ่งหน่วย และ <span class="math inline">\(K\)</span> คือสัดส่วนของความเสียหายที่มาตรการนั้นป้องกันได้ (<span class="math inline">\(0 &lt; K \le 1\)</span>) ระดับที่ต้องเริ่มดำเนินการ (action threshold; AT) มักกำหนดให้ต่ำกว่า EIL เพื่อเผื่อเวลาที่โรคยังเพิ่มขึ้นก่อนมาตรการจะได้ผล</p>
+<p>โดย <span class="math inline">\(C\)</span> คือต้นทุนการควบคุมต่อหน่วยพื้นที่ (ค่าสาร ค่าแรง และค่าเครื่องมือ) <span class="math inline">\(P_y\)</span> คือราคาผลผลิตต่อหน่วย (สัญลักษณ์เดียวกับ <a href="#sec-production-functions" class="quarto-xref"><span>Section 32.2</span></a>) <span class="math inline">\(D\)</span> คือผลผลิตที่สูญเสียต่อ disease intensity หนึ่งหน่วย และ <span class="math inline">\(K\)</span> คือสัดส่วนของความเสียหายที่มาตรการนั้นป้องกันได้ (<span class="math inline">\(0 &lt; K \le 1\)</span>) ระดับที่ต้องเริ่มดำเนินการ (action threshold; AT) มักกำหนดให้ต่ำกว่า EIL เพื่อเผื่อเวลาที่โรคยังเพิ่มขึ้นก่อนมาตรการจะได้ผล</p>
 <section id="ตวอยางสมมตในนาขาว" class="level3" data-number="32.4.1"><h3 data-number="32.4.1" class="anchored" data-anchor-id="ตวอยางสมมตในนาขาว">
 <span class="header-section-number">32.4.1</span> ตัวอย่างสมมติในนาข้าว</h3>
 <div class="cell">
@@ -952,7 +958,7 @@ y = 3714 + 504.6 s - 117.45 s^2 + 9.135 s^3, \qquad MPP = \frac{dy}{ds} = 504.6 
 <li>
 <strong>พันธุ์ต้านทาน:</strong> ถ้าเมล็ดพันธุ์ข้าวต้านทานโรคไหม้มีราคาสูงกว่าพันธุ์ทั่วไป 80 บาทต่อไร่ และทำให้ผลผลิตในทุกสภาพการณ์เท่ากับกรณีพ่นสารโดยไม่ต้องพ่น ให้เพิ่มทางเลือกนี้ใน <code>payoff_df</code> แล้วเปรียบเทียบค่าคาดหมายกับทางเลือกเดิม</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="bowen2015">Bowen (<a href="references.html#ref-bowen2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="pedigo1986">Pedigo et al. (<a href="references.html#ref-pedigo1986" role="doc-biblioref">1986</a>)</span> อธิบายทฤษฎีและการใช้ economic injury level <span class="citation" data-cites="headley1972">Headley (<a href="references.html#ref-headley1972" role="doc-biblioref">1972</a>)</span> เป็นงานบุกเบิกเรื่อง economic threshold <span class="citation" data-cites="mumford1989">Mumford and Norton (<a href="references.html#ref-mumford1989" role="doc-biblioref">1989</a>)</span> อธิบายเศรษฐศาสตร์ของการตัดสินใจจัดการศัตรูพืช และ <span class="citation" data-cites="zadoks1985">Zadoks (<a href="references.html#ref-zadoks1985" role="doc-biblioref">1985</a>)</span> อธิบายแนวคิดพื้นฐานของการประเมินความสูญเสียผลผลิตและทฤษฎีระดับวิกฤต</p>
+<p><span class="citation" data-cites="bowen2015">Bowen (<a href="references.html#ref-bowen2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="pedigo1986">Pedigo et al. (<a href="references.html#ref-pedigo1986" role="doc-biblioref">1986</a>)</span> อธิบายทฤษฎีและการใช้ economic injury level <span class="citation" data-cites="headley1972">Headley (<a href="references.html#ref-headley1972" role="doc-biblioref">1972</a>)</span> เป็นงานบุกเบิกเรื่อง economic threshold <span class="citation" data-cites="mumford1989">Mumford and Norton (<a href="references.html#ref-mumford1989" role="doc-biblioref">1989</a>)</span> อธิบายเศรษฐศาสตร์ของการตัดสินใจจัดการศัตรูพืช และ <span class="citation" data-cites="zadoks1985">Zadoks (<a href="references.html#ref-zadoks1985" role="doc-biblioref">1985</a>)</span> อธิบายแนวคิดพื้นฐานของการประเมิน yield loss และทฤษฎีระดับวิกฤต</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-bowen2015" class="csl-entry" role="listitem">

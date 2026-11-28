@@ -339,7 +339,13 @@ window.Quarto = {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav><div id="quarto-announcement" data-announcement-id="6b3478b38c27363bda83064a8e0593de" class="alert alert-warning hidden">
+<i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>ฉบับร่าง (อยู่ระหว่างปรับปรุง)</strong> เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a></p>
+</div>
+<i class="bi bi-x-lg quarto-announcement-action"></i>
+</div>
+</header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
@@ -632,7 +638,7 @@ window.Quarto = {
 <li>เปรียบเทียบค่าสัมประสิทธิ์และค่า P ก่อนและหลังควบคุม spatial autocorrelation</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="29.1"><h2 data-number="29.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">29.1</span> บทนำ</h2>
-<p>Spatial autocorrelation คือแนวโน้มที่ข้อมูลซึ่งอยู่ใกล้กันจะไม่เป็นอิสระต่อกัน ปรากฏการณ์นี้พบบ่อยในระบาดวิทยาโรคพืช เพราะหลายกระบวนการสร้างรูปแบบเชิงพื้นที่ได้ <span class="citation" data-cites="pautasso2015">(<a href="references.html#ref-pautasso2015" role="doc-biblioref">Pautasso 2015</a>)</span></p>
+<p>Spatial autocorrelation คือแนวโน้มที่ข้อมูลซึ่งอยู่ใกล้กันจะไม่เป็นอิสระต่อกัน ปรากฏการณ์นี้พบบ่อยในระบาดวิทยาโรคพืช เพราะหลายกระบวนการสร้าง spatial pattern (รูปแบบเชิงพื้นที่) ได้ <span class="citation" data-cites="pautasso2015">(<a href="references.html#ref-pautasso2015" role="doc-biblioref">Pautasso 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><ol type="1">
 <li>
 <strong>สภาพแวดล้อมร่วมกัน:</strong> พืชที่อยู่ใกล้กันมักได้รับสภาพแวดล้อมคล้ายกัน</li>
@@ -641,7 +647,7 @@ window.Quarto = {
 <li>
 <strong>พันธุกรรมของพืชอาศัย:</strong> พืชที่อยู่ใกล้กันอาจมีพันธุกรรมคล้ายกัน จึงอ่อนแอต่อเชื้อในระดับใกล้กัน</li>
 </ol>
-<p>ในทางกลับกัน ถ้าโรคถูกกำหนดโดยพาหะที่กระจายแบบสุ่ม spatial autocorrelation ของ incidence มักต่ำ ความสัมพันธ์เชิงพื้นที่จึงน่าสนใจในตัวเอง และเป็นพื้นฐานของเครื่องมืออย่าง kriging และ Moran’s <span class="math inline">\(I\)</span> (ดูบทที่ว่าด้วยรูปแบบเชิงพื้นที่) แต่ spatial autocorrelation ก็เป็นปัญหาได้ เมื่อเราวิเคราะห์ incidence ของโรคเป็นฟังก์ชันของตัวแปรสิ่งแวดล้อม ข้อมูลที่อยู่ใกล้กันให้ข้อมูลซ้ำซ้อนบางส่วน จำนวนองศาอิสระที่แท้จริงจึงน้อยกว่าจำนวนข้อมูล และค่า P อาจชี้นำผิด ยิ่งไปกว่านั้น ถ้าตัวแปรอิสระมี spatial autocorrelation เองด้วย ค่าสัมประสิทธิ์ก็อาจผิดได้ <span class="citation" data-cites="dormann2007">(<a href="references.html#ref-dormann2007" role="doc-biblioref">Dormann et al. 2007</a>)</span></p>
+<p>ในทางกลับกัน ถ้าโรคถูกกำหนดโดยพาหะที่กระจายแบบสุ่ม spatial autocorrelation ของ incidence มักต่ำ ความสัมพันธ์เชิงพื้นที่จึงน่าสนใจในตัวเอง และเป็นพื้นฐานของเครื่องมืออย่าง kriging และ Moran’s <span class="math inline">\(I\)</span> (ดู <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>Chapter 4</span></a> และ <a href="08-distance-based-point-patterns.html" class="quarto-xref"><span>Chapter 8</span></a>) แต่ spatial autocorrelation ก็เป็นปัญหาได้ เมื่อเราวิเคราะห์ incidence ของโรคเป็นฟังก์ชันของตัวแปรสิ่งแวดล้อม ข้อมูลที่อยู่ใกล้กันให้ข้อมูลซ้ำซ้อนบางส่วน จำนวนองศาอิสระที่แท้จริงจึงน้อยกว่าจำนวนข้อมูล และค่า P อาจชี้นำผิด ยิ่งไปกว่านั้น ถ้าตัวแปรอิสระมี spatial autocorrelation เองด้วย ค่าสัมประสิทธิ์ก็อาจผิดได้ <span class="citation" data-cites="dormann2007">(<a href="references.html#ref-dormann2007" role="doc-biblioref">Dormann et al. 2007</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p>วิธีแก้มีหลายวิธี <span class="citation" data-cites="dormann2007">(<a href="references.html#ref-dormann2007" role="doc-biblioref">Dormann et al. 2007</a>)</span> ต้นฉบับใช้แบบจำลองผสมที่มีความคลาดเคลื่อนสัมพันธ์กันตามระยะทาง ซึ่งใน R ทำได้ด้วย <code><a href="https://rdrr.io/pkg/nlme/man/gls.html">gls()</a></code> ของแพ็กเกจ <code>nlme</code> <span class="citation" data-cites="pinheiro2000">(<a href="references.html#ref-pinheiro2000" role="doc-biblioref">Pinheiro and Bates 2000</a>)</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -657,7 +663,7 @@ window.Quarto = {
 </section><section id="sec-fireblight-data" class="level2 page-columns page-full" data-number="29.2"><h2 data-number="29.2" class="anchored" data-anchor-id="sec-fireblight-data">
 <span class="header-section-number">29.2</span> ข้อมูลจำลองโรคไฟไหม้ระดับเทศบาล</h2>
 <p>ข้อมูลของต้นฉบับมีจำนวนพืชที่เป็นโรค (incidence) ในแต่ละเทศบาล พิกัด และตัวแปรสิ่งแวดล้อมสี่ตัว ได้แก่ ระดับความสูง (m) จำนวนพืชอาศัยในสกุล <em>Malus</em>, <em>Pyrus</em> และ <em>Cydonia</em> ประชากรมนุษย์ และพื้นที่ของเทศบาล (km²) ทุกตัวยกเว้นระดับความสูงแปลงเป็น log แล้ว</p>
-<p>เราจำลอง 793 เทศบาลบนพิกัดระดับกิโลเมตร และตั้งความสัมพันธ์จริงไว้ดังนี้ incidence ลดลงตามระดับความสูง และเพิ่มขึ้นตามจำนวนพืชอาศัยและพื้นที่ นอกจากนี้ยังมีกระบวนการเชิงพื้นที่ที่ไม่ได้วัด (<span class="math inline">\(S\)</span>) เช่น การแพร่ของเชื้อจากแหล่งระบาดเดิม ซึ่งทำให้เทศบาลที่อยู่ใกล้กันมี incidence ใกล้กัน ส่วนประชากรมนุษย์<strong>ไม่มีผลจริงต่อโรค</strong> แต่ตั้งให้มีรูปแบบเชิงพื้นที่ที่สัมพันธ์กับ <span class="math inline">\(S\)</span> เช่น เมืองใหญ่อยู่ในพื้นที่ที่โรคเข้ามาก่อน ข้อมูลชุดนี้เป็นข้อมูลสมมติ ช่วงของตัวแปรไม่ได้ตั้งให้ตรงกับ Table 30.1 ของต้นฉบับ</p>
+<p>เราจำลอง 793 เทศบาลบนพิกัดระดับกิโลเมตร และตั้งความสัมพันธ์จริงไว้ดังนี้ incidence ลดลงตามระดับความสูง และเพิ่มขึ้นตามจำนวนพืชอาศัยและพื้นที่ นอกจากนี้ยังมีกระบวนการเชิงพื้นที่ที่ไม่ได้วัด (<span class="math inline">\(S\)</span>) เช่น การแพร่ของเชื้อจากแหล่งระบาดเดิม ซึ่งทำให้เทศบาลที่อยู่ใกล้กันมี incidence ใกล้กัน ส่วนประชากรมนุษย์<strong>ไม่มีผลจริงต่อโรค</strong> แต่ตั้งให้มี spatial pattern ที่สัมพันธ์กับ <span class="math inline">\(S\)</span> เช่น เมืองใหญ่อยู่ในพื้นที่ที่โรคเข้ามาก่อน ข้อมูลชุดนี้เป็นข้อมูลสมมติ ช่วงของตัวแปรไม่ได้ตั้งให้ตรงกับ Table 30.1 ของต้นฉบับ</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">3002</span><span class="op">)</span></span>
 <span><span class="va">n_muni</span> <span class="op">&lt;-</span> <span class="fl">793</span></span>
@@ -706,7 +712,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>ใน <a href="#fig-fireblight-map" class="quarto-xref">รูปที่&nbsp;<span>29.1</span></a> incidence และประชากรมนุษย์มีรูปแบบเชิงพื้นที่คล้ายกัน เพราะในการจำลอง ประชากรมีสหสัมพันธ์กับกระบวนการเชิงพื้นที่ <span class="math inline">\(S\)</span> ที่ <span class="math inline">\(r = 0.61\)</span></p>
+<p>ใน <a href="#fig-fireblight-map" class="quarto-xref">รูปที่&nbsp;<span>29.1</span></a> incidence และประชากรมนุษย์มี spatial pattern คล้ายกัน เพราะในการจำลอง ประชากรมีสหสัมพันธ์กับกระบวนการเชิงพื้นที่ <span class="math inline">\(S\)</span> ที่ <span class="math inline">\(r = 0.61\)</span></p>
 </section><section id="sec-ols-fit" class="level2" data-number="29.3"><h2 data-number="29.3" class="anchored" data-anchor-id="sec-ols-fit">
 <span class="header-section-number">29.3</span> การถดถอยแบบ OLS</h2>
 <p>ขั้นแรกของต้นฉบับคือวิเคราะห์โดยไม่สนใจ spatial autocorrelation</p>
@@ -718,7 +724,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">model_formula</span> <span class="op">&lt;-</span> <span class="va">log_inc</span> <span class="op">~</span> <span class="va">altitude</span> <span class="op">+</span> <span class="va">log_host</span> <span class="op">+</span> <span class="va">log_pop</span> <span class="op">+</span> <span class="va">log_area</span></span>
 <span><span class="va">mod_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">model_formula</span>, data <span class="op">=</span> <span class="va">swiss_df</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>ถ้าข้อสมมตินี้จริง ส่วนเหลือของแบบจำลองต้องไม่มีรูปแบบเชิงพื้นที่ เราตรวจด้วย Moran’s <span class="math inline">\(I\)</span> โดยใช้น้ำหนักเป็นส่วนกลับของระยะทางสำหรับเทศบาลที่ห่างกันไม่เกิน 40 km และให้น้ำหนักเป็นศูนย์เมื่อไกลกว่านั้น</p>
+<p>ถ้าข้อสมมตินี้จริง ส่วนเหลือของแบบจำลองต้องไม่มี spatial pattern เราตรวจด้วย Moran’s <span class="math inline">\(I\)</span> โดยใช้น้ำหนักเป็นส่วนกลับของระยะทางสำหรับเทศบาลที่ห่างกันไม่เกิน 40 km และให้น้ำหนักเป็นศูนย์เมื่อไกลกว่านั้น</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">inv_dist</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">dists</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">inv_dist</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
@@ -908,13 +914,13 @@ window.Quarto = {
 <p><a href="#tbl-ols-gls" class="quarto-xref">ตารางที่&nbsp;<span>29.2</span></a> แสดงผลที่สำคัญของบทนี้</p>
 <ol type="1">
 <li>
-<strong>ความสัมพันธ์ลวงจากพื้นที่ (spatial confounding):</strong> ใน OLS ประชากรมนุษย์มีสัมประสิทธิ์ 0.528 (<span class="math inline">\(P &lt; 0.001\)</span>) ซึ่งอาจทำให้ตีความว่ามนุษย์ช่วยพาเชื้อแพร่ ทั้งที่ในข้อมูลนี้ประชากรไม่มีผลจริงเลย ใน GLS สัมประสิทธิ์เหลือ 0.009 และไม่มีนัยสำคัญ (<span class="math inline">\(P = 0.783\)</span>) ความสัมพันธ์ใน OLS จึงมาจากการที่ประชากรมีรูปแบบเชิงพื้นที่เหมือนกระบวนการที่ทำให้เกิดโรค ซึ่งแบบจำลองไม่ได้ใส่ไว้</li>
+<strong>ความสัมพันธ์ลวงจากพื้นที่ (spatial confounding):</strong> ใน OLS ประชากรมนุษย์มีสัมประสิทธิ์ 0.528 (<span class="math inline">\(P &lt; 0.001\)</span>) ซึ่งอาจทำให้ตีความว่ามนุษย์ช่วยพาเชื้อแพร่ ทั้งที่ในข้อมูลนี้ประชากรไม่มีผลจริงเลย ใน GLS สัมประสิทธิ์เหลือ 0.009 และไม่มีนัยสำคัญ (<span class="math inline">\(P = 0.783\)</span>) ความสัมพันธ์ใน OLS จึงมาจากการที่ประชากรมี spatial pattern เหมือนกระบวนการที่ทำให้เกิดโรค ซึ่งแบบจำลองไม่ได้ใส่ไว้</li>
 <li>
 <strong>ค่าสัมประสิทธิ์อื่นเปลี่ยนด้วย:</strong> ผลของระดับความสูงใน OLS (-0.0030) ห่างจากค่าจริง (-0.0015) มากกว่าใน GLS (-0.0019) เพราะความลำเอียงจากตัวแปรประชากรส่งผ่านไปยังตัวแปรอื่นที่สัมพันธ์กับมันด้วย</li>
 <li>
-<strong>ค่าความคลาดเคลื่อนมาตรฐานไม่ได้กว้างขึ้นเสมอ:</strong> ในข้อมูลชุดนี้ SE ของจำนวนพืชอาศัยใน GLS (0.0212) แคบกว่าใน OLS (0.0345) เพราะ GLS แยกความแปรปรวนเชิงพื้นที่ออกจากความคลาดเคลื่อนแล้ว ปัญหาของ OLS จึงไม่ใช่แค่ค่า P ที่ต่ำเกินไป แต่รวมถึงค่าสัมประสิทธิ์ที่ผิดเมื่อตัวแปรอิสระมีรูปแบบเชิงพื้นที่</li>
+<strong>ค่าความคลาดเคลื่อนมาตรฐานไม่ได้กว้างขึ้นเสมอ:</strong> ในข้อมูลชุดนี้ SE ของจำนวนพืชอาศัยใน GLS (0.0212) แคบกว่าใน OLS (0.0345) เพราะ GLS แยกความแปรปรวนเชิงพื้นที่ออกจากความคลาดเคลื่อนแล้ว ปัญหาของ OLS จึงไม่ใช่แค่ค่า P ที่ต่ำเกินไป แต่รวมถึงค่าสัมประสิทธิ์ที่ผิดเมื่อตัวแปรอิสระมี spatial pattern</li>
 </ol>
-<p>สิ่งที่ต้องระวังคือ GLS ไม่ได้รับประกันว่าจะแยกผลจริงกับผลลวงได้เสมอ ถ้าตัวแปรที่มีผลจริงมีรูปแบบเชิงพื้นที่เหมือนกระบวนการที่ไม่ได้วัด GLS ก็อาจลดผลของตัวแปรนั้นลงด้วย การตีความต้องอาศัยความรู้ทางชีววิทยาประกอบเสมอ</p>
+<p>สิ่งที่ต้องระวังคือ GLS ไม่ได้รับประกันว่าจะแยกผลจริงกับผลลวงได้เสมอ ถ้าตัวแปรที่มีผลจริงมี spatial pattern เหมือนกระบวนการที่ไม่ได้วัด GLS ก็อาจลดผลของตัวแปรนั้นลงด้วย การตีความต้องอาศัยความรู้ทางชีววิทยาประกอบเสมอ</p>
 </section><section id="sec-ch30-exercises" class="level2" data-number="29.6"><h2 data-number="29.6" class="anchored" data-anchor-id="sec-ch30-exercises">
 <span class="header-section-number">29.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -923,7 +929,7 @@ window.Quarto = {
 <li>
 <strong>Semivariogram ของส่วนเหลือ:</strong> ใช้ <code>plot(Variogram(gls_none, form = ~ x + y, maxDist = 100))</code> และ <code>plot(Variogram(gls_exp, form = ~ x + y, resType = "normalized", maxDist = 100))</code> เปรียบเทียบ semivariogram ของส่วนเหลือก่อนและหลังควบคุม spatial autocorrelation</li>
 <li>
-<strong>ตัวแปรที่มีผลจริงและมีรูปแบบเชิงพื้นที่:</strong> แก้การจำลองให้ประชากรมีผลจริง เช่น สัมประสิทธิ์ 0.2 โดยยังสัมพันธ์กับ <span class="math inline">\(S\)</span> เหมือนเดิม แล้วฟิต OLS และ GLS ใหม่ GLS ยังประมาณผลของประชากรได้ใกล้ค่าจริงหรือไม่</li>
+<strong>ตัวแปรที่มีผลจริงและมี spatial pattern:</strong> แก้การจำลองให้ประชากรมีผลจริง เช่น สัมประสิทธิ์ 0.2 โดยยังสัมพันธ์กับ <span class="math inline">\(S\)</span> เหมือนเดิม แล้วฟิต OLS และ GLS ใหม่ GLS ยังประมาณผลของประชากรได้ใกล้ค่าจริงหรือไม่</li>
 <li>
 <strong>ข้อมูลระดับจังหวัด:</strong> ถ้ากรมการข้าวสำรวจพื้นที่ระบาดของโรคใบสีส้มใน 77 จังหวัด แล้วต้องการวิเคราะห์ความสัมพันธ์กับปริมาณฝน ทำไมจึงไม่ควรใช้ OLS โดยไม่ตรวจ spatial autocorrelation และจำนวนหน่วยที่น้อยเพียง 77 จังหวัดมีผลต่อการเลือกวิธีอย่างไร</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
