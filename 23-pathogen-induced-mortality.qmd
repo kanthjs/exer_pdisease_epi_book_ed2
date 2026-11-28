@@ -1,5 +1,10 @@
 # Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems {#sec-pathogen-induced-mortality}
 
+```{=latex}
+% short running head for the PDF (full title is too long for the page header)
+\markboth{\chaptermarkformat Pathogen-Induced Mortality in Plant--Rust Systems}{}
+```
+
 <!-- เรียบเรียงจาก Chapter 23: Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems (Nabeil K. G. Salama and Michael J. Jeger), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
      ต้นฉบับใช้โค้ด R แบบลูป for ในเล่มนี้เขียนเป็นฟังก์ชันเดียวที่รวม procedure 1-4 และพล็อตด้วย ggplot2
      พี่ต้นข้าว (22 พ.ย. 2026): ค่าพารามิเตอร์มาจาก procedure 1 และ Table 23.1 ของต้นฉบับ
@@ -144,7 +149,7 @@ crash_year <- res_crash |> filter(N < 0.01) |> slice_head(n = 1) |> pull(time)
 
 ด้วยค่าเริ่มต้น (@fig-baseline-dynamics A) ประชากรแกว่งเล็กน้อยในช่วงแรกแล้วเข้าสู่สมดุลที่เสถียร มีต้นปีแรก $S \approx `r sprintf("%.1f", eq_base$S)`$ ต้นแพร่เชื้อ $I \approx `r sprintf("%.1f", eq_base$I)`$ และต้นติดเมล็ด $R \approx `r sprintf("%.1f", eq_base$R)`$ ต้นปีแรกจึงมีมากกว่ากลุ่มอื่น ตามที่ต้นฉบับบรรยายไว้
 
-เมื่อต้นที่ติดเชื้อทุกต้นกลับมาแพร่เชื้อได้ ($p = 1$; @fig-baseline-dynamics B) ระบบไม่เข้าสู่สมดุล แต่เกิดการระบาดซ้ำเป็นรอบ ห่างกันเฉลี่ยราว `r round(outbreak_interval, 1)` ปี ระหว่างการระบาด ต้นที่เป็นโรคลดลงจนเกือบเป็นศูนย์ ประชากรพืชฟื้นตัว แล้วเชื้อที่เหลืออยู่เล็กน้อยก็ระบาดใหม่ ในสถานการณ์นี้ สัดส่วนต้นที่เป็นโรค ($I/N$) มีสหสัมพันธ์เชิงลบสูงสุดกับขนาดประชากรพืช $N$ ในอีก `r best_lag$lag` ปีถัดไป ($r = `r sprintf("%.2f", best_lag$r)`$) ซึ่งคล้ายกับการหน่วง 2 ปีที่สังเกตได้ใน Park Grass แบบจำลองจึงอธิบายรูปแบบนี้ได้โดยไม่ต้องมีปัจจัยภายนอก แต่ยังไม่ใช่หลักฐานว่า *P. hysterium* เป็นสาเหตุจริง
+เมื่อต้นที่ติดเชื้อทุกต้นกลับมาแพร่เชื้อได้ ($p = 1$; @fig-baseline-dynamics B) ระบบไม่เข้าสู่สมดุล แต่เกิดการระบาดซ้ำเป็นรอบ ห่างกันเฉลี่ยราว `r round(outbreak_interval, 1)` ปี ระหว่างการระบาด ต้นที่เป็นโรคลดลงจนเกือบเป็นศูนย์ ประชากรพืชฟื้นตัว แล้วเชื้อที่เหลืออยู่เล็กน้อยก็ระบาดใหม่ ในสถานการณ์นี้ สัดส่วนต้นที่เป็นโรค ($I/N$) มีสหสัมพันธ์เชิงลบสูงสุดกับขนาดประชากรพืช $N$ ในอีก `r best_lag$lag` ปีถัดไป (สัมประสิทธิ์สหสัมพันธ์ $r = `r sprintf("%.2f", best_lag$r)`$) ซึ่งคล้ายกับการหน่วง 2 ปีที่สังเกตได้ใน Park Grass แบบจำลองจึงอธิบายรูปแบบนี้ได้โดยไม่ต้องมีปัจจัยภายนอก แต่ยังไม่ใช่หลักฐานว่า *P. hysterium* เป็นสาเหตุจริง
 
 เมื่อทั้งเชื้อและพืชอยู่ในระดับสูง (@fig-baseline-dynamics C) ประชากรพืชขยายตัวเร็วในสองสามปีแรก เชื้อจึงระบาดรุนแรงจนเกือบไม่มีต้นที่ติดเมล็ด และประชากรทั้งหมดล่มสลายภายในปีที่ `r crash_year` ผลนี้ชี้ว่าการที่พืชเติบโตดีไม่ได้ช่วยให้ประชากรอยู่รอดเสมอไป ถ้าเชื้อใช้ความหนาแน่นของพืชที่สูงขึ้นแพร่ระบาดได้เร็วกว่า
 

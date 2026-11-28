@@ -1,5 +1,10 @@
 # Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis {#sec-roc-action-thresholds}
 
+```{=latex}
+% short running head for the PDF (full title is too long for the page header)
+\markboth{\chaptermarkformat Optimal Action Thresholds by ROC Analysis}{}
+```
+
 <!-- เรียบเรียงจาก Chapter 32: Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis (David H. Gent and William W. Turechek), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
      ต้นฉบับใช้ SAS กับไฟล์ FHB data set.xlsx และ Excel Solver ไฟล์ข้อมูลไม่มีในมือ ในเล่มนี้จำลองข้อมูลและคำนวณด้วย R
      พี่ต้นข้าว (22 พ.ย. 2026): ใช้ข้อสมมติของต้นฉบับว่า C_TP = C_TN = 0 ทำให้ cost ratio = C_FP / C_FN ตรงตามนิยาม
@@ -19,7 +24,7 @@
 
 ## บทนำ
 
-ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค ($p$; 0 ถึง 1) ไม่ใช่คำตอบว่าใช่หรือไม่ใช่ ตัวอย่างคือแบบจำลองการถดถอยลอจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู [@dewolf2003] ข้อมูลที่ใช้สร้างแบบจำลองแบบนี้แบ่งเป็น "กรณี" (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ "กรณีควบคุม" (controls) คือกรณีที่ไม่เป็นเช่นนั้น สถานะของแต่ละกรณีรู้แล้วและไม่ขึ้นกับ $p_T$
+ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค ($p$; 0 ถึง 1) ไม่ใช่คำตอบว่าใช่หรือไม่ใช่ ตัวอย่างคือแบบจำลองการถดถอยลอจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู [@dewolf2003] ข้อมูลที่ใช้สร้างแบบจำลองแบบนี้แบ่งเป็น "กรณี" (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ "กรณีควบคุม" (controls) คือกรณีที่ไม่เป็นเช่นนั้น ตาราง $2 \times 2$, sensitivity, specificity และ ROC curve ที่ใช้ในบทนี้อธิบายไว้แล้วใน @sec-confusion-matrix และ @sec-roc-analysis สถานะของแต่ละกรณีรู้แล้วและไม่ขึ้นกับ $p_T$
 
 คำถามในทางปฏิบัติคือ ความน่าจะเป็นเท่าใดจึงควรตัดสินใจพ่นสาร เกณฑ์ $p_T = 0.5$ เป็นเพียงทางเลือกหนึ่ง และมักไม่ใช่ทางเลือกที่ดีที่สุด [@madden2006; @gent2015] ผลลบเท็จ (ไม่พ่นแล้วโรคระบาด) มักมีต้นทุนสูงกว่าผลบวกเท็จ (พ่นโดยไม่จำเป็น) ถ้าเป็นเช่นนั้น เราควรเลือก $p_T$ ที่ให้ sensitivity สูงขึ้น โดยยอมให้ specificity ลดลง ซึ่งหมายถึง $p_T$ ที่ต่ำลง
 

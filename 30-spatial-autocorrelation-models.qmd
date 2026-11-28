@@ -1,5 +1,10 @@
 # Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables {#sec-spatial-autocorrelation-models}
 
+```{=latex}
+% short running head for the PDF (full title is too long for the page header)
+\markboth{\chaptermarkformat Spatial Autocorrelation in Disease Models}{}
+```
+
 <!-- เรียบเรียงจาก Chapter 30: Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables (Marco Pautasso), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
      ต้นฉบับใช้ SAS proc MIXED กับไฟล์ cherwinia2007.txt (fire blight ใน 793 เทศบาลของสวิตเซอร์แลนด์ ปี 2007) ซึ่งไม่มีในมือ
      ในเล่มนี้จำลองข้อมูลที่มีโครงสร้างคล้ายกัน แล้ววิเคราะห์ด้วย nlme::gls() และ ape::Moran.I()
@@ -26,7 +31,7 @@ Spatial autocorrelation คือแนวโน้มที่ข้อมู�
 2. **การแพร่ของเชื้อในระยะใกล้:** เมื่อเชื้อแพร่ระยะสั้นซ้ำหลายรอบ พืชที่อยู่ใกล้กันมักมีระดับโรคใกล้เคียงกัน
 3. **พันธุกรรมของพืชอาศัย:** พืชที่อยู่ใกล้กันอาจมีพันธุกรรมคล้ายกัน จึงอ่อนแอต่อเชื้อในระดับใกล้กัน
 
-ในทางกลับกัน ถ้าโรคถูกกำหนดโดยพาหะที่กระจายแบบสุ่ม spatial autocorrelation ของ incidence มักต่ำ ความสัมพันธ์เชิงพื้นที่จึงน่าสนใจในตัวเอง และเป็นพื้นฐานของเครื่องมืออย่าง kriging และ Moran's $I$ (ดูบทที่ว่าด้วย spatial pattern) แต่ spatial autocorrelation ก็เป็นปัญหาได้ เมื่อเราวิเคราะห์ incidence ของโรคเป็นฟังก์ชันของตัวแปรสิ่งแวดล้อม ข้อมูลที่อยู่ใกล้กันให้ข้อมูลซ้ำซ้อนบางส่วน จำนวนองศาอิสระที่แท้จริงจึงน้อยกว่าจำนวนข้อมูล และค่า P อาจชี้นำผิด ยิ่งไปกว่านั้น ถ้าตัวแปรอิสระมี spatial autocorrelation เองด้วย ค่าสัมประสิทธิ์ก็อาจผิดได้ [@dormann2007]
+ในทางกลับกัน ถ้าโรคถูกกำหนดโดยพาหะที่กระจายแบบสุ่ม spatial autocorrelation ของ incidence มักต่ำ ความสัมพันธ์เชิงพื้นที่จึงน่าสนใจในตัวเอง และเป็นพื้นฐานของเครื่องมืออย่าง kriging และ Moran's $I$ (ดู @sec-spatial-patterns และ @sec-point-patterns) แต่ spatial autocorrelation ก็เป็นปัญหาได้ เมื่อเราวิเคราะห์ incidence ของโรคเป็นฟังก์ชันของตัวแปรสิ่งแวดล้อม ข้อมูลที่อยู่ใกล้กันให้ข้อมูลซ้ำซ้อนบางส่วน จำนวนองศาอิสระที่แท้จริงจึงน้อยกว่าจำนวนข้อมูล และค่า P อาจชี้นำผิด ยิ่งไปกว่านั้น ถ้าตัวแปรอิสระมี spatial autocorrelation เองด้วย ค่าสัมประสิทธิ์ก็อาจผิดได้ [@dormann2007]
 
 วิธีแก้มีหลายวิธี [@dormann2007] ต้นฉบับใช้แบบจำลองผสมที่มีความคลาดเคลื่อนสัมพันธ์กันตามระยะทาง ซึ่งใน R ทำได้ด้วย `gls()` ของแพ็กเกจ `nlme` [@pinheiro2000]
 

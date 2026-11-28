@@ -1,4 +1,4 @@
-cons A
+cp all
 cons B
 cons C
 ch 01-key-distributions
@@ -43,4 +43,5 @@ pdf book-p301-350
 pdf book-p351-400
 pdf book-p401-450
 pdf book-p451-500
-pdf book-p501-548
+pdf book-p501-550
+pdf book-p551-588

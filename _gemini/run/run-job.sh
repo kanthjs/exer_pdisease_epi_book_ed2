@@ -33,6 +33,14 @@ $sec
 FILE TO READ (read-only; do not edit anything): _gemini/out/book-prose.md
 Read the whole file (it is long; read it in chunks until the end). Do only Pass $pass."
     out="$R/raw-03-pass$pass" ;;
+  cp)
+    body="$(sed '1,/^-->/d' $P/04-copyright.md)
+
+FILES TO READ (read-only; do not edit anything):
+- R4PDE source: _gemini/out/r4pde-source.md (each file starts with '===== R4PDE FILE: name =====')
+- Our book: _gemini/out/book-full.md (line-numbered)
+Read both files completely (in chunks until the end) before writing."
+    out="$R/raw-04-copyright" ;;
 esac
 [ -s "$out.json" ] && grep -q '| 1 |' "$out.json" && { echo "skip $out"; exit 0; }
 prompt="$(cat $P/00-common-rules.md)

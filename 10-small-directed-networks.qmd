@@ -1,5 +1,10 @@
 # Generation and Comparative Topological Analysis of Small-Size Directed Networks {#sec-directed-networks}
 
+```{=latex}
+% short running head for the PDF (full title is too long for the page header)
+\markboth{\chaptermarkformat Topology of Small Directed Networks}{}
+```
+
 <!-- เรียบเรียงจาก Chapter 10: Generation and Comparative Topological Analysis of Small-Size Directed Networks (M. Moslonka-Lefebvre and M. Pautasso), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
      ต้นฉบับใช้ Matlab กับไฟล์ฟังก์ชันที่ไม่ได้แนบมากับเล่มนี้ จึงเขียนตัวสร้างเครือข่ายใหม่ใน R ตามอัลกอริทึมที่ต้นฉบับบรรยาย และใช้ igraph คำนวณ shortest path
      พี่ต้นข้าว (22 พ.ย. 2026): ตัวสร้าง scale-free ใช้เฉพาะกฎ c และ e ของต้นฉบับ (เหมือนตัวอย่างในรูป 10.1D) จำนวนซ้ำลดจาก 100 เหลือ 50 เพื่อให้ render เร็ว

@@ -1,5 +1,10 @@
 # Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators {#sec-binary-decision-risk-indicators}
 
+```{=latex}
+% short running head for the PDF (full title is too long for the page header)
+\markboth{\chaptermarkformat Binary Decision Disease Risk Indicators}{}
+```
+
 <!-- เรียบเรียงจาก Chapter 31: Evaluating the Reliability of Binary Decision Plant Disease Risk Indicators (Odile Carisse, Tito Caffi, and Vittorio Rossi), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
      ต้นฉบับใช้ไฟล์ Excel หลายแผ่นงาน (CH31_Weather.xls, CH31_EPI.xls, CH31_UCSC.xls) เพื่อประเมินตัวชี้วัดความเสี่ยง 3 แบบของโรคราน้ำค้างองุ่น (Plasmopara viticola)
      ในเล่มนี้เขียนการคำนวณใหม่ด้วย R
@@ -30,7 +35,7 @@
 2. **ตัวชี้วัดเชิงประจักษ์ (empirical indicators):** ใช้สมการเชื่อมโยงสภาพอากาศกับองค์ประกอบของวงจรชีวิตเชื้อ เช่น แบบจำลอง EPI (*État Potentiel d'Infection*)
 3. **ตัวชี้วัดจากแบบจำลองพลวัต (dynamic simulation models):** จำลองวงจรชีวิตของเชื้ออย่างละเอียด ตั้งแต่การพักตัวของโอโอสปอร์ การงอก การสร้างสปอแรนเจียม จนถึงการปลดปล่อยซูโอสปอร์ เช่น แบบจำลอง UCSC
 
-คำถามสำคัญคือ เราจะประเมินความน่าเชื่อถือ (reliability) และ accuracy ของตัวชี้วัดเหล่านี้ได้อย่างไร
+คำถามสำคัญคือ เราจะประเมิน reliability (ความน่าเชื่อถือ) และ accuracy ของตัวชี้วัดเหล่านี้ได้อย่างไร
 
 ```{r}
 #| label: setup
@@ -43,7 +48,7 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 ## ตาราง $2 \times 2$ และดัชนีวินิจฉัย {#sec-confusion-matrix}
 
-การประเมินตัวชี้วัดเปรียบเทียบ "ผลการพยากรณ์" ($P+$, $P-$) กับ "สภาพจริงในแปลง" ($O+$, $O-$) โดย $O+$ (cases) คือกรณีที่โรคเกินระดับความเสียหาย (damage threshold) และ $O-$ (controls) คือกรณีที่โรคต่ำกว่าระดับนั้น (@tbl-confusion-layout)
+การประเมินตัวชี้วัดเปรียบเทียบ "ผลการพยากรณ์" ($P+$, $P-$) กับ "สภาพจริงในแปลง" ($O+$, $O-$) โดย $O+$ (cases) คือกรณีที่โรคเกิน damage threshold (ระดับความเสียหาย) และ $O-$ (controls) คือกรณีที่โรคต่ำกว่าระดับนั้น (@tbl-confusion-layout)
 
 | | Observed $O+$ (case) | Observed $O-$ (control) | Total |
 |---|---|---|---|
@@ -55,8 +60,8 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 ดัชนีที่คำนวณได้จากตารางนี้ ได้แก่
 
-- **Sensitivity ($Se$; ความไว):** สัดส่วนของกรณีที่โรคเกินระดับความเสียหายซึ่งตัวชี้วัดพยากรณ์ถูก $= a / (a + c)$
-- **Specificity ($Sp$; ความจำเพาะ):** สัดส่วนของกรณีที่โรคไม่เกินระดับความเสียหายซึ่งตัวชี้วัดพยากรณ์ถูก $= d / (b + d)$
+- **Sensitivity ($Se$; ความไว):** สัดส่วนของกรณีที่โรคเกิน damage threshold ซึ่งตัวชี้วัดพยากรณ์ถูก $= a / (a + c)$
+- **Specificity ($Sp$; ความจำเพาะ):** สัดส่วนของกรณีที่โรคไม่เกิน damage threshold ซึ่งตัวชี้วัดพยากรณ์ถูก $= d / (b + d)$
 - **สัดส่วนผลบวกเท็จ:** $1 - Sp = b / (b + d)$
 - **สัดส่วนผลลบเท็จ:** $1 - Se = c / (a + c)$
 - **Accuracy (สัดส่วนการจำแนกถูกทั้งหมด):** $(a + d) / N$
