@@ -458,7 +458,22 @@ ggplot(priors, aes(app_inf, linetype = Scenario)) +
   guides(linetype = guide_legend(ncol = 1))
 ```
 
-prior $N(0.3,\ \text{precision } 16)$ แทบไม่เปลี่ยน posterior เทียบกับ flat prior เพราะกว้างมากเมื่อเทียบกับข้อมูล prior $N(0.45,\ \text{precision } 400)$ ดึง posterior เข้าหา 0.45 อย่างชัดเจนและทำให้แคบลง เพราะ prior มีข้อมูลมากพอ ๆ กับหรือมากกว่าข้อมูล 6 จุด ยิ่ง precision ของ prior สูง prior ยิ่งมีน้ำหนักต่อ posterior ส่วนการเพิ่มข้อมูลเป็น 11 จุดทำให้ posterior แคบลงภายใต้ flat prior และลดอิทธิพลของ prior ที่แคบลง posterior ภายใต้ prior สองแบบจึงเข้าใกล้กันเมื่อข้อมูลมากขึ้น ซึ่งเป็นหลักทั่วไปของการวิเคราะห์แบบ Bayesian
+```{r}
+#| label: prior-summary
+#| include: false
+prior_sum <- priors |>
+  group_by(Scenario) |>
+  summarise(m = mean(app_inf), s = sd(app_inf), sigma = median(1 / sqrt(tau)))
+ps <- split(prior_sum, prior_sum$Scenario)
+p_flat6 <- ps[["6 points, prior N(0, prec 1e-6)"]]
+p_tight6 <- ps[["6 points, prior N(0.45, prec 400)"]]
+p_flat11 <- ps[["11 points, prior N(0, prec 1e-6)"]]
+p_tight11 <- ps[["11 points, prior N(0.45, prec 400)"]]
+```
+
+prior $N(0.3,\ \text{precision } 16)$ แทบไม่เปลี่ยน posterior เทียบกับ flat prior เพราะกว้างมากเมื่อเทียบกับข้อมูล prior $N(0.45,\ \text{precision } 400)$ ดึงค่าเฉลี่ยของ posterior จาก `r round(p_flat6$m, 3)` ขึ้นไปเป็น `r round(p_tight6$m, 3)` แต่ posterior ไม่ได้แคบลงอย่างที่อาจคาด กลับกว้างขึ้น (SD `r round(p_tight6$s, 3)` เทียบกับ `r round(p_flat6$s, 3)` ภายใต้ flat prior) และกว้างกว่าตัว prior เอง (SD 0.05) ด้วย นี่คืออาการของ **prior–data conflict** prior บอกว่าความชันควรอยู่ราว 0.45 ± 0.05 แต่ข้อมูล 6 จุดชี้ไปที่ราว 0.22 สองแหล่งขัดกันเกินกว่าที่ความไม่แน่นอนของแต่ละฝั่งจะรองรับได้ แบบจำลองจึงอธิบายความไม่เข้ากันด้วยการเพิ่มความแปรปรวนของ residual ค่ามัธยฐานของ $\sigma = 1/\sqrt{\tau}$ เพิ่มจาก `r round(p_flat6$sigma, 2)` เป็น `r round(p_tight6$sigma, 2)` ซึ่งทำให้ likelihood แบนลงและ posterior กว้างขึ้น ในงานจริง ถ้าพบว่า posterior ภายใต้ prior ที่มีข้อมูลกว้างกว่าภายใต้ flat prior ต้องย้อนกลับไปถามว่า prior มาจากระบบที่เทียบกันได้จริงหรือไม่
+
+ส่วนการเพิ่มข้อมูลเป็น 11 จุดทำให้ posterior แคบลงภายใต้ flat prior (SD `r round(p_flat11$s, 3)`) และลดอิทธิพลของ prior ที่ขัดกับข้อมูล ค่าเฉลี่ยของ posterior ภายใต้ prior สองแบบจึงเข้าใกล้กัน (`r round(p_flat11$m, 3)` และ `r round(p_tight11$m, 3)`) เมื่อข้อมูลมากขึ้น ข้อมูลจะมีน้ำหนักเหนือ prior ซึ่งเป็นหลักทั่วไปของการวิเคราะห์แบบ Bayesian
 
 ข้อควรสังเกตคือ ข้อมูล 11 จุดเป็นการประเมินที่ปะปนจากสองชุด จุดที่เพิ่มเข้ามาอยู่ในช่วงต้นการระบาด และความสัมพันธ์บนสเกล logit อาจไม่เป็นเส้นตรงตลอดช่วง การเพิ่มข้อมูลจึงเปลี่ยนค่าประมาณด้วย ไม่ใช่แค่ทำให้แคบลง
 
@@ -500,7 +515,7 @@ bind_rows(freq, bayes) |>
   )
 ```
 
-ค่าประมาณแบบจุดของสองวิธีเกือบเท่ากัน เพราะ prior แทบไม่มีข้อมูล posterior จึงถูกกำหนดโดย likelihood ซึ่งเป็นสิ่งเดียวกับที่ least squares ใช้ (ภายใต้ความคลาดเคลื่อนแบบ normal) ช่วงทั้งสองก็ใกล้กัน posterior SD อาจกว้างกว่า standard error เล็กน้อย เพราะการวิเคราะห์แบบ Bayesian รวมความไม่แน่นอนของ $\tau$ เข้าไปด้วย
+ค่าประมาณแบบจุดของสองวิธีเกือบเท่ากัน เพราะ prior แทบไม่มีข้อมูล posterior จึงถูกกำหนดโดย likelihood ซึ่งเป็นสิ่งเดียวกับที่ least squares ใช้ (ภายใต้ความคลาดเคลื่อนแบบ normal) ช่วงทั้งสองก็แทบเท่ากัน แต่ posterior SD (`r round(bayes$sd, 3)`) กว้างกว่า standard error (`r round(freq$sd, 3)`) ราว $\sqrt{2}$ เท่า เหตุผลคือภายใต้ flat prior posterior ของความชันมีรูปใกล้ t-distribution ที่ degrees of freedom $\nu = n - 2 = 4$ ซึ่งมี scale เท่ากับ standard error แต่หางหนา ส่วนเบี่ยงเบนมาตรฐานของ t-distribution คือ scale คูณ $\sqrt{\nu/(\nu - 2)} = \sqrt{2}$ ส่วน confidence interval แบบ frequentist ก็ใช้ t-distribution ที่ 4 degrees of freedom เช่นกัน ช่วงทั้งสองจึงตรงกัน ข้อนี้เตือนว่าเมื่อข้อมูลน้อย posterior SD กับ standard error เทียบกันตรง ๆ ไม่ได้ ให้เทียบช่วงแทน
 
 ตัวเลขใกล้กัน แต่ความหมายต่างกัน confidence interval 95% แปลว่า ถ้าทำการทดลองซ้ำหลายครั้งภายใต้สภาพเดิมทุกประการ แล้วสร้างช่วงด้วยวิธีเดียวกัน ช่วง 95% ของทั้งหมดจะครอบค่า apparent infection rate จริง ส่วน credibility interval 95% แปลว่า มีโอกาส 95% ที่ apparent infection rate อยู่ในช่วงนี้ เมื่อพิจารณาจากข้อมูลและ prior ข้อความแบบหลังคือสิ่งที่คนส่วนใหญ่อยากพูดถึงช่วงความเชื่อมั่น แต่ใช้ได้กับ credibility interval เท่านั้น
 

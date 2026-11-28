@@ -2,7 +2,7 @@
 
 <!-- เรียบเรียงจาก Chapter 20: Analysis of Population Genetic Data (N. J. Grünwald and E. M. Goss), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
      ต้นฉบับใช้ TFPGA, Arlequin, SAS และ Structure กับไฟล์ข้อมูลจากงานตีพิมพ์ ซึ่งเล่มนี้ไม่มี
-     แพ็กเกจ R เฉพาะทาง (poppr, adegenet, hierfstat, pegas) ไม่ได้ติดตั้งบนเครื่องที่เขียนบทนี้
+     ตอนเขียนบทนี้ครั้งแรก แพ็กเกจ R เฉพาะทาง (poppr, adegenet, hierfstat, pegas) ยังไม่ได้ติดตั้ง (28 พ.ย. 2026: ติดตั้ง poppr แล้ว chunk เทียบรันได้ ร้อยละ AMOVA, Phi และ I_A ตรงกับที่เขียนเอง)
      เล่มนี้จึงเขียนการวิเคราะห์หลักด้วย base R + ape และใส่โค้ด poppr ที่ทำงานเมื่อติดตั้งแพ็กเกจแล้ว (eval guard)
      ข้อมูลทุกชุดเป็นข้อมูลสมมติที่จำลองให้มีโครงสร้างคล้ายข้อมูลในต้นฉบับ (AFLP ของ Aphanomyces euteiches และ microsatellite ของ Phytophthora ramorum) -->
 
@@ -480,7 +480,7 @@ poppr.amova(gc, ~ state / year) # AMOVA
 ia(gc, sample = 499, plot = FALSE) # index of association with permutation test
 ```
 
-ผล AMOVA และ $I_A$ จาก `poppr` ตรงกับฟังก์ชันที่เขียนเองใน @sec-population-structure และ @sec-linkage-disequilibrium ทุกตำแหน่ง ซึ่งยืนยันว่าสูตรที่เขียนเองถูกต้อง ในงานจริงควรใช้ `poppr` เพราะรองรับข้อมูล diploid ค่าขาดหาย และการทดสอบอื่นอีกมาก
+ร้อยละของ variance component และค่า $\Phi$ ทุกค่าจาก `poppr` ตรงกับฟังก์ชันที่เขียนเองใน @sec-population-structure และ $I_A$ ตรงกับ @sec-linkage-disequilibrium ส่วน sum of squares และ variance component ของ `poppr` (ซึ่งเรียก `ade4::amova()`) เป็นสองเท่าของที่เราคำนวณพอดีทุกแถว เพราะสองฝั่งนิยามค่าคงที่ของระยะห่างระหว่าง haplotype ต่างกัน ค่าคงที่นี้หักล้างกันเมื่อคิดเป็นสัดส่วน จึงไม่มีผลต่อ $\Phi$ หรือร้อยละ ซึ่งเป็นค่าที่ใช้ตีความ ผลนี้ยืนยันว่าสูตรที่เขียนเองถูกต้อง เมื่อรายงานผล AMOVA จึงควรระบุซอฟต์แวร์และนิยามของระยะห่างที่ใช้ด้วย ในงานจริงควรใช้ `poppr` เพราะรองรับข้อมูล diploid ค่าขาดหาย และการทดสอบอื่นอีกมาก
 
 ---
 

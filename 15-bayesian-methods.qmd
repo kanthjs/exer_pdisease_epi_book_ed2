@@ -97,7 +97,7 @@ dispersion
 
 ตามผลนี้ ฝนรวมมีผลเชิงลบที่มีนัยสำคัญ และ CDD มีผลเชิงบวกเกือบมีนัยสำคัญ แต่ก่อนเชื่อตัวเลขเหล่านี้ ต้องดู residual deviance หารด้วย degrees of freedom ซึ่งได้ `r round(dispersion, 1)` ถ้าข้อมูลเป็น binomial จริง ค่านี้ควรใกล้ 1 ค่าที่ได้สูงกว่า 1 มาก แปลว่ามี **overdispersion** รุนแรง จำนวนผลที่ติดเชื้อแปรปรวนระหว่างสวนมากกว่าที่ binomial คาดไว้ราว `r round(dispersion)` เท่า ซึ่งสมเหตุสมผล เพราะสวนต่างกันในหลายเรื่องที่ไม่อยู่ในแบบจำลอง (พันธุ์ อายุต้น ปริมาณ inoculum การให้น้ำ) และผลในสวนเดียวกันติดเชื้อไม่เป็นอิสระต่อกัน (ดู @sec-patterns-distributions-sampling)
 
-ผลของ overdispersion คือ standard error จาก binomial ต่ำเกินจริงราว $\sqrt{`r round(dispersion, 1)`} \approx `r round(sqrt(dispersion), 1)`$ เท่า วิธีแก้แบบ frequentist ที่ง่ายที่สุดคือ quasi-binomial
+ผลของ overdispersion คือ standard error จาก binomial ต่ำเกินจริงราวรากที่สองของ dispersion วิธีแก้แบบ frequentist ที่ง่ายที่สุดคือ quasi-binomial ซึ่งคูณ standard error ด้วย $\sqrt{\hat{\phi}}$ โดย `glm()` ประมาณ $\hat{\phi}$ จาก Pearson chi-square หารด้วย degrees of freedom (ได้ `r round(sum(residuals(fit_glm, type = "pearson")^2) / df.residual(fit_glm), 1)` ใกล้กับ `r round(dispersion, 1)` จาก deviance) standard error จึงเพิ่มราว `r round(sqrt(sum(residuals(fit_glm, type = "pearson")^2) / df.residual(fit_glm)), 1)` เท่า
 
 ```{r}
 #| label: quasi-onfit
