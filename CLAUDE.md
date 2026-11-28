@@ -61,10 +61,13 @@
 คำสั่ง:
 ```bash
 quarto preview                # ดูฉบับเว็บระหว่างเขียน
-quarto render --to thai-book-pdf   # ฉบับพิมพ์ (ห้ามใช้ --to pdf ดูข้อ 6)
-quarto render                 # ทั้งหมด -> _book/
-quarto publish gh-pages       # เผยแพร่เว็บ
+quarto render --to thai-book-pdf   # ฉบับพิมพ์ (ห้ามใช้ --to pdf ดูข้อ 6) — ห้ามรันจนกว่าผู้เขียนสั่ง
+quarto render                 # ตอนนี้สร้างแค่เว็บ -> _book/
+quarto publish gh-pages --no-render   # เผยแพร่เว็บ (render ก่อน)
 ```
+- (28 พ.ย. 2026) เว็บเปิดให้อ่านแล้วที่ https://kanthjs.github.io/exer_pdisease_epi_book_ed2/ พร้อมแถบ `announcement:` และกล่องเตือนใน `index.qmd` ว่าเป็นฉบับร่าง
+  ผู้เขียนสั่ง: ยังไม่ให้ดาวน์โหลด PDF และไม่สร้าง PDF จนกว่าจะบอก ใน `_quarto.yml` จึงคอมเมนต์ `downloads: [pdf]` และ `thai-book-pdf: default` ไว้
+  ห้ามเปิดคืนหรือรัน `--to thai-book-pdf` เองจนกว่าผู้เขียนสั่ง
 
 ## 5. โครงไฟล์และข้อตกลง
 - บท: `NN-slug.qmd` เช่น `02-spatial-patterns.qmd` แล้วเพิ่มใน `chapters:` ของ `_quarto.yml`

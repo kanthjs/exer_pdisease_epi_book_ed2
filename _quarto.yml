@@ -10,9 +10,16 @@ book:
   date-format: "D MMMM YYYY"
   repo-url: https://github.com/kanthjs/exer_pdisease_epi_book_ed2
   repo-actions: [edit, issue]
-  downloads: [pdf]          # ปุ่มดาวน์โหลด PDF บนฉบับเว็บ
+  # downloads: [pdf]        # ปุ่มดาวน์โหลด PDF บนฉบับเว็บ (ปิดไว้ก่อนจนผู้เขียนสั่ง 28 พ.ย. 2026)
   search: true
   page-navigation: true     # ปุ่มบทก่อนหน้า/ถัดไป ท้ายหน้า
+  # แถบประกาศบนสุดของทุกหน้าเว็บ (ลบออกเมื่อเล่มเสร็จ)
+  announcement:
+    icon: cone-striped
+    dismissable: true
+    type: warning
+    position: below-navbar
+    content: "**ฉบับร่าง (อยู่ระหว่างปรับปรุง)** เนื้อหา ตัวอย่าง และตัวเลขบางส่วนยังไม่ผ่านการตรวจทานครบ อาจมีการเปลี่ยนแปลง แจ้งข้อผิดพลาดได้ที่ [GitHub Issues](https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues)"
   sidebar:
     style: docked           # สารบัญบทด้านซ้ายติดขอบ แบบ socviz.co
     collapse-level: 1
@@ -66,4 +73,6 @@ bibliography: references.bib
 # ค่าที่ใส่ใต้ format ด้านล่างจะทับค่าใน extension เฉพาะเล่มนี้
 format:
   thai-book-html: default
-  thai-book-pdf: default
+  # PDF ปิดไว้ก่อน (28 พ.ย. 2026) ให้ `quarto render` สร้างแค่เว็บ
+  # เปิดคืนเมื่อผู้เขียนสั่งสร้าง PDF: เอา # หน้าบรรทัดล่างออก (และ downloads ด้านบน)
+  # thai-book-pdf: default

@@ -1,5 +1,11 @@
 # Welcome {#sec-welcome .unnumbered}
 
+::: {.callout-warning appearance="simple"}
+## ฉบับร่าง อยู่ระหว่างปรับปรุง
+
+ฉบับออนไลน์นี้เปิดให้อ่านก่อนเล่มเสร็จสมบูรณ์ เนื้อหาหลายบทยังอยู่ระหว่างตรวจทาน ตัวอย่างส่วนใหญ่ใช้ข้อมูลสมมติ และอาจมีการแก้ไขทั้งคำอธิบาย สมการ และโค้ด R โดยไม่แจ้งล่วงหน้า หากพบข้อผิดพลาดหรือมีข้อเสนอแนะ แจ้งได้ที่ [GitHub Issues](https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues)
+:::
+
 ::: {.content-visible when-format="html"}
 ![](figures/cover-placeholder.svg){width="260" fig-align="left" style="float:right; margin: 0 0 1rem 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,.25);" fig-alt="Placeholder book cover"}
 :::
