@@ -162,8 +162,11 @@ c(before = nrow(aflp), after_clone_correction = sum(aflp_cc_idx))
 **genetic distance** บอกว่าประชากรต่างกันทางพันธุกรรมมากเพียงใด distance ของ Nei [@nei1972; @nei1978] เปรียบเทียบความน่าจะเป็นที่ allele สองตัวที่สุ่มมาจะเหมือนกัน ระหว่างประชากรกับภายในประชากร ให้ $x_{ak}$ และ $y_{ak}$ คือความถี่ของ allele $a$ ที่ locus $k$ ในประชากร X และ Y
 
 $$
-D = -\ln\frac{J_{XY}}{\sqrt{J_X J_Y}}, \qquad
-J_X = \overline{\sum_a x_{ak}^2}, \quad J_Y = \overline{\sum_a y_{ak}^2}, \quad J_{XY} = \overline{\sum_a x_{ak} y_{ak}}
+\begin{aligned}
+D &= -\ln\frac{J_{XY}}{\sqrt{J_X J_Y}}, \\
+J_X &= \overline{\sum_a x_{ak}^2}, \quad J_Y = \overline{\sum_a y_{ak}^2}, \\
+J_{XY} &= \overline{\sum_a x_{ak} y_{ak}}
+\end{aligned}
 $$ {#eq-nei-distance}
 
 เมื่อขีดบนคือค่าเฉลี่ยทุก locus สำหรับ dominant marker ใน diploid เราไม่เห็นความถี่ของ allele โดยตรง แต่เห็นความถี่ของแถบ ถ้าสมมติ Hardy–Weinberg equilibrium ความถี่ของ allele ที่ไม่ให้แถบ (null) ประมาณได้เป็น $q = \sqrt{1 - \text{band frequency}}$ ซึ่งเป็นค่าประมาณแบบง่ายที่สุด ต้นฉบับใช้ Taylor expansion ใน TFPGA ซึ่งลดความลำเอียงเมื่อตัวอย่างเล็ก และข้อสมมติ HWE เองก็มักไม่จริงในเชื้อที่เป็น clonal ตัวเลขจึงควรตีความเชิงเปรียบเทียบ

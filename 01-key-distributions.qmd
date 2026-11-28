@@ -9,25 +9,25 @@
 
 ## บทนำ
 
-งานระบาดวิทยาโรคพืชแทบทุกเรื่องพึ่งการแจกแจงทางสถิติ (statistical distribution) และแบบจำลองทางคณิตศาสตร์ ไม่ว่าจะเป็นการบรรยายการระบาดในเวลา รูปแบบเชิงพื้นที่ของต้นเป็นโรค หรือผลของวิธีการควบคุมโรค การแจกแจงบอกว่าตัวแปรสุ่มมีโอกาสได้ค่าใดค่าหนึ่ง (หรือตกในช่วงใด) มากน้อยเพียงใด
+งานระบาดวิทยาโรคพืชแทบทุกเรื่องพึ่งการแจกแจงทางสถิติ (statistical distribution) และแบบจำลองทางคณิตศาสตร์ ไม่ว่าจะเป็นการบรรยายการระบาดในเวลา spatial pattern (รูปแบบเชิงพื้นที่) ของต้นเป็นโรค หรือผลของวิธีการควบคุมโรค การแจกแจงบอกว่าตัวแปรสุ่มมีโอกาสได้ค่าใดค่าหนึ่ง (หรือตกในช่วงใด) มากน้อยเพียงใด
 
 เราใช้การแจกแจงด้วยเหตุผลหลักสองข้อ ข้อแรกคือย่อข้อมูลจำนวนมากให้เหลือพารามิเตอร์ไม่กี่ตัว ข้อสองคือทำให้การทดสอบสมมติฐานและการประมาณช่วงความเชื่อมั่นง่ายขึ้น เมื่อข้อมูลไม่เป็นไปตาม normal distribution generalized linear model (GLM) ช่วยได้ เพราะยอมให้ตัวแปรตอบสนองมีการแจกแจงแบบ Poisson หรือ binomial ได้โดยตรง
 
-ในทำนองเดียวกัน การสร้างแบบจำลองทางระบาดวิทยามักเป็นการปรับแบบจำลองเข้ากับข้อมูล เช่น ปรับ exponential model กับความน่าจะเป็นที่สปอร์ปลิวไปถึงระยะต่าง ๆ จากแหล่งเชื้อ หรือปรับ logistic model กับความรุนแรงของโรคตามเวลา แล้วนำพารามิเตอร์ที่ได้ไปเปรียบเทียบระหว่างกรรมวิธี
+ในทำนองเดียวกัน การสร้างแบบจำลองทางระบาดวิทยามักเป็นการปรับแบบจำลองเข้ากับข้อมูล เช่น ปรับ exponential model กับความน่าจะเป็นที่สปอร์ปลิวไปถึงระยะต่าง ๆ จากแหล่งเชื้อ หรือปรับ logistic model กับ severity (ความรุนแรงของโรค) ของโรค ตามเวลา แล้วนำพารามิเตอร์ที่ได้ไปเปรียบเทียบระหว่างกรรมวิธี
 
 บทนี้แนะนำการแจกแจงและแบบจำลองที่ใช้บ่อยที่สุดในระบาดวิทยาโรคพืช (@tbl-dist) และใช้ R สำรวจว่าเมื่อเปลี่ยนพารามิเตอร์แล้วรูปร่างของการแจกแจงเปลี่ยนไปอย่างไร
 
-| การแจกแจง/แบบจำลอง | ชนิดของค่า | พารามิเตอร์ | ฟังก์ชันใน R |
+| Distribution/model | Values | Parameters | R functions |
 |---|---|---|---|
-| normal | ต่อเนื่อง, $-\infty$ ถึง $\infty$ | $\mu$, $\sigma$ | `dnorm`, `rnorm` |
-| Poisson | จำนวนเต็ม $\ge 0$ | $\lambda$ | `dpois`, `rpois` |
-| binomial | จำนวนเต็ม $0$ ถึง $n$ | $n$, $p$ | `dbinom`, `rbinom` |
-| exponential | ต่อเนื่อง $\ge 0$ | $\lambda$ | `dexp`, `rexp` |
-| logistic model | ต่อเนื่อง $0$ ถึง $K$ | $K$, $y_0$, $r$ | เขียนสูตรเอง |
-| beta | ต่อเนื่อง $0$ ถึง $1$ | $\alpha$, $\beta$ | `dbeta`, `rbeta` |
-| beta-binomial | จำนวนเต็ม $0$ ถึง $n$ | $n$, $\alpha$, $\beta$ | เขียนสูตรเอง |
+| normal | continuous, $-\infty$ to $\infty$ | $\mu$, $\sigma$ | `dnorm`, `rnorm` |
+| Poisson | integer $\ge 0$ | $\lambda$ | `dpois`, `rpois` |
+| binomial | integer $0$ to $n$ | $n$, $p$ | `dbinom`, `rbinom` |
+| exponential | continuous $\ge 0$ | $\lambda$ | `dexp`, `rexp` |
+| logistic model | continuous $0$ to $K$ | $K$, $y_0$, $r$ | written by hand |
+| beta | continuous $0$ to $1$ | $\alpha$, $\beta$ | `dbeta`, `rbeta` |
+| beta-binomial | integer $0$ to $n$ | $n$, $\alpha$, $\beta$ | written by hand |
 
-: การแจกแจงและแบบจำลองหลักในบทนี้ {#tbl-dist}
+: Main distributions and models in this chapter. {#tbl-dist}
 
 ฟังก์ชันการแจกแจงใน R ใช้อักษรนำหน้าเป็นระบบ: `d` คือฟังก์ชันความน่าจะเป็น (density/mass) `p` คือความน่าจะเป็นสะสม `q` คือควอนไทล์ และ `r` คือการสุ่มค่า
 
@@ -35,8 +35,8 @@
 
 ```{r}
 #| label: setup
-set.seed(2026)   # ให้ผลการสุ่มเหมือนเดิมทุกครั้งที่รัน
-n_sim <- 10000   # จำนวนค่าที่สุ่มในแต่ละตัวอย่าง
+set.seed(2026)   # same random draws on every run
+n_sim <- 10000   # number of draws per sample
 ```
 
 ## normal distribution {#sec-normal}
@@ -53,7 +53,7 @@ $$
 
 ```{r}
 #| label: fig-normal-hist
-#| fig-cap: "ฮิสโทแกรมของค่าที่สุ่มจาก normal distribution 10,000 ค่า ที่ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานต่างกัน"
+#| fig-cap: "Histograms of 10,000 random draws from normal distributions with different means and standard deviations"
 #| fig-height: 6
 pars <- expand.grid(sd = c(1, 3), mean = c(0, 5))
 op <- par(mfrow = c(2, 2))
@@ -61,7 +61,7 @@ for (i in seq_len(nrow(pars))) {
   hist(rnorm(n_sim, mean = pars$mean[i], sd = pars$sd[i]),
        breaks = -25:25, xlim = c(-20, 20), ylim = c(0, 4000),
        main = sprintf("mean = %g, sd = %g", pars$mean[i], pars$sd[i]),
-       xlab = "x", ylab = "ความถี่", col = "grey80")
+       xlab = "x", ylab = "Frequency", col = "grey80")
 }
 par(op)
 ```
@@ -70,7 +70,7 @@ par(op)
 
 ```{r}
 #| label: fig-normal-curve
-#| fig-cap: "ฟังก์ชันความหนาแน่นของ normal distribution เส้นทึบ sd = 1 เส้นประ sd = 3"
+#| fig-cap: "Normal probability density functions: solid line sd = 1, dashed line sd = 3"
 curve(dnorm(x, mean = 0, sd = 1), from = -15, to = 15,
       ylim = c(0, 0.4), xlab = "x", ylab = "f(x)", lwd = 2)
 curve(dnorm(x, mean = 5, sd = 1), add = TRUE, lwd = 2, col = "firebrick")
@@ -85,7 +85,7 @@ normal distribution สมมาตรเสมอ และให้ควา�
 
 ```{r}
 #| label: normal-check
-y <- rnorm(30, mean = 4.5, sd = 0.6)   # ข้อมูลสมมติ: ผลผลิต (ตัน/เฮกตาร์) 30 แปลง
+y <- rnorm(30, mean = 4.5, sd = 0.6)   # hypothetical data: yield (t/ha) of 30 plots
 shapiro.test(y)
 ```
 
@@ -97,17 +97,17 @@ $$
 P(X = x) = \frac{\lambda^x e^{-\lambda}}{x!}, \qquad x = 0, 1, 2, \ldots
 $$
 
-สมมติฐานเบื้องหลังคือเหตุการณ์เกิดขึ้นอย่างสุ่มและเป็นอิสระต่อกัน Poisson จึงเป็นแบบจำลองอ้างอิงของรูปแบบเชิงพื้นที่แบบสุ่ม เมื่อข้อมูลจริงมีความแปรปรวนมากกว่าค่าเฉลี่ยชัดเจน (overdispersion) แสดงว่าโรคเกาะกลุ่ม
+สมมติฐานเบื้องหลังคือเหตุการณ์เกิดขึ้นอย่างสุ่มและเป็นอิสระต่อกัน Poisson จึงเป็นแบบจำลองอ้างอิงของ spatial pattern แบบสุ่ม เมื่อข้อมูลจริงมีความแปรปรวนมากกว่าค่าเฉลี่ยชัดเจน (overdispersion) แสดงว่าโรคเกาะกลุ่ม
 
 ```{r}
 #| label: fig-poisson
-#| fig-cap: "ความน่าจะเป็นของ Poisson distribution ที่ค่า λ ต่าง ๆ แต่ละแท่งคือค่าจำนวนเต็มหนึ่งค่า"
+#| fig-cap: "Poisson probabilities for different values of λ; each bar is one integer value"
 #| fig-height: 6
 op <- par(mfrow = c(2, 2))
 for (lam in c(0.7, 3, 10, 25)) {
   x <- 0:45
   plot(x, dpois(x, lambda = lam), type = "h", lwd = 2,
-       ylim = c(0, 0.5), xlab = "จำนวนแผลต่อใบ", ylab = "P(X = x)",
+       ylim = c(0, 0.5), xlab = "Lesions per leaf", ylab = "P(X = x)",
        main = bquote(lambda == .(lam)))
 }
 par(op)
@@ -135,19 +135,19 @@ $$
 
 ```{r}
 #| label: fig-binomial
-#| fig-cap: "binomial distribution ของจำนวนต้นเป็นโรคในหน่วยสุ่มขนาด n = 20 ต้น ที่ความน่าจะเป็นติดเชื้อต่างกัน"
+#| fig-cap: "Binomial distribution of the number of diseased plants in a sampling unit of n = 20 plants for different infection probabilities"
 #| fig-height: 6
 op <- par(mfrow = c(2, 2))
 x <- 0:20
 for (p in c(0.05, 0.2, 0.5, 0.9)) {
   plot(x, dbinom(x, size = 20, prob = p), type = "h", lwd = 2,
-       ylim = c(0, 0.4), xlab = "จำนวนต้นเป็นโรค", ylab = "P(X = x)",
+       ylim = c(0, 0.4), xlab = "Diseased plants", ylab = "P(X = x)",
        main = paste("n = 20, p =", p))
 }
 par(op)
 ```
 
-เมื่อ $n$ มากและ $p$ อยู่ระดับกลาง binomial distribution จะใกล้ normal distribution แต่ที่ $p$ ใกล้ 0 หรือ 1 จะเบ้มาก การวิเคราะห์ข้อมูลอุบัติการณ์ของโรค (disease incidence) จึงควรใช้ GLM แบบ binomial (`glm(..., family = binomial)`) แทนการถือว่าสัดส่วนมี normal distribution
+เมื่อ $n$ มากและ $p$ อยู่ระดับกลาง binomial distribution จะใกล้ normal distribution แต่ที่ $p$ ใกล้ 0 หรือ 1 จะเบ้มาก การวิเคราะห์ข้อมูล disease incidence (อุบัติการณ์ของโรค) จึงควรใช้ GLM แบบ binomial (`glm(..., family = binomial)`) แทนการถือว่าสัดส่วนมี normal distribution
 
 ## exponential distribution และ exponential model {#sec-exponential}
 
@@ -161,14 +161,14 @@ $$
 
 ```{r}
 #| label: fig-exp-hist
-#| fig-cap: "ฮิสโทแกรมของระยะทางที่สุ่มจาก exponential distribution ที่อัตราต่างกัน"
+#| fig-cap: "Histograms of distances drawn from exponential distributions with different rates"
 #| fig-height: 6
 op <- par(mfrow = c(2, 2))
 for (rate in c(0.1, 0.2, 0.3, 0.4)) {
   d <- rexp(n_sim, rate = rate)
   hist(d[d <= 100], breaks = seq(0, 100, 5), ylim = c(0, 10000),
-       main = paste("rate =", rate), xlab = "ระยะทางจากแหล่งเชื้อ (m)",
-       ylab = "ความถี่", col = "grey80")
+       main = paste("rate =", rate), xlab = "Distance from inoculum source (m)",
+       ylab = "Frequency", col = "grey80")
 }
 par(op)
 ```
@@ -177,10 +177,10 @@ par(op)
 
 ```{r}
 #| label: fig-exp-curve
-#| fig-cap: "ฟังก์ชันความหนาแน่น f(x) ที่ลดลง และความน่าจะเป็นสะสม F(x) ที่เพิ่มขึ้น ของ exponential distribution λ = 0.5"
+#| fig-cap: "Decreasing density f(x) and increasing cumulative probability F(x) of an exponential distribution with λ = 0.5"
 lambda <- 0.5
 curve(dexp(x, rate = lambda), from = 0, to = 15, ylim = c(0, 1),
-      xlab = "x", ylab = "ค่า", lwd = 2)
+      xlab = "x", ylab = "Value", lwd = 2)
 curve(pexp(x, rate = lambda), add = TRUE, lwd = 2, lty = 2)
 legend("right", bty = "n", lwd = 2, lty = 1:2, legend = c("f(x)", "F(x)"))
 ```
@@ -199,10 +199,10 @@ $$
 
 ```{r}
 #| label: fig-logistic
-#| fig-cap: "logistic model ที่ K = 100 และ y0 = 5 เมื่ออัตราการเพิ่ม r ต่างกัน"
+#| fig-cap: "Logistic model with K = 100 and y0 = 5 for different rates r"
 logistic <- function(t, K, y0, r) K * y0 * exp(r * t) / (K + y0 * (exp(r * t) - 1))
 curve(logistic(x, K = 100, y0 = 5, r = 0.5), from = 0, to = 20,
-      ylim = c(0, 100), xlab = "เวลา", ylab = "ระดับโรค (%)", lwd = 2)
+      ylim = c(0, 100), xlab = "Time", ylab = "Disease (%)", lwd = 2)
 curve(logistic(x, K = 100, y0 = 5, r = 1), add = TRUE, lwd = 2, lty = 2)
 curve(logistic(x, K = 100, y0 = 5, r = 2), add = TRUE, lwd = 2, lty = 3)
 legend("bottomright", bty = "n", lwd = 2, lty = 1:3,
@@ -211,7 +211,7 @@ legend("bottomright", bty = "n", lwd = 2, lty = 1:3,
 
 ## beta และ beta-binomial distribution {#sec-beta}
 
-ข้อมูลอุบัติการณ์จริงมักแปรปรวนมากกว่าที่ binomial distribution คาดไว้ เพราะต้นเป็นโรคเกาะกลุ่ม ความน่าจะเป็นติดเชื้อ $p$ จึงไม่คงที่ระหว่างหน่วยสุ่ม beta-binomial distribution จัดการเรื่องนี้โดยให้ $p$ เองเป็นตัวแปรสุ่มที่มี beta distribution
+ข้อมูล incidence จริงมักแปรปรวนมากกว่าที่ binomial distribution คาดไว้ เพราะต้นเป็นโรคเกาะกลุ่ม ความน่าจะเป็นติดเชื้อ $p$ จึงไม่คงที่ระหว่างหน่วยสุ่ม beta-binomial distribution จัดการเรื่องนี้โดยให้ $p$ เองเป็นตัวแปรสุ่มที่มี beta distribution
 
 beta distribution มีค่าระหว่าง 0 ถึง 1 และมีพารามิเตอร์รูปร่างสองตัว $\alpha$ และ $\beta$
 
@@ -223,7 +223,7 @@ $$
 
 ```{r}
 #| label: fig-beta
-#| fig-cap: "ฟังก์ชันความหนาแน่นของ beta distribution ที่พารามิเตอร์รูปร่างต่างกัน"
+#| fig-cap: "Beta probability density functions with different shape parameters"
 #| fig-height: 6
 shapes <- list(c(1, 1), c(1, 5), c(5, 1), c(5, 5))
 op <- par(mfrow = c(2, 2))
@@ -243,13 +243,13 @@ $$
 
 ```{r}
 #| label: fig-betabinom
-#| fig-cap: "เปรียบเทียบ binomial กับ beta-binomial ที่ค่าเฉลี่ยเท่ากัน (n = 20, p = 0.2) beta-binomial มีหางยาวกว่า สะท้อนการเกาะกลุ่มของโรค"
+#| fig-cap: "Binomial versus beta-binomial with the same mean (n = 20, p = 0.2); the beta-binomial has a longer tail, reflecting aggregation of disease"
 dbetabinom <- function(x, n, a, b) choose(n, x) * beta(x + a, n - x + b) / beta(a, b)
 x <- 0:20
 bin <- dbinom(x, size = 20, prob = 0.2)
 bb  <- dbetabinom(x, n = 20, a = 1, b = 4)    # E(p) = 1/(1+4) = 0.2
 barplot(rbind(bin, bb), beside = TRUE, names.arg = x,
-        col = c("grey40", "grey80"), xlab = "จำนวนต้นเป็นโรคจาก 20 ต้น",
+        col = c("grey40", "grey80"), xlab = "Diseased plants out of 20",
         ylab = "P(X = x)", legend.text = c("binomial", "beta-binomial"),
         args.legend = list(bty = "n"))
 ```
@@ -265,7 +265,7 @@ rbind(binomial      = c(mean = mean(x_bin), var = var(x_bin)),
       beta_binomial = c(mean = mean(x_bb),  var = var(x_bb)))
 ```
 
-ค่าเฉลี่ยใกล้กัน แต่ความแปรปรวนของ beta-binomial สูงกว่ามาก นี่คือหลักการเบื้องหลังการวัดการเกาะกลุ่มของอุบัติการณ์ของโรคที่จะพบในบทต่อ ๆ ไป
+ค่าเฉลี่ยใกล้กัน แต่ความแปรปรวนของ beta-binomial สูงกว่ามาก นี่คือหลักการเบื้องหลังการวัดการเกาะกลุ่มของ incidence ของโรคที่จะพบในบทต่อ ๆ ไป
 
 ## แบบฝึกหัด {#sec-ch1-exercises}
 

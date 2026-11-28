@@ -15,3 +15,6 @@ Thumbs.db
 
 **/*.quarto_ipynb
 /site_libs/
+/_gemini/out/
+/_gemini/reports/raw-*
+/_gemini/run/*.log

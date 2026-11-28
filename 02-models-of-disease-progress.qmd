@@ -17,7 +17,7 @@
 
 การระบาดของโรคพืชคือการเปลี่ยนแปลงของระดับโรคในประชากรพืชอาศัยตามเวลาและพื้นที่ การติดตามระดับโรคตามเวลาทำให้เราได้ **เส้นการพัฒนาของโรค** (disease progress curve; DPC) ซึ่งเป็นข้อมูลพื้นฐานที่สุดในการศึกษาระบาดวิทยาเชิงเวลา (temporal epidemiology) 
 
-อย่างไรก็ดี ข้อมูลดิบที่บันทึกจากการสำรวจหรือการทดลอง เช่น ระดับความรุนแรงของโรค (disease severity) หรืออุบัติการณ์ของโรค (disease incidence) ในแต่ละวันหลังปลูก มีความผันแปรและยากต่อการนำมาเปรียบเทียบระหว่างกรรมวิธี การใช้ **แบบจำลองการเติบโตของประชากร** (growth curve models) ช่วยให้เรา:
+อย่างไรก็ดี ข้อมูลดิบที่บันทึกจากการสำรวจหรือการทดลอง เช่น ระดับ disease severity (ความรุนแรงของโรค) หรือ disease incidence (อุบัติการณ์ของโรค) ในแต่ละวันหลังปลูก มีความผันแปรและยากต่อการนำมาเปรียบเทียบระหว่างกรรมวิธี การใช้ **แบบจำลองการเติบโตของประชากร** (growth curve models) ช่วยให้เรา:
 
 1. ย่อข้อมูลตลอดช่วงเวลาการระบาดให้เหลือพารามิเตอร์ทางชีววิทยาเพียงไม่กี่ตัว เช่น ระดับโรคเริ่มต้น ($y_0$) และอัตราการเพิ่มของโรค ($r$)
 2. ตีความและเปรียบเทียบกลไกการระบาดระหว่างแปลง พันธุ์พืช สภาพอากาศ หรือสารควบคุมโรค
@@ -25,14 +25,14 @@
 
 ในบทนี้ เราจะศึกษาแบบจำลองคลาสสิก 4 แบบที่ใช้บ่อยที่สุดในทางระบาดวิทยาโรคพืช (@tbl-models-summary) การแปลงรูปเชิงเส้น (linear transformation) และการปรับแบบจำลองด้วย R ทั้งวิธีเชิงเส้น (`lm`) และวิธีไม่เชิงเส้น (`nls` และ `epifitter`)
 
-| แบบจำลอง | อัตราการเพิ่มสัมบูรณ์ ($dy/dt$) | สมการปริพันธ์ $y(t)$ | รูปร่างของเส้นโค้ง | ตัวอย่างระบบโรคที่พบบ่อย |
+| Model | Absolute rate ($dy/dt$) | Integrated form $y(t)$ | Curve shape | Typical pathosystems |
 |---|---|---|---|---|
-| Monomolecular | $r_M (1 - y)$ | $1 - (1 - y_0)e^{-r_M t}$ | เว้าลง (concave) ไม่มีจุดเปลี่ยนเว้า | โรควงจรเดี่ยว (monocyclic), โรคในดิน, ไวรัสแมลงพาหะ |
-| Exponential | $r_E y$ | $y_0 e^{r_E t}$ | ชันขึ้นต่อเนื่องรูปตัว J | ช่วงต้นของการระบาดแบบหลายวงจร |
-| Logistic | $r_L y(1 - y)$ | $\frac{1}{1 + \left(\frac{1 - y_0}{y_0}\right)e^{-r_L t}}$ | รูปตัว S สมมาตร (จุดเปลี่ยนเว้า $y = 0.5$) | โรคหลายวงจร (polycyclic) เช่น ใบไหม้ข้าว |
-| Gompertz | $r_G y \ln(1/y)$ | $\exp[\ln(y_0)e^{-r_G t}]$ | รูปตัว S ไม่สมมาตร (จุดเปลี่ยนเว้า $y = 1/e \approx 0.37$) | โรคหลายวงจรที่อัตราสัมพัทธ์ลดลงต่อเนื่องตลอดการระบาด |
+| Monomolecular | $r_M (1 - y)$ | $1 - (1 - y_0)e^{-r_M t}$ | concave, no inflection point | monocyclic diseases, soilborne diseases, vector-borne viruses |
+| Exponential | $r_E y$ | $y_0 e^{r_E t}$ | J-shaped, ever steeper | early phase of polycyclic epidemics |
+| Logistic | $r_L y(1 - y)$ | $\frac{1}{1 + \left(\frac{1 - y_0}{y_0}\right)e^{-r_L t}}$ | symmetric S-shape (inflection at $y = 0.5$) | polycyclic diseases such as rice blast |
+| Gompertz | $r_G y \ln(1/y)$ | $\exp[\ln(y_0)e^{-r_G t}]$ | asymmetric S-shape (inflection at $y = 1/e \approx 0.37$) | polycyclic diseases whose relative rate declines throughout the epidemic |
 
-: สรุปแบบจำลองการพัฒนาของโรคหลัก 4 แบบ {#tbl-models-summary}
+: The four main disease progress models. {#tbl-models-summary}
 
 ```{r}
 #| label: setup
@@ -41,7 +41,7 @@
 library(tidyverse)
 library(epifitter)
 
-# กำหนดสไตล์กราฟมาตรฐาน
+# default plot style
 theme_set(theme_minimal(base_family = "Google Sans"))
 ```
 
@@ -173,14 +173,14 @@ $$
 
 ```{r}
 #| label: fig-sim-curves
-#| fig-cap: "เปรียบเทียบเส้นการพัฒนาของโรค y(t) (ซ้าย) และอัตราการเพิ่มสัมบูรณ์ dy/dt (ขวา) ของแบบจำลองทั้ง 4 แบบ เมื่อกำหนด y0 = 0.01 และเวลา 0 ถึง 50 วัน"
+#| fig-cap: "Disease progress y(t) (left) and absolute rate dy/dt (right) of the four models with y0 = 0.01 over 0 to 50 days"
 #| fig-width: 9
 #| fig-height: 7
 
 time <- seq(0, 50, by = 0.5)
 y0 <- 0.01
 
-# ฟังก์ชันคำนวณ y(t) และ dy/dt
+# compute y(t) and dy/dt
 df_sim <- tibble(t = time) |> 
   mutate(
     # Monomolecular (r = 0.08)
@@ -352,14 +352,14 @@ $$
 
 เมื่อ $\beta_1$ คือพารามิเตอร์อัตรา ($r$) และ $\beta_0$ คือจุดตัดแกนที่สัมพันธ์กับ $y_0$ (@tbl-transformations)
 
-| แบบจำลอง | การแปลงรูป $y^*$ | รูปสมการเชิงเส้น | พารามิเตอร์ความชัน | พารามิเตอร์จุดตัด |
+| Model | Transformation $y^*$ | Linear form | Slope | Intercept |
 |---|---|---|---|---|
 | Monomolecular | $\ln\left(\frac{1}{1 - y}\right)$ | $\ln\left(\frac{1}{1 - y_0}\right) + r_M t$ | $r_M$ | $\ln\left(\frac{1}{1 - y_0}\right)$ |
 | Exponential | $\ln(y)$ | $\ln(y_0) + r_E t$ | $r_E$ | $\ln(y_0)$ |
 | Logistic | $\ln\left(\frac{y}{1 - y}\right)$ (Logit) | $\text{logit}(y_0) + r_L t$ | $r_L$ | $\text{logit}(y_0)$ |
 | Gompertz | $-\ln(-\ln(y))$ (Gomit) | $-\ln(-\ln(y_0)) + r_G t$ | $r_G$ | $-\ln(-\ln(y_0))$ |
 
-: การแปลงรูปเชิงเส้นของแบบจำลองการพัฒนาของโรคทั้งสี่แบบ {#tbl-transformations}
+: Linearizing transformations of the four disease progress models. {#tbl-transformations}
 
 ::: {.callout-warning}
 ### ข้อจำกัดทางคณิตศาสตร์ของการแปลงรูป
@@ -375,13 +375,13 @@ $$
 
 ## การวิเคราะห์ข้อมูลโรคพืชด้วย R {#sec-fitting-example}
 
-เพื่อสาธิตการใช้งานจริง เราจะใช้ชุดข้อมูลการระบาดของโรคราแป้ง (`PowderyMildew`) ที่มีอยู่ในแพ็กเกจ `epifitter` ซึ่งบันทึกค่าความรุนแรงของโรคตามเวลา (วัน) ภายใต้ระบบการให้น้ำแบบต่าง ๆ
+เพื่อสาธิตการใช้งานจริง เราจะใช้ชุดข้อมูลการระบาดของโรคราแป้ง (`PowderyMildew`) ที่มีอยู่ในแพ็กเกจ `epifitter` ซึ่งบันทึกค่า severity ของโรคตามเวลา (วัน) ภายใต้ระบบการให้น้ำแบบต่าง ๆ
 
 ```{r}
 #| label: data-prep
 data("PowderyMildew")
 
-# คัดเลือกเฉพาะแปลง Drip ชนิด High moisture ซ้ำที่ 1 มาสาธิต
+# demo: Drip, High moisture, block 1 only
 df_demo <- PowderyMildew |> 
   filter(irrigation_type == "Drip", moisture == "High moisture", block == 1) |> 
   select(time, sev)
@@ -391,7 +391,7 @@ df_demo
 
 ```{r}
 #| label: fig-pm-raw
-#| fig-cap: "ความรุนแรงของโรคราแป้งตามเวลาในแปลงสาธิต"
+#| fig-cap: "Powdery mildew severity over time in the demonstration plot"
 #| fig-width: 6
 #| fig-height: 4
 ggplot(df_demo, aes(x = time, y = sev)) +
@@ -415,7 +415,7 @@ fit_all_lin
 
 ```{r}
 #| label: fig-fit-lin-plot
-#| fig-cap: "การฟิตเส้นตรงบนสเกลแปลงรูปของแบบจำลองทั้ง 4 แบบ"
+#| fig-cap: "Straight-line fits on the transformed scales of the four models"
 #| fig-width: 8
 #| fig-height: 6
 plot_fit(fit_all_lin)
@@ -441,7 +441,7 @@ fit_all_nlin
 
 ```{r}
 #| label: fig-fit-nlin-plot
-#| fig-cap: "การฟิตเส้นโค้งแบบจำลองไม่เชิงเส้นบนสเกลเดิม (0-1)"
+#| fig-cap: "Nonlinear model fits on the original scale (0-1)"
 #| fig-width: 8
 #| fig-height: 6
 plot_fit(fit_all_nlin)

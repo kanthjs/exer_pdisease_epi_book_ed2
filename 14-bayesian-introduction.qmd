@@ -47,7 +47,7 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 ## ข้อมูลและแบบจำลอง {#sec-bayes-model}
 
-ข้อมูลเป็นความรุนแรงของโรคใบไหม้ (late blight, *Phytophthora infestans*) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate [@vanderplank1963]
+ข้อมูลเป็น severity (ความรุนแรงของโรค) ของโรคใบไหม้ (late blight, *Phytophthora infestans*) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate [@vanderplank1963]
 
 ```{r}
 #| label: blight-data

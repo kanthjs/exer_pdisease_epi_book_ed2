@@ -11,7 +11,7 @@
 
 นอกเหนือจากการเปลี่ยนแปลงของระดับโรคตามเวลา (@sec-models-of-disease-progress และ @sec-visualizing-describing-dpc) มิติเชิงพื้นที่ (spatial pattern) เป็นอีกหนึ่งเสาหลักที่บอกเล่าชีววิทยาและพฤติกรรมการระบาดของเชื้อก่อโรค
 
-รูปแบบเชิงพื้นที่ (spatial pattern) ของพืชที่เป็นโรคในแปลงจำแนกได้เป็น 3 รูปแบบหลัก (@tbl-spatial-types):
+spatial pattern (รูปแบบเชิงพื้นที่) ของพืชที่เป็นโรคในแปลงจำแนกได้เป็น 3 รูปแบบหลัก (@tbl-spatial-types):
 1. **แบบสุ่ม (Random pattern):** การเกิดโรคในแต่ละจุดเป็นอิสระต่อกัน มักพบเมื่อเชื้อแพร่กระจายมาจากแหล่งเชื้อภายนอกแปลงในระยะไกลผ่านกระแสลมปั่นป่วน หรือมีแมลงพาหะที่บินสุ่มเข้าสู่แปลง
 2. **แบบเกาะกลุ่ม (Aggregated / Clustered pattern):** พืชที่เป็นโรคอยู่ใกล้ชิดกันมากกว่าที่ควรจะเป็นตามการสุ่ม มักพบในโรคที่มีการแพร่กระจายระยะใกล้ (secondary spread) จากต้นติดเชื้อสู่ต้นข้างเคียงผ่านหยดน้ำฝนกระเด็น หรือเชื้อก่อโรคที่อาศัยอยู่ในดินเป็นหย่อม เช่น โรคกาบใบแห้งข้าว
 3. **แบบสม่ำเสมอ (Uniform / Regular pattern):** จุดที่เป็นโรคมีระยะห่างเท่า ๆ กันอย่างเป็นระเบียบ พบได้ยากมากในธรรมชาติ แต่มักเกิดจากการจัดการของมนุษย์
@@ -43,13 +43,13 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 ในทางระบาดวิทยา ข้อมูลเชิงพื้นที่จำแนกตามลักษณะการเก็บได้เป็น:
 1. **Point pattern data:** ตำแหน่งพิกัดทางภูมิศาสตร์ ($x, y$) ของต้นพืชที่เป็นโรค
-2. **Mapped lattice / Quadrat data:** ข้อมูลจำนวนต้นเป็นโรคหรืออุบัติการณ์ที่บันทึกเป็นตารางกริด (แถวและคอลัมน์)
+2. **Mapped lattice / Quadrat data:** ข้อมูลจำนวนต้นเป็นโรคหรือ incidence (อุบัติการณ์) ที่บันทึกเป็นตารางกริด (แถวและคอลัมน์)
 
 ในแพ็กเกจ `r4pde` มีชุดข้อมูลจำลองตำแหน่งเชิงพื้นที่ 2 ชุดคือ `SpatialRandom` (การระบาดแบบสุ่ม) และ `SpatialAggregated` (การระบาดแบบเกาะกลุ่ม)
 
 ```{r}
 #| label: fig-point-patterns
-#| fig-cap: "เปรียบเทียบแผนที่จุดระหว่างรูปแบบการเกิดโรคแบบสุ่ม (ซ้าย) และแบบเกาะกลุ่ม (ขวา)"
+#| fig-cap: "Point maps of random (left) and aggregated (right) disease patterns"
 #| fig-width: 9
 #| fig-height: 4.5
 data("SpatialRandom")
@@ -109,12 +109,12 @@ $$ {#eq-runs-moments}
 
 ```{r}
 #| label: runs-test-demo
-# ข้อมูลจำลองแถวพืช 30 ต้น: แบบสุ่ม vs แบบเกาะกลุ่ม
+# hypothetical row of 30 plants: random vs aggregated
 set.seed(42)
 row_random <- rbinom(30, size = 1, prob = 0.3)
 row_clustered <- c(rep(0, 8), rep(1, 7), rep(0, 10), rep(1, 5))
 
-# รัน ordinary runs test
+# ordinary runs test
 res_rand <- oruns_test(row_random)
 res_clust <- oruns_test(row_clustered)
 
@@ -148,16 +148,16 @@ tibble(
 
 ```{r}
 #| label: join-count-demo
-# สร้างเมทริกซ์แปลงข้าว 10 x 10 ต้น ที่มีหย่อมโรคตรงมุมแปลง
+# 10 x 10 rice plot with a disease patch in one corner
 field_grid <- matrix(0, nrow = 10, ncol = 10)
 field_grid[1:4, 1:4] <- 1
 field_grid[7:9, 7:9] <- 1
 
-# แสดงแผนผังแปลง
+# show the plot map
 image(1:10, 1:10, field_grid, col = c("white", "black"), 
       xlab = "Column", ylab = "Row", main = "Rice Field Lattice Map")
 
-# ทดสอบ Join count ด้วย r4pde
+# join count test with r4pde
 jc_res <- join_count(field_grid)
 jc_res
 ```
@@ -166,7 +166,7 @@ jc_res
 
 ## ดัชนีการเกาะกลุ่มเชิงพื้นที่ (Aggregation Indices) ด้วย `epiphy` {#sec-agg-indices}
 
-สำหรับข้อมูลการนับ (count) หรืออุบัติการณ์ (incidence) ในแปลงย่อย (quadrats) แพ็กเกจ `epiphy` มีฟังก์ชัน `agg_index()` ที่ช่วยคำนวณดัชนีสำคัญ:
+สำหรับข้อมูลการนับ (count) หรือ incidence (อุบัติการณ์) ในแปลงย่อย (quadrats) แพ็กเกจ `epiphy` มีฟังก์ชัน `agg_index()` ที่ช่วยคำนวณดัชนีสำคัญ:
 
 1. **Index of Dispersion ($I_D$ หรือ Fisher's index):** อัตราส่วนความแปรปรวนต่อค่าเฉลี่ย ($V/m$)
    - $I_D = 1$: การกระจายแบบสุ่ม
@@ -180,7 +180,7 @@ jc_res
 #| label: agg-index-demo
 data("citrus_ctv")
 
-# รวมกลุ่มต้นส้มเป็นแปลงย่อยขนาด 3x3 ต้น (n = 9)
+# group citrus trees into 3 x 3 quadrats (n = 9)
 ctv_quadrats <- citrus_ctv$IVI3and4 |> 
   filter(t == 1991) |> 
   mutate(
@@ -194,7 +194,7 @@ ctv_quadrats <- citrus_ctv$IVI3and4 |>
     .groups = "drop"
   )
 
-# คำนวณดัชนีการเกาะกลุ่มของอุบัติการณ์ (Fisher's index of dispersion)
+# Fisher's index of dispersion for incidence
 agg_fisher <- agg_index(ctv_quadrats$diseased, method = "fisher", flavor = "incidence", n = ctv_quadrats$total)
 agg_fisher
 ```
@@ -231,7 +231,7 @@ $k$ ยิ่งเล็ก ความแปรปรวนยิ่งสู
 
 ### จำลองแปลงและนับใน quadrat
 
-ต้นฉบับของบทนี้ให้นักศึกษาโปรยเมล็ดข้าวลงบนกระดาษกริด เพื่อสร้างรูปแบบเชิงพื้นที่ด้วยมือแล้วนับจำนวนเมล็ดในแต่ละช่อง ใน R เราจำลองแบบเดียวกันได้ ตัวอย่างข้างล่างวางต้นเป็นโรค 200 จุดในแปลงขนาด 70 × 50 m สองแบบ แบบแรกวางสุ่มอิสระ แบบที่สองวางเป็นกลุ่มรอบจุดศูนย์กลาง 15 จุด (คล้ายการแพร่ระยะใกล้จาก focus) แล้วนับจำนวนจุดใน quadrat ขนาด 10 × 10 m ซึ่งได้ 35 quadrat (@fig-sim-quadrats)
+ต้นฉบับของบทนี้ให้นักศึกษาโปรยเมล็ดข้าวลงบนกระดาษกริด เพื่อสร้าง spatial pattern ด้วยมือแล้วนับจำนวนเมล็ดในแต่ละช่อง ใน R เราจำลองแบบเดียวกันได้ ตัวอย่างข้างล่างวางต้นเป็นโรค 200 จุดในแปลงขนาด 70 × 50 m สองแบบ แบบแรกวางสุ่มอิสระ แบบที่สองวางเป็นกลุ่มรอบจุดศูนย์กลาง 15 จุด (คล้ายการแพร่ระยะใกล้จาก focus) แล้วนับจำนวนจุดใน quadrat ขนาด 10 × 10 m ซึ่งได้ 35 quadrat (@fig-sim-quadrats)
 
 ```{r}
 #| label: sim-quadrat-data

@@ -35,11 +35,11 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 ## Binary power law และ beta-binomial {#sec-bpl-seq}
 
-ข้อมูลรูปแบบเชิงพื้นที่ของโรคเป็นสิ่งจำเป็นก่อนออกแบบแผนการสุ่มใด ๆ ควรมีข้อมูลเฉพาะของระบบที่ศึกษา แต่ถ้าไม่มี อาจสมมติจากความรู้เดิมหรือข้อมูลเบื้องต้น ข้อมูล incidence มักเก็บเป็น **cluster sample** [@hughes1996cluster] คือเก็บ $N$ หน่วยตัวอย่าง แต่ละหน่วยมี $n$ ส่วน (element) เช่น นับใบที่เป็นโรค $x$ จาก $n = 10$ ใบ บนต้นข้าว $N = 50$ ต้น incidence เฉลี่ยคือ $\hat{p} = \frac{1}{N}\sum_i (x_i/n)$
+ข้อมูล spatial pattern (รูปแบบเชิงพื้นที่) ของโรคเป็นสิ่งจำเป็นก่อนออกแบบแผนการสุ่มใด ๆ ควรมีข้อมูลเฉพาะของระบบที่ศึกษา แต่ถ้าไม่มี อาจสมมติจากความรู้เดิมหรือข้อมูลเบื้องต้น ข้อมูล incidence มักเก็บเป็น **cluster sample** [@hughes1996cluster] คือเก็บ $N$ หน่วยตัวอย่าง แต่ละหน่วยมี $n$ ส่วน (element) เช่น นับใบที่เป็นโรค $x$ จาก $n = 10$ ใบ บนต้นข้าว $N = 50$ ต้น incidence เฉลี่ยคือ $\hat{p} = \frac{1}{N}\sum_i (x_i/n)$
 
 การแจกแจงของ $x$ มักบรรยายด้วย binomial distribution (เมื่อส่วนที่เป็นโรคกระจายแบบสุ่ม) หรือ beta-binomial distribution ที่มีพารามิเตอร์ $p$ และ $\theta$ (เมื่อเกาะกลุ่ม) $\theta$ บอกความแปรผันของ $p$ ระหว่างหน่วยตัวอย่าง ยิ่ง $\theta$ สูงยิ่งเกาะกลุ่มมาก เมื่อ $\theta = 0$ beta-binomial เท่ากับ binomial
 
-บทนี้ใช้ **binary power law** บรรยายรูปแบบเชิงพื้นที่ (ดู @sec-binary-power-law)
+บทนี้ใช้ **binary power law** บรรยาย spatial pattern (ดู @sec-binary-power-law)
 
 $$
 \text{Var}_{obs} = \alpha\,(\text{Var}_{bin})^{b}, \qquad \ln(\text{Var}_{obs}) = \ln(\alpha) + b\ln(\text{Var}_{bin})
@@ -64,7 +64,7 @@ $$
 \theta = \frac{a - f(p)/n}{f(p) - a}, \qquad f(p) = [p(1-p)]^{1-b}
 $$ {#eq-theta-bpl}
 
-สมการนี้ใช้สร้างข้อมูลจำลองที่มีรูปแบบเชิงพื้นที่ตาม binary power law ถ้า $\theta \le 0$ (ซึ่งเกิดเมื่อ $A_x \le 1$ ที่ $p$ บางค่า) ให้ใช้ binomial แทน
+สมการนี้ใช้สร้างข้อมูลจำลองที่มี spatial pattern ตาม binary power law ถ้า $\theta \le 0$ (ซึ่งเกิดเมื่อ $A_x \le 1$ ที่ $p$ บางค่า) ให้ใช้ binomial แทน
 
 ```{r}
 #| label: bpl-functions
