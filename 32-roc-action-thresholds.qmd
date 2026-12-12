@@ -12,11 +12,11 @@
 
 ## การเตรียมตัว {.unnumbered}
 
-บทนี้ใช้ `tidyverse` หาเกณฑ์ความน่าจะเป็นที่เหมาะสม (optimal threshold probability; $p_T$) สำหรับตัดสินใจจากระบบพยากรณ์โรค โดยรวม accuracy ของการพยากรณ์เข้ากับต้นทุนของการตัดสินใจผิด ต้นฉบับใช้ SAS และ Excel Solver กับข้อมูลโรค Fusarium head blight ของข้าวสาลี ซึ่งเราไม่มีไฟล์ จึงจำลองข้อมูลและเขียนการคำนวณทั้งหมดด้วย R
+บทนี้ใช้ `tidyverse` หาเกณฑ์ความน่าจะเป็นที่เหมาะสม (optimal threshold probability; $p_T$) สำหรับตัดสินใจจากระบบพยากรณ์โรค โดยรวม accuracy ของการพยากรณ์เข้ากับต้นทุนของการตัดสินใจผิด ต้นฉบับใช้ SAS และ Excel Solver กับข้อมูลโรค Fusarium head blight ของข้าวสาลี ซึ่งไม่มีไฟล์ข้อมูลต้นฉบับเผยแพร่ จึงจำลองข้อมูลและเขียนการคำนวณทั้งหมดด้วย R
 
 เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
 
-- ใช้การถดถอยลอจิสติก (logistic regression) เป็นตัวพยากรณ์ความเสี่ยงของโรค และจำแนกกรณีด้วยเกณฑ์ $p_T$
+- ใช้การถดถอยโลจิสติก (logistic regression) เป็นตัวพยากรณ์ความเสี่ยงของโรค และจำแนกกรณีด้วยเกณฑ์ $p_T$
 - อธิบายการแลกเปลี่ยนระหว่าง sensitivity กับ specificity เมื่อเปลี่ยน $p_T$
 - อธิบายว่า Youden's index สมมติว่าผลบวกเท็จกับผลลบเท็จมีต้นทุนเท่ากัน
 - คำนวณต้นทุนเฉลี่ยคาดหมาย $C(p_T)$ จาก cost ratio และ prevalence แล้วหาเกณฑ์ที่ทำให้ต้นทุนต่ำที่สุด
@@ -24,7 +24,7 @@
 
 ## บทนำ
 
-ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค ($p$; 0 ถึง 1) ไม่ใช่คำตอบว่าใช่หรือไม่ใช่ ตัวอย่างคือแบบจำลองการถดถอยลอจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู [@dewolf2003] ข้อมูลที่ใช้สร้างแบบจำลองแบบนี้แบ่งเป็น "กรณี" (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ "กรณีควบคุม" (controls) คือกรณีที่ไม่เป็นเช่นนั้น ตาราง $2 \times 2$, sensitivity, specificity และ ROC curve ที่ใช้ในบทนี้อธิบายไว้แล้วใน @sec-confusion-matrix และ @sec-roc-analysis สถานะของแต่ละกรณีรู้แล้วและไม่ขึ้นกับ $p_T$
+ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค ($p$; 0 ถึง 1) ไม่ใช่คำตอบแบบสองสถานะ (ใช่หรือไม่ใช่) ตัวอย่างคือโมเดลการถดถอยโลจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู [@dewolf2003] ข้อมูลที่ใช้สร้างโมเดลแบบนี้แบ่งเป็น "กรณี" (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ "กรณีควบคุม" (controls) คือกรณีที่ไม่เป็นเช่นนั้น ตาราง $2 \times 2$, sensitivity, specificity และ ROC curve ที่ใช้ในบทนี้อธิบายไว้แล้วใน @sec-confusion-matrix และ @sec-roc-analysis สถานะการเกิดโรคจริงของแต่ละแปลงทราบอยู่แล้วและไม่ขึ้นกับเกณฑ์ $p_T$
 
 คำถามในทางปฏิบัติคือ ความน่าจะเป็นเท่าใดจึงควรตัดสินใจพ่นสาร เกณฑ์ $p_T = 0.5$ เป็นเพียงทางเลือกหนึ่ง และมักไม่ใช่ทางเลือกที่ดีที่สุด [@madden2006; @gent2015] ผลลบเท็จ (ไม่พ่นแล้วโรคระบาด) มักมีต้นทุนสูงกว่าผลบวกเท็จ (พ่นโดยไม่จำเป็น) ถ้าเป็นเช่นนั้น เราควรเลือก $p_T$ ที่ให้ sensitivity สูงขึ้น โดยยอมให้ specificity ลดลง ซึ่งหมายถึง $p_T$ ที่ต่ำลง
 
@@ -37,7 +37,7 @@ library(tidyverse)
 theme_set(theme_minimal(base_family = "Google Sans"))
 ```
 
-## การถดถอยลอจิสติกและการจำแนกด้วยเกณฑ์ $p_T$ {#sec-logistic-classification}
+## การถดถอยโลจิสติกและการจำแนกด้วยเกณฑ์ $p_T$ {#sec-logistic-classification}
 
 $$
 \operatorname{logit}(p) = \ln\left(\frac{p}{1 - p}\right) = \beta_0 + \beta_1 x \quad \Longrightarrow \quad p = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x)}}
@@ -66,7 +66,11 @@ prevalence <- mean(fhb_df$status)
 ```{r}
 #| label: tbl-logistic
 #| tbl-cap: "Logistic regression predicting a severe epidemic from hours of high relative humidity (simulated data, 200 fields)."
-summary(mod_fhb)$coefficients |> knitr::kable(digits = 4)
+summary(mod_fhb)$coefficients |>
+  as.data.frame() |>
+  rownames_to_column("Term") |>
+  mutate(`Pr(>|z|)` = ifelse(`Pr(>|z|)` < 0.0001, "< 0.0001", sprintf("%.4f", `Pr(>|z|)`))) |>
+  knitr::kable(digits = 4)
 ```
 
 ข้อมูลนี้มีกรณี `r sum(fhb_df$status)` แปลงจาก `r n_fields` แปลง prevalence จึงเท่ากับ `r sprintf("%.3f", prevalence)`
@@ -89,13 +93,19 @@ pt_grid <- seq(0.01, 0.99, by = 0.01)
 roc_df <- map_dfr(pt_grid, classify_at)
 best_j <- slice_max(roc_df, Youden_J, n = 1, with_ties = FALSE)
 pt_table <- filter(roc_df, round(pT, 2) %in% round(seq(0.1, 0.8, by = 0.1), 2))
+```
+
+```{r}
+#| include: false
 pt_row <- function(x) filter(roc_df, abs(pT - x) < 1e-9)
 ```
 
 ```{r}
 #| label: tbl-varying-pt
 #| tbl-cap: "Sensitivity, specificity, numbers of false positives (FP) and false negatives (FN), and Youden's index J at different threshold probabilities (simulated data)."
-knitr::kable(pt_table, digits = 3)
+pt_table |>
+  rename_with(\(x) str_replace_all(x, "_", " ")) |>
+  knitr::kable(digits = 3)
 ```
 
 ```{r}
@@ -165,20 +175,25 @@ scenarios <- tibble(c_fp = c(25, 50), c_fn = 100) |>
     cost_treat_never = prevalence * c_fn,
     Scenario = sprintf("CR = %.2f (C_FP = %d, C_FN = %d USD/ha)", c_fp / c_fn, c_fp, c_fn)
   )
+```
+
+```{r}
+#| include: false
 sc <- function(cfp) filter(scenarios, c_fp == cfp)
 ```
 
 ```{r}
 #| label: tbl-cost-opt
-#| tbl-cap: "Threshold probability minimizing expected cost (pT_opt), its theoretical value CR / (1 + CR), and expected costs per hectare of using the predictor at pT_opt, treating every field, and never treating (simulated data)."
+#| tbl-cap: "Threshold probability minimizing expected cost ($p_{T,opt}$), its theoretical value CR / (1 + CR), and expected costs per hectare of using the predictor at pT_opt, treating every field, and never treating (simulated data)."
 scenarios |>
   select(Scenario, pT_opt, pT_theory, cost_opt, cost_treat_all, cost_treat_never) |>
+  rename_with(\(x) str_replace_all(x, "_", " ")) |>
   knitr::kable(digits = 3)
 ```
 
 ```{r}
 #| label: fig-cost-optimization
-#| fig-cap: "Expected disease management cost per hectare as a function of the threshold probability pT for two cost ratios (simulated data). Triangles mark the minimum; horizontal dotted lines mark the cost of treating every field for each cost ratio."
+#| fig-cap: "Expected disease management cost per hectare as a function of the threshold probability $p_T$ for two cost ratios (simulated data). Triangles mark the minimum; horizontal grey lines mark the cost of treating every field for each cost ratio."
 #| fig-width: 8
 #| fig-height: 4.5
 cost_df <- scenarios |> select(Scenario, curve) |> unnest(curve)
@@ -200,7 +215,7 @@ ggplot(cost_df, aes(pT, Expected_cost, linetype = Scenario)) +
 
 ```{r}
 #| label: fig-value-of-predictor
-#| fig-cap: "Minimum expected cost per hectare of using the predictor compared with the cheaper of treating every field and never treating, across cost ratios with C_FN fixed at $100 (simulated data)."
+#| fig-cap: "Minimum expected cost per hectare of using the predictor compared with the cheaper of treating every field and never treating, across cost ratios with $C_{FN}$ fixed at \\$100 (simulated data)."
 #| fig-width: 7
 #| fig-height: 4.5
 value_df <- tibble(CR = exp(seq(log(0.05), log(10), length.out = 200))) |>
@@ -208,12 +223,11 @@ value_df <- tibble(CR = exp(seq(log(0.05), log(10), length.out = 200))) |>
     predictor = map_dbl(CR, \(cr) min(cost_curve(cr * 100, 100)$Expected_cost)),
     best_default = pmin((1 - prevalence) * CR * 100, prevalence * 100)
   )
-cr_useful <- value_df |> filter(predictor < best_default - 0.01) |> pull(CR) |> range()
 
 value_df |>
   pivot_longer(c(predictor, best_default), names_to = "Strategy", values_to = "Cost") |>
-  mutate(Strategy = recode(Strategy, predictor = "Use predictor at optimal pT",
-                           best_default = "Better of treat all / treat never")) |>
+  mutate(Strategy = case_when(Strategy == "predictor" ~ "Use predictor at optimal pT",
+                           Strategy == "best_default" ~ "Better of treat all / treat never")) |>
   ggplot(aes(CR, Cost, linetype = Strategy)) +
   geom_line(linewidth = 0.8) +
   scale_x_log10() +
@@ -221,12 +235,17 @@ value_df |>
   theme(legend.position = "bottom")
 ```
 
-@fig-value-of-predictor แสดงว่าตัวพยากรณ์ในข้อมูลนี้ช่วยลดต้นทุนได้เมื่อ cost ratio สูงกว่าราว `r sprintf("%.2f", cr_useful[1])` ถ้าต่ำกว่านั้น การพ่นทุกครั้งถูกกว่า เมื่อ cost ratio สูงมาก (สารแพงเมื่อเทียบกับความเสียหาย) ต้นทุนของการใช้ตัวพยากรณ์เข้าใกล้ต้นทุนของการไม่พ่นเลย เพราะเกณฑ์ที่เหมาะสมสูงจนแทบไม่แนะนำให้พ่น ประโยชน์ของตัวพยากรณ์จึงมากที่สุดในช่วง cost ratio กลาง ๆ ช่วงที่ตัวพยากรณ์มีประโยชน์จะกว้างขึ้นเมื่อตัวพยากรณ์แยกกรณีได้ดีขึ้น และขึ้นกับ prevalence ด้วย การประเมินระบบพยากรณ์จึงไม่ควรดูเฉพาะ AUC หรือ Youden's index แต่ต้องดูต้นทุนและ prevalence ในพื้นที่ที่จะใช้
+```{r}
+#| include: false
+cr_useful <- value_df |> filter(predictor < best_default - 0.01) |> pull(CR) |> range()
+```
+
+@fig-value-of-predictor แสดงว่าตัวพยากรณ์ในข้อมูลนี้ช่วยลดต้นทุนได้เมื่อ cost ratio สูงกว่าราว `r sprintf("%.2f", cr_useful[1])` ถ้าต่ำกว่านั้น การพ่นทุกครั้งถูกกว่า เมื่อ cost ratio สูงมาก (สารแพงเมื่อเทียบกับความเสียหาย) ต้นทุนของการใช้ตัวพยากรณ์เข้าใกล้ต้นทุนของการไม่พ่นเลย เพราะเกณฑ์ที่เหมาะสมสูงจนแทบไม่แนะนำให้พ่น ประโยชน์ของตัวพยากรณ์จึงมากที่สุดในช่วง cost ratio ระดับกลาง ช่วงที่ตัวพยากรณ์มีประโยชน์จะกว้างขึ้นเมื่อตัวพยากรณ์แยกกรณีได้ดีขึ้น และขึ้นกับ prevalence ด้วย การประเมินระบบพยากรณ์จึงไม่ควรดูเฉพาะ AUC หรือ Youden's index แต่ต้องดูต้นทุนและ prevalence ในพื้นที่ที่จะใช้
 
 ## แบบฝึกหัดท้ายบท {#sec-ch32-exercises}
 
 1. **Prevalence ต่ำ:** ถ้าในพื้นที่หนึ่งการระบาดรุนแรงเกิดเพียง 1 ปีใน 10 ปี ($\text{Prev} = 0.10$) ให้ใช้ `cost_curve(25, 100, prev = 0.10)` คำนวณ $p_T$ ที่เหมาะสม และเปรียบเทียบต้นทุนกับการพ่นทุกครั้งและการไม่พ่นเลย ผลต่างจากกรณี Prev = `r sprintf("%.2f", prevalence)` อย่างไร (สังเกตว่า Se และ Sp ยังมาจากข้อมูลชุดเดิม ซึ่งเป็นข้อสมมติที่ต้องระวัง)
-2. **เกษตรกรที่กลัวความเสี่ยง:** ถ้าเกษตรกรรายย่อยรู้สึกว่าการสูญเสียผลผลิตหนักกว่ามูลค่าเงินจริงสองเท่า ($C_{FN} = \$200$) $p_T$ ที่เหมาะสมจะเปลี่ยนไปอย่างไร คำนวณทั้งจากข้อมูลและจาก @eq-pt-theory
+2. **เกษตรกรที่กลัวความเสี่ยง:** ถ้าเกษตรกรรายย่อยประเมินความเสียหายจากการสูญเสียผลผลิตสูงกว่ามูลค่าตัวเงินจริงสองเท่า ($C_{FN} = \$200$) $p_T$ ที่เหมาะสมจะเปลี่ยนไปอย่างไร คำนวณทั้งจากข้อมูลและจาก @eq-pt-theory
 3. **ต้นทุนของการตัดสินใจถูก:** ถ้าสารป้องกันกำจัดโรคควบคุมโรคได้ไม่สมบูรณ์ แปลงที่พ่นและเป็นโรคยังเสียผลผลิตบางส่วน ($C_{TP} > 0$) และการพ่นมีต้นทุนแม้ในแปลงที่เป็นโรค แก้ `cost_curve()` ให้ใช้ @eq-expected-cost-formula แบบเต็ม แล้วตรวจว่า $p_T$ ที่เหมาะสมเปลี่ยนไปอย่างไร
 4. **ความชันของเส้นโค้ง ROC:** ใช้ @eq-roc-optimal-slope คำนวณความชันที่เหมาะสมเมื่อ $CR = 0.50$ แล้วหาจุดบน @fig-roc-fhb ที่ความชันของเส้นโค้งใกล้ค่านั้น จุดนั้นตรงกับ $p_T$ ใน @tbl-cost-opt หรือไม่
 

@@ -19,7 +19,7 @@
 
 ## บทนำ
 
-ความยาว อุณหภูมิ หรือน้ำหนัก วัดได้ด้วย accuracy และ precision สูง แต่ severity ที่ประเมินด้วยสายตาเป็นการวัดที่เป็นอัตวิสัย (subjective) และมักใช้โดยไม่ได้ถามว่าการประเมินนั้นแม่นยำและสม่ำเสมอเพียงใด accuracy คือความใกล้เคียงกับค่าจริง (ดู @sec-disease-severity-assessment) ส่วน precision ในบทนี้คือความตรงกันของผลการประเมินหน่วยตัวอย่างชุดเดียวกัน ไม่ว่าจะประเมินโดยคนเดียวต่างเวลากัน หรือโดยหลายคน [@nutter1993; @madden2007]
+ความยาว อุณหภูมิ หรือน้ำหนัก วัดได้ด้วย accuracy และ precision สูง แต่ severity ที่ประเมินด้วยสายตาเป็นการวัดที่เป็นอัตวิสัย (subjective) และมักใช้โดยไม่ได้ตรวจสอบว่าการประเมินนั้นแม่นยำและสม่ำเสมอเพียงใด accuracy คือความใกล้เคียงกับค่าจริง (ดู @sec-disease-severity-assessment) ส่วน precision ในบทนี้คือความสอดคล้องกันของผลการประเมินหน่วยตัวอย่างชุดเดียวกัน ไม่ว่าจะประเมินโดยคนเดียวต่างเวลากัน หรือโดยหลายคน [@nutter1993; @madden2007]
 
 @nutter1993 นิยาม precision ว่าประกอบด้วยสองส่วนที่มักวัดแยกกัน
 
@@ -39,7 +39,11 @@ library(patchwork)
 
 theme_set(theme_minimal(base_family = "Google Sans"))
 
-source(here::here("R", "prose-helpers.R")) # sig_word(): Thai wording for P values
+```
+
+```{r}
+#| include: false
+source(here::here("R", "prose-helpers.R"))
 ```
 
 ## ข้อมูลจำลองการทดสอบซ้ำ {#sec-retest-simulation}
@@ -81,13 +85,13 @@ head(rater_df, 5) |> knitr::kable(digits = 1)
 
 ## Intrarater agreement {#sec-intrarater-analysis}
 
-ถดถอยการประเมินครั้งที่สองบนครั้งแรก
+วิเคราะห์การถดถอยของผลการประเมินครั้งที่สองเทียบกับครั้งแรก
 
 $$
 T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 $$ {#eq-retest-reg}
 
-ผู้ประเมินที่ repeatability สมบูรณ์จะได้ $\beta_0 = 0$, $\beta_1 = 1$, $R^2 = 1$ และ $SEE_y = 0$ จุดตัดแกนที่ต่างจาก 0 อย่างมีนัยสำคัญแสดง constant variation คือครั้งที่สองสูงหรือต่ำกว่าครั้งแรกเป็นปริมาณคงที่ ความชันที่ต่างจาก 1 อย่างมีนัยสำคัญแสดง systematic variation คือความต่างเปลี่ยนไปตามระดับโรค ส่วน $R^2$ และ $SEE_y$ วัด random variation เราคำนวณ Lin's CCC (@eq-lin-ccc) ประกอบด้วย
+ผู้ประเมินที่มี repeatability สมบูรณ์จะได้ $\beta_0 = 0$, $\beta_1 = 1$, $R^2 = 1$ และ $SEE_y = 0$ จุดตัดแกนที่ต่างจาก 0 อย่างมีนัยสำคัญแสดง constant variation คือครั้งที่สองสูงหรือต่ำกว่าครั้งแรกเป็นปริมาณคงที่ ความชันที่ต่างจาก 1 อย่างมีนัยสำคัญแสดง systematic variation คือความต่างเปลี่ยนไปตามระดับโรค ส่วน $R^2$ และ $SEE_y$ วัด random variation เราคำนวณ Lin's CCC (@eq-lin-ccc) ประกอบด้วย
 
 ```{r}
 #| label: regression-intrarater
@@ -115,18 +119,22 @@ intrarater_tbl <- bind_rows(
   calc_agreement_stats(rater_df$r1_t1, rater_df$r1_t2, "Rater 1"),
   calc_agreement_stats(rater_df$r2_t1, rater_df$r2_t2, "Rater 2")
 )
+```
+
+```{r}
+#| include: false
 ia <- function(name) filter(intrarater_tbl, Comparison == name)
 ```
 
 ```{r}
 #| label: tbl-intrarater
-#| tbl-cap: "Intrarater repeatability statistics from regressing the repeated rating (T2) on the first rating (T1) for two hypothetical raters (simulated data). P_intercept tests beta0 = 0, P_slope tests beta1 = 1, and SEE is the standard error of the estimate."
+#| tbl-cap: "Intrarater repeatability statistics from regressing the repeated rating ($T_2$) on the first rating ($T_1$) for two hypothetical raters (simulated data). P_intercept tests $\\beta_0$ = 0, P_slope tests $\\beta_1$ = 1, and SEE is the standard error of the estimate."
 knitr::kable(intrarater_tbl, digits = 3)
 ```
 
 ```{r}
 #| label: fig-intrarater-reg
-#| fig-cap: "Repeated (T2) against first (T1) severity ratings for two hypothetical raters, using simulated data. Solid lines are least-squares fits; dashed lines are the 1:1 line of perfect repeatability."
+#| fig-cap: "Repeated ($T_2$) against first ($T_1$) severity ratings for two hypothetical raters, using simulated data. Solid lines are least-squares fits; dashed lines are the 1:1 line of perfect repeatability."
 #| fig-width: 9
 #| fig-height: 4.5
 plot_retest <- function(x, y, title) {
@@ -142,9 +150,9 @@ plot_retest(rater_df$r1_t1, rater_df$r1_t2, "A. Rater 1") +
   plot_retest(rater_df$r2_t1, rater_df$r2_t2, "B. Rater 2")
 ```
 
-จาก @tbl-intrarater และ @fig-intrarater-reg Rater 1 มี repeatability ดีมาก ($R^2 = `r sprintf("%.3f", ia("Rater 1")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 1")$SEE)`$, $\rho_c = `r sprintf("%.3f", ia("Rater 1")$Lin_CCC)`$) จุดตัดแกนต่างจาก 0 อย่าง`r sig_word(ia("Rater 1")$P_intercept)` ($P = `r sprintf("%.2f", ia("Rater 1")$P_intercept)`$) และความชันต่างจาก 1 อย่าง`r sig_word(ia("Rater 1")$P_slope)` ($P = `r sprintf("%.2f", ia("Rater 1")$P_slope)`$)
+จาก @tbl-intrarater และ @fig-intrarater-reg Rater 1 มี repeatability ดีมาก ($R^2 = `r sprintf("%.3f", ia("Rater 1")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 1")$SEE)`$, $\rho_c = `r sprintf("%.3f", ia("Rater 1")$Lin_CCC)`$) จุดตัดแกน`r sig_diff(ia("Rater 1")$P_intercept)` 0 อย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 1")$P_intercept)`$) และความชัน`r sig_diff(ia("Rater 1")$P_slope)` 1 อย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 1")$P_slope)`$)
 
-Rater 2 มี random variation สูงกว่ามาก ($R^2 = `r sprintf("%.3f", ia("Rater 2")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 2")$SEE)`$ จุดร้อยละ) ความชัน `r sprintf("%.3f", ia("Rater 2")$Slope)` ต่างจาก 1 อย่าง`r sig_word(ia("Rater 2")$P_slope)` ($P = `r sprintf("%.2f", ia("Rater 2")$P_slope)`$) และจุดตัดแกน `r sprintf("%.2f", ia("Rater 2")$Intercept)` ต่างจาก 0 อย่าง`r sig_word(ia("Rater 2")$P_intercept)` ($P = `r sprintf("%.2f", ia("Rater 2")$P_intercept)`$) แม้ในการจำลองเราตั้งให้ครั้งที่สองต่ำกว่าครั้งแรกจริง แต่ด้วยข้อมูล 35 ใบและความคลาดเคลื่อนสุ่มระดับนี้ การทดสอบจุดตัดแกนและความชันแยกกันยังแยก constant variation กับ systematic variation ออกจาก random variation ได้ไม่ชัด ผลนี้แสดงว่าผลการทดสอบที่ "ไม่มีนัยสำคัญ" ไม่ได้แปลว่าไม่มีความเอนเอียง
+Rater 2 มี random variation สูงกว่ามาก ($R^2 = `r sprintf("%.3f", ia("Rater 2")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 2")$SEE)`$ จุดร้อยละ) ความชัน `r sprintf("%.3f", ia("Rater 2")$Slope)` `r sig_diff(ia("Rater 2")$P_slope)` 1 อย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 2")$P_slope)`$) และจุดตัดแกน `r sprintf("%.2f", ia("Rater 2")$Intercept)` `r sig_diff(ia("Rater 2")$P_intercept)` 0 อย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 2")$P_intercept)`$) แม้ในการจำลองเราตั้งให้ครั้งที่สองต่ำกว่าครั้งแรกจริง แต่ด้วยข้อมูล 35 ใบและความคลาดเคลื่อนสุ่มระดับนี้ การทดสอบจุดตัดแกนและความชันแยกกันยังแยก constant variation กับ systematic variation ออกจาก random variation ได้ไม่ชัด ผลนี้แสดงว่าผลการทดสอบที่ "ไม่มีนัยสำคัญ" ไม่ได้แปลว่าไม่มีความเอนเอียง
 
 ## แผนภาพ Bland–Altman {#sec-bland-altman}
 
@@ -167,7 +175,6 @@ ba_tbl <- bind_rows(
   ba_stats(rater_df$r1_t1, rater_df$r1_t2, "Rater 1"),
   ba_stats(rater_df$r2_t1, rater_df$r2_t2, "Rater 2")
 )
-ba <- function(name) filter(ba_tbl, Comparison == name)
 
 bland_altman_plot <- function(x, y, title_str, ylim) {
   df <- tibble(mean_val = (x + y) / 2, diff_val = y - x)
@@ -187,6 +194,11 @@ ba_ylim <- range(c(rater_df$r1_t2 - rater_df$r1_t1, rater_df$r2_t2 - rater_df$r2
 ```
 
 ```{r}
+#| include: false
+ba <- function(name) filter(ba_tbl, Comparison == name)
+```
+
+```{r}
 #| label: fig-bland-altman
 #| fig-cap: "Bland-Altman plots of the difference between time 2 and time 1 against their mean for Rater 1 (A) and Rater 2 (B), using simulated data. Solid lines show the mean difference; dashed lines mark the 95% limits of agreement."
 #| fig-width: 9
@@ -199,7 +211,7 @@ bland_altman_plot(rater_df$r1_t1, rater_df$r1_t2, "A. Rater 1", ba_ylim) +
 
 ## Interrater agreement {#sec-interrater-analysis}
 
-เปรียบเทียบการประเมินครั้งแรกของ Rater 1 ($x$) กับ Rater 2 ($y$) บนใบชุดเดียวกัน
+ต่อไปเราเปรียบเทียบผลการประเมินครั้งแรกของ Rater 1 ($x$) กับ Rater 2 ($y$) บนใบชุดเดียวกัน
 
 ```{r}
 #| label: interrater-stats
@@ -220,7 +232,7 @@ plot_retest(rater_df$r1_t1, rater_df$r2_t1, NULL) +
 
 ## แบบฝึกหัดท้ายบท {#sec-ch25-exercises}
 
-1. **การวางแผนผู้ประเมินหลายคน:** ทีมวิจัยโรคไหม้ข้าวมีผู้ประเมิน 3 คน และต้องประเมินข้าว 40 พันธุ์ในแปลง 3 ซ้ำ ระหว่าง (ก) ให้แต่ละคนรับผิดชอบหนึ่งซ้ำทั้งซ้ำ กับ (ข) ให้แต่ละคนรับผิดชอบ 13–14 พันธุ์ในทุกซ้ำ แบบใดดีกว่า เพราะเหตุใด ใช้แนวคิดเรื่อง interrater variation อธิบาย
+1. **การวางแผนผู้ประเมินหลายคน:** ทีมวิจัยโรคไหม้ข้าวมีผู้ประเมิน 3 คน และต้องประเมินข้าว 40 พันธุ์ในแปลง 3 ซ้ำ ระหว่าง (ก) ให้แต่ละคนรับผิดชอบคนละ 1 ซ้ำเต็ม กับ (ข) ให้แต่ละคนรับผิดชอบ 13–14 พันธุ์ในทุกซ้ำ แบบใดดีกว่า เพราะเหตุใด ใช้แนวคิดเรื่อง interrater variation อธิบาย
 2. **สัมประสิทธิ์ความแปรผัน (CV):** คำนวณ $CV = SD / \text{mean} \times 100$ ของการประเมินสองครั้งของ Rater 1 สำหรับแต่ละใบ แล้วพล็อตกับ severity เฉลี่ยของใบนั้น ทำไม CV จึงสูงมากที่ severity ต่ำ (ต่ำกว่า 5%) และ CV เหมาะเป็นตัววัด precision ของการประเมินโรคหรือไม่
 3. **Bland–Altman ระหว่างผู้ประเมิน:** ใช้ `bland_altman_plot()` สร้างแผนภาพของ Rater 2 เทียบกับ Rater 1 รายงานผลต่างเฉลี่ยและช่วงจำกัดความสอดคล้อง 95% ผลต่างเปลี่ยนไปตาม severity หรือไม่ และสอดคล้องกับความชันใน @fig-interrater อย่างไร
 4. **ขนาดตัวอย่าง:** จำลอง Rater 2 ใหม่โดยใช้ 100 ใบแทน 35 ใบ แล้วทดสอบจุดตัดแกนและความชันซ้ำ ข้อสรุปเรื่อง constant variation และ systematic variation เปลี่ยนไปหรือไม่
