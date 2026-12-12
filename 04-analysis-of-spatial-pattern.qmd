@@ -9,11 +9,12 @@
 
 ## บทนำ
 
-นอกเหนือจากการเปลี่ยนแปลงของระดับโรคตามเวลา (@sec-models-of-disease-progress และ @sec-visualizing-describing-dpc) มิติเชิงพื้นที่ (spatial pattern) เป็นอีกหนึ่งเสาหลักที่บอกเล่าชีววิทยาและพฤติกรรมการระบาดของเชื้อก่อโรค
+นอกเหนือจากการเปลี่ยนแปลงของระดับโรคตามเวลา (@sec-models-of-disease-progress และ @sec-visualizing-describing-dpc) มิติเชิงพื้นที่ (spatial pattern) เป็นอีกหนึ่งองค์ประกอบสำคัญที่สะท้อนชีววิทยาและรูปแบบการแพร่ระบาดของเชื้อก่อโรค
 
 spatial pattern (รูปแบบเชิงพื้นที่) ของพืชที่เป็นโรคในแปลงจำแนกได้เป็น 3 รูปแบบหลัก (@tbl-spatial-types):
+
 1. **แบบสุ่ม (Random pattern):** การเกิดโรคในแต่ละจุดเป็นอิสระต่อกัน มักพบเมื่อเชื้อแพร่กระจายมาจากแหล่ง inoculum ภายนอกแปลงในระยะไกลผ่านกระแสลมปั่นป่วน หรือมีแมลงพาหะที่บินสุ่มเข้าสู่แปลง
-2. **แบบเกาะกลุ่ม (Aggregated / Clustered pattern):** พืชที่เป็นโรคอยู่ใกล้ชิดกันมากกว่าที่ควรจะเป็นตามการสุ่ม มักพบในโรคที่มีการแพร่กระจายระยะใกล้ (secondary spread) จากต้นติดเชื้อสู่ต้นข้างเคียงผ่านหยดน้ำฝนกระเด็น หรือเชื้อก่อโรคที่อาศัยอยู่ในดินเป็นหย่อม เช่น โรคกาบใบแห้งข้าว
+2. **แบบเกาะกลุ่ม (Aggregated / Clustered pattern):** พืชที่เป็นโรคกระจุกตัวอยู่ใกล้กันมากกว่าที่คาดว่าจะเกิดจากการสุ่ม มักพบในโรคที่มีการแพร่กระจายระยะใกล้ (secondary spread) จากต้นติดเชื้อสู่ต้นข้างเคียงผ่านหยดน้ำฝนกระเด็น หรือเชื้อก่อโรคที่อาศัยอยู่ในดินเป็นหย่อม เช่น โรคกาบใบแห้งข้าว
 3. **แบบสม่ำเสมอ (Uniform / Regular pattern):** จุดที่เป็นโรคมีระยะห่างเท่า ๆ กันอย่างเป็นระเบียบ พบได้ยากมากในธรรมชาติ แต่มักเกิดจากการจัดการของมนุษย์
 
 | Pattern | Count data: variance vs. mean $\mu$ | Count data: reference distribution | Incidence data ($n$ plants per quadrat): variance vs. $np(1-p)$ | Incidence data: reference distribution | Possible mechanism |
@@ -24,7 +25,7 @@ spatial pattern (รูปแบบเชิงพื้นที่) ของ�
 
 : Spatial patterns of diseased plants and their statistical signatures for count and incidence data {#tbl-spatial-types}
 
-ข้อมูลสองชนิดนี้ใช้เกณฑ์ต่างกัน ข้อมูล count (เช่น จำนวนแผลต่อใบ) ไม่มีขีดบน จึงเทียบความแปรปรวน ($\sigma^2$) กับค่าเฉลี่ย ($\mu$) ตาม Poisson distribution ส่วนข้อมูล incidence (จำนวนต้นเป็นโรคจาก $n$ ต้น) มีขีดบนเท่ากับ $n$ ($p$ คือความน่าจะเป็นที่ต้นหนึ่งเป็นโรค) จึงต้องเทียบกับความแปรปรวนของ binomial distribution คือ $np(1-p)$ ซึ่งน้อยกว่าค่าเฉลี่ย $np$ เสมอ (@sec-binomial) การใช้เกณฑ์ $\sigma^2 = \mu$ กับข้อมูล incidence จึงจะประเมินการเกาะกลุ่มต่ำเกินจริง
+ข้อมูลสองชนิดนี้ใช้เกณฑ์ต่างกัน ข้อมูล count (เช่น จำนวนแผลต่อใบ) ไม่มีขีดบน จึงเทียบความแปรปรวน ($\sigma^2$) กับค่าเฉลี่ย ($\mu$) ตาม Poisson distribution ส่วนข้อมูล incidence (จำนวนต้นเป็นโรคจาก $n$ ต้น) มีขีดบนเท่ากับ $n$ ($p$ คือความน่าจะเป็นที่ต้นหนึ่งเป็นโรค) จึงต้องเทียบกับความแปรปรวนของ binomial distribution คือ $np(1-p)$ ซึ่งน้อยกว่าค่าเฉลี่ย $np$ เสมอ (@sec-binomial) การใช้เกณฑ์ $\sigma^2 = \mu$ กับข้อมูล incidence จึงประเมินการเกาะกลุ่มต่ำกว่าความเป็นจริง
 
 ```{r}
 #| label: setup
@@ -42,8 +43,9 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 ## ข้อมูลเชิงพื้นที่แบบพิกัดจุด (Point Pattern Data)
 
 ในทางระบาดวิทยา ข้อมูลเชิงพื้นที่จำแนกตามลักษณะการเก็บได้เป็น:
+
 1. **Point pattern data:** ตำแหน่งพิกัดทางภูมิศาสตร์ ($x, y$) ของต้นพืชที่เป็นโรค
-2. **Mapped lattice / Quadrat data:** ข้อมูลจำนวนต้นเป็นโรคหรือ incidence (อุบัติการณ์) ที่บันทึกเป็นตารางกริด (แถวและคอลัมน์)
+2. **Mapped lattice / Quadrat data:** ข้อมูลจำนวนต้นเป็นโรคหรือ incidence ที่บันทึกเป็นตารางกริด (แถวและคอลัมน์)
 
 ในแพ็กเกจ `r4pde` มีชุดข้อมูลจำลองตำแหน่งเชิงพื้นที่ 2 ชุดคือ `SpatialRandom` (การระบาดแบบสุ่ม) และ `SpatialAggregated` (การระบาดแบบเกาะกลุ่ม)
 
@@ -52,6 +54,7 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 #| fig-cap: "Point maps of random (left) and aggregated (right) disease patterns"
 #| fig-width: 9
 #| fig-height: 4.5
+#| message: false
 data("SpatialRandom")
 data("SpatialAggregated")
 
@@ -69,7 +72,7 @@ library(gridExtra)
 grid.arrange(p_rand, p_agg, ncol = 2)
 ```
 
-จาก @fig-point-patterns จะเห็นความแตกต่างทางสายตาได้อย่างชัดเจน โดยข้อมูลแบบ Aggregated จะเกิดหย่อมการระบาด (clusters / foci) หนาแน่นในบางจุดและเว้นว่างในบริเวณอื่น
+จาก @fig-point-patterns จะเห็นความแตกต่างได้อย่างชัดเจนด้วยตาเปล่า โดยข้อมูลแบบ Aggregated จะเกิดหย่อมการระบาด (clusters / foci) หนาแน่นในบางจุดและเว้นว่างในบริเวณอื่น
 
 ---
 
@@ -85,8 +88,8 @@ $$
 $$
 ลำดับนี้มี 5 runs: $(0, 0, 0), (1, 1), (0), (1, 1, 1, 1), (0)$
 
-- หากต้นเป็นโรคเกิดขึ้นแบบสุ่ม การแจกแจงของจำนวน run สังเกต ($U$) ประมาณได้ด้วย normal distribution ที่มีค่าคาดหมาย $E(U)$ และความแปรปรวน $V(U)$
-- หากโรคมีการ **เกาะกลุ่ม (Aggregated)** ต้นเป็นโรคจะอยู่ติดกัน ทำให้จำนวน run สังเกต **น้อยกว่าที่คาดหมาย** ($U < E(U)$)
+- หากต้นเป็นโรคเกิดขึ้นแบบสุ่ม การแจกแจงของจำนวน run ที่สังเกตได้ ($U$) ประมาณได้ด้วย normal distribution ที่มีค่าคาดหมาย $E(U)$ และความแปรปรวน $V(U)$
+- หากโรคมีการ **เกาะกลุ่ม (Aggregated)** ต้นเป็นโรคจะอยู่ติดกัน ทำให้จำนวน run ที่สังเกตได้ **น้อยกว่าที่คาดหมาย** ($U < E(U)$)
 - ค่าสถิติมาตรฐาน $Z$ คำนวณได้จาก:
 
 $$
@@ -103,6 +106,7 @@ $$ {#eq-runs-moments}
 ค่า $+0.5$ ใน $Z$ คือ continuity correction เพราะ $U$ เป็นจำนวนเต็มแต่ประมาณด้วย normal distribution ซึ่งต่อเนื่อง ตัวอย่างเช่น แถวข้างบนมี $N = 11$, $m = 6$ จะได้ $E(U) = 1 + 2(6)(5)/11 \approx 6.45$ เทียบกับ $U = 5$ ที่สังเกตได้
 
 เมื่อทดสอบทิศทางเดียว (one-tailed test) เพื่อตรวจการเกาะกลุ่ม:
+
 - ถ้า $Z < -1.64$ (ที่ระดับนัยสำคัญ $\alpha = 0.05$) หรือ $Z < -2.33$ ($\alpha = 0.01$) แสดงว่าปฏิเสธสมมติฐานหลัก และสรุปได้ว่าโรคมีการ **เกาะกลุ่ม (aggregation)**
 
 ### การวิเคราะห์ Runs Test ด้วย `r4pde`
@@ -138,6 +142,7 @@ tibble(
 เมื่อแปลงพืชถูกสำรวจเป็นตารางกริด 2 มิติ (แถวและคอลัมน์) เราสามารถทดสอบความสัมพันธ์ระหว่างต้นข้างเคียงด้วยวิธี **Join Count Statistics**
 
 ความสัมพันธ์ของพืชติดกันแบ่งเป็น 3 ชนิด:
+
 - **Black-Black (BB joins):** ต้นเป็นโรคอยู่ติดกับต้นเป็นโรค
 - **White-White (WW joins):** ต้นปกติอยู่ติดกับต้นปกติ
 - **Black-White (BW joins):** ต้นเป็นโรคอยู่ติดกับต้นปกติ
@@ -166,13 +171,15 @@ jc_res
 
 ## ดัชนีการเกาะกลุ่มเชิงพื้นที่ (Aggregation Indices) ด้วย `epiphy` {#sec-agg-indices}
 
-สำหรับข้อมูลการนับ (count) หรือ incidence (อุบัติการณ์) ในแปลงย่อย (quadrats) แพ็กเกจ `epiphy` มีฟังก์ชัน `agg_index()` ที่ช่วยคำนวณดัชนีสำคัญ:
+สำหรับข้อมูลการนับ (count) หรือ incidence ในแปลงย่อย (quadrats) แพ็กเกจ `epiphy` มีฟังก์ชัน `agg_index()` ที่ช่วยคำนวณดัชนีสำคัญ:
 
 1. **Index of Dispersion ($I_D$ หรือ Fisher's index):** อัตราส่วนความแปรปรวนต่อค่าเฉลี่ย ($s^2/\bar{x}$ เมื่อ $s^2$ และ $\bar{x}$ คือความแปรปรวนและค่าเฉลี่ยของจำนวนต่อหน่วยตัวอย่าง)
    - $I_D = 1$: การกระจายแบบสุ่ม
    - $I_D > 1$: การเกาะกลุ่ม (Overdispersion)
-2. **Lloyd's index of patchiness ($I_P$):** อัตราส่วนระหว่าง mean crowding (จำนวนเฉลี่ยของ "เพื่อนบ้าน" ใน quadrat เดียวกันที่แต่ละต้นเป็นโรคมีร่วมอยู่) กับค่าเฉลี่ย $I_P = 1$ คือรูปแบบสุ่ม $I_P > 1$ คือเกาะกลุ่ม (สูตรอยู่ใน @sec-lloyd-morisita)
-3. **Morisita's index ($I_\delta$):** ความน่าจะเป็นที่สองต้นเป็นโรคซึ่งสุ่มมาจะอยู่ใน quadrat เดียวกัน เทียบกับความน่าจะเป็นเดียวกันถ้าเป็นรูปแบบสุ่ม $I_\delta = 1$ คือสุ่ม $I_\delta > 1$ คือเกาะกลุ่ม (สูตรอยู่ใน @sec-lloyd-morisita)
+
+   สูตรนี้ใช้กับข้อมูล count สำหรับข้อมูล incidence ($n$ ต้นต่อ quadrat, $\hat{p}$ คือสัดส่วนต้นเป็นโรคเฉลี่ย) ใช้ $I_D = s^2 / [n\hat{p}(1-\hat{p})]$ ซึ่งเทียบกับความแปรปรวนของ binomial distribution ตาม @tbl-spatial-types และเป็นแบบที่ใช้ในตัวอย่างข้างล่าง (`flavor = "incidence"`)
+2. **Lloyd's index of patchiness ($I_P$):** อัตราส่วนระหว่าง mean crowding (จำนวนเฉลี่ยของต้นเป็นโรคอื่นที่อยู่ใน quadrat เดียวกันที่อยู่ร่วมกับต้นเป็นโรคแต่ละต้น) กับค่าเฉลี่ย $I_P = 1$ คือรูปแบบสุ่ม $I_P > 1$ คือเกาะกลุ่ม (สูตรอยู่ใน @sec-lloyd-morisita)
+3. **Morisita's index ($I_\delta$):** ความน่าจะเป็นที่ต้นเป็นโรค 2 ต้นซึ่งสุ่มเลือกมาจะอยู่ใน quadrat เดียวกัน เทียบกับความน่าจะเป็นภายใต้รูปแบบสุ่ม $I_\delta = 1$ คือสุ่ม $I_\delta > 1$ คือเกาะกลุ่ม (สูตรอยู่ใน @sec-lloyd-morisita)
 
 เราจะสาธิตกับชุดข้อมูล `citrus_ctv` (Citrus Tristeza Virus) ใน `epiphy` ซึ่งบันทึกตำแหน่งต้นส้มที่เป็นโรค โดยจัดกลุ่มแปลงย่อย (quadrats) ขนาด $3 \times 3$ ต้น ($n = 9$ ต้นต่อแปลงย่อย):
 
@@ -199,8 +206,6 @@ agg_fisher <- agg_index(ctv_quadrats$diseased, method = "fisher", flavor = "inci
 agg_fisher
 ```
 
----
-
 ค่า 1.171 มากกว่า 1 แต่จะต่างจาก 1 อย่างมีนัยสำคัญหรือไม่ต้องทดสอบ ภายใต้สมมติฐานว่าโรคเกิดแบบสุ่ม ค่า $(N_q - 1)\,I_D$ มี chi-square distribution ที่ degrees of freedom เท่ากับ $N_q - 1$ เมื่อ $N_q$ คือจำนวน quadrat ใน `epiphy` ใช้ `chisq.test()` กับผลของ `agg_index()` ได้โดยตรง
 
 ```{r}
@@ -214,7 +219,7 @@ chisq.test(agg_fisher)
 
 ## ข้อมูล count: Poisson เทียบกับ negative binomial {#sec-count-data}
 
-หัวข้อก่อนหน้าใช้ข้อมูล incidence (จำนวนต้นเป็นโรคจาก $n$ ต้น) แต่ข้อมูลโรคพืชจำนวนมากเป็น count ที่ไม่มีขีดบนต่อหน่วยตัวอย่าง เช่น จำนวนแผลต่อใบ จำนวนต้นเป็นโรคต่อพื้นที่หนึ่งตารางเมตรเมื่อต้นขึ้นหนาแน่น หรือจำนวนสปอร์ที่ดักได้ ข้อมูลกลุ่มนี้ใช้ Poisson distribution เป็นแบบจำลองของรูปแบบสุ่ม (@sec-poisson) และใช้ **negative binomial distribution** เป็นแบบจำลองของรูปแบบเกาะกลุ่ม
+หัวข้อก่อนหน้าใช้ข้อมูล incidence (จำนวนต้นเป็นโรคจาก $n$ ต้น) แต่ข้อมูลโรคพืชจำนวนมากเป็น count ที่ไม่มีขีดบนต่อหน่วยตัวอย่าง เช่น จำนวนแผลต่อใบ จำนวนต้นเป็นโรคต่อพื้นที่หนึ่งตารางเมตรเมื่อต้นขึ้นหนาแน่น หรือจำนวนสปอร์ที่ดักได้ ข้อมูลกลุ่มนี้ใช้ Poisson distribution เป็นโมเดลของรูปแบบสุ่ม (@sec-poisson) และใช้ **negative binomial distribution** เป็นโมเดลของรูปแบบเกาะกลุ่ม
 
 negative binomial มีพารามิเตอร์สองตัว คือค่าเฉลี่ย $\mu$ และ $k$ ซึ่งวัดระดับการเกาะกลุ่ม ความแปรปรวนคือ
 
@@ -222,7 +227,7 @@ $$
 \sigma^2 = \mu + \frac{\mu^2}{k}
 $$ {#eq-nb-var}
 
-$k$ ยิ่งเล็ก ความแปรปรวนยิ่งสูงกว่าค่าเฉลี่ย คือเกาะกลุ่มมาก เมื่อ $k \to \infty$ พจน์ $\mu^2/k$ หายไป negative binomial จึงเข้าใกล้ Poisson รายละเอียดของ $k$ อยู่ใน @sec-patterns-distributions-sampling
+$k$ ยิ่งเล็ก ความแปรปรวนยิ่งสูงกว่าค่าเฉลี่ย คือเกาะกลุ่มมาก เมื่อ $k \to \infty$ พจน์ $\mu^2/k$ เข้าใกล้ศูนย์ ทำให้ negative binomial ลู่เข้าหา Poisson รายละเอียดของ $k$ อยู่ใน @sec-patterns-distributions-sampling
 
 ::: {.callout-warning}
 ### ใช้ Poisson และ negative binomial กับข้อมูล incidence ไม่ได้
@@ -231,7 +236,7 @@ $k$ ยิ่งเล็ก ความแปรปรวนยิ่งสู
 
 ### จำลองแปลงและนับใน quadrat
 
-ต้นฉบับของบทนี้ให้นักศึกษาโปรยเมล็ดข้าวลงบนกระดาษกริด เพื่อสร้าง spatial pattern ด้วยมือแล้วนับจำนวนเมล็ดในแต่ละช่อง ใน R เราจำลองแบบเดียวกันได้ ตัวอย่างข้างล่างวางต้นเป็นโรค 200 จุดในแปลงขนาด 70 × 50 m สองแบบ แบบแรกวางสุ่มอิสระ แบบที่สองวางเป็นกลุ่มรอบจุดศูนย์กลาง 15 จุด (คล้ายการแพร่ระยะใกล้จาก focus) แล้วนับจำนวนจุดใน quadrat ขนาด 10 × 10 m ซึ่งได้ 35 quadrat (@fig-sim-quadrats)
+ต้นฉบับของบทนี้ให้นักศึกษาโปรยเมล็ดข้าวลงบนกระดาษกริด เพื่อสร้าง spatial pattern ด้วยมือแล้วนับจำนวนเมล็ดในแต่ละช่อง ใน R เราจำลองแบบเดียวกันได้ ตัวอย่างข้างล่างวางต้นเป็นโรค 200 จุดในแปลงขนาด 70 × 50 เมตร สองแบบ แบบแรกวางสุ่มอิสระ แบบที่สองวางเป็นกลุ่มรอบจุดศูนย์กลาง 15 จุด (คล้ายการแพร่ระยะใกล้จาก focus) แล้วนับจำนวนจุดใน quadrat ขนาด 10 × 10 เมตร ซึ่งได้ 35 quadrat (@fig-sim-quadrats)
 
 ```{r}
 #| label: sim-quadrat-data
@@ -281,7 +286,7 @@ bind_rows(pts_random |> mutate(Pattern = "Random"),
   theme(legend.position = "none")
 ```
 
-ค่าเฉลี่ยของทั้งสองแปลงเท่ากัน (200/35 ≈ 5.7 ต้นต่อ quadrat) เพราะจำนวนจุดเท่ากัน แต่ความแปรปรวนต่างกันมาก ทดสอบด้วย index of dispersion เวอร์ชันสำหรับ count และ chi-square test
+ค่าเฉลี่ยของทั้งสองแปลงเท่ากัน (200/35 ≈ 5.7 ต้นต่อ quadrat) เพราะจำนวนจุดเท่ากัน แต่ความแปรปรวนต่างกันมาก เราทดสอบได้ด้วย index of dispersion สำหรับข้อมูล count ร่วมกับ chi-square test
 
 ```{r}
 #| label: sim-dispersion
@@ -298,12 +303,13 @@ tibble(
 )
 ```
 
-### fit Poisson และ negative binomial
+### ฟิต Poisson และ negative binomial
 
-วิธีที่สองคือเทียบความถี่ของ count ที่สังเกตได้กับความถี่ที่คาดหมายจากสองการแจกแจง ฟังก์ชัน `fit_two_distr()` ที่ใช้กับ incidence ใน @sec-patterns-distributions-sampling ใช้กับข้อมูล count ได้เช่นกัน โดยจะ fit Poisson (random) และ negative binomial (aggregated)
+วิธีที่สองคือเทียบความถี่ของ count ที่สังเกตได้กับความถี่ที่คาดหมายจากสองการแจกแจง ฟังก์ชัน `fit_two_distr()` ที่ใช้กับ incidence ใน @sec-patterns-distributions-sampling ใช้กับข้อมูล count ได้เช่นกัน โดยจะฟิต Poisson (random) และ negative binomial (aggregated)
 
 ```{r}
 #| label: sim-fit-two
+#| warning: false
 fit_cnt_agg <- fit_two_distr(cnt_agg)
 fit_cnt_agg$param
 fit_cnt_agg$llr
@@ -314,6 +320,7 @@ fit_cnt_agg$llr
 #| fig-cap: "Observed frequencies of counts per quadrat in the simulated aggregated field compared with frequencies expected from the Poisson and negative binomial distributions. Hypothetical data."
 #| fig-width: 7
 #| fig-height: 4
+#| warning: false
 plot(fit_cnt_agg)
 ```
 
@@ -355,11 +362,11 @@ rbind(by_hand, by_epiphy)
 
 ### ขนาด quadrat มีผลต่อข้อสรุป
 
-ค่าดัชนีการเกาะกลุ่มไม่ใช่สมบัติของแปลงเพียงอย่างเดียว แต่ขึ้นกับขนาดของ quadrat ด้วย ถ้า quadrat เล็กกว่ากลุ่มของต้นเป็นโรคมาก แต่ละ quadrat จะเห็นเพียงบางส่วนของกลุ่ม ถ้า quadrat ใหญ่กว่ากลุ่มมาก ความแตกต่างระหว่าง quadrat จะถูกเฉลี่ยหายไป
+ค่าดัชนีการเกาะกลุ่มไม่ใช่สมบัติของแปลงเพียงอย่างเดียว แต่ขึ้นกับขนาดของ quadrat ด้วย ถ้า quadrat เล็กกว่ากลุ่มของต้นเป็นโรคมาก แต่ละ quadrat จะเห็นเพียงบางส่วนของกลุ่ม ถ้า quadrat ใหญ่กว่ากลุ่มมาก ความแตกต่างระหว่าง quadrat จะถูกเกลี่ยจนลดลง
 
 ```{r}
 #| label: fig-quadrat-size
-#| fig-cap: "Index of dispersion (I_D) of the simulated aggregated and random fields counted with square quadrats of different sizes. The dashed line marks I_D = 1 (random). Hypothetical data."
+#| fig-cap: "Index of dispersion ($I_D$) of the simulated aggregated and random fields counted with square quadrats of different sizes. The dashed line marks $I_D$ = 1 (random). Hypothetical data."
 #| fig-width: 7
 #| fig-height: 4
 quadrat_D <- function(pts, size) {
@@ -372,7 +379,7 @@ expand_grid(size = c(2.5, 5, 10, 25), Pattern = c("Random", "Aggregated")) |>
   ggplot(aes(size, D, linetype = Pattern, shape = Pattern)) +
   geom_hline(yintercept = 1, linetype = "dashed", colour = "grey50") +
   geom_line() + geom_point(size = 2.5) +
-  labs(x = "Quadrat side length (m)", y = "Index of dispersion (I_D)")
+  labs(x = "Quadrat side length (m)", y = expression("Index of dispersion (" * I[D] * ")"))
 ```
 
 ในแปลงจำลองนี้ $I_D$ ของแปลงเกาะกลุ่มเพิ่มขึ้นตามขนาด quadrat ส่วนแปลงสุ่มอยู่ใกล้ 1 ยกเว้นที่ quadrat ใหญ่สุดซึ่งเหลือเพียง 6 หน่วย ทำให้ค่าประมาณแกว่งมาก ข้อสรุปเชิงปฏิบัติคือ เวลารายงานหรือเปรียบเทียบดัชนีการเกาะกลุ่ม ต้องบอกขนาดของหน่วยตัวอย่างเสมอ และเปรียบเทียบได้เฉพาะเมื่อใช้หน่วยขนาดเดียวกัน
@@ -383,15 +390,15 @@ expand_grid(size = c(2.5, 5, 10, 25), Pattern = c("Random", "Aggregated")) |>
 
 1. **การคำนวณ Ordinary Runs ด้วยมือ:** มีข้อมูลการตรวจโรคใบจุดสีน้ำตาลของข้าวตามแนวคันนา 20 กอ ดังนี้:
    $$1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0$$
-   - จงนับจำนวนต้นทั้งหมด ($N$), ต้นเป็นโรค ($m$) และจำนวน run สังเกต ($U$) ตามสัญลักษณ์ใน @sec-runs-test
+   - จงนับจำนวนต้นทั้งหมด ($N$), ต้นเป็นโรค ($m$) และจำนวน run ที่สังเกตได้ ($U$) ตามสัญลักษณ์ใน @sec-runs-test
    - คำนวณค่าคาดหมาย $E(U)$ และความแปรปรวน $V(U)$
    - คำนวณค่าสถิติ $Z$ และสรุปผลว่าโรคมีการเกาะกลุ่มหรือไม่ที่ $\alpha = 0.05$
 2. **การเปรียบเทียบ Point Pattern:** ใช้ชุดข้อมูล `SpatialRandom` และ `SpatialAggregated` ใน `r4pde`:
    - แปลงพิกัดจุดเป็นตารางกริด (quadrat counting) ขนาด $5 \times 5$ ช่อง
    - เปรียบเทียบค่าเฉลี่ยและความแปรปรวนของจำนวนจุดต่อช่องในแต่ละชุดข้อมูล
 3. **การประยุกต์ใช้ Join Count:** อธิบายว่าเหตุใดการวิเคราะห์ Join count จึงมีประโยชน์ในการประเมินประสิทธิภาพของการเว้นระยะห่างระหว่างกอข้าว หรือการปลูกพืชแซม (intercropping) ต่อการแพร่ระบาดของโรค
-4. **เปรียบเทียบดัชนีการเกาะกลุ่ม:** คำนวณ $I_D$, $I_P$ และ $I_\delta$ ของแปลงจำลอง `pts_agg` ที่ quadrat ขนาด 5, 10 และ 25 m (ใช้ `count_quadrats()` ใน @sec-count-data) ดัชนีใดเปลี่ยนตามขนาด quadrat มากที่สุด และถ้าต้องเปรียบเทียบการเกาะกลุ่มระหว่างแปลงที่สำรวจด้วยหน่วยต่างขนาดกัน จะทำอย่างไร
+4. **เปรียบเทียบดัชนีการเกาะกลุ่ม:** คำนวณ $I_D$, $I_P$ และ $I_\delta$ ของแปลงจำลอง `pts_agg` ที่ quadrat ขนาด 5, 10 และ 25 เมตร (ใช้ `count_quadrats()` ใน @sec-count-data) ดัชนีใดเปลี่ยนตามขนาด quadrat มากที่สุด และถ้าต้องเปรียบเทียบการเกาะกลุ่มระหว่างแปลงที่สำรวจด้วยหน่วยต่างขนาดกัน จะทำอย่างไร
 5. **Index of dispersion ด้วยมือ:** ใช้ข้อมูล `q_agg` ใน @sec-count-data คำนวณ $I_D = s^2/\bar{x}$ และค่า $(N_q - 1)I_D$ ด้วยมือ (ใช้ R ช่วยคำนวณ $\bar{x}$ และ $s^2$ ได้) แล้วหาค่า p จาก `pchisq()` เทียบกับผลของ `chisq.test()`
 6. **Poisson หรือ negative binomial:** ใช้ `fit_two_distr()` กับ `cnt_random` และอธิบายผล likelihood ratio test กับค่า $k$ ที่ได้ เทียบกับ `cnt_agg`
 7. **จำลองแปลงเอง:** เปลี่ยนจำนวน focus ใน chunk `sim-quadrat-data` จาก 15 เป็น 5 และ 50 (คงจำนวนต้นเป็นโรค 200 ต้น) ค่า $I_D$ และ $k$ เปลี่ยนไปอย่างไร และผลนี้สอดคล้องกับชีววิทยาของการแพร่ระบาดจาก focus อย่างไร
-8. **ขนาด quadrat:** จาก @fig-quadrat-size อธิบายว่าทำไมแปลงเกาะกลุ่มจึงได้ค่า $I_D$ ต่างกันตามขนาด quadrat และทำไมแปลงสุ่มได้ค่าใกล้ 1 ที่ quadrat ขนาด 2.5–10 m แต่เบี่ยงไปที่ 25 m (แนะ: ที่ 25 m มี quadrat เพียง 6 หน่วย)
+8. **ขนาด quadrat:** จาก @fig-quadrat-size อธิบายว่าทำไมแปลงเกาะกลุ่มจึงได้ค่า $I_D$ ต่างกันตามขนาด quadrat และทำไมแปลงสุ่มได้ค่าใกล้ 1 ที่ quadrat ขนาด 2.5–10 เมตร แต่เบี่ยงไปที่ 25 เมตร (แนะ: ที่ 25 เมตรมี quadrat เพียง 6 หน่วย)
