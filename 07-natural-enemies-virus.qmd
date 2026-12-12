@@ -62,9 +62,11 @@ flowchart LR
 
 $$
 \begin{aligned}
-\frac{dX}{dt} &= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - (X + X_i)}{K_X} - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X \\
+\frac{dX}{dt} &= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - (X + X_i)}{K_X} \\
+&\quad - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X \\
 \frac{dX_i}{dt} &= \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_{X_i} X_i \\
-\frac{dZ}{dt} &= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} - \psi\,\frac{X_i}{X + X_i}\,Z - \delta_Z Z \\
+\frac{dZ}{dt} &= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} \\
+&\quad - \psi\,\frac{X_i}{X + X_i}\,Z - \delta_Z Z \\
 \frac{dZ_i}{dt} &= \psi\,\frac{X_i}{X + X_i}\,Z - \delta_{Z_i} Z_i - \gamma Z_i
 \end{aligned}
 $$ {#eq-model1a}
@@ -79,12 +81,14 @@ $\phi$ คืออัตราการรับไวรัส (acquisition ra
 
 $$
 \begin{aligned}
-\frac{dX}{dt} &= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - N}{K_X} - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X - aX \\
+\frac{dX}{dt} &= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - N}{K_X} \\
+&\quad - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X - aX \\
 \frac{dX_i}{dt} &= \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_{X_i} X_i - aX_i \\
 \frac{dX_p}{dt} &= aX - \phi\,\frac{Z_i}{Z + Z_i}\,X_p - \delta_{X_p} X_p - dX_p \\
 \frac{dX_{pi}}{dt} &= aX_i + \phi\,\frac{Z_i}{Z + Z_i}\,X_p - \delta_{X_{pi}} X_{pi} - dX_{pi} \\
 \frac{dY}{dt} &= d(X_p + X_{pi})\,\frac{K_Y - Y}{K_Y} - \delta_Y Y \\
-\frac{dZ}{dt} &= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} - \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_Z Z \\
+\frac{dZ}{dt} &= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} \\
+&\quad - \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_Z Z \\
 \frac{dZ_i}{dt} &= \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_{Z_i} Z_i - \gamma Z_i
 \end{aligned}
 $$ {#eq-model1b}
@@ -98,9 +102,10 @@ $$ {#eq-model1b}
 ต้นฉบับไม่ได้ให้รูปของฟังก์ชันทั้งสาม (อ้างไปที่ @jeger2012tritrophic) เล่มนี้จึงใช้รูปอย่างง่ายที่มีพฤติกรรมตามที่ต้นฉบับบรรยาย
 
 $$
-r = \alpha\,\frac{N}{N + N_{1/2}}, \qquad
-c = 1 + \alpha\,\frac{N}{N + N_{1/2}}, \qquad
-a(Y) = \frac{a_0}{Y + Y_{1/2}}
+\begin{aligned}
+r &= \alpha\,\frac{N}{N + N_{1/2}}, \qquad c = 1 + \alpha\,\frac{N}{N + N_{1/2}} \\
+a(Y) &= \frac{a_0}{Y + Y_{1/2}}
+\end{aligned}
 $$ {#eq-model2-functions}
 
 เมื่อ $N_{1/2}$ คือจำนวนเพลี้ยที่ทำให้ $r$ และส่วนเพิ่มของ $c$ ขึ้นถึงครึ่งหนึ่งของค่าสูงสุด $a_0$ คืออัตราการโจมตีสูงสุดต่อเพลี้ยหนึ่งตัวเมื่อแตนมีมาก ($a\,Y \to a_0$ เมื่อ $Y \gg Y_{1/2}$) และ $Y_{1/2}$ คือจำนวนแตนที่ทำให้ $a(Y)\,Y$ ขึ้นถึงครึ่งหนึ่งของ $a_0$ ในโค้ดด้านล่าง $a_0$ คืออาร์กิวเมนต์ `a` ตัวเดียวกับอัตราการโจมตีของ Model 1B และ $Y_{1/2}$ คือ `Y_half` ทั้ง $r$ และ $c$ เพิ่มตามความหนาแน่นของเพลี้ยและตาม $\alpha$ ส่วน $a(Y)\,Y$ ลู่เข้าหาค่าสูงสุด (อิ่มตัว) เมื่อแตนมีจำนวนมาก ซึ่งแทนการแย่งเหยื่อกันเองของแตน

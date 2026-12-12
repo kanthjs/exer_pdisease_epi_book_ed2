@@ -51,7 +51,10 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 กำหนดให้ $i = 1, \dots, 8$ แทนจีโนไทป์ของเชื้อ และ $j = 1, \dots, m$ แทนพันธุ์พืชอาศัย ค่าfitness สัมพัทธ์ของเชื้อจีโนไทป์ $i$ บนพันธุ์ $j$ ($u_{ij}$) ขึ้นอยู่กับปฏิสัมพันธ์ 4 ประการ:
 
 $$
-u_{ij} = a_i \cdot \left[ \prod_{k \in \{x,y,z\}} (1 - c_k)^{v_{ik}} \cdot (1 - e_{jk})^{1 - v_{ik}} \right] \cdot (1 - pR_j)
+\begin{aligned}
+u_{ij} = a_i &\cdot \left[ \prod_{k \in \{x,y,z\}} (1 - c_k)^{v_{ik}} \cdot (1 - e_{jk})^{1 - v_{ik}} \right] \\
+&\cdot (1 - pR_j)
+\end{aligned}
 $$ {#eq-fitness-uij}
 
 โดยที่:
@@ -95,7 +98,10 @@ $$ {#eq-ld-pairwise}
 สำหรับระบบ 3 โลคัส ความไม่สมดุลของการเชื่อมโยงระดับสาม ($D_{xyz}$) นิยามตาม @robinson1991 ดังนี้:
 
 $$
-D_{xyz} = p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} - p(V_z) D_{xy} - p(V_x) p(V_y) p(V_z)
+\begin{aligned}
+D_{xyz} &= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
+&\quad - p(V_z) D_{xy} - p(V_x) p(V_y) p(V_z)
+\end{aligned}
 $$ {#eq-ld-three}
 
 ---

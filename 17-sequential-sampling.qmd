@@ -42,7 +42,10 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 บทนี้ใช้ **binary power law** บรรยาย spatial pattern (ดู @sec-binary-power-law)
 
 $$
-\text{Var}_{obs} = A_p\,(\text{Var}_{bin})^{b}, \qquad \ln(\text{Var}_{obs}) = \ln(A_p) + b\ln(\text{Var}_{bin})
+\begin{aligned}
+\text{Var}_{obs} &= A_p\,(\text{Var}_{bin})^{b} \\
+\ln(\text{Var}_{obs}) &= \ln(A_p) + b\ln(\text{Var}_{bin})
+\end{aligned}
 $$ {#eq-bpl-seq}
 
 เมื่อ $A_p$ และ $b$ คือพารามิเตอร์ของ binary power law (รูปแบบ (b) ใน @tbl-bpl-forms ซึ่งตรงกับ $A$ และ $b$ ใน @sec-binary-power-law) $\text{Var}_{obs}$ คือความแปรปรวนที่สังเกตได้ของส่วนที่เป็นโรค และ $\text{Var}_{bin}$ คือความแปรปรวนที่คาดถ้าส่วนที่เป็นโรคกระจายแบบสุ่ม (binomial) binary power law เขียนได้สี่แบบตามว่าใช้ความแปรปรวนของจำนวน ($np(1-p)$) หรือของสัดส่วน ($p(1-p)/n$) และรวม $n$ ไว้ในพจน์ความแปรปรวนหรือรวมไว้ในจุดตัดแกน (@tbl-bpl-forms) ความชัน $b$ เท่ากันทุกแบบ แต่จุดตัดแกนต่างกัน ทุกแบบแปลงเป็นค่ากลาง $a$ ได้ ซึ่งบทนี้ใช้ในทุกสมการ ในเอกสารหลายฉบับ $A_x$ หมายถึงรูปที่ใช้จำนวน และ $A_p$ หมายถึงรูปที่ใช้สัดส่วน [@turechek2011bpl]

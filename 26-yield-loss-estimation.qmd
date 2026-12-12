@@ -57,7 +57,11 @@ $$ {#eq-ols-standard}
 ถ้าค่าที่สังเกตได้คือ $X_{obs} = X_{true} + u$ โดย $u$ คือความคลาดเคลื่อนในการวัดโรค ความชันจาก OLS ($b_{OLS}$) จะเข้าใกล้ศูนย์กว่าความชันจริง ($b_{true}$) เกือบเสมอ เรียกว่า attenuation bias หรือ regression dilution
 
 $$
-\operatorname{E}(b_{OLS}) \approx \lambda_{rel} \, b_{true}, \qquad \lambda_{rel} = \frac{\operatorname{Var}(X_{true})}{\operatorname{Var}(X_{obs})} = \frac{\operatorname{Var}(X_{obs}) - \operatorname{Var}(u)}{\operatorname{Var}(X_{obs})}
+\begin{aligned}
+\operatorname{E}(b_{OLS}) &\approx \lambda_{rel} \, b_{true} \\
+\lambda_{rel} &= \frac{\operatorname{Var}(X_{true})}{\operatorname{Var}(X_{obs})} \\
+&= \frac{\operatorname{Var}(X_{obs}) - \operatorname{Var}(u)}{\operatorname{Var}(X_{obs})}
+\end{aligned}
 $$ {#eq-reliability-ratio}
 
 $\lambda_{rel}$ คือ reliability ratio ซึ่งมีค่าน้อยกว่า 1 เมื่อ $\operatorname{Var}(u) > 0$ การถดถอยแบบธรรมดาจึงประเมินความเสียหายจากโรคต่ำกว่าจริง และอาจต่ำกว่ามาก ถ้ารู้ $\operatorname{Var}(u)$ จากการประเมินซ้ำโดยผู้ประเมินอิสระ ก็แก้ความชันได้ [@shaw2015]

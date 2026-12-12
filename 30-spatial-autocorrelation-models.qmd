@@ -116,7 +116,12 @@ map_plot(log_inc, "A. log(incidence)") + map_plot(log_pop, "B. log(human populat
 ขั้นแรกของต้นฉบับคือวิเคราะห์โดยไม่สนใจ spatial autocorrelation
 
 $$
-\log(\text{incidence}) = \beta_0 + \beta_1 \, \text{altitude} + \beta_2 \log(\text{host}) + \beta_3 \log(\text{population}) + \beta_4 \log(\text{area}) + \varepsilon
+\begin{aligned}
+\log(\text{incidence}) &= \beta_0 + \beta_1 \, \text{altitude} \\
+&\quad + \beta_2 \log(\text{host}) \\
+&\quad + \beta_3 \log(\text{population}) \\
+&\quad + \beta_4 \log(\text{area}) + \varepsilon
+\end{aligned}
 $$ {#eq-ols-fireblight}
 
 โดย $\varepsilon$ เป็นอิสระต่อกันและมีความแปรปรวนเท่ากันทุกเทศบาล
@@ -144,7 +149,10 @@ Moran's $I$ ของresidualเท่ากับ `r sprintf("%.3f", moran_ols$
 GLS ให้ความคลาดเคลื่อนมีความแปรปรวนร่วมที่ลดลงตามระยะทาง $d_{ij}$ ระหว่างเทศบาล $i$ กับ $j$
 
 $$
-\boldsymbol{\varepsilon} \sim N(\mathbf{0}, \boldsymbol{\Sigma}), \qquad \Sigma_{ij} = \sigma^2 \left[ \nu \, \mathbb{1}(i = j) + (1 - \nu) \, f(d_{ij}; \phi) \right]
+\begin{aligned}
+\boldsymbol{\varepsilon} &\sim N(\mathbf{0}, \boldsymbol{\Sigma}) \\
+\Sigma_{ij} &= \sigma^2 \left[ \nu \, \mathbb{1}(i = j) + (1 - \nu) \, f(d_{ij}; \phi) \right]
+\end{aligned}
 $$ {#eq-gls-spatial}
 
 โดย $\sigma^2$ คือความแปรปรวนรวม $\nu$ คือสัดส่วน nugget ซึ่งเป็นความแปรปรวนที่ไม่สัมพันธ์เชิงพื้นที่ (ใน SAS คือตัวเลือก `local`) $\mathbb{1}(i = j)$ เท่ากับ 1 เมื่อ $i = j$ และ 0 เมื่อไม่ใช่ และ $f(d; \phi)$ คือฟังก์ชันสหสัมพันธ์ที่มีพารามิเตอร์ระยะ $\phi$ (range) ต้นฉบับเปรียบเทียบสามรูปแบบ

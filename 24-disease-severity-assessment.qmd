@@ -197,7 +197,10 @@ assessment_data |>
 การถดถอยแยก accuracy กับ precision ออกจากกัน แต่บางครั้งเราต้องการค่าเดียวที่สรุปทั้งสองอย่าง @lin1989 เสนอ concordance correlation coefficient ($\rho_c$) ซึ่งวัดว่าคู่ $(x, y)$ อยู่ใกล้เส้น 1:1 เพียงใด และ @nita2003 กับ @madden2007 แนะนำให้ใช้กับการประเมินโรคพืช
 
 $$
-\rho_c = \frac{2 s_{xy}}{s_x^2 + s_y^2 + (\bar{y} - \bar{x})^2} = r \cdot C_b, \qquad C_b = \frac{2}{\nu + 1/\nu + u^2}
+\begin{aligned}
+\rho_c &= \frac{2 s_{xy}}{s_x^2 + s_y^2 + (\bar{y} - \bar{x})^2} = r \cdot C_b \\
+C_b &= \frac{2}{\nu + 1/\nu + u^2}
+\end{aligned}
 $$ {#eq-lin-ccc}
 
 โดย $\bar{x}$ และ $\bar{y}$ คือค่าเฉลี่ย $s_x^2$ และ $s_y^2$ คือความแปรปรวน และ $s_{xy}$ คือความแปรปรวนร่วม ทั้งหมดใช้ตัวหาร $n$ ตามนิยามของ Lin ส่วน $r$ คือสัมประสิทธิ์สหสัมพันธ์ของ Pearson ซึ่งวัด precision และ $C_b$ คือ bias correction factor ซึ่งวัด accuracy มีค่าระหว่าง 0 ถึง 1 ($C_b = 1$ เมื่อไม่มีความเอนเอียง) $C_b$ คำนวณจาก

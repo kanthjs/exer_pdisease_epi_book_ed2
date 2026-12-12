@@ -102,7 +102,10 @@ $$ {#eq-lr-formulas}
 ทฤษฎีบทของเบส์เขียนในรูปออดส์ (odds) ได้ว่า ออดส์ภายหลังเท่ากับออดส์ก่อนคูณด้วย likelihood ratio
 
 $$
-\text{Odds}_{\text{posterior}} = \text{Odds}_{\text{prior}} \times LR, \qquad \text{Odds} = \frac{\Pr(O+)}{1 - \Pr(O+)}
+\begin{aligned}
+\text{Odds}_{\text{posterior}} &= \text{Odds}_{\text{prior}} \times LR \\
+\text{Odds} &= \frac{\Pr(O+)}{1 - \Pr(O+)}
+\end{aligned}
 $$ {#eq-bayes-odds}
 
 โดยใช้ $LR+$ เมื่อตัวชี้วัดให้ผลบวก และ $LR-$ เมื่อให้ผลลบ แล้วแปลงกลับเป็นความน่าจะเป็นด้วย $\Pr = \text{Odds} / (1 + \text{Odds})$
@@ -196,13 +199,21 @@ $$ {#eq-auc-trapezoid}
 เมื่อมีเพียงจุดเดียวระหว่าง $(0, 0)$ กับ $(1, 1)$ สมการนี้ลดรูปเหลือ
 
 $$
-\text{AUC} = \frac{(1 - Sp) \, Se}{2} + \frac{Sp \, (Se + 1)}{2} = \frac{Se + Sp}{2}
+\begin{aligned}
+\text{AUC} &= \frac{(1 - Sp) \, Se}{2} + \frac{Sp \, (Se + 1)}{2} \\
+&= \frac{Se + Sp}{2}
+\end{aligned}
 $$ {#eq-auc-binary}
 
 ตัวชี้วัดที่แยกกรณีไม่ได้เลยมีเส้น ROC ทับเส้นทแยง (no-information line) และ AUC $= 0.5$ ส่วนตัวชี้วัดที่แยกได้สมบูรณ์มี AUC $= 1$ ความคลาดเคลื่อนมาตรฐานของ AUC ตามสูตรของ @hanley1982 คือ
 
 $$
-SE_{\text{AUC}} = \sqrt{\frac{\text{AUC}(1 - \text{AUC}) + (N_+ - 1)(Q_1 - \text{AUC}^2) + (N_- - 1)(Q_2 - \text{AUC}^2)}{N_+ N_-}}
+\begin{aligned}
+SE_{\text{AUC}} &= \sqrt{\frac{V}{N_+ N_-}} \\
+V &= \text{AUC}(1 - \text{AUC}) \\
+&\quad + (N_+ - 1)(Q_1 - \text{AUC}^2) \\
+&\quad + (N_- - 1)(Q_2 - \text{AUC}^2)
+\end{aligned}
 $$ {#eq-hanley-mcneil}
 
 โดย $Q_1 = \text{AUC} / (2 - \text{AUC})$, $Q_2 = 2\,\text{AUC}^2 / (1 + \text{AUC})$, $N_+ = a + c$ คือจำนวนกรณี และ $N_- = b + d$ คือจำนวนกรณีควบคุม การทดสอบ $H_0: \text{AUC} = 0.5$ ใช้ $Z = (\text{AUC} - 0.5) / SE_{\text{AUC}}$ และการเปรียบเทียบตัวชี้วัดทั้งสองใช้

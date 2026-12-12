@@ -64,7 +64,8 @@ kernel สามแบบที่ใช้ในบทนี้ ได้แก
 $$
 \begin{aligned}
 \text{Exponential:} \quad & p(x) = \frac{1}{\mu}\, e^{-x/\mu} \\
-\text{Dual exponential:} \quad & p(x) = \theta\,\frac{1}{\alpha}\,e^{-x/\alpha} + (1 - \theta)\,\frac{1}{\gamma}\,e^{-x/\gamma} \\
+\text{Dual exponential:} \quad & p(x) = \theta\,\frac{1}{\alpha}\,e^{-x/\alpha} \\
+& \qquad + (1 - \theta)\,\frac{1}{\gamma}\,e^{-x/\gamma} \\
 \text{Cauchy:} \quad & p(x) = \frac{2}{\pi a}\,\frac{1}{1 + (x/a)^2}
 \end{aligned}
 $$ {#eq-three-kernels}

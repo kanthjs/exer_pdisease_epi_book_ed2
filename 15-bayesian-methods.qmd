@@ -77,8 +77,10 @@ onfit <- tibble(
 logistic regression (หรือ unconditional logistic regression) สัมพันธ์ logit ของสัดส่วน (ที่มีตัวเศษและตัวส่วนชัดเจน) กับตัวแปรอิสระหลายตัว ผลตอบสนองคือจำนวน "สำเร็จ" จากจำนวนครั้งที่ทดลอง ในที่นี้คือจำนวนผลที่มี latent infection ($y_i$) จาก $N_i = 100$ ผลของสวนที่ $i$
 
 $$
-y_i \sim \text{Binomial}(N_i,\; p_i), \qquad
-\text{logit}(p_i) = \alpha_0 + \alpha_1\,\text{CDD}_i + \alpha_2\,\text{rain}_i + \alpha_3\,\text{ww}_i
+\begin{aligned}
+y_i &\sim \text{Binomial}(N_i,\; p_i) \\
+\text{logit}(p_i) &= \alpha_0 + \alpha_1\,\text{CDD}_i + \alpha_2\,\text{rain}_i + \alpha_3\,\text{ww}_i
+\end{aligned}
 $$ {#eq-onfit-logistic}
 
 เมื่อ $p_i$ คือความน่าจะเป็นของผลตอบสนองในหน่วยที่ $i$, $\alpha_0$ คือจุดตัดแกน และ $\alpha_1$ ถึง $\alpha_3$ คือสัมประสิทธิ์ของ CDD, rain และ ww บนสเกล logit ใน R ใช้ `glm()` ที่มี `family = binomial` (ลิงก์ logit เป็นค่าตั้งต้น)

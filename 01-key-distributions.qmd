@@ -128,7 +128,10 @@ c(mean = mean(lesions), variance = var(lesions))
 binomial distribution อธิบายจำนวน "ความสำเร็จ" $x$ จากการทดลอง $n$ ครั้งที่แต่ละครั้งมีผลได้สองแบบ เป็นอิสระต่อกัน และมีความน่าจะเป็นที่จะสำเร็จเท่ากับ $p$ ทุกครั้ง เช่น จำนวนต้นเป็นโรคจาก $n$ ต้นในหนึ่งกอหรือหนึ่งจุดสำรวจ คำว่า "สำเร็จ" เป็นเพียงชื่อ จะหมายถึง "ต้นติดเชื้อ" หรือ "เกษตรกรตัดสินใจพ่นสาร" ก็ได้
 
 $$
-P(X = x) = \binom{n}{x} p^x (1-p)^{n-x}, \qquad E(X) = np, \quad \mathrm{Var}(X) = np(1-p)
+\begin{aligned}
+P(X = x) &= \binom{n}{x} p^x (1-p)^{n-x} \\
+E(X) &= np, \qquad \mathrm{Var}(X) = np(1-p)
+\end{aligned}
 $$
 
 กรณี $n = 1$ คือ Bernoulli distribution ผลเป็น 0 หรือ 1 เท่านั้น
@@ -216,7 +219,10 @@ legend("bottomright", bty = "n", lwd = 2, lty = 1:3,
 beta distribution มีค่าระหว่าง 0 ถึง 1 และมีพารามิเตอร์รูปร่างสองตัว $\alpha$ และ $\beta$
 
 $$
-f(p) = \frac{p^{\alpha-1}(1-p)^{\beta-1}}{B(\alpha,\beta)}, \qquad E(p) = \frac{\alpha}{\alpha+\beta}, \quad \mathrm{Var}(p) = \frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}
+\begin{aligned}
+f(p) &= \frac{p^{\alpha-1}(1-p)^{\beta-1}}{B(\alpha,\beta)} \\
+E(p) &= \frac{\alpha}{\alpha+\beta}, \qquad \mathrm{Var}(p) = \frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}
+\end{aligned}
 $$
 
 โดย $B(\alpha,\beta)$ คือค่าคงที่ที่ทำให้พื้นที่ใต้เส้นโค้งเท่ากับ 1 รูปร่างของ beta ยืดหยุ่นมาก (@fig-beta) เมื่อ $\alpha = \beta = 1$ จะเป็น uniform distribution

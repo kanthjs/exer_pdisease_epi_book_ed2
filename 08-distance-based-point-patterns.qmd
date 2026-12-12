@@ -153,13 +153,19 @@ map(patterns, \(X) clarkevans.test(X, correction = "Donnelly")) |>
 สำหรับรูปแบบที่บันทึกตำแหน่งครบทุกจุด เราดู $\hat{G}$ หรือ $\hat{F}$ ทั้งฟังก์ชันได้ แทนที่จะดูตัวเลขเดียว วิธีที่นิยมคือ Monte Carlo simulation จำลองรูปแบบภายใต้สมมติฐานว่าง (null hypothesis) $k$ ครั้ง เช่น ภายใต้ CSR สุ่มวาง $n$ event ในพื้นที่ศึกษา แล้วคำนวณ $G_i(w)$ ของแต่ละรูปแบบจำลอง ขอบบนและขอบล่าง (simulation envelope) ที่ระยะ $w$ คือ
 
 $$
-G_{up}(w) = \max_{i = 1, \ldots, k} G_i(w), \qquad G_{lo}(w) = \min_{i = 1, \ldots, k} G_i(w)
+\begin{aligned}
+G_{up}(w) &= \max_{i = 1, \ldots, k} G_i(w) \\
+G_{lo}(w) &= \min_{i = 1, \ldots, k} G_i(w)
+\end{aligned}
 $$ {#eq-envelope}
 
 ถ้า $\hat{G}(w)$ ของข้อมูลอยู่นอก envelope ที่ระยะ $w$ ใด ๆ สรุปได้ว่ารูปแบบเบี่ยงจาก CSR ที่ระยะนั้น โดยมีความน่าจะเป็นภายใต้สมมติฐานว่าง
 
 $$
-\Pr\left(\hat{G}(w) > G_{up}(w)\right) = \Pr\left(\hat{G}(w) < G_{lo}(w)\right) = \frac{1}{k + 1}
+\begin{aligned}
+\Pr\left(\hat{G}(w) > G_{up}(w)\right) &= \Pr\left(\hat{G}(w) < G_{lo}(w)\right) \\
+&= \frac{1}{k + 1}
+\end{aligned}
 $$ {#eq-envelope-p}
 
 เมื่อ $k = 99$ แต่ละด้านจึงมีระดับนัยสำคัญ 0.01 สิ่งสำคัญที่สุดคือ **สมมติฐานว่างกำหนดวิธีจำลองรูปแบบ** การเลือกสมมติฐานว่างจึงเป็นหัวใจของการวิเคราะห์และการตีความ
@@ -193,10 +199,10 @@ bind_rows(
 nearest neighbor distance ใช้เฉพาะระยะถึง event ที่ใกล้ที่สุด จึงเห็นแค่รูปแบบที่ระยะเล็กที่สุด แต่สำหรับโรคพืช หน่วยเชื้ออาจมาจากแหล่งหลายระยะ แม้ต้นเป็นโรคที่ใกล้ที่สุดจะมีโอกาสเป็นแหล่ง inoculum สูงสุดก็ตาม การสรุปความสัมพันธ์ระหว่าง event ที่หลายระยะทำได้ด้วย **Ripley's K-function** ซึ่งนิยามว่า
 
 $$
-K(r) = \lambda^{-1} E\left[\#(\text{events within distance } r \text{ of an arbitrary event})\right]
+K(r) = \lambda^{-1} E\left[N(r)\right]
 $$ {#eq-K}
 
-เมื่อ $\lambda$ คือ intensity ภายใต้ CSR จำนวน event ในวงกลมรัศมี $r$ มี Poisson distribution ด้วยค่าเฉลี่ยเท่ากับ $\lambda \pi r^2$ จึงได้ $K(r) = \pi r^2$ ค่า $K(r)$ ตีความจากกราฟด้วยตาเปล่าได้ยาก จึงนิยมแปลงเป็น **L-function**
+เมื่อ $N(r)$ คือจำนวน event อื่นที่อยู่ภายในระยะ $r$ จาก event ใด ๆ และ $\lambda$ คือ intensity ภายใต้ CSR จำนวน event ในวงกลมรัศมี $r$ มี Poisson distribution ด้วยค่าเฉลี่ยเท่ากับ $\lambda \pi r^2$ จึงได้ $K(r) = \pi r^2$ ค่า $K(r)$ ตีความจากกราฟด้วยตาเปล่าได้ยาก จึงนิยมแปลงเป็น **L-function**
 
 $$
 L(r) = \sqrt{\frac{K(r)}{\pi}} - r
