@@ -7,7 +7,7 @@
 :::
 
 ::: {.content-visible when-format="html"}
-![](figures/cover-placeholder.svg){width="260" fig-align="left" style="float:right; margin: 0 0 1rem 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,.25);" fig-alt="Placeholder book cover"}
+![](figures/cover.png){width="260" fig-align="left" style="float:right; margin: 0 0 1rem 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,.25);" fig-alt="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem"}
 :::
 
 ยินดีต้อนรับสู่ฉบับออนไลน์ของ **Exercise in Plant Disease Epidemiology** เป็นตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน แต่ละบทเริ่มจากแนวคิดทางชีววิทยาของโรค แล้วพาไปสู่โมเดล โค้ด และการแปลผล ก่อนปิดท้ายด้วยแบบฝึกหัดให้ผู้อ่านทดลองต่อเอง เนื้อหาเต็มของแนวคิดและโครงสร้างเล่มอยู่ใน [คำนำ](00-preface.qmd)

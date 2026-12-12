@@ -6,6 +6,7 @@ book:
   title: "Exercise in Plant Disease Epidemiology"
   subtitle: "แบบฝึกหัดระบาดวิทยาโรคพืช (ฉบับพิมพ์ครั้งที่ 2)"
   author: "กันต์ธณวิชญ์ ใจสงฆ์"
+  cover-image: figures/cover.png   # ปกหนังสือ (ใช้เป็นภาพแชร์ลิงก์บนเว็บ)
   date: today
   date-format: "D MMMM YYYY"
   repo-url: https://github.com/kanthjs/exer_pdisease_epi_book_ed2
