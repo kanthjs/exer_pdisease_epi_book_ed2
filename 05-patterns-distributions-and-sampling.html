@@ -650,7 +650,14 @@ window.Quarto = {
 </li>
 </ol>
 <p>หากนักวิจัยเข้าใจ spatial pattern ผิดพลาดและคิดว่าโรคกระจายแบบสุ่ม ทั้งที่ในแปลงจริงโรคเกิดเป็นหย่อม (aggregated) ตัวอย่างที่สุ่มมาจะไม่เพียงพอ ทำให้ค่าประมาณ incidence ของโรคคลาดเคลื่อนมาก</p>
-<p>ในบทนี้ เราจะศึกษา: - การเปรียบเทียบและฟิตการแจกแจงแบบสุ่มเทียบกับการแจกแจงแบบเกาะกลุ่มด้วยฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr()</a></code> - กฎยกกำลังของความแปรปรวน (Taylor’s Power Law และ Binary Power Law) ด้วย <code><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law()</a></code> - การคำนวณขนาดตัวอย่างที่เหมาะสม (optimum sample size) ตามระดับการเกาะกลุ่มของโรค</p>
+<p>ในบทนี้ เราจะศึกษา:</p>
+<ul>
+<li>การเปรียบเทียบและฟิตการแจกแจงแบบสุ่มเทียบกับการแจกแจงแบบเกาะกลุ่มด้วยฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr()</a></code>
+</li>
+<li>กฎยกกำลังของความแปรปรวน (Taylor’s Power Law และ Binary Power Law) ด้วย <code><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law()</a></code>
+</li>
+<li>การคำนวณขนาดตัวอย่างที่เหมาะสม (optimum sample size) ตามระดับการเกาะกลุ่มของโรค</li>
+</ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/chgigot/epiphy">epiphy</a></span><span class="op">)</span></span>

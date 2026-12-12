@@ -1218,10 +1218,6 @@ Monomolecular         NA          NA         NA         NA</code></pre>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://alvesks.github.io/epifitter/reference/plot_fit.html">plot_fit</a></span><span class="op">(</span><span class="va">fit_all_nlin</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 100 rows containing missing values or values outside the scale range
-(`geom_line()`).</code></pre>
-</div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-fit-nlin-plot" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-fit-nlin-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1238,19 +1234,19 @@ Monomolecular         NA          NA         NA         NA</code></pre>
 <span class="header-section-number">2.7</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
 <li>
-<strong>การคำนวณ Doubling Time:</strong> หากการระบาดของโรคไหม้ข้าวในช่วง 14 วันแรกเป็นไปตามexponential model โดยมีอัตราการเพิ่ม <span class="math inline">\(r_E = 0.15\)</span> ต่อวัน
+<strong>การคำนวณ Doubling Time:</strong> หากการระบาดของโรคไหม้ข้าวในช่วง 14 วันแรกเป็นไปตาม exponential model โดยมีอัตราการเพิ่ม <span class="math inline">\(r_E = 0.15\)</span> ต่อวัน
 <ul>
 <li>จงคำนวณว่าโรคจะเพิ่มขึ้นเป็น 2 เท่าทุก ๆ กี่วัน</li>
 <li>ถ้าระดับโรคเริ่มต้น <span class="math inline">\(y_0 = 0.002\)</span> เมื่อผ่านไป 20 วัน ระดับโรคที่ทำนายได้จะเป็นเท่าใด</li>
 </ul>
 </li>
 <li>
-<strong>การวิเคราะห์จุดเปลี่ยนเว้า:</strong> จงอธิบายความหมายทางชีววิทยาและระบาดวิทยาว่า เหตุใดโมเดล Gompertz จึงมีจุดเปลี่ยนเว้าที่ระดับโรคต่ำกว่า (<span class="math inline">\(y \approx 0.37\)</span>) เมื่อเทียบกับlogistic model (<span class="math inline">\(y = 0.50\)</span>)</li>
+<strong>การวิเคราะห์จุดเปลี่ยนเว้า:</strong> จงอธิบายความหมายทางชีววิทยาและระบาดวิทยาว่า เหตุใดโมเดล Gompertz จึงมีจุดเปลี่ยนเว้าที่ระดับโรคต่ำกว่า (<span class="math inline">\(y \approx 0.37\)</span>) เมื่อเทียบกับ logistic model (<span class="math inline">\(y = 0.50\)</span>)</li>
 <li>
 <strong>การฟิตโมเดลเปรียบเทียบกรรมวิธี:</strong> ใช้ชุดข้อมูล <code>PowderyMildew</code> ใน R:
 <ul>
 <li>กรองข้อมูลเฉพาะ <code>moisture == "High moisture"</code> แล้วเปรียบเทียบ <code>irrigation_type == "Drip"</code> กับ <code>irrigation_type == "Overhead"</code> (Drip มีเฉพาะ High moisture ถ้าไม่กรองความชื้นจะเทียบไม่ยุติธรรม)</li>
-<li>ใช้ฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin()</a></code> ปรับlogistic model กับทั้งสองกลุ่ม</li>
+<li>ใช้ฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin()</a></code> ปรับ logistic model กับทั้งสองกลุ่ม</li>
 <li>พารามิเตอร์อัตราการเพิ่มของโรค (<span class="math inline">\(r_L\)</span>) ของระบบการให้น้ำแบบใดมีค่าสูงกว่า และส่งผลต่อการตัดสินใจจัดการโรคอย่างไร</li>
 </ul>
 </li>
