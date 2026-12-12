@@ -813,7 +813,10 @@ P(X = x) = \frac{\lambda^x e^{-\lambda}}{x!}, \qquad x = 0, 1, 2, \ldots
 <span class="header-section-number">1.4</span> binomial distribution</h2>
 <p>binomial distribution อธิบายจำนวน “ความสำเร็จ” <span class="math inline">\(x\)</span> จากการทดลอง <span class="math inline">\(n\)</span> ครั้งที่แต่ละครั้งมีผลได้สองแบบ เป็นอิสระต่อกัน และมีความน่าจะเป็นที่จะสำเร็จเท่ากับ <span class="math inline">\(p\)</span> ทุกครั้ง เช่น จำนวนต้นเป็นโรคจาก <span class="math inline">\(n\)</span> ต้นในหนึ่งกอหรือหนึ่งจุดสำรวจ คำว่า “สำเร็จ” เป็นเพียงชื่อ จะหมายถึง “ต้นติดเชื้อ” หรือ “เกษตรกรตัดสินใจพ่นสาร” ก็ได้</p>
 <p><span class="math display">\[
-P(X = x) = \binom{n}{x} p^x (1-p)^{n-x}, \qquad E(X) = np, \quad \mathrm{Var}(X) = np(1-p)
+\begin{aligned}
+P(X = x) &amp;= \binom{n}{x} p^x (1-p)^{n-x} \\
+E(X) &amp;= np, \qquad \mathrm{Var}(X) = np(1-p)
+\end{aligned}
 \]</span></p>
 <p>กรณี <span class="math inline">\(n = 1\)</span> คือ Bernoulli distribution ผลเป็น 0 หรือ 1 เท่านั้น</p>
 <div class="cell page-columns page-full">
@@ -914,7 +917,10 @@ y(t) = \frac{K y_0 e^{rt}}{K + y_0\left(e^{rt} - 1\right)}
 <p>ข้อมูล incidence จริงมักแปรปรวนมากกว่าที่ binomial distribution คาดไว้ เพราะต้นเป็นโรคเกาะกลุ่ม ความน่าจะเป็นติดเชื้อ <span class="math inline">\(p\)</span> จึงไม่คงที่ระหว่างหน่วยสุ่ม beta-binomial distribution จัดการเรื่องนี้โดยกำหนดให้ <span class="math inline">\(p\)</span> เป็นตัวแปรสุ่มที่มี beta distribution แทนที่จะเป็นค่าคงที่</p>
 <p>beta distribution มีค่าระหว่าง 0 ถึง 1 และมีพารามิเตอร์รูปร่างสองตัว <span class="math inline">\(\alpha\)</span> และ <span class="math inline">\(\beta\)</span></p>
 <p><span class="math display">\[
-f(p) = \frac{p^{\alpha-1}(1-p)^{\beta-1}}{B(\alpha,\beta)}, \qquad E(p) = \frac{\alpha}{\alpha+\beta}, \quad \mathrm{Var}(p) = \frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}
+\begin{aligned}
+f(p) &amp;= \frac{p^{\alpha-1}(1-p)^{\beta-1}}{B(\alpha,\beta)} \\
+E(p) &amp;= \frac{\alpha}{\alpha+\beta}, \qquad \mathrm{Var}(p) = \frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}
+\end{aligned}
 \]</span></p>
 <p>โดย <span class="math inline">\(B(\alpha,\beta)\)</span> คือค่าคงที่ที่ทำให้พื้นที่ใต้เส้นโค้งเท่ากับ 1 รูปร่างของ beta ยืดหยุ่นมาก (<a href="#fig-beta" class="quarto-xref">รูปที่&nbsp;<span>1.8</span></a>) เมื่อ <span class="math inline">\(\alpha = \beta = 1\)</span> จะเป็น uniform distribution</p>
 <div class="cell page-columns page-full">

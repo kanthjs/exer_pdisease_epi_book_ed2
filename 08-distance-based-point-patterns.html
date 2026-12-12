@@ -809,11 +809,17 @@ E(X) = \frac{1}{2\sqrt{\lambda}}, \qquad \mathrm{Var}(X) = \frac{4 - \pi}{4 \pi 
 <span class="header-section-number">8.3.3</span> Simulation envelope</h3>
 <p>สำหรับรูปแบบที่บันทึกตำแหน่งครบทุกจุด เราดู <span class="math inline">\(\hat{G}\)</span> หรือ <span class="math inline">\(\hat{F}\)</span> ทั้งฟังก์ชันได้ แทนที่จะดูตัวเลขเดียว วิธีที่นิยมคือ Monte Carlo simulation จำลองรูปแบบภายใต้สมมติฐานว่าง (null hypothesis) <span class="math inline">\(k\)</span> ครั้ง เช่น ภายใต้ CSR สุ่มวาง <span class="math inline">\(n\)</span> event ในพื้นที่ศึกษา แล้วคำนวณ <span class="math inline">\(G_i(w)\)</span> ของแต่ละรูปแบบจำลอง ขอบบนและขอบล่าง (simulation envelope) ที่ระยะ <span class="math inline">\(w\)</span> คือ</p>
 <p><span id="eq-envelope"><span class="math display">\[
-G_{up}(w) = \max_{i = 1, \ldots, k} G_i(w), \qquad G_{lo}(w) = \min_{i = 1, \ldots, k} G_i(w)
+\begin{aligned}
+G_{up}(w) &amp;= \max_{i = 1, \ldots, k} G_i(w) \\
+G_{lo}(w) &amp;= \min_{i = 1, \ldots, k} G_i(w)
+\end{aligned}
 \tag{8.4}\]</span></span></p>
 <p>ถ้า <span class="math inline">\(\hat{G}(w)\)</span> ของข้อมูลอยู่นอก envelope ที่ระยะ <span class="math inline">\(w\)</span> ใด ๆ สรุปได้ว่ารูปแบบเบี่ยงจาก CSR ที่ระยะนั้น โดยมีความน่าจะเป็นภายใต้สมมติฐานว่าง</p>
 <p><span id="eq-envelope-p"><span class="math display">\[
-\Pr\left(\hat{G}(w) &gt; G_{up}(w)\right) = \Pr\left(\hat{G}(w) &lt; G_{lo}(w)\right) = \frac{1}{k + 1}
+\begin{aligned}
+\Pr\left(\hat{G}(w) &gt; G_{up}(w)\right) &amp;= \Pr\left(\hat{G}(w) &lt; G_{lo}(w)\right) \\
+&amp;= \frac{1}{k + 1}
+\end{aligned}
 \tag{8.5}\]</span></span></p>
 <p>เมื่อ <span class="math inline">\(k = 99\)</span> แต่ละด้านจึงมีระดับนัยสำคัญ 0.01 สิ่งสำคัญที่สุดคือ <strong>สมมติฐานว่างกำหนดวิธีจำลองรูปแบบ</strong> การเลือกสมมติฐานว่างจึงเป็นหัวใจของการวิเคราะห์และการตีความ</p>
 <div class="cell page-columns page-full">
@@ -846,9 +852,9 @@ G_{up}(w) = \max_{i = 1, \ldots, k} G_i(w), \qquad G_{lo}(w) = \min_{i = 1, \ldo
 <span class="header-section-number">8.4</span> K-function และ L-function</h2>
 <p>nearest neighbor distance ใช้เฉพาะระยะถึง event ที่ใกล้ที่สุด จึงเห็นแค่รูปแบบที่ระยะเล็กที่สุด แต่สำหรับโรคพืช หน่วยเชื้ออาจมาจากแหล่งหลายระยะ แม้ต้นเป็นโรคที่ใกล้ที่สุดจะมีโอกาสเป็นแหล่ง inoculum สูงสุดก็ตาม การสรุปความสัมพันธ์ระหว่าง event ที่หลายระยะทำได้ด้วย <strong>Ripley’s K-function</strong> ซึ่งนิยามว่า</p>
 <p><span id="eq-K"><span class="math display">\[
-K(r) = \lambda^{-1} E\left[\#(\text{events within distance } r \text{ of an arbitrary event})\right]
+K(r) = \lambda^{-1} E\left[N(r)\right]
 \tag{8.6}\]</span></span></p>
-<p>เมื่อ <span class="math inline">\(\lambda\)</span> คือ intensity ภายใต้ CSR จำนวน event ในวงกลมรัศมี <span class="math inline">\(r\)</span> มี Poisson distribution ด้วยค่าเฉลี่ยเท่ากับ <span class="math inline">\(\lambda \pi r^2\)</span> จึงได้ <span class="math inline">\(K(r) = \pi r^2\)</span> ค่า <span class="math inline">\(K(r)\)</span> ตีความจากกราฟด้วยตาเปล่าได้ยาก จึงนิยมแปลงเป็น <strong>L-function</strong></p>
+<p>เมื่อ <span class="math inline">\(N(r)\)</span> คือจำนวน event อื่นที่อยู่ภายในระยะ <span class="math inline">\(r\)</span> จาก event ใด ๆ และ <span class="math inline">\(\lambda\)</span> คือ intensity ภายใต้ CSR จำนวน event ในวงกลมรัศมี <span class="math inline">\(r\)</span> มี Poisson distribution ด้วยค่าเฉลี่ยเท่ากับ <span class="math inline">\(\lambda \pi r^2\)</span> จึงได้ <span class="math inline">\(K(r) = \pi r^2\)</span> ค่า <span class="math inline">\(K(r)\)</span> ตีความจากกราฟด้วยตาเปล่าได้ยาก จึงนิยมแปลงเป็น <strong>L-function</strong></p>
 <p><span id="eq-L"><span class="math display">\[
 L(r) = \sqrt{\frac{K(r)}{\pi}} - r
 \tag{8.7}\]</span></span></p>

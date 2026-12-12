@@ -713,7 +713,12 @@ window.Quarto = {
 <span class="header-section-number">29.3</span> การถดถอยแบบ OLS</h2>
 <p>ขั้นแรกของต้นฉบับคือวิเคราะห์โดยไม่สนใจ spatial autocorrelation</p>
 <p><span id="eq-ols-fireblight"><span class="math display">\[
-\log(\text{incidence}) = \beta_0 + \beta_1 \, \text{altitude} + \beta_2 \log(\text{host}) + \beta_3 \log(\text{population}) + \beta_4 \log(\text{area}) + \varepsilon
+\begin{aligned}
+\log(\text{incidence}) &amp;= \beta_0 + \beta_1 \, \text{altitude} \\
+&amp;\quad + \beta_2 \log(\text{host}) \\
+&amp;\quad + \beta_3 \log(\text{population}) \\
+&amp;\quad + \beta_4 \log(\text{area}) + \varepsilon
+\end{aligned}
 \tag{29.1}\]</span></span></p>
 <p>โดย <span class="math inline">\(\varepsilon\)</span> เป็นอิสระต่อกันและมีความแปรปรวนเท่ากันทุกเทศบาล</p>
 <div class="cell">
@@ -732,7 +737,10 @@ window.Quarto = {
 <span class="header-section-number">29.4</span> Spatial GLS</h2>
 <p>GLS ให้ความคลาดเคลื่อนมีความแปรปรวนร่วมที่ลดลงตามระยะทาง <span class="math inline">\(d_{ij}\)</span> ระหว่างเทศบาล <span class="math inline">\(i\)</span> กับ <span class="math inline">\(j\)</span></p>
 <p><span id="eq-gls-spatial"><span class="math display">\[
-\boldsymbol{\varepsilon} \sim N(\mathbf{0}, \boldsymbol{\Sigma}), \qquad \Sigma_{ij} = \sigma^2 \left[ \nu \, \mathbb{1}(i = j) + (1 - \nu) \, f(d_{ij}; \phi) \right]
+\begin{aligned}
+\boldsymbol{\varepsilon} &amp;\sim N(\mathbf{0}, \boldsymbol{\Sigma}) \\
+\Sigma_{ij} &amp;= \sigma^2 \left[ \nu \, \mathbb{1}(i = j) + (1 - \nu) \, f(d_{ij}; \phi) \right]
+\end{aligned}
 \tag{29.2}\]</span></span></p>
 <p>โดย <span class="math inline">\(\sigma^2\)</span> คือความแปรปรวนรวม <span class="math inline">\(\nu\)</span> คือสัดส่วน nugget ซึ่งเป็นความแปรปรวนที่ไม่สัมพันธ์เชิงพื้นที่ (ใน SAS คือตัวเลือก <code>local</code>) <span class="math inline">\(\mathbb{1}(i = j)\)</span> เท่ากับ 1 เมื่อ <span class="math inline">\(i = j\)</span> และ 0 เมื่อไม่ใช่ และ <span class="math inline">\(f(d; \phi)\)</span> คือฟังก์ชันสหสัมพันธ์ที่มีพารามิเตอร์ระยะ <span class="math inline">\(\phi\)</span> (range) ต้นฉบับเปรียบเทียบสามรูปแบบ</p>
 <ol type="1">

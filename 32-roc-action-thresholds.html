@@ -651,7 +651,10 @@ window.Quarto = {
 <span class="header-section-number">31.2</span> การถดถอยโลจิสติกและการจำแนกด้วยเกณฑ์ <span class="math inline">\(p_T\)</span>
 </h2>
 <p><span id="eq-logistic-risk"><span class="math display">\[
-\operatorname{logit}(p) = \ln\left(\frac{p}{1 - p}\right) = \beta_0 + \beta_1 x \quad \Longrightarrow \quad p = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x)}}
+\begin{aligned}
+\operatorname{logit}(p) &amp;= \ln\left(\frac{p}{1 - p}\right) = \beta_0 + \beta_1 x \\
+\Longrightarrow \quad p &amp;= \frac{1}{1 + e^{-(\beta_0 + \beta_1 x)}}
+\end{aligned}
 \tag{31.1}\]</span></span></p>
 <p>โดย <span class="math inline">\(p = \Pr(Y = 1 \mid x)\)</span> คือความน่าจะเป็นของการระบาดรุนแรงเมื่อตัวแปรสภาพอากาศเท่ากับ <span class="math inline">\(x\)</span> และ <span class="math inline">\(Y\)</span> เป็น 1 สำหรับกรณีและ 0 สำหรับกรณีควบคุม เมื่อกำหนดเกณฑ์ <span class="math inline">\(p_T\)</span> ถ้า <span class="math inline">\(\hat{p} \ge p_T\)</span> จะพยากรณ์ว่าระบาด (<span class="math inline">\(P+\)</span>) และแนะนำให้พ่นสาร ถ้า <span class="math inline">\(\hat{p} &lt; p_T\)</span> จะพยากรณ์ว่าไม่ระบาด (<span class="math inline">\(P-\)</span>)</p>
 <p>เราจำลองข้อมูล 200 แปลง ตัวพยากรณ์คือจำนวนชั่วโมงที่ความชื้นสัมพัทธ์เกิน 90% ในช่วงดอกบาน และความน่าจะเป็นจริงของการระบาดรุนแรงเป็นไปตาม <a href="#eq-logistic-risk" class="quarto-xref">สมการ&nbsp;<span>31.1</span></a> ด้วย <span class="math inline">\(\beta_0 = -3.5\)</span> และ <span class="math inline">\(\beta_1 = 0.09\)</span> ข้อมูลชุดนี้เป็นข้อมูลสมมติ</p>
@@ -851,7 +854,10 @@ C(p_T) &amp;= \text{Prev} \left[ Se \, C_{TP} + (1 - Se) \, C_{FN} \right] \\
 \tag{31.2}\]</span></span></p>
 <p>โดย <span class="math inline">\(Se\)</span> และ <span class="math inline">\(Sp\)</span> เป็นฟังก์ชันของ <span class="math inline">\(p_T\)</span> และ Prev คือ prevalence ต้นฉบับใช้ข้อสมมติอย่างง่ายว่าต้นทุนของการตัดสินใจถูก (<span class="math inline">\(C_{TP}\)</span> และ <span class="math inline">\(C_{TN}\)</span>) น้อยมากเมื่อเทียบกับต้นทุนของการตัดสินใจผิด จึงให้เป็นศูนย์ ต้นทุนเปรียบเทียบสรุปได้ด้วย cost ratio</p>
 <p><span id="eq-cost-ratio"><span class="math display">\[
-CR = \frac{C_{FP} - C_{TN}}{C_{FN} - C_{TP}} = \frac{C_{FP}}{C_{FN}} \quad \text{เมื่อ } C_{TP} = C_{TN} = 0
+\begin{aligned}
+CR &amp;= \frac{C_{FP} - C_{TN}}{C_{FN} - C_{TP}} \\
+&amp;= \frac{C_{FP}}{C_{FN}} \quad \text{เมื่อ } C_{TP} = C_{TN} = 0
+\end{aligned}
 \tag{31.3}\]</span></span></p>
 <p>เช่น ถ้าการพ่นสารโดยไม่จำเป็นเสียค่าใช้จ่าย $25 ต่อเฮกตาร์ และการไม่พ่นเมื่อควรพ่นทำให้ผลผลิตเสียหาย $100 ต่อเฮกตาร์ จะได้ <span class="math inline">\(CR = 0.25\)</span> ถ้าต้นทุนทั้งสองเท่ากัน (<span class="math inline">\(CR = 1\)</span>) Youden’s index จะให้เกณฑ์เดียวกับเกณฑ์ที่ทำให้ต้นทุนต่ำที่สุด ภายใต้ข้อสมมตินี้ การพ่นทุกครั้งมีต้นทุนเฉลี่ย <span class="math inline">\((1 - \text{Prev}) C_{FP}\)</span> และการไม่พ่นเลยมีต้นทุนเฉลี่ย <span class="math inline">\(\text{Prev} \cdot C_{FN}\)</span> ตัวพยากรณ์จะมีประโยชน์ก็ต่อเมื่อมี <span class="math inline">\(p_T\)</span> ที่ทำให้ <span class="math inline">\(C(p_T)\)</span> ต่ำกว่าทั้งสองค่านี้</p>
 <p>จุดที่ต้นทุนต่ำที่สุดบนเส้นโค้ง ROC คือจุดที่ความชันของเส้นโค้งเท่ากับ</p>

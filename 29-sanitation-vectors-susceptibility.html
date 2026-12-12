@@ -653,7 +653,10 @@ window.Quarto = {
 <span class="header-section-number">28.2</span> สุขอนามัยกับโมเดลโลจิสติก</h2>
 <p>พิจารณาพืชฤดูเดียวที่เชื้อมาจากต้นที่เป็นโรคในแปลงเท่านั้น และการระบาดอธิบายได้ด้วยโมเดลโลจิสติกที่มีอัตราคงที่ ตัวอย่างคือมันสำปะหลังที่ปลูกจากท่อนพันธุ์ ซึ่งเชื้อเริ่มต้นมาจากท่อนพันธุ์ที่ตัดจากต้นที่ติดเชื้อในปีก่อน ให้ <span class="math inline">\(y\)</span> คือสัดส่วนต้นที่เป็นโรค <span class="math inline">\(t\)</span> คือเวลา <span class="math inline">\(y_0\)</span> คือสัดส่วนต้นที่เป็นโรค ณ เวลา <span class="math inline">\(0\)</span> และ <span class="math inline">\(r_L\)</span> คืออัตราการเพิ่มต่อหน่วยของโรคเมื่อแปลงเกือบปลอดโรคทั้งหมด</p>
 <p><span id="eq-logistic-basic"><span class="math display">\[
-\frac{dy}{dt} = r_L \, y \, (1 - y) \quad \Longrightarrow \quad y(t) = \frac{1}{1 + \left(\dfrac{1 - y_0}{y_0}\right) e^{-r_L t}}
+\begin{aligned}
+\frac{dy}{dt} &amp;= r_L \, y \, (1 - y) \\
+\Longrightarrow \quad y(t) &amp;= \frac{1}{1 + \left(\dfrac{1 - y_0}{y_0}\right) e^{-r_L t}}
+\end{aligned}
 \tag{28.1}\]</span></span></p>
 <p>ในกรอบนี้ สุขอนามัยคือการลด <span class="math inline">\(y_0\)</span> เป็น <span class="math inline">\(y_0' &lt; y_0\)</span> เมื่อแปลงสมการเป็น logit จะได้ <span class="math inline">\(\ln[y/(1 - y)] = \ln[y_0/(1 - y_0)] + r_L t\)</span> ซึ่งเป็นเส้นตรงที่มีความชัน <span class="math inline">\(r_L\)</span> (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) การลด <span class="math inline">\(y_0\)</span> จึงเลื่อนเส้นตรงนี้ไปทางขวา เวลาที่สุขอนามัยชะลอการระบาด (<span class="math inline">\(\Delta t\)</span>) คือเวลาที่ต้องใช้ให้โรคถึงระดับเดียวกับเดิม</p>
 <p><span id="eq-vanderplank-time"><span class="math display">\[
@@ -779,7 +782,10 @@ window.Quarto = {
 <span class="header-section-number">28.3</span> ประชากรพาหะที่เปลี่ยนตามเวลา</h2>
 <p>พิจารณาพืชฤดูเดียวที่มีฤดูปลูก 6 เดือน ซึ่งเชื้อเข้ามาจากภายนอกแปลงทั้งหมด เช่น จากวัชพืชข้ามปี และเชื้อที่เกิดในแปลงแทบไม่มีส่วนต่อการระบาด ตัวอย่างที่ใช้คิดคือ Maize streak virus ในข้าวโพดที่ปลูกต่างเวลากัน ในกรณีนี้โมเดล monomolecular เหมาะกว่าโลจิสติก เพราะปริมาณเชื้อที่เข้ามาไม่ขึ้นกับสัดส่วนต้นที่เป็นโรคในแปลง</p>
 <p><span id="eq-monomolecular"><span class="math display">\[
-\frac{dy}{dt} = r_M(t) \, (1 - y) \quad \Longrightarrow \quad y(t) = 1 - (1 - y_0) \exp\left[-\int_0^t r_M(s) \, ds\right]
+\begin{aligned}
+\frac{dy}{dt} &amp;= r_M(t) \, (1 - y) \\
+\Longrightarrow \quad y(t) &amp;= 1 - (1 - y_0) \exp\left[-\int_0^t r_M(s) \, ds\right]
+\end{aligned}
 \tag{28.3}\]</span></span></p>
 <p><span class="math inline">\(r_M\)</span> มีความหมายต่างจาก <span class="math inline">\(r_L\)</span> ใน <a href="#eq-logistic-basic" class="quarto-xref">สมการ&nbsp;<span>28.1</span></a> โดย <span class="math inline">\(r_L\)</span> คืออัตราการเพิ่มต่อหน่วยของโรคที่มีอยู่ ส่วน <span class="math inline">\(r_M\)</span> คือปริมาณเชื้อที่เข้ามาจากภายนอกต่อหน่วยเวลา ต้นฉบับเปรียบเทียบไว้ว่า <span class="math inline">\(r_L\)</span> เหมือนอัตราดอกเบี้ยทบต้นของบัญชีเงินฝาก ส่วน <span class="math inline">\(r_M\)</span> เหมือนเงินที่ฝากเพิ่มทุกวัน การเปลี่ยนแปลงของจำนวนพาหะหรือประสิทธิภาพของพาหะจึงแทนได้ด้วย <span class="math inline">\(r_M\)</span> ที่เปลี่ยนตามเวลา</p>
 <p>ต้นฉบับให้เปรียบเทียบสามสถานการณ์ที่มีจำนวนพาหะเฉลี่ยตลอดฤดูเท่ากัน (<span class="math inline">\(y_0 = 0\)</span> และ <span class="math inline">\(t\)</span> เป็นเดือน)</p>

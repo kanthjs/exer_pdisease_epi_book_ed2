@@ -685,9 +685,11 @@ window.Quarto = {
 <p>จากแผนภาพได้ระบบสมการ</p>
 <p><span id="eq-model1a"><span class="math display">\[
 \begin{aligned}
-\frac{dX}{dt} &amp;= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - (X + X_i)}{K_X} - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X \\
+\frac{dX}{dt} &amp;= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - (X + X_i)}{K_X} \\
+&amp;\quad - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X \\
 \frac{dX_i}{dt} &amp;= \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_{X_i} X_i \\
-\frac{dZ}{dt} &amp;= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} - \psi\,\frac{X_i}{X + X_i}\,Z - \delta_Z Z \\
+\frac{dZ}{dt} &amp;= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} \\
+&amp;\quad - \psi\,\frac{X_i}{X + X_i}\,Z - \delta_Z Z \\
 \frac{dZ_i}{dt} &amp;= \psi\,\frac{X_i}{X + X_i}\,Z - \delta_{Z_i} Z_i - \gamma Z_i
 \end{aligned}
 \tag{7.1}\]</span></span></p>
@@ -698,12 +700,14 @@ window.Quarto = {
 <p>ขั้นต่อไปเพิ่มตัวเบียน (parasitoid) หรือแตนเบียน (<span class="math inline">\(Y\)</span>) เข้าไป ตอนนี้เพลี้ยอ่อนมีสี่สถานะ คือ ปกติ (<span class="math inline">\(X\)</span>) ถูกเบียนแต่ไม่มีไวรัส (<span class="math inline">\(X_p\)</span>) มีไวรัสแต่ไม่ถูกเบียน (<span class="math inline">\(X_i\)</span>) และถูกเบียนและมีไวรัส (<span class="math inline">\(X_{pi}\)</span>) เพลี้ยที่ถูกเบียนจะตายเมื่อแตนตัวเต็มวัยออกจากตัว โมเดลจึงสมมติว่าเพลี้ยที่ถูกเบียนมีชีวิตอยู่ไม่นานพอที่จะสืบพันธุ์ แต่ยังรับและถ่ายทอดไวรัสได้ ให้ <span class="math inline">\(a\)</span> คือสัดส่วนของเพลี้ยที่ถูกเบียนต่อหน่วยเวลา (คล้ายอัตราการโจมตี) และ <span class="math inline">\(d\)</span> คืออัตราต่อวันที่เพลี้ยที่ถูกเบียนตายและแตนตัวเต็มวัยออกมา (ต่อวัน) เพลี้ยที่ถูกเบียนหนึ่งตัวให้แตนใหม่หนึ่งตัว ตามที่ปรากฏในสมการของ <span class="math inline">\(Y\)</span></p>
 <p><span id="eq-model1b"><span class="math display">\[
 \begin{aligned}
-\frac{dX}{dt} &amp;= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - N}{K_X} - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X - aX \\
+\frac{dX}{dt} &amp;= h(Z + Z_i)\,\lambda_X (X + X_i)\,\frac{K_X - N}{K_X} \\
+&amp;\quad - \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_X X - aX \\
 \frac{dX_i}{dt} &amp;= \phi\,\frac{Z_i}{Z + Z_i}\,X - \delta_{X_i} X_i - aX_i \\
 \frac{dX_p}{dt} &amp;= aX - \phi\,\frac{Z_i}{Z + Z_i}\,X_p - \delta_{X_p} X_p - dX_p \\
 \frac{dX_{pi}}{dt} &amp;= aX_i + \phi\,\frac{Z_i}{Z + Z_i}\,X_p - \delta_{X_{pi}} X_{pi} - dX_{pi} \\
 \frac{dY}{dt} &amp;= d(X_p + X_{pi})\,\frac{K_Y - Y}{K_Y} - \delta_Y Y \\
-\frac{dZ}{dt} &amp;= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} - \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_Z Z \\
+\frac{dZ}{dt} &amp;= \lambda_Z (Z + Z_i)\,\frac{K_Z - (Z + Z_i)}{K_Z} \\
+&amp;\quad - \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_Z Z \\
 \frac{dZ_i}{dt} &amp;= \psi\,\frac{X_i + X_{pi}}{N}\,Z - \delta_{Z_i} Z_i - \gamma Z_i
 \end{aligned}
 \tag{7.2}\]</span></span></p>
@@ -713,9 +717,10 @@ window.Quarto = {
 <p>ขั้นสุดท้ายเพิ่ม alarm response และ cry for help ต้นฉบับเขียนปรากฏการณ์ทั้งสองเป็นสามฟังก์ชัน ฟังก์ชัน <span class="math inline">\(a\)</span> เปลี่ยนอัตราการโจมตีให้ขึ้นกับจำนวนแตน ฟังก์ชัน <span class="math inline">\(r\)</span> แทน alarm response และ <span class="math inline">\(c\)</span> แทน cry for help ทั้ง <span class="math inline">\(r\)</span> และ <span class="math inline">\(c\)</span> ขึ้นกับความหนาแน่นของเพลี้ยอ่อนและระดับการเกาะกลุ่มของเพลี้ย (<span class="math inline">\(\alpha\)</span>) ยิ่งเพลี้ยเกาะกลุ่มมาก สัญญาณ cry for help ยิ่งแรงและโอกาสถูกโจมตียิ่งสูง ในสมการ อัตราการเบียน <span class="math inline">\(aX\)</span> ของ <a href="#eq-model1b" class="quarto-xref">สมการ&nbsp;<span>7.2</span></a> ถูกแทนด้วย <span class="math inline">\([a\,c\,(1 - r)]\,Y X\)</span> (และ <span class="math inline">\(aX_i\)</span> ด้วย <span class="math inline">\([a\,c\,(1 - r)]\,Y X_i\)</span>) พจน์ <span class="math inline">\((1 - r)\)</span> คือสัดส่วนของการโจมตีที่เพลี้ยหนีไม่พ้น</p>
 <p>ต้นฉบับไม่ได้ให้รูปของฟังก์ชันทั้งสาม (อ้างไปที่ <span class="citation" data-cites="jeger2012tritrophic">Jeger et al. (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span>) เล่มนี้จึงใช้รูปอย่างง่ายที่มีพฤติกรรมตามที่ต้นฉบับบรรยาย</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-model2-functions"><span class="math display">\[
-r = \alpha\,\frac{N}{N + N_{1/2}}, \qquad
-c = 1 + \alpha\,\frac{N}{N + N_{1/2}}, \qquad
-a(Y) = \frac{a_0}{Y + Y_{1/2}}
+\begin{aligned}
+r &amp;= \alpha\,\frac{N}{N + N_{1/2}}, \qquad c = 1 + \alpha\,\frac{N}{N + N_{1/2}} \\
+a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
+\end{aligned}
 \tag{7.3}\]</span></span></p>
 <p>เมื่อ <span class="math inline">\(N_{1/2}\)</span> คือจำนวนเพลี้ยที่ทำให้ <span class="math inline">\(r\)</span> และส่วนเพิ่มของ <span class="math inline">\(c\)</span> ขึ้นถึงครึ่งหนึ่งของค่าสูงสุด <span class="math inline">\(a_0\)</span> คืออัตราการโจมตีสูงสุดต่อเพลี้ยหนึ่งตัวเมื่อแตนมีมาก (<span class="math inline">\(a\,Y \to a_0\)</span> เมื่อ <span class="math inline">\(Y \gg Y_{1/2}\)</span>) และ <span class="math inline">\(Y_{1/2}\)</span> คือจำนวนแตนที่ทำให้ <span class="math inline">\(a(Y)\,Y\)</span> ขึ้นถึงครึ่งหนึ่งของ <span class="math inline">\(a_0\)</span> ในโค้ดด้านล่าง <span class="math inline">\(a_0\)</span> คืออาร์กิวเมนต์ <code>a</code> ตัวเดียวกับอัตราการโจมตีของ Model 1B และ <span class="math inline">\(Y_{1/2}\)</span> คือ <code>Y_half</code> ทั้ง <span class="math inline">\(r\)</span> และ <span class="math inline">\(c\)</span> เพิ่มตามความหนาแน่นของเพลี้ยและตาม <span class="math inline">\(\alpha\)</span> ส่วน <span class="math inline">\(a(Y)\,Y\)</span> ลู่เข้าหาค่าสูงสุด (อิ่มตัว) เมื่อแตนมีจำนวนมาก ซึ่งแทนการแย่งเหยื่อกันเองของแตน</p>
 <div class="callout callout-style-default callout-warning callout-titled">

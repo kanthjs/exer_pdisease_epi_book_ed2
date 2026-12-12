@@ -668,7 +668,11 @@ window.Quarto = {
 </ul>
 <p>ตัวอย่างที่ 1 ของต้นฉบับใช้ฟังก์ชันพหุนามกำลังสาม <span class="citation" data-cites="bowen2015">(<a href="references.html#ref-bowen2015" role="doc-biblioref">Bowen 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-tp-poly"><span class="math display">\[
-TP: \; y = 23x + 0.9x^2 - 0.008x^3, \qquad APP: \; \frac{y}{x} = 23 + 0.9x - 0.008x^2, \qquad MPP: \; \frac{dy}{dx} = 23 + 1.8x - 0.024x^2
+\begin{aligned}
+TP &amp;: \; y = 23x + 0.9x^2 - 0.008x^3 \\
+APP &amp;: \; \frac{y}{x} = 23 + 0.9x - 0.008x^2 \\
+MPP &amp;: \; \frac{dy}{dx} = 23 + 1.8x - 0.024x^2
+\end{aligned}
 \tag{32.1}\]</span></span></p>
 <p>จากฟังก์ชันทั้งสาม (1) TP สูงสุดเมื่อ <span class="math inline">\(MPP = 0\)</span> ซึ่งเป็นระดับการผลิตที่มีประสิทธิภาพทางเทคนิคสูงสุด (2) APP สูงสุดเมื่อ <span class="math inline">\(APP = MPP\)</span> และ (3) เมื่อ <span class="math inline">\(MPP &lt; APP\)</span> จะเกิดผลได้ลดน้อยถอยลง (diminishing returns) คือปัจจัยที่เพิ่มขึ้นแต่ละหน่วยให้ผลผลิตเพิ่มน้อยกว่าหน่วยก่อน</p>
 <div class="cell">
@@ -687,7 +691,10 @@ TP: \; y = 23x + 0.9x^2 - 0.008x^3, \qquad APP: \; \frac{y}{x} = 23 + 0.9x - 0.0
 <span class="header-section-number">32.2.1</span> กำไรสูงสุด</h3>
 <p>กำไรขึ้นกับราคาของปัจจัย (<span class="math inline">\(P_x\)</span> ต่อหน่วย) และราคาของผลผลิต (<span class="math inline">\(P_y\)</span> ต่อหน่วย) มูลค่าของผลผลิตส่วนเพิ่ม (value of the marginal product; VMP) คือ <span class="math inline">\(MPP \times P_y\)</span> กำไรสูงสุดเมื่อ VMP เท่ากับราคาของปัจจัยที่เพิ่มขึ้นหนึ่งหน่วย</p>
 <p><span id="eq-profit-max"><span class="math display">\[
-VMP = MPP \cdot P_y = P_x \quad \Longrightarrow \quad MPP = \frac{P_x}{P_y}
+\begin{aligned}
+VMP &amp;= MPP \cdot P_y = P_x \\
+\Longrightarrow \quad MPP &amp;= \frac{P_x}{P_y}
+\end{aligned}
 \tag{32.2}\]</span></span></p>
 <p>เงื่อนไขนี้ใช้ได้เฉพาะเมื่อการผลิตอยู่ในช่วงผลได้ลดน้อยถอยลง ถ้า <span class="math inline">\(P_x = 20\)</span> และ <span class="math inline">\(P_y = 2\)</span> จะได้ <span class="math inline">\(P_x / P_y = 10\)</span> ต้องแก้สมการ <span class="math inline">\(23 + 1.8x - 0.024x^2 = 10\)</span></p>
 <div class="cell">
@@ -730,11 +737,17 @@ VMP = MPP \cdot P_y = P_x \quad \Longrightarrow \quad MPP = \frac{P_x}{P_y}
 <p>ในการจัดการโรค ผลผลิตคือ output และมาตรการควบคุมโรคคือ input ซึ่งต้องใช้สามความสัมพันธ์ คือ (1) ผลผลิตเป็นฟังก์ชันของโรค (crop loss function) (<a href="26-yield-loss-estimation.html" class="quarto-xref"><span>Chapter 25</span></a>, <a href="27-modeling-yield-loss.html" class="quarto-xref"><span>Chapter 26</span></a>) (2) โรคเป็นฟังก์ชันของมาตรการควบคุม เช่น จำนวนครั้งที่พ่นสาร และ (3) ผลผลิตเป็นฟังก์ชันของมาตรการควบคุม ซึ่งได้จากการรวมสองความสัมพันธ์แรก</p>
 <p>ตัวอย่างที่ 2 ของต้นฉบับใช้ถั่วลิสงที่ติดเชื้อ <em>Sclerotium rolfsii</em> ผลผลิต <span class="math inline">\(y\)</span> (kg/ha) สัมพันธ์กับจำนวนจุดที่เป็นโรค <span class="math inline">\(d\)</span> (ระหว่าง 0 ถึง 40) และจำนวนจุดที่เป็นโรคสัมพันธ์กับจำนวนครั้งที่พ่นสาร tebuconazole <span class="math inline">\(s\)</span> (<span class="math inline">\(0 &lt; s &lt; 5\)</span>) ตามสมการ <span class="citation" data-cites="bowen2015">(<a href="references.html#ref-bowen2015" role="doc-biblioref">Bowen 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-peanut-functions"><span class="math display">\[
-y = 4505.7 - 43.5 \, d, \qquad d = 18.2 - 11.6 s + 2.7 s^2 - 0.21 s^3
+\begin{aligned}
+y &amp;= 4505.7 - 43.5 \, d \\
+d &amp;= 18.2 - 11.6 s + 2.7 s^2 - 0.21 s^3
+\end{aligned}
 \tag{32.3}\]</span></span></p>
 <p>แทน <span class="math inline">\(d\)</span> ในสมการแรก จะได้ผลผลิตเป็นฟังก์ชันของจำนวนครั้งที่พ่นสาร และผลผลิตส่วนเพิ่มของการพ่นสาร</p>
 <p><span id="eq-peanut-yield"><span class="math display">\[
-y = 3714 + 504.6 s - 117.45 s^2 + 9.135 s^3, \qquad MPP = \frac{dy}{ds} = 504.6 - 234.9 s + 27.405 s^2
+\begin{aligned}
+y &amp;= 3714 + 504.6 s - 117.45 s^2 + 9.135 s^3 \\
+MPP &amp;= \frac{dy}{ds} = 504.6 - 234.9 s + 27.405 s^2
+\end{aligned}
 \tag{32.4}\]</span></span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">loss_coef</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">4505.7</span>, b <span class="op">=</span> <span class="fl">43.5</span><span class="op">)</span></span>
@@ -818,7 +831,7 @@ y = 3714 + 504.6 s - 117.45 s^2 + 9.135 s^3, \qquad MPP = \frac{dy}{ds} = 504.6 
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eil_inputs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>C <span class="op">=</span> <span class="fl">450</span>, P_y <span class="op">=</span> <span class="fl">12</span>, D <span class="op">=</span> <span class="fl">15</span>, K <span class="op">=</span> <span class="fl">0.85</span><span class="op">)</span> <span class="co"># hypothetical values</span></span>
 <span><span class="va">eil</span> <span class="op">&lt;-</span> <span class="va">eil_inputs</span><span class="op">[</span><span class="st">"C"</span><span class="op">]</span> <span class="op">/</span> <span class="op">(</span><span class="va">eil_inputs</span><span class="op">[</span><span class="st">"P_y"</span><span class="op">]</span> <span class="op">*</span> <span class="va">eil_inputs</span><span class="op">[</span><span class="st">"D"</span><span class="op">]</span> <span class="op">*</span> <span class="va">eil_inputs</span><span class="op">[</span><span class="st">"K"</span><span class="op">]</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>สมมติว่าการพ่นสารป้องกันโรคไหม้คอรวงพร้อมค่าจ้างพ่นมีต้นทุน <span class="math inline">\(C = 450\)</span> บาทต่อไร่ ราคาข้าวเปลือก <span class="math inline">\(P = 12\)</span> บาทต่อกิโลกรัม ผลผลิตลดลง <span class="math inline">\(D = 15\)</span> กิโลกรัมต่อไร่ต่อ incidence ของคอรวงที่เป็นโรค 1% และสารป้องกันความเสียหายได้ <span class="math inline">\(K = 0.85\)</span> ค่าทั้งหมดเป็นค่าสมมติเพื่อการคำนวณ จะได้</p>
+<p>สมมติว่าการพ่นสารป้องกันโรคไหม้คอรวงพร้อมค่าจ้างพ่นมีต้นทุน <span class="math inline">\(C = 450\)</span> บาทต่อไร่ ราคาข้าวเปลือก <span class="math inline">\(P_y = 12\)</span> บาทต่อกิโลกรัม ผลผลิตลดลง <span class="math inline">\(D = 15\)</span> กิโลกรัมต่อไร่ต่อ incidence ของคอรวงที่เป็นโรค 1% และสารป้องกันความเสียหายได้ <span class="math inline">\(K = 0.85\)</span> ค่าทั้งหมดเป็นค่าสมมติเพื่อการคำนวณ จะได้</p>
 <p><span class="math display">\[
 \text{EIL} = \frac{450}{12 \times 15 \times 0.85} = 2.94\%
 \]</span></p>

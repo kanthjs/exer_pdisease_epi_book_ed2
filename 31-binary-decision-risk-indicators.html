@@ -761,7 +761,10 @@ LR+ = \frac{Se}{1 - Sp}, \qquad LR- = \frac{1 - Se}{Sp}
 \tag{30.1}\]</span></span></p>
 <p>ทฤษฎีบทของเบส์เขียนในรูปออดส์ (odds) ได้ว่า ออดส์ภายหลังเท่ากับออดส์ก่อนคูณด้วย likelihood ratio</p>
 <p><span id="eq-bayes-odds"><span class="math display">\[
-\text{Odds}_{\text{posterior}} = \text{Odds}_{\text{prior}} \times LR, \qquad \text{Odds} = \frac{\Pr(O+)}{1 - \Pr(O+)}
+\begin{aligned}
+\text{Odds}_{\text{posterior}} &amp;= \text{Odds}_{\text{prior}} \times LR \\
+\text{Odds} &amp;= \frac{\Pr(O+)}{1 - \Pr(O+)}
+\end{aligned}
 \tag{30.2}\]</span></span></p>
 <p>โดยใช้ <span class="math inline">\(LR+\)</span> เมื่อตัวชี้วัดให้ผลบวก และ <span class="math inline">\(LR-\)</span> เมื่อให้ผลลบ แล้วแปลงกลับเป็นความน่าจะเป็นด้วย <span class="math inline">\(\Pr = \text{Odds} / (1 + \text{Odds})\)</span></p>
 <section id="ตวอยางจากตนฉบบ" class="level3 page-columns page-full" data-number="30.3.1"><h3 data-number="30.3.1" class="anchored" data-anchor-id="ตวอยางจากตนฉบบ">
@@ -979,11 +982,19 @@ LR+ = \frac{Se}{1 - Sp}, \qquad LR- = \frac{1 - Se}{Sp}
 \tag{30.3}\]</span></span></p>
 <p>เมื่อมีเพียงจุดเดียวระหว่าง <span class="math inline">\((0, 0)\)</span> กับ <span class="math inline">\((1, 1)\)</span> สมการนี้ลดรูปเหลือ</p>
 <p><span id="eq-auc-binary"><span class="math display">\[
-\text{AUC} = \frac{(1 - Sp) \, Se}{2} + \frac{Sp \, (Se + 1)}{2} = \frac{Se + Sp}{2}
+\begin{aligned}
+\text{AUC} &amp;= \frac{(1 - Sp) \, Se}{2} + \frac{Sp \, (Se + 1)}{2} \\
+&amp;= \frac{Se + Sp}{2}
+\end{aligned}
 \tag{30.4}\]</span></span></p>
 <p>ตัวชี้วัดที่แยกกรณีไม่ได้เลยมีเส้น ROC ทับเส้นทแยง (no-information line) และ AUC <span class="math inline">\(= 0.5\)</span> ส่วนตัวชี้วัดที่แยกได้สมบูรณ์มี AUC <span class="math inline">\(= 1\)</span> ความคลาดเคลื่อนมาตรฐานของ AUC ตามสูตรของ <span class="citation" data-cites="hanley1982">Hanley and McNeil (<a href="references.html#ref-hanley1982" role="doc-biblioref">1982</a>)</span> คือ</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-hanley-mcneil"><span class="math display">\[
-SE_{\text{AUC}} = \sqrt{\frac{\text{AUC}(1 - \text{AUC}) + (N_+ - 1)(Q_1 - \text{AUC}^2) + (N_- - 1)(Q_2 - \text{AUC}^2)}{N_+ N_-}}
+\begin{aligned}
+SE_{\text{AUC}} &amp;= \sqrt{\frac{V}{N_+ N_-}} \\
+V &amp;= \text{AUC}(1 - \text{AUC}) \\
+&amp;\quad + (N_+ - 1)(Q_1 - \text{AUC}^2) \\
+&amp;\quad + (N_- - 1)(Q_2 - \text{AUC}^2)
+\end{aligned}
 \tag{30.5}\]</span></span></p>
 <p>โดย <span class="math inline">\(Q_1 = \text{AUC} / (2 - \text{AUC})\)</span>, <span class="math inline">\(Q_2 = 2\,\text{AUC}^2 / (1 + \text{AUC})\)</span>, <span class="math inline">\(N_+ = a + c\)</span> คือจำนวนกรณี และ <span class="math inline">\(N_- = b + d\)</span> คือจำนวนกรณีควบคุม การทดสอบ <span class="math inline">\(H_0: \text{AUC} = 0.5\)</span> ใช้ <span class="math inline">\(Z = (\text{AUC} - 0.5) / SE_{\text{AUC}}\)</span> และการเปรียบเทียบตัวชี้วัดทั้งสองใช้</p>
 <p><span id="eq-auc-z"><span class="math display">\[

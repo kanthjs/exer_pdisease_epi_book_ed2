@@ -888,8 +888,10 @@ y(t) = \exp\left[\ln(y_0) e^{-r_G t}\right]
 <span class="header-section-number">2.4.1</span> ระดับโรคสูงสุดน้อยกว่า 100%</h3>
 <p>โรคหลายชนิดไม่เคยถึง 100% เช่น โรคราสนิมที่พื้นที่ใบซึ่งถูก pustule ปกคลุมสูงสุดเพียงราว 37% เราแก้ได้โดยแทน 1 ด้วยระดับโรคสูงสุด <span class="math inline">\(K\)</span> (หรือ <span class="math inline">\(y_{max}\)</span>, <span class="math inline">\(0 &lt; K \le 1\)</span>) เช่น logistic model กลายเป็น</p>
 <p><span id="eq-logi-K"><span class="math display">\[
-\frac{dy}{dt} = r_L\, y \left(1 - \frac{y}{K}\right), \qquad
-y(t) = \frac{K}{1 + \left(\frac{K - y_0}{y_0}\right) e^{-r_L t}}
+\begin{aligned}
+\frac{dy}{dt} &amp;= r_L\, y \left(1 - \frac{y}{K}\right) \\
+y(t) &amp;= \frac{K}{1 + \left(\frac{K - y_0}{y_0}\right) e^{-r_L t}}
+\end{aligned}
 \tag{2.9}\]</span></span></p>
 <p>เมื่อ <span class="math inline">\(K = 1\)</span> สมการนี้กลับเป็น <a href="#eq-logi-int" class="quarto-xref">สมการ&nbsp;<span>2.6</span></a> ตามเดิม <a href="#fig-logi-K" class="quarto-xref">รูปที่&nbsp;<span>2.2</span></a> เทียบเส้นสองแบบที่ปลายฤดูมีโรคราว 30% เท่ากัน</p>
 <div class="cell page-columns page-full">

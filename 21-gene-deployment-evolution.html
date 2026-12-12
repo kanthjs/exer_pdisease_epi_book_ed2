@@ -670,7 +670,10 @@ Flor, H. H. 1971. <span>“Current Status of the Gene-for-Gene Concept.”</span
 <span class="header-section-number">20.2.1</span> fitness สัมพัทธ์ของเชื้อบนพันธุ์พืช (<span class="math inline">\(u_{ij}\)</span>)</h3>
 <p>กำหนดให้ <span class="math inline">\(i = 1, \dots, 8\)</span> แทนจีโนไทป์ของเชื้อ และ <span class="math inline">\(j = 1, \dots, m\)</span> แทนพันธุ์พืชอาศัย ค่าfitness สัมพัทธ์ของเชื้อจีโนไทป์ <span class="math inline">\(i\)</span> บนพันธุ์ <span class="math inline">\(j\)</span> (<span class="math inline">\(u_{ij}\)</span>) ขึ้นอยู่กับปฏิสัมพันธ์ 4 ประการ:</p>
 <p><span id="eq-fitness-uij"><span class="math display">\[
-u_{ij} = a_i \cdot \left[ \prod_{k \in \{x,y,z\}} (1 - c_k)^{v_{ik}} \cdot (1 - e_{jk})^{1 - v_{ik}} \right] \cdot (1 - pR_j)
+\begin{aligned}
+u_{ij} = a_i &amp;\cdot \left[ \prod_{k \in \{x,y,z\}} (1 - c_k)^{v_{ik}} \cdot (1 - e_{jk})^{1 - v_{ik}} \right] \\
+&amp;\cdot (1 - pR_j)
+\end{aligned}
 \tag{20.1}\]</span></span></p>
 <p>โดยที่:</p>
 <ul>
@@ -710,7 +713,10 @@ D_{xy} = p(V_x V_y) - p(V_x) p(V_y)
 <div class="no-row-height column-margin column-container"><div id="ref-robinson1991" class="csl-entry" role="listitem">
 Robinson, W. P., M. A. Asmussen, and G. Thomson. 1991. <span>“Three-Locus Systems Impose Additional Constraints on Pairwise Disequilibria.”</span> <em>Genetics</em> 129: 925–30. <a href="https://doi.org/10.1093/genetics/129.3.925">https://doi.org/10.1093/genetics/129.3.925</a>.
 </div></div><p><span id="eq-ld-three"><span class="math display">\[
-D_{xyz} = p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} - p(V_z) D_{xy} - p(V_x) p(V_y) p(V_z)
+\begin{aligned}
+D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
+&amp;\quad - p(V_z) D_{xy} - p(V_x) p(V_y) p(V_z)
+\end{aligned}
 \tag{20.5}\]</span></span></p>
 <hr></section></section><section id="sec-r-simulator" class="level2" data-number="20.3"><h2 data-number="20.3" class="anchored" data-anchor-id="sec-r-simulator">
 <span class="header-section-number">20.3</span> การสร้างฟังก์ชันจำลองในภาษา R</h2>

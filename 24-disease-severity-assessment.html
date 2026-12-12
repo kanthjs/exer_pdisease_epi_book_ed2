@@ -914,7 +914,10 @@ y = \beta_0 + \beta_1 x + \varepsilon
 <span class="header-section-number">23.5</span> Lin’s concordance correlation coefficient</h2>
 <p>การถดถอยแยก accuracy กับ precision ออกจากกัน แต่บางครั้งเราต้องการค่าเดียวที่สรุปทั้งสองอย่าง <span class="citation" data-cites="lin1989">Lin (<a href="references.html#ref-lin1989" role="doc-biblioref">1989</a>)</span> เสนอ concordance correlation coefficient (<span class="math inline">\(\rho_c\)</span>) ซึ่งวัดว่าคู่ <span class="math inline">\((x, y)\)</span> อยู่ใกล้เส้น 1:1 เพียงใด และ <span class="citation" data-cites="nita2003">Nita et al. (<a href="references.html#ref-nita2003" role="doc-biblioref">2003</a>)</span> กับ <span class="citation" data-cites="madden2007"><span class="nocase">Madden et al.</span> (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> แนะนำให้ใช้กับการประเมินโรคพืช</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-lin-ccc"><span class="math display">\[
-\rho_c = \frac{2 s_{xy}}{s_x^2 + s_y^2 + (\bar{y} - \bar{x})^2} = r \cdot C_b, \qquad C_b = \frac{2}{\nu + 1/\nu + u^2}
+\begin{aligned}
+\rho_c &amp;= \frac{2 s_{xy}}{s_x^2 + s_y^2 + (\bar{y} - \bar{x})^2} = r \cdot C_b \\
+C_b &amp;= \frac{2}{\nu + 1/\nu + u^2}
+\end{aligned}
 \tag{23.2}\]</span></span></p>
 <p>โดย <span class="math inline">\(\bar{x}\)</span> และ <span class="math inline">\(\bar{y}\)</span> คือค่าเฉลี่ย <span class="math inline">\(s_x^2\)</span> และ <span class="math inline">\(s_y^2\)</span> คือความแปรปรวน และ <span class="math inline">\(s_{xy}\)</span> คือความแปรปรวนร่วม ทั้งหมดใช้ตัวหาร <span class="math inline">\(n\)</span> ตามนิยามของ Lin ส่วน <span class="math inline">\(r\)</span> คือสัมประสิทธิ์สหสัมพันธ์ของ Pearson ซึ่งวัด precision และ <span class="math inline">\(C_b\)</span> คือ bias correction factor ซึ่งวัด accuracy มีค่าระหว่าง 0 ถึง 1 (<span class="math inline">\(C_b = 1\)</span> เมื่อไม่มีความเอนเอียง) <span class="math inline">\(C_b\)</span> คำนวณจาก</p>
 <ul>

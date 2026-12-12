@@ -698,8 +698,10 @@ window.Quarto = {
 <span class="header-section-number">15.2</span> แบบฝึกหัดที่ 1: logistic regression แบบ frequentist</h2>
 <p>logistic regression (หรือ unconditional logistic regression) สัมพันธ์ logit ของสัดส่วน (ที่มีตัวเศษและตัวส่วนชัดเจน) กับตัวแปรอิสระหลายตัว ผลตอบสนองคือจำนวน “สำเร็จ” จากจำนวนครั้งที่ทดลอง ในที่นี้คือจำนวนผลที่มี latent infection (<span class="math inline">\(y_i\)</span>) จาก <span class="math inline">\(N_i = 100\)</span> ผลของสวนที่ <span class="math inline">\(i\)</span></p>
 <p><span id="eq-onfit-logistic"><span class="math display">\[
-y_i \sim \text{Binomial}(N_i,\; p_i), \qquad
-\text{logit}(p_i) = \alpha_0 + \alpha_1\,\text{CDD}_i + \alpha_2\,\text{rain}_i + \alpha_3\,\text{ww}_i
+\begin{aligned}
+y_i &amp;\sim \text{Binomial}(N_i,\; p_i) \\
+\text{logit}(p_i) &amp;= \alpha_0 + \alpha_1\,\text{CDD}_i + \alpha_2\,\text{rain}_i + \alpha_3\,\text{ww}_i
+\end{aligned}
 \tag{15.1}\]</span></span></p>
 <p>เมื่อ <span class="math inline">\(p_i\)</span> คือความน่าจะเป็นของผลตอบสนองในหน่วยที่ <span class="math inline">\(i\)</span>, <span class="math inline">\(\alpha_0\)</span> คือจุดตัดแกน และ <span class="math inline">\(\alpha_1\)</span> ถึง <span class="math inline">\(\alpha_3\)</span> คือสัมประสิทธิ์ของ CDD, rain และ ww บนสเกล logit ใน R ใช้ <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> ที่มี <code>family = binomial</code> (ลิงก์ logit เป็นค่าตั้งต้น)</p>
 <div class="cell">
