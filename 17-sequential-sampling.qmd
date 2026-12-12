@@ -20,7 +20,7 @@
 
 **sequential sampling** คือการเก็บ (หรือสังเกต) หน่วยตัวอย่างทีละหน่วย แล้วนับจำนวนส่วนที่เป็นโรคสะสมไปเรื่อย ๆ จนมีข้อมูลพอจะตัดสินสถานะของโรคในแปลงหรือหน่วยจัดการได้ บทนี้ครอบคลุม sequential sampling สำหรับข้อมูล incidence สองแบบ คือ **sequential estimation** และ **sequential classification** (ไม่ครอบคลุมข้อมูลแบบนับ ซึ่งดูได้จาก @binns2000)
 
-sequential estimation มีเป้าหมายเก็บหน่วยตัวอย่างให้น้อยที่สุดที่ยังประมาณ incidence ได้ตามระดับ precision (ความแม่น) ที่กำหนด ซึ่งในบทนี้วัดด้วย coefficient of variation ของค่าเฉลี่ย ($C$) sequential classification มีเป้าหมายเก็บหน่วยตัวอย่างให้น้อยที่สุดที่ยังบอกได้ว่า incidence สูงหรือต่ำกว่าเกณฑ์ที่กำหนด เช่น economic threshold ของการพ่นสาร เพราะไม่ต้องประมาณระดับโรคจริง การจำแนกจึงมักใช้หน่วยตัวอย่างน้อยกว่าการประมาณมาก ตัวอย่างในนาข้าวคือการตัดสินว่าจะพ่นสารป้องกันโรคไหม้คอรวงหรือไม่ จากสัดส่วนกอที่พบแผลบนใบธง
+sequential estimation มีเป้าหมายเก็บหน่วยตัวอย่างให้น้อยที่สุดที่ยังประมาณ incidence ได้ตามระดับ precision (ความแม่นยำ) ที่กำหนด ซึ่งในบทนี้วัดด้วย coefficient of variation ของค่าเฉลี่ย ($C$) sequential classification มีเป้าหมายเก็บหน่วยตัวอย่างให้น้อยที่สุดที่ยังบอกได้ว่า incidence สูงหรือต่ำกว่าเกณฑ์ที่กำหนด เช่น economic threshold ของการพ่นสาร เพราะไม่ต้องประมาณระดับโรคจริง การจำแนกจึงมักใช้หน่วยตัวอย่างน้อยกว่าการประมาณมาก ตัวอย่างในนาข้าวคือการตัดสินว่าจะพ่นสารป้องกันโรคไหม้คอรวงหรือไม่ จากสัดส่วนกอที่พบแผลบนใบธง
 
 ```{r}
 #| label: setup
@@ -45,7 +45,7 @@ $$
 \text{Var}_{obs} = A_p\,(\text{Var}_{bin})^{b}, \qquad \ln(\text{Var}_{obs}) = \ln(A_p) + b\ln(\text{Var}_{bin})
 $$ {#eq-bpl-seq}
 
-เมื่อ $A_p$ และ $b$ คือพารามิเตอร์ของ binary power law (รูปแบบ (b) ใน @tbl-bpl-forms ซึ่งตรงกับ $A$ และ $b$ ใน @sec-binary-power-law) $\text{Var}_{obs}$ คือความแปรปรวนที่สังเกตได้ของส่วนที่เป็นโรค และ $\text{Var}_{bin}$ คือความแปรปรวนที่คาดถ้าส่วนที่เป็นโรคกระจายแบบสุ่ม (binomial) binary power law เขียนได้สี่แบบตามว่าใช้ความแปรปรวนของจำนวน ($np(1-p)$) หรือของสัดส่วน ($p(1-p)/n$) และใส่ $n$ ไว้ในความแปรปรวนหรือรวมไว้ในจุดตัดแกน (@tbl-bpl-forms) ความชัน $b$ เท่ากันทุกแบบ แต่จุดตัดแกนต่างกัน ทุกแบบแปลงเป็นค่ากลาง $a$ ได้ ซึ่งบทนี้ใช้ในทุกสมการ ในเอกสารหลายฉบับ $A_x$ หมายถึงรูปที่ใช้จำนวน และ $A_p$ หมายถึงรูปที่ใช้สัดส่วน [@turechek2011bpl]
+เมื่อ $A_p$ และ $b$ คือพารามิเตอร์ของ binary power law (รูปแบบ (b) ใน @tbl-bpl-forms ซึ่งตรงกับ $A$ และ $b$ ใน @sec-binary-power-law) $\text{Var}_{obs}$ คือความแปรปรวนที่สังเกตได้ของส่วนที่เป็นโรค และ $\text{Var}_{bin}$ คือความแปรปรวนที่คาดถ้าส่วนที่เป็นโรคกระจายแบบสุ่ม (binomial) binary power law เขียนได้สี่แบบตามว่าใช้ความแปรปรวนของจำนวน ($np(1-p)$) หรือของสัดส่วน ($p(1-p)/n$) และรวม $n$ ไว้ในพจน์ความแปรปรวนหรือรวมไว้ในจุดตัดแกน (@tbl-bpl-forms) ความชัน $b$ เท่ากันทุกแบบ แต่จุดตัดแกนต่างกัน ทุกแบบแปลงเป็นค่ากลาง $a$ ได้ ซึ่งบทนี้ใช้ในทุกสมการ ในเอกสารหลายฉบับ $A_x$ หมายถึงรูปที่ใช้จำนวน และ $A_p$ หมายถึงรูปที่ใช้สัดส่วน [@turechek2011bpl]
 
 | Form | Power law | Value when random | Convert to $a$ |
 |---|---|---|---|
@@ -122,7 +122,7 @@ n_units_needed <- function(p, n, a, b, C) a * (p * (1 - p))^b / (C * p)^2
 
 ```{r}
 #| label: fig-seq-est-example
-#| fig-cap: "Sequential estimation: (A) stop line for C = 0.1, n = 15, b = 1.2 and a = 0.2865 (Ax = 2.5) with the cumulative number of diseased elements from the example data (points); (B) incidence that would be estimated if sampling stopped on the line at each N."
+#| fig-cap: "Sequential estimation: (A) stop line for C = 0.1, n = 15, b = 1.2 and a = 0.2865 ($A_x$ = 2.5) with the cumulative number of diseased elements from the example data (points); (B) incidence that would be estimated if sampling stopped on the line at each N."
 #| fig-width: 7
 #| fig-height: 6.5
 pars <- list(n = 15, b = 1.2, a = a_from_Ax(2.5, 1.2, 15), C = 0.1)
@@ -150,7 +150,7 @@ C_achieved <- sqrt(pars$a * (p_hat * (1 - p_hat))^pars$b / stop_N$N) / p_hat
 c(stop_at_unit = stop_N$N, T_N = stop_N$T_N, p_hat = p_hat, C_achieved = C_achieved)
 ```
 
-$T_N$ ข้าม stop line ที่หน่วยที่ `r stop_N$N` incidence ที่ประมาณได้คือ `r stop_N$T_N`/(15 × `r stop_N$N`) = `r round(p_hat, 2)` และ $C$ ที่ได้จริงคือ `r round(C_achieved, 3)` ซึ่งต่ำกว่า 0.1 ที่กำหนด ส่วนที่หน่วยที่ 6 ($T_N$ = 67) $C$ ยังเป็นราว 0.109 จึงยังไม่หยุด ต้นฉบับรายงานว่าหยุดที่หน่วยที่ 9 ($\hat{p}$ = 0.73) และคำนวณ $C$ ที่ได้จริงเป็น 0.067 ซึ่งต่ำกว่าที่กำหนดมาก แปลว่าเก็บเกินไปสองหน่วย เมื่อตรวจด้วยสูตร $C$ ของต้นฉบับเอง หน่วยที่ 7 ก็ผ่านเกณฑ์แล้ว ความต่างนี้น่าจะมาจาก stop line ในรูปของต้นฉบับ เราจึงยึดผลจากการคำนวณ stop line ใน @fig-seq-est-example A สูงขึ้นแล้วลดลง เพราะเมื่อ incidence สูงมาก ความแปรปรวน $p(1-p)$ ลดลง และ $C$ ซึ่งหารด้วย $p$ ก็ต่ำลงตามไปด้วย
+$T_N$ ข้าม stop line ที่หน่วยที่ `r stop_N$N` incidence ที่ประมาณได้คือ `r stop_N$T_N`/(15 × `r stop_N$N`) = `r round(p_hat, 2)` และ $C$ ที่ได้จริงคือ `r round(C_achieved, 3)` ซึ่งต่ำกว่า 0.1 ที่กำหนด ส่วนที่หน่วยที่ 6 ($T_N$ = 67) $C$ ยังเป็นราว 0.109 จึงยังไม่หยุด ต้นฉบับรายงานว่าหยุดที่หน่วยที่ 9 ($\hat{p}$ = 0.73) และคำนวณ $C$ ที่ได้จริงเป็น 0.067 ซึ่งต่ำกว่าที่กำหนดมาก แปลว่าเก็บเกินไปสองหน่วย เมื่อตรวจด้วยสูตร $C$ ของต้นฉบับเอง หน่วยที่ 7 ก็ผ่านเกณฑ์แล้ว ความต่างนี้น่าจะมาจาก stop line ในรูปของต้นฉบับ เราจึงยึดผลจากการคำนวณนี้ ส่วนเส้น stop line ใน @fig-seq-est-example A มีลักษณะสูงขึ้นแล้วลดลง เพราะเมื่อ incidence สูงมาก ความแปรปรวน $p(1-p)$ ลดลง และ $C$ ซึ่งหารด้วย $p$ ก็ต่ำลงตามไปด้วย
 
 ---
 
@@ -164,9 +164,9 @@ $$
 i_0 + s\,n\,N < T_N < i_1 + s\,n\,N
 $$ {#eq-sprt-limits}
 
-ถ้า $T_N$ ต่ำกว่าเส้นล่าง ยอมรับ $H_0$ (incidence ต่ำกว่าเกณฑ์) และหยุด ถ้าสูงกว่าเส้นบน ปฏิเสธ $H_0$ (incidence สูงกว่าเกณฑ์) และหยุด ถ้ายังอยู่ระหว่างเส้นให้เก็บต่อ เพราะเส้นขนานกัน เมื่อ $p$ ใกล้ $p_t$ มากอาจไม่ข้ามเส้นเลย จึงกำหนดจำนวนหน่วยสูงสุด ถ้าครบแล้วยังไม่ข้ามให้ถือว่า $p \approx p_t$ และกำหนดจำนวนขั้นต่ำ (มัก 3–5 หน่วย) เพื่อไม่ให้ออกจาก band เร็วเกินและให้ตัวอย่างเป็นตัวแทน
+ถ้า $T_N$ ต่ำกว่าเส้นล่าง ยอมรับ $H_0$ (incidence ต่ำกว่าเกณฑ์) และหยุด ถ้าสูงกว่าเส้นบน ปฏิเสธ $H_0$ (incidence สูงกว่าเกณฑ์) และหยุด ถ้ายังอยู่ระหว่างเส้นให้เก็บต่อ เพราะเส้นขนานกัน เมื่อ $p$ ใกล้ $p_t$ มากอาจไม่ข้ามเส้นเลย จึงกำหนดจำนวนหน่วยสูงสุด ถ้าครบแล้วยังไม่ข้ามให้ถือว่า $p \approx p_t$ และกำหนดจำนวนขั้นต่ำ (มัก 3–5 หน่วย) เพื่อไม่ให้ออกจาก band เร็วเกินไปและให้ตัวอย่างเป็นตัวแทน
 
-ความชัน $s$ และจุดตัดแกน $i_0$, $i_1$ ขึ้นกับความคลาดเคลื่อนแบบที่ I ($\alpha$, ปฏิเสธ $H_0$ ทั้งที่จริง คือบอกว่า $p > p_t$ ทั้งที่ไม่ใช่) แบบที่ II ($\beta$, ยอมรับ $H_0$ ทั้งที่ไม่จริง) ค่าคงที่ $p_0 < p_1$ ซึ่งกำหนดให้ $p_t = (p_0 + p_1)/2$ และควบคุมความกว้างของ band และระดับการเกาะกลุ่ม (@tbl-sprt-formulas)
+ความชัน $s$ และจุดตัดแกน $i_0$, $i_1$ ขึ้นกับความคลาดเคลื่อนแบบที่ I ($\alpha$, ปฏิเสธ $H_0$ ทั้งที่ $H_0$ เป็นจริง คือสรุปว่า $p > p_t$ ทั้งที่ความจริงไม่ใช่) แบบที่ II ($\beta$, ยอมรับ $H_0$ ทั้งที่ไม่จริง) ค่าคงที่ $p_0 < p_1$ ซึ่งกำหนดให้ $p_t = (p_0 + p_1)/2$ และควบคุมความกว้างของ band และระดับการเกาะกลุ่ม (@tbl-sprt-formulas)
 
 | Parameter | Binomial | Beta-binomial |
 |---|---|---|
@@ -220,7 +220,7 @@ oc_asn <- function(p_grid, p0, p1, alpha, beta, n, Ax, b, nsim = 200,
 
 ```{r}
 #| label: fig-sprt-example
-#| fig-cap: "SPRT stop lines (beta-binomial formulas) for n = 10, p0 = 0.05, p1 = 0.15 (pt = 0.10), type I and II error rates of 0.10, Ax = 2.5 and b = 1.2, with the cumulative number of diseased elements from the example data. Sampling stops when the points leave the band between the lines."
+#| fig-cap: "SPRT stop lines (beta-binomial formulas) for n = 10, $p_0$ = 0.05, $p_1$ = 0.15 ($p_t$ = 0.10), type I and II error rates of 0.10, $A_x$ = 2.5 and b = 1.2, with the cumulative number of diseased elements from the example data. Sampling stops when the points leave the band between the lines."
 #| fig-width: 6.5
 #| fig-height: 4.5
 ex_lines <- sprt_lines(0.05, 0.15, 0.10, 0.10, n = 10, a = a_from_Ax(2.5, 1.2, 10), b = 1.2)
@@ -246,7 +246,7 @@ tibble(N = 0:40) |>
 
 ```{r}
 #| label: fig-oc-asn-example
-#| fig-cap: "Operating characteristic (A) and average sample number (B) curves from 200 simulated sampling bouts per incidence level, for SPRT plans with n = 15, Ax = 2.5, b = 1.2, p0 = 0.08 and p1 = 0.12, and type I and II error rates of 0.05 (plan 1) or 0.10 (plan 2). Data simulated from the beta-binomial distribution."
+#| fig-cap: "Operating characteristic (A) and average sample number (B) curves from 200 simulated sampling bouts per incidence level, for SPRT plans with n = 15, $A_x$ = 2.5, b = 1.2, $p_0$ = 0.08 and $p_1$ = 0.12, and type I and II error rates of 0.05 (plan 1) or 0.10 (plan 2). Data simulated from the beta-binomial distribution."
 #| fig-width: 7
 #| fig-height: 6
 #| cache: true
@@ -256,15 +256,15 @@ plans <- bind_rows(
   oc_asn(p_grid, 0.08, 0.12, 0.05, 0.05, n = 15, Ax = 2.5, b = 1.2) |> mutate(Plan = "Plan 1: errors 0.05"),
   oc_asn(p_grid, 0.08, 0.12, 0.10, 0.10, n = 15, Ax = 2.5, b = 1.2) |> mutate(Plan = "Plan 2: errors 0.10")
 )
-plot_oc_asn <- function(d, group) {
+plot_oc_asn <- function(d, group, pt = NULL) {
   pA <- ggplot(d, aes(p, OC, linetype = .data[[group]])) + geom_line() +
-    geom_vline(xintercept = 0.10, colour = "grey60", linetype = "dotted") +
+    {if (!is.null(pt)) geom_vline(xintercept = pt, colour = "grey60", linetype = "dotted")} +
     labs(x = NULL, y = "Operating characteristic", tag = "A", linetype = NULL)
   pB <- ggplot(d, aes(p, ASN, linetype = .data[[group]])) + geom_line() +
     labs(x = "Disease incidence (p)", y = "Average sample number", tag = "B", linetype = NULL)
   patchwork::wrap_plots(pA, pB, ncol = 1, guides = "collect")
 }
-plot_oc_asn(plans, "Plan")
+plot_oc_asn(plans, "Plan", pt = 0.10)
 ```
 
 แผนที่ 1 ซึ่งกำหนดความคลาดเคลื่อนต่ำกว่าให้ OC ชันกว่าเล็กน้อย แต่ต้องแลกด้วย ASN ที่สูงกว่า ซึ่งเป็นข้อแลกเปลี่ยนที่พบเสมอระหว่าง precision ของการตัดสินกับต้นทุนการเก็บตัวอย่าง
@@ -275,11 +275,11 @@ plot_oc_asn(plans, "Plan")
 
 ### แบบฝึกหัดที่ 1: เทียบกับแผนจำนวนตายตัว
 
-แผนจำนวนตายตัวต้องเดา incidence ไว้ก่อน แล้วคำนวณจำนวนหน่วยที่ต้องเก็บเพื่อให้ได้ $C$ ตามต้องการจาก @eq-cv-seq ถ้าการเดาผิด precision ที่ได้จริงจะต่างจากที่ตั้งไว้ ส่วน sequential estimation ปรับจำนวนหน่วยตาม incidence จริงโดยอัตโนมัติ ตั้ง $C = 0.2$, $n = 15$ และ $A_x = b = 1$ (binomial) แล้วสมมติว่าเดาไว้ที่ 0.10
+แผนจำนวนตายตัวต้องสมมติค่า incidence ไว้ล่วงหน้า แล้วคำนวณจำนวนหน่วยที่ต้องเก็บเพื่อให้ได้ $C$ ตามต้องการจาก @eq-cv-seq หากค่าที่สมมติไว้คลาดเคลื่อน precision ที่ได้จริงจะต่างจากที่ตั้งไว้ ส่วน sequential estimation ปรับจำนวนหน่วยตาม incidence จริงโดยอัตโนมัติ ตั้ง $C = 0.2$, $n = 15$ และ $A_x = b = 1$ (binomial) แล้วสมมติค่า incidence ไว้ที่ 0.10
 
 ```{r}
 #| label: tbl-fixed-vs-seq
-#| tbl-cap: "Fixed sampling plan designed for an assumed incidence of 0.10 compared with sequential estimation when the actual incidence is 0.25 or 0.05 (C = 0.2, n = 15, Ax = b = 1)."
+#| tbl-cap: "Fixed sampling plan designed for an assumed incidence of 0.10 compared with sequential estimation when the actual incidence is 0.25 or 0.05 (C = 0.2, n = 15, $A_x$ = b = 1)."
 fixed_compare <- function(p_assumed, p_actual, n, Ax, b, C) {
   a <- a_from_Ax(Ax, b, n)
   N_fixed <- ceiling(n_units_needed(p_assumed, n, a, b, C))
@@ -287,14 +287,14 @@ fixed_compare <- function(p_assumed, p_actual, n, Ax, b, C) {
          `Units, fixed plan` = N_fixed,
          `C achieved, fixed plan` = sqrt(a * (p_actual * (1 - p_actual))^b / N_fixed) / p_actual,
          `Units, sequential` = ceiling(n_units_needed(p_actual, n, a, b, C)),
-         `C achieved, sequential` = C)
+         `C achieved, sequential` = sqrt(a * (p_actual * (1 - p_actual))^b / ceiling(n_units_needed(p_actual, n, a, b, C))) / p_actual)
 }
 bind_rows(fixed_compare(0.10, 0.25, 15, 1, 1, 0.2),
           fixed_compare(0.10, 0.05, 15, 1, 1, 0.2)) |>
   knitr::kable(digits = 3)
 ```
 
-ถ้า incidence จริง (0.25) สูงกว่าที่เดา แผนจำนวนตายตัวเก็บหน่วยมากเกินจำเป็น และได้ $C$ ต่ำกว่าที่ต้องการ (แม่นเกินจำเป็น) ถ้า incidence จริง (0.05) ต่ำกว่าที่เดา แผนจำนวนตายตัวเก็บน้อยเกิน และ $C$ ที่ได้สูงกว่าที่ต้องการ (แม่นไม่พอ) sequential estimation หลีกเลี่ยงปัญหาทั้งสองได้
+ถ้า incidence จริง (0.25) สูงกว่าที่สมมติไว้ แผนจำนวนตายตัวเก็บหน่วยมากเกินจำเป็น และได้ $C$ ต่ำกว่าที่ต้องการ (แม่นยำเกินจำเป็น) ถ้า incidence จริง (0.05) ต่ำกว่าที่สมมติไว้ แผนจำนวนตายตัวเก็บน้อยเกินไป และ $C$ ที่ได้สูงกว่าที่ต้องการ (แม่นยำไม่พอ) sequential estimation หลีกเลี่ยงปัญหาทั้งสองได้
 
 ### แบบฝึกหัดที่ 2: ผลของการเกาะกลุ่ม
 
@@ -359,7 +359,7 @@ ex7 <- bind_rows(
 
 ```{r}
 #| label: fig-ex3
-#| fig-cap: "OC and ASN curves for SPRT plans with thresholds pt = 0.05-0.20 (p1 - p0 = 0.04, n = 10, Ax = 2.5, b = 1.2, error rates 0.05)."
+#| fig-cap: "OC and ASN curves for SPRT plans with thresholds $p_t$ = 0.05-0.20 ($p_1$ - $p_0$ = 0.04, n = 10, $A_x$ = 2.5, b = 1.2, error rates 0.05)."
 #| fig-width: 7
 #| fig-height: 6
 plot_oc_asn(ex3, "Series")
@@ -371,30 +371,30 @@ plot_oc_asn(ex3, "Series")
 
 ```{r}
 #| label: fig-ex4
-#| fig-cap: "OC and ASN curves for SPRT plans with pt = 0.10 and different p0 and p1 (n = 15, Ax = 1.1, b = 1, error rates 0.05)."
+#| fig-cap: "OC and ASN curves for SPRT plans with $p_t$ = 0.10 and different $p_0$ and $p_1$ (n = 15, $A_x$ = 1.1, b = 1, error rates 0.05)."
 #| fig-width: 7
 #| fig-height: 6
-plot_oc_asn(ex4, "Series")
+plot_oc_asn(ex4, "Series", pt = 0.10)
 ```
 
 ### แบบฝึกหัดที่ 5: ผลของอัตราความคลาดเคลื่อน
 
 ```{r}
 #| label: fig-ex5
-#| fig-cap: "OC and ASN curves for SPRT plans with type I and II error rates of 0.05-0.50 (p0 = 0.08, p1 = 0.12, n = 15, Ax = 1.1, b = 1)."
+#| fig-cap: "OC and ASN curves for SPRT plans with type I and II error rates of 0.05-0.50 ($p_0$ = 0.08, $p_1$ = 0.12, n = 15, $A_x$ = 1.1, b = 1)."
 #| fig-width: 7
 #| fig-height: 6
-plot_oc_asn(ex5, "Series")
+plot_oc_asn(ex5, "Series", pt = 0.10)
 ```
 
 ### แบบฝึกหัดที่ 6: ผลของการเกาะกลุ่ม
 
 ```{r}
 #| label: fig-ex6
-#| fig-cap: "OC and ASN curves when disease is random (binomial data and stop lines) and aggregated with Ax = 1.5, 2.5 and 5 (beta-binomial data and stop lines); p0 = 0.08, p1 = 0.12, n = 15, b = 1, error rates 0.05."
+#| fig-cap: "OC and ASN curves when disease is random (binomial data and stop lines) and aggregated with $A_x$ = 1.5, 2.5 and 5 (beta-binomial data and stop lines); $p_0$ = 0.08, $p_1$ = 0.12, n = 15, b = 1, error rates 0.05."
 #| fig-width: 7
 #| fig-height: 6
-plot_oc_asn(ex6, "Series")
+plot_oc_asn(ex6, "Series", pt = 0.10)
 ```
 
 ### แบบฝึกหัดที่ 7: stop line ไม่ตรงกับข้อมูล
@@ -403,10 +403,10 @@ plot_oc_asn(ex6, "Series")
 
 ```{r}
 #| label: fig-ex7
-#| fig-cap: "OC and ASN curves when SPRT stop lines match or mismatch the distribution of the data (Ax = 2.5, b = 1.4, n = 15, p0 = 0.05, p1 = 0.15, error rates 0.05)."
+#| fig-cap: "OC and ASN curves when SPRT stop lines match or mismatch the distribution of the data ($A_x$ = 2.5, b = 1.4, n = 15, $p_0$ = 0.05, $p_1$ = 0.15, error rates 0.05)."
 #| fig-width: 7
 #| fig-height: 6
-plot_oc_asn(ex7, "Series")
+plot_oc_asn(ex7, "Series", pt = 0.10)
 ```
 
 ```{r}
@@ -418,7 +418,7 @@ ex7_err <- ex7 |>
   summarise(mean_error = mean(error, na.rm = TRUE), mean_ASN = mean(ASN))
 ```
 
-เมื่อ stop line แบบ binomial ถูกใช้กับข้อมูลที่เกาะกลุ่ม (ชุดที่ 4) แผนใช้หน่วยตัวอย่างน้อยที่สุด (ASN เฉลี่ย `r round(ex7_err$mean_ASN[4], 1)`) แต่ OC ลาดลง ความผิดพลาดในการจำแนกเฉลี่ยตลอดช่วง $p$ สูงถึง `r round(100 * ex7_err$mean_error[4])`% เทียบกับ `r round(100 * ex7_err$mean_error[2])`% เมื่อ stop line ตรงกับข้อมูล (ชุดที่ 2) เพราะ band แคบเกินไปสำหรับความแปรปรวนของข้อมูลที่เกาะกลุ่ม การข้ามเส้นโดยบังเอิญจึงเกิดบ่อย ส่วน stop line แบบ beta-binomial ที่ใช้กับข้อมูลแบบสุ่ม (ชุดที่ 3) ระมัดระวังเกิน คือ OC ดี แต่ใช้หน่วยตัวอย่างมากกว่าที่จำเป็น ในสองความผิดพลาดนี้ แบบแรกอันตรายกว่า เพราะนำไปสู่การตัดสินใจผิดโดยไม่รู้ตัว
+เมื่อนำ stop line แบบ binomial มาใช้กับข้อมูลที่เกาะกลุ่ม (ชุดที่ 4) แผนใช้หน่วยตัวอย่างน้อยที่สุด (ASN เฉลี่ย `r round(ex7_err$mean_ASN[4], 1)`) แต่ OC ลาดลง ความผิดพลาดในการจำแนกเฉลี่ยตลอดช่วง $p$ สูงถึง `r round(100 * ex7_err$mean_error[4])`% เทียบกับ `r round(100 * ex7_err$mean_error[2])`% เมื่อ stop line ตรงกับข้อมูล (ชุดที่ 2) เพราะ band แคบเกินไปสำหรับความแปรปรวนของข้อมูลที่เกาะกลุ่ม การข้ามเส้นโดยบังเอิญจึงเกิดบ่อย ส่วน stop line แบบ beta-binomial ที่ใช้กับข้อมูลแบบสุ่ม (ชุดที่ 3) ระมัดระวังเกินไป คือ OC ดี แต่ใช้หน่วยตัวอย่างมากกว่าที่จำเป็น ในสองความผิดพลาดนี้ แบบแรกอันตรายกว่า เพราะนำไปสู่การตัดสินใจผิดโดยไม่รู้ตัว
 
 ---
 

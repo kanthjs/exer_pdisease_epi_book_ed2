@@ -25,13 +25,13 @@
 
 ### เครือข่ายกับระบาดวิทยาพืช
 
-ลองมองต้นไม้รอบตัว ไม่ว่าจะเป็นไม้ประดับหรือพืชปลูก มีโอกาสสูงที่ต้นนั้นไม่ได้อยู่ตรงนั้นมาตั้งแต่ต้น ในโลกปัจจุบัน เมล็ด ต้นกล้า และต้นพืชถูกขนย้ายไปไกลเป็นปกติ ลองนึกภาพพืชทั้งหมดที่กำลังเดินทางอยู่ในขณะนี้พร้อมเชื้อโรคที่ติดไปด้วย ทุกต้นเดินทางจากต้นทางไปปลายทาง ซึ่งรวมกันเป็นเครือข่าย **เครือข่าย** (network) คือชุดของ **node** ที่เชื่อมกันด้วย **link** [@watts1999] เครือข่ายใช้เป็นแบบจำลองในระบาดวิทยาพืชได้ทั้งในฐานะแนวคิดนามธรรม เป็นโครงสร้างทางกายภาพ และเป็นโครงที่พืชและเชื้อโรคไหลไปตามพื้นที่และเวลา [@jeger2007networks; @moslonka2011networks] ตัวอย่างในบริบทไทยคือเครือข่ายการแลกเปลี่ยนเมล็ดพันธุ์ข้าวระหว่างเกษตรกร ศูนย์ข้าวชุมชน และศูนย์เมล็ดพันธุ์ ซึ่งพาเชื้อที่ติดมากับเมล็ดได้
+ลองมองต้นไม้รอบตัว ไม่ว่าจะเป็นไม้ประดับหรือพืชปลูก มีโอกาสสูงที่พืชต้นนั้นไม่ได้งอกอยู่ที่เดิมมาตั้งแต่แรก ในโลกปัจจุบัน เมล็ด ต้นกล้า และต้นพืชถูกขนย้ายไปไกลเป็นปกติ ลองนึกภาพพืชทั้งหมดที่กำลังเดินทางอยู่ในขณะนี้พร้อมเชื้อโรคที่ติดไปด้วย ทุกต้นเดินทางจากต้นทางไปปลายทาง ซึ่งรวมกันเป็นเครือข่าย **เครือข่าย** (network) คือชุดของ **node** ที่เชื่อมกันด้วย **link** [@watts1999] เครือข่ายใช้เป็นโมเดลในระบาดวิทยาพืชได้ทั้งในฐานะแนวคิดนามธรรม เป็นโครงสร้างทางกายภาพ และเป็นโครงสร้างที่พืชและเชื้อโรคเคลื่อนย้ายผ่านไปตามพื้นที่และเวลา [@jeger2007networks; @moslonka2011networks] ตัวอย่างในบริบทไทยคือเครือข่ายการแลกเปลี่ยนเมล็ดพันธุ์ข้าวระหว่างเกษตรกร ศูนย์ข้าวชุมชน และศูนย์เมล็ดพันธุ์ ซึ่งพาเชื้อที่ติดมากับเมล็ดได้
 
 ### Directed network
 
 ทางคณิตศาสตร์ เครือข่ายของ $N$ node เขียนเป็น adjacency matrix $\mathbf{A}$ ขนาด $N \times N$ โดย $A(i,j) = 1$ ถ้ามี link จาก node $i$ ไป node $j$ และ $A(i,j) = 0$ ถ้าไม่มี ($i \ne j$) บทนี้ไม่ยอมให้มี self-loop เส้นทแยงมุมของ $\mathbf{A}$ จึงเป็น 0 ทั้งหมด node $j$ ที่ $A(i,j) \ne 0$ หรือ $A(j,i) \ne 0$ เรียกว่าเพื่อนบ้าน (neighbor) ของ $i$ เพื่อนบ้านในเครือข่าย (topological neighbor) ไม่จำเป็นต้องอยู่ใกล้กันทางภูมิศาสตร์
 
-บทนี้สนใจกรณีทั่วไปที่ $A(i,j)$ ไม่จำเป็นต้องเท่ากับ $A(j,i)$ ลองนึกถึงเครือข่ายการค้าเมล็ดพันธุ์ เกษตรกรที่ซื้อเมล็ดจากผู้ค้ารายหนึ่งอาจไม่ได้ขายเมล็ดกลับให้ผู้ค้ารายนั้น เครือข่ายแบบนี้จึงมีทิศทาง เรียกว่า **directed network** หรือ **digraph** link จาก $i$ ไป $j$ เรียกว่า arrow หรือ directed link เขียนเป็น $(i,j)$ แม้ digraph จะใกล้ความจริงของระบบชีวภาพหลายระบบ แต่ถูกใช้สร้างแบบจำลองการระบาดน้อยกว่าเครือข่ายไม่มีทิศ เพราะวิเคราะห์ทางคณิตศาสตร์ได้ยากกว่า เครือข่ายการค้าพืชสวนมักไม่สมมาตร โอกาสที่เรือนเพาะชำส่งต้นไม้ไปร้านค้าปลีกต่างจากโอกาสที่ร้านค้าปลีกส่งกลับมาก [@moslonka2009threshold]
+บทนี้สนใจกรณีทั่วไปที่ $A(i,j)$ ไม่จำเป็นต้องเท่ากับ $A(j,i)$ ลองนึกถึงเครือข่ายการค้าเมล็ดพันธุ์ เกษตรกรที่ซื้อเมล็ดจากผู้ค้ารายหนึ่งอาจไม่ได้ขายเมล็ดกลับให้ผู้ค้ารายนั้น เครือข่ายแบบนี้จึงมีทิศทาง เรียกว่า **directed network** หรือ **digraph** link จาก $i$ ไป $j$ เรียกว่า arrow หรือ directed link เขียนเป็น $(i,j)$ แม้ digraph จะใกล้ความจริงของระบบชีวภาพหลายระบบ แต่ถูกใช้สร้างโมเดลการระบาดน้อยกว่าเครือข่ายไม่มีทิศ เพราะวิเคราะห์ทางคณิตศาสตร์ได้ยากกว่า เครือข่ายการค้าพืชสวนมักไม่สมมาตร โอกาสที่เรือนเพาะชำส่งต้นไม้ไปร้านค้าปลีกต่างจากโอกาสที่ร้านค้าปลีกส่งกลับมาก [@moslonka2009threshold]
 
 ### โครงสร้างเครือข่ายสี่แบบ
 
@@ -64,7 +64,7 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 **Degree** ของ node $i$ ใน digraph มีสามแบบ out-degree $k_{out,i} = \sum_j A(i,j)$ คือจำนวน arrow ที่ออกจาก $i$ in-degree $k_{in,i} = \sum_j A(j,i)$ คือจำนวน arrow ที่เข้าสู่ $i$ และ total-degree $k_{tot,i} = k_{in,i} + k_{out,i}$
 
-**Clustering coefficient** $C_i$ บอกว่าเพื่อนบ้านของ node $i$ เชื่อมกันเองมากเพียงใด บทนี้ใช้นิยามสำหรับ digraph ของ @fagiolo2007 ซึ่งนับสามเหลี่ยมทุกแบบที่ $i$ อยู่ โดยไม่สนทิศของ arrow
+**Clustering coefficient** $C_i$ บอกว่าเพื่อนบ้านของ node $i$ เชื่อมกันเองมากเพียงใด บทนี้ใช้นิยามสำหรับ digraph ของ @fagiolo2007 ซึ่งนับสามเหลี่ยมทุกแบบที่ $i$ อยู่ โดยไม่คำนึงถึงทิศของ arrow
 
 $$
 C_i = \frac{\left[(\mathbf{A} + \mathbf{A}^\top)^3\right]_{ii}}{2\left[k_{tot,i}(k_{tot,i} - 1) - 2\,k^{\leftrightarrow}_i\right]}
@@ -101,11 +101,11 @@ path_length <- function(A) {
 
 ## การสร้างเครือข่าย {#sec-network-generation}
 
-### 1. Local digraph ที่มีความแปรผัน
+### Local digraph ที่มีความแปรผัน
 
 **Ring lattice** ขนาด $(k, N)$ เป็น local digraph ที่ไม่มีความแปรผันเลย มี $M = kN$ arrow เรียงเป็นวง แต่ละ node มีเพื่อนบ้าน $2k$ node คือมี arrow ออกไป $k$ node และเข้ามาจาก $k$ node สร้างได้โดยลาก arrow จาก node $i$ ไปยัง $i+1, i+2, \ldots, i+k$ ทุก node
 
-ถ้าต้องการหลายซ้ำที่ไม่เหมือนกันทุกประการ ต้องเพิ่มความแปรผันเข้าไป ต้นฉบับเสนอสามวิธี วิธีที่ 1 สร้าง ring lattice ขนาด $(k+1, N)$ แล้วลบ arrow ออก $N$ arrow แบบสุ่ม วิธีที่ 2 เลือก node แบบสุ่มแล้วโยง arrow ของมันกับเพื่อนบ้านตามเข็มนาฬิกา $c$ node ($c \le k$) ใหม่แบบสุ่ม วิธีที่ 3 ใช้ geometric distribution ซึ่งบทนี้ใช้เป็นหลัก
+ถ้าต้องการหลายซ้ำที่ไม่เหมือนกันทุกประการ ต้องเพิ่มความแปรผันเข้าไป ต้นฉบับเสนอสามวิธี วิธีที่ 1 สร้าง ring lattice ขนาด $(k+1, N)$ แล้วลบ arrow ออก $N$ arrow แบบสุ่ม วิธีที่ 2 เลือก node แบบสุ่มแล้วโยง arrow ของ node นั้นกับเพื่อนบ้านตามเข็มนาฬิกา $c$ node ($c \le k$) ใหม่แบบสุ่ม วิธีที่ 3 ใช้ geometric distribution ซึ่งบทนี้ใช้เป็นหลัก
 
 วิธีที่ 3 เริ่มจาก adjacency matrix ว่าง แล้ววนเลือก node $i$ ตามลำดับ $1, 2, \ldots, N, 1, 2, \ldots$ แต่ละรอบเลือก node $j$ ตามเข็มนาฬิกาที่ระยะ $d(i,j) = q + 1$ เมื่อ $q$ คือจำนวนครั้งที่ล้มเหลวก่อนสำเร็จครั้งแรกของ geometric distribution
 
@@ -153,9 +153,9 @@ geo_local <- function(N, M, p) {
 }
 ```
 
-### 2. Random digraph
+### Random digraph
 
-random digraph สร้างด้วยแบบจำลอง $G(N, M)$ คือวาง $M$ arrow แบบสุ่มสม่ำเสมอระหว่างคู่ node ทั้งหมดที่ไม่ใช่ self-loop
+random digraph สร้างด้วยโมเดล $G(N, M)$ คือวาง $M$ arrow แบบสุ่มสม่ำเสมอระหว่างคู่ node ทั้งหมดที่ไม่ใช่ self-loop
 
 ```{r}
 #| label: random-generator
@@ -166,7 +166,7 @@ rand_net <- function(N, M) {
 }
 ```
 
-### 3. Small-world digraph
+### Small-world digraph
 
 small-world network อยู่ระหว่าง local กับ random สร้างได้ด้วย beta model ของ Watts [@watts1999] ที่ขยายให้ใช้กับ digraph เริ่มจาก local digraph ที่มี $N$ node และ $M$ arrow แล้วโยง arrow ใหม่ด้วยความน่าจะเป็น $b$ จำนวน arrow รวมยังเป็น $M$ เท่าเดิม ขั้นตอนมีสามขั้น ขั้นแรก สำหรับแต่ละ arrow $(i,j)$ สุ่มเลขจาก uniform distribution ถ้าน้อยกว่า $b$ ให้ลบ arrow นั้น ขั้นที่สอง ให้ $alt(i)$ คือจำนวน arrow ของ node $i$ ที่ถูกลบ สุ่ม node ปลายทางใหม่ $alt(i)$ node โดยไม่ซ้ำ และไม่รวม $i$ เองกับ node ที่ $i$ ยังมี arrow ไปหาอยู่ ขั้นที่สาม สร้าง arrow จาก $i$ ไปยัง node ที่สุ่มได้
 
@@ -191,9 +191,9 @@ small_world <- function(N, M, p, b) {
 }
 ```
 
-### 4. Scale-free digraph
+### Scale-free digraph
 
-scale-free digraph สร้างด้วยอัลกอริทึมที่ได้แนวคิดจาก @barabasi1999 แนวคิดหลักคือเริ่มจากเครือข่ายเล็ก ๆ ที่เรียกว่า seed แล้วขยายทีละขั้น node ที่มีอยู่ถูกเลือกด้วยความน่าจะเป็นแปรตาม degree ของมัน (preferential attachment) เช่น เลือก node $i$ ตาม total-degree ด้วยความน่าจะเป็น $k_{tot,i} / \sum_j k_{tot,j}$ ต้นฉบับมีกฎห้าข้อที่ควบคุมด้วยพารามิเตอร์ $a, b, c, d, e$ บทนี้ใช้สองข้อตามตัวอย่างใน @fig-network-types คือ
+scale-free digraph สร้างด้วยอัลกอริทึมที่ได้แนวคิดจาก @barabasi1999 แนวคิดหลักคือเริ่มจากเครือข่ายเล็ก ๆ ที่เรียกว่า seed แล้วขยายทีละขั้น node ที่มีอยู่ถูกเลือกด้วยความน่าจะเป็นแปรตาม degree ของ node นั้น (preferential attachment) เช่น เลือก node $i$ ตาม total-degree ด้วยความน่าจะเป็น $k_{tot,i} / \sum_j k_{tot,j}$ ต้นฉบับมีกฎห้าข้อที่ควบคุมด้วยพารามิเตอร์ $a, b, c, d, e$ บทนี้ใช้สองข้อตามตัวอย่างใน @fig-network-types คือ
 
 - กฎ $c$: เพิ่ม node ใหม่ $i$ หนึ่ง node พร้อม arrow หนึ่ง arrow ไปหรือมาจาก node เดิม $j$ ที่เลือกตาม total-degree ทิศของ arrow สุ่มด้วยโอกาสเท่ากัน ทำซ้ำ $c$ ครั้งต่อขั้น
 - กฎ $e$: เพิ่ม arrow หนึ่ง arrow (ไม่เพิ่ม node) จาก node เดิม $i$ ไป node เดิม $j$ ($i \ne j$) ที่เลือกตาม total-degree ทั้งคู่ ทำซ้ำ $e$ ครั้งต่อขั้น
@@ -457,17 +457,20 @@ nets |>
 ```
 
 ```{r}
-#| label: anova-structures
+#| label: tbl-anova-structures
+#| tbl-cap: "One-way ANOVA of clustering coefficient C and path length L among the four network types (N = 100, M = 400; replicate networks)."
 anova_tbl <- nets |>
   filter(M == 400) |>
   pivot_longer(c(C, L), names_to = "Measure") |>
   group_by(Measure) |>
   summarise(
     F = anova(lm(value ~ Type))$`F value`[1],
-    p = anova(lm(value ~ Type))$`Pr(>F)`[1]
+    p = anova(lm(value ~ Type))$`Pr(>F)`[1],
+    .groups = "drop"
   )
-knitr::kable(
-  anova_tbl,
+anova_tbl |>
+  mutate(p = if_else(p < 0.001, "< 0.001", format(round(p, 3), nsmall = 3))) |>
+  knitr::kable(
   digits = 3,
   col.names = c("Measure (M = 400)", "F", "p-value")
 )
@@ -479,15 +482,15 @@ knitr::kable(
 
 ---
 
-## โรคแพร่บนเครือข่าย: แบบจำลอง SISc {#sec-sisc}
+## โรคแพร่บนเครือข่าย: โมเดล SISc {#sec-sisc}
 
-ต้นฉบับนิยามแบบจำลองการระบาดบน digraph ที่ใช้ในงานวิจัยของผู้เขียน คือแบบจำลอง susceptible–infected–susceptible แบบต่อเนื่อง (SISc) สถานะการติดเชื้อของแต่ละ node เป็นค่าต่อเนื่อง $x_i(t)$ ตั้งแต่ 0 (ไม่มีเชื้อเลย) ถึง 1 (ติดเชื้อเต็มที่) ซึ่งใกล้ความจริงของการระบาดผ่านการค้าพืช เพราะเรือนเพาะชำอาจไม่มีเชื้อเลย ติดเชื้อทั้งหมด หรืออยู่ระหว่างนั้น [@pautasso2008threshold] ให้ $p_p$ คือความน่าจะเป็นที่การติดเชื้อคงอยู่ถึงช่วงเวลาถัดไป (persistence) และ $p_t$ คือความน่าจะเป็นที่หน่วยติดเชื้อถ่ายทอดเชื้อไปยังหน่วยที่รับเชื้อได้ (transmission) สมการของต้นฉบับคือ
+ต้นฉบับนิยามโมเดลการระบาดบน digraph ที่ใช้ในงานวิจัยของผู้เขียน คือโมเดล susceptible–infected–susceptible แบบต่อเนื่อง (SISc) สถานะการติดเชื้อของแต่ละ node เป็นค่าต่อเนื่อง $x_i(t)$ ตั้งแต่ 0 (ไม่มีเชื้อเลย) ถึง 1 (ติดเชื้อเต็มที่) ซึ่งใกล้ความจริงของการระบาดผ่านการค้าพืช เพราะเรือนเพาะชำอาจไม่มีเชื้อเลย ติดเชื้อทั้งหมด หรืออยู่ระหว่างนั้น [@pautasso2008threshold] ให้ $p_p$ คือความน่าจะเป็นที่การติดเชื้อคงอยู่ถึงช่วงเวลาถัดไป (persistence) และ $p_t$ คือความน่าจะเป็นที่หน่วยติดเชื้อถ่ายทอดเชื้อไปยังหน่วยที่รับเชื้อได้ (transmission) สมการของต้นฉบับคือ
 
 $$
 x_i(t + 1) = \min\left\{1,\; p_p\,x_i(t) + p_t \sum_{j=1}^{N} A(j,i)\,x_j(t)\right\}
 $$ {#eq-sisc}
 
-พจน์ $A(j,i)\,x_j(t)$ รวมเชื้อที่ไหลเข้าสู่ $i$ จากทุก node $j$ ที่มี arrow มาหา $i$^[ต้นฉบับพิมพ์สมการโดยไม่มี $\min\{1, \cdot\}$ ซึ่งทำให้ $x_i$ เกิน 1 ได้ ขัดกับนิยามว่า $x_i$ อยู่ระหว่าง 0 ถึง 1 เล่มนี้จึงใส่เพดานไว้ ส่วนที่เป็นเชิงเส้นซึ่งกำหนด epidemic threshold ไม่เปลี่ยน]
+พจน์ $A(j,i)\,x_j(t)$ รวมเชื้อที่เคลื่อนเข้าสู่ $i$ จากทุก node $j$ ที่มี arrow มาหา $i$^[ต้นฉบับพิมพ์สมการโดยไม่มี $\min\{1, \cdot\}$ ซึ่งทำให้ $x_i$ เกิน 1 ได้ ขัดกับนิยามว่า $x_i$ อยู่ระหว่าง 0 ถึง 1 เล่มนี้จึงใส่เพดานไว้ ส่วนที่เป็นเชิงเส้นซึ่งกำหนด epidemic threshold ไม่เปลี่ยน]
 
 เมื่อ $x$ ยังเล็ก เพดานไม่มีผล ระบบจึงเป็นเชิงเส้น $\mathbf{x}(t+1) = (p_p \mathbf{I} + p_t \mathbf{A}^\top)\,\mathbf{x}(t)$ เชื้อจะเพิ่มขึ้นในระยะยาวก็ต่อเมื่อค่าเฉพาะ (eigenvalue) ที่ใหญ่ที่สุดของเมทริกซ์นี้มากกว่า 1 ให้ $\lambda_{max}$ คือ eigenvalue ที่ใหญ่ที่สุดของ $\mathbf{A}$ จะได้ **epidemic threshold**
 
@@ -499,21 +502,21 @@ $$ {#eq-epidemic-threshold}
 
 ```{r}
 #| label: tbl-lambda
-#| tbl-cap: "Correlation between in- and out-degree of nodes, largest eigenvalue of the adjacency matrix and the epidemic threshold p_t* for p_p = 0.5 (N = 100, M = 400; means of 50 replicates). The correlation is not defined (NA) for local and small-world networks because every node has the same out-degree."
+#| tbl-cap: "Correlation between in- and out-degree of nodes, largest eigenvalue of the adjacency matrix and the epidemic threshold $p_t^*$ for $p_p$ = 0.5 (N = 100, M = 400; means of 50 replicates). The correlation is not defined (NA) for local and small-world networks because every node has the same out-degree."
 nets |>
   filter(M == 400) |>
   group_by(Type) |>
   summarise(
     `In/out-degree correlation` = mean(if_else(is.nan(r_in_out), NA, r_in_out)),
-    `lambda_max` = mean(lambda_max),
-    `Threshold p_t*` = mean((1 - 0.5) / lambda_max)
+    `$\\lambda_{\\max}$` = mean(lambda_max),
+    `Threshold $p_t^*$` = mean((1 - 0.5) / lambda_max)
   ) |>
   knitr::kable(digits = 3)
 ```
 
 ```{r}
 #| label: fig-sisc
-#| fig-cap: "Mean infection level after 200 time steps of the SISc model (p_p = 0.5) started from one fully infected node chosen at random, against the probability of transmission p_t, for the four network types (N = 100, M = 400; 20 networks per type and value). Vertical lines: mean epidemic thresholds from the largest eigenvalue."
+#| fig-cap: "Mean infection level after 200 time steps of the SISc model ($p_p$ = 0.5) started from one fully infected node chosen at random, against the probability of transmission $p_t$, for the four network types (N = 100, M = 400; 20 networks per type and value). Vertical lines: mean epidemic thresholds from the largest eigenvalue."
 #| fig-width: 7
 #| fig-height: 4
 #| cache: true
@@ -569,7 +572,7 @@ lam_ratio <- lam$l[lam$Type == "Scale-free"] /
 
 ช่องสหสัมพันธ์ของ local และ small-world เป็น NA เพราะวิธีสร้างให้ทุก node ส่ง arrow ออกเท่ากัน out-degree จึงไม่แปรผันและสหสัมพันธ์นิยามไม่ได้ ด้วยเหตุเดียวกัน $\lambda_{max}$ ของสองแบบนี้เท่ากับ out-degree คือ 4 พอดี (เมทริกซ์ที่ทุกแถวรวมได้เท่ากันมี eigenvalue ที่ใหญ่ที่สุดเท่ากับผลรวมนั้น)
 
-scale-free network ที่สร้างในบทนี้เป็นแบบ two-way มีสหสัมพันธ์ระหว่าง in-degree กับ out-degree สูง $\lambda_{max}$ จึงใหญ่กว่าเครือข่ายแบบอื่นราว `r round(lam_ratio, 1)` เท่า และ threshold ต่ำกว่าในสัดส่วนเดียวกัน โรคระบาดได้แม้ $p_t$ ต่ำ เพราะ hub ที่รับเชื้อจากหลายแหล่งก็ส่งต่อไปหลายปลายทางด้วย แต่ระดับการติดเชื้อเฉลี่ยของ scale-free network เหนือ threshold กลับต่ำกว่าแบบอื่น เพราะ node ที่เพิ่มด้วยกฎ $c$ จำนวนมากมี arrow เพียงเส้นเดียว ถ้า arrow นั้นชี้ออก node นั้นไม่มีทางรับเชื้อได้เลย เชื้อจึงไปถึงได้เฉพาะ node ที่อยู่ปลายน้ำของ node เริ่มต้น ขนาดของการระบาดจึงขึ้นกับว่าเริ่มที่ node ใดมาก [@pautasso2010startnode] ส่วน local, random และ small-world ที่ $M$ เท่ากันมี $\lambda_{max}$ ใกล้กัน (ราว $M/N = 4$) threshold จึงใกล้กัน แต่ระดับการติดเชื้อเหนือ threshold ต่างกันตามโครงสร้าง ผลนี้ตรงกับข้อสรุปของ @moslonka2009threshold ว่าความเสี่ยงที่สูงของ scale-free network ขึ้นกับสหสัมพันธ์เชิงบวกระหว่าง link เข้าและออก ไม่ใช่การกระจายของ degree อย่างเดียว ในทางการจัดการ การตรวจสุขอนามัยพืชที่ node ซึ่งทั้งรับและส่งพืชจำนวนมาก เช่น ศูนย์กระจายเมล็ดพันธุ์ขนาดใหญ่ จึงลดความเสี่ยงของทั้งเครือข่ายได้คุ้มค่าที่สุด
+scale-free network ที่สร้างในบทนี้เป็นแบบ two-way มีสหสัมพันธ์ระหว่าง in-degree กับ out-degree สูง $\lambda_{max}$ จึงใหญ่กว่าเครือข่ายแบบอื่นราว `r round(lam_ratio, 1)` เท่า และ threshold ต่ำกว่าในสัดส่วนเดียวกัน โรคระบาดได้แม้ $p_t$ ต่ำ เพราะ hub ที่รับเชื้อจากหลายแหล่งก็ส่งต่อไปหลายปลายทางด้วย แต่ระดับการติดเชื้อเฉลี่ยของ scale-free network เหนือ threshold กลับต่ำกว่าแบบอื่น เพราะ node ที่เพิ่มด้วยกฎ $c$ จำนวนมากมี arrow เพียงเส้นเดียว ถ้า arrow นั้นชี้ออก node นั้นไม่มีทางรับเชื้อได้เลย เชื้อจึงไปถึงได้เฉพาะ node ที่อยู่ถัดไปตามทิศทางของ arrow จากจุดเริ่มต้น (downstream) ขนาดของการระบาดจึงขึ้นกับว่าเริ่มที่ node ใดมาก [@pautasso2010startnode] ส่วน local, random และ small-world ที่ $M$ เท่ากันมี $\lambda_{max}$ ใกล้กัน (ราว $M/N = 4$) threshold จึงใกล้กัน แต่ระดับการติดเชื้อเหนือ threshold ต่างกันตามโครงสร้าง ผลนี้ตรงกับข้อสรุปของ @moslonka2009threshold ว่าความเสี่ยงที่สูงของ scale-free network ขึ้นกับสหสัมพันธ์เชิงบวกระหว่าง link เข้าและออก ไม่ใช่การกระจายของ degree อย่างเดียว ในทางการจัดการ การตรวจสุขอนามัยพืชที่ node ซึ่งทั้งรับและส่งพืชจำนวนมาก เช่น ศูนย์กระจายเมล็ดพันธุ์ขนาดใหญ่ จึงลดความเสี่ยงของทั้งเครือข่ายได้คุ้มค่าที่สุด
 
 ---
 

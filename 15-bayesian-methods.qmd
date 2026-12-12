@@ -15,13 +15,13 @@
 - ฟิต logistic regression แบบ frequentist และแบบ Bayesian และเปรียบเทียบผล
 - อธิบายหลักการของ Metropolis algorithm และตรวจการลู่เข้า
 - ใช้ posterior จากข้อมูลชุดแรกเป็น prior ของการวิเคราะห์ข้อมูลชุดใหม่ (Bayesian updating)
-- ตรวจ overdispersion และอธิบายผลของมันต่อทั้งการวิเคราะห์แบบ frequentist และแบบ Bayesian
+- ตรวจ overdispersion และอธิบายผลของ overdispersion ต่อทั้งการวิเคราะห์แบบ frequentist และแบบ Bayesian
 
 ## บทนำ
 
 ### แนวคิดหลักของสถิติแบบ Bayesian
 
-วิธี Bayesian ตอบคำถามที่ซับซ้อนได้อย่างตรงไปตรงมา เครื่องมือคำนวณแบบ Bayesian ทำให้จัดการปัญหาที่ซับซ้อนมาก เช่น แบบจำลองหลายระดับ (multilevel model) และ random effect ซ้อนกัน ซึ่งฟิตด้วยวิธีอื่นได้ยาก แต่เดิมต้องเขียนโปรแกรมขั้นสูง ซึ่งจำกัดอยู่ในนักวิทยาศาสตร์ไม่กี่คน ปัจจุบันซอฟต์แวร์ทั่วไปจัดการแบบจำลองเหล่านี้ได้มากขึ้น
+วิธี Bayesian ตอบคำถามที่ซับซ้อนได้อย่างตรงไปตรงมา เครื่องมือคำนวณแบบ Bayesian ทำให้จัดการปัญหาที่ซับซ้อนมาก เช่น โมเดลหลายระดับ (multilevel model) และ random effect ซ้อนกัน ซึ่งฟิตด้วยวิธีอื่นได้ยาก แต่เดิมต้องเขียนโปรแกรมขั้นสูง ซึ่งจำกัดอยู่เฉพาะในกลุ่มนักวิจัยจำนวนน้อย ปัจจุบันซอฟต์แวร์ทั่วไปจัดการโมเดลเหล่านี้ได้มากขึ้น
 
 วิธี Bayesian ใช้ข้อมูลทั้งหมดที่มีและสังเคราะห์ความรู้ [@mila2004bayesian] ซึ่งหมายถึงการรวมข้อมูลที่รู้มาก่อนเป็น prior เพราะ prior ควรแทนความรู้ทั้งหมดที่มีนอกจากข้อมูลชุดนี้ การวิเคราะห์แบบ Bayesian จึงไม่ละทิ้งข้อมูลที่เกี่ยวข้อง
 
@@ -95,7 +95,7 @@ dispersion <- deviance(fit_glm) / df.residual(fit_glm)
 dispersion
 ```
 
-ตามผลนี้ ฝนรวมมีผลเชิงลบที่มีนัยสำคัญ และ CDD มีผลเชิงบวกเกือบมีนัยสำคัญ แต่ก่อนเชื่อตัวเลขเหล่านี้ ต้องดู residual deviance หารด้วย degrees of freedom ซึ่งได้ `r round(dispersion, 1)` ถ้าข้อมูลเป็น binomial จริง ค่านี้ควรใกล้ 1 ค่าที่ได้สูงกว่า 1 มาก แปลว่ามี **overdispersion** รุนแรง จำนวนผลที่ติดเชื้อแปรปรวนระหว่างสวนมากกว่าที่ binomial คาดไว้ราว `r round(dispersion)` เท่า ซึ่งสมเหตุสมผล เพราะสวนต่างกันในหลายเรื่องที่ไม่อยู่ในแบบจำลอง (พันธุ์ อายุต้น ปริมาณ inoculum การให้น้ำ) และผลในสวนเดียวกันติดเชื้อไม่เป็นอิสระต่อกัน (ดู @sec-patterns-distributions-sampling)
+ตามผลนี้ ฝนรวมมีผลเชิงลบที่มีนัยสำคัญ และ CDD มีผลเชิงบวกเกือบมีนัยสำคัญ แต่ก่อนเชื่อตัวเลขเหล่านี้ ต้องดู residual deviance หารด้วย degrees of freedom ซึ่งได้ `r round(dispersion, 1)` ถ้าข้อมูลเป็น binomial จริง ค่านี้ควรใกล้ 1 ค่าที่ได้สูงกว่า 1 มาก แปลว่ามี **overdispersion** รุนแรง จำนวนผลที่ติดเชื้อแปรปรวนระหว่างสวนมากกว่าที่ binomial คาดไว้ราว `r round(dispersion)` เท่า ซึ่งสมเหตุสมผล เพราะสวนต่างกันในหลายเรื่องที่ไม่อยู่ในโมเดล (พันธุ์ อายุต้น ปริมาณ inoculum การให้น้ำ) และผลในสวนเดียวกันติดเชื้อไม่เป็นอิสระต่อกัน (ดู @sec-patterns-distributions-sampling)
 
 ผลของ overdispersion คือ standard error จาก binomial ต่ำเกินจริงราวรากที่สองของ dispersion วิธีแก้แบบ frequentist ที่ง่ายที่สุดคือ quasi-binomial ซึ่งคูณ standard error ด้วย $\sqrt{\hat{\phi}}$ โดย `glm()` ประมาณ $\hat{\phi}$ จาก Pearson chi-square หารด้วย degrees of freedom (ได้ `r round(sum(residuals(fit_glm, type = "pearson")^2) / df.residual(fit_glm), 1)` ใกล้กับ `r round(dispersion, 1)` จาก deviance) standard error จึงเพิ่มราว `r round(sqrt(sum(residuals(fit_glm, type = "pearson")^2) / df.residual(fit_glm)), 1)` เท่า
 
@@ -117,7 +117,7 @@ summary(fit_quasi)$coefficients
 
 ### prior
 
-การวิเคราะห์แบบ Bayesian ต้องกำหนด prior เสมอ แม้เราจะไม่มีความรู้มาก่อนเลย ในกรณีนั้นใช้ prior ที่ "คลุมเครือ" (vague หรือ noninformative) เช่น normal distribution ที่ค่าเฉลี่ย 0 และความแปรปรวนสูงมาก ต้นฉบับใช้ `dnorm(0, 0.0001)` ในภาษา BUGS คือความแปรปรวน 10,000 (ส่วนเบี่ยงเบนมาตรฐาน 100) ซึ่งเกือบเป็นเส้นแบนในช่วงที่พารามิเตอร์น่าจะอยู่ แปลว่าทุกค่ามีความเป็นไปได้เท่ากัน ตรงข้ามกับ prior ที่ให้ข้อมูลมาก เช่น `dnorm(1, 1000)` (ค่าเฉลี่ย 1 ความแปรปรวน 0.001) ซึ่งบอกว่าเรามั่นใจมากว่าพารามิเตอร์อยู่ใกล้ 1 (@fig-vague-prior)
+การวิเคราะห์แบบ Bayesian ต้องกำหนด prior เสมอ แม้เราจะไม่มีความรู้มาก่อนเลย ในกรณีนั้นใช้ prior แบบไม่ให้ข้อมูล (noninformative หรือ vague prior) เช่น normal distribution ที่ค่าเฉลี่ย 0 และความแปรปรวนสูงมาก ต้นฉบับใช้ `dnorm(0, 0.0001)` ในภาษา BUGS คือความแปรปรวน 10,000 (ส่วนเบี่ยงเบนมาตรฐาน 100) ซึ่งเกือบเป็นเส้นแบนในช่วงที่พารามิเตอร์น่าจะอยู่ แปลว่าทุกค่ามีความเป็นไปได้เท่ากัน ตรงข้ามกับ prior ที่ให้ข้อมูลมาก เช่น `dnorm(1, 1000)` (ค่าเฉลี่ย 1 ความแปรปรวน 0.001) ซึ่งบอกว่าเรามั่นใจมากว่าพารามิเตอร์อยู่ใกล้ 1 (@fig-vague-prior)
 
 ```{r}
 #| label: fig-vague-prior
@@ -282,13 +282,13 @@ post_binom |>
   knitr::kable(digits = 3)
 ```
 
-ภายใต้ prior ที่คลุมเครือ posterior mean ใกล้ค่าประมาณจาก `glm()` และ posterior SD ใกล้ standard error เพราะ posterior ถูกกำหนดโดย likelihood แทบทั้งหมด การสรุปแบบ Bayesian ของ $\alpha_2$ (ผลของฝน) เช่น "มีความน่าจะเป็น 95% ว่าผลของฝนต่อ logit ของ latent infection อยู่ระหว่าง `r round(post_binom$"2.5%"[3], 2)` ถึง `r round(post_binom$"97.5%"[3], 2)` ต่อมิลลิเมตร" ซึ่งต่างจากการตีความ confidence interval ตามที่อธิบายใน @sec-bayes-ex4 และเราคำนวณความน่าจะเป็นที่ผลของฝนเป็นลบได้โดยตรงจากสัดส่วนของตัวอย่าง posterior ที่น้อยกว่าศูนย์ ซึ่งได้ `r round(mean(post2[, "alpha2"] < 0), 3)`
+ภายใต้ prior แบบไม่ให้ข้อมูล posterior mean ใกล้ค่าประมาณจาก `glm()` และ posterior SD ใกล้ standard error เพราะ posterior ถูกกำหนดโดย likelihood แทบทั้งหมด การสรุปแบบ Bayesian ของ $\alpha_2$ (ผลของฝน) เช่น "มีความน่าจะเป็น 95% ว่าผลของฝนต่อ logit ของ latent infection อยู่ระหว่าง `r round(post_binom$"2.5%"[3], 2)` ถึง `r round(post_binom$"97.5%"[3], 2)` ต่อมิลลิเมตร" ซึ่งต่างจากการตีความ confidence interval ตามที่อธิบายใน @sec-bayes-ex4 และเราคำนวณความน่าจะเป็นที่ผลของฝนเป็นลบได้โดยตรงจากสัดส่วนของตัวอย่าง posterior ที่น้อยกว่าศูนย์ ซึ่งได้ `r round(mean(post2[, "alpha2"] < 0), 3)`
 
-แต่ข้อสรุปทั้งหมดนี้รับปัญหา overdispersion มาจาก likelihood แบบ binomial เต็ม ๆ หัวข้อถัดไปแก้ปัญหานี้ในกรอบ Bayesian
+แต่ข้อสรุปทั้งหมดนี้ยังคงได้รับผลกระทบจากปัญหา overdispersion เพราะใช้ likelihood แบบ binomial หัวข้อถัดไปแก้ปัญหานี้ในกรอบ Bayesian
 
 ### likelihood แบบ beta-binomial
 
-วิธีหนึ่งที่รับ overdispersion ในกรอบ Bayesian คือเปลี่ยน likelihood เป็น beta-binomial (@sec-patterns-distributions-sampling) ซึ่งให้ $p_i$ ของแต่ละสวนแปรผันรอบค่าเฉลี่ยตาม beta distribution ด้วย intra-cluster correlation $\rho$ ความแปรปรวนจึงเป็น $N_i p_i (1 - p_i)[1 + (N_i - 1)\rho]$ แบบจำลองมีพารามิเตอร์เพิ่มหนึ่งตัว คือ $\rho$ เราใช้ prior แบบ uniform บน $(0, 1)$ สำหรับ $\rho$ และให้ MCMC ทำงานบนสเกล $\text{logit}(\rho)$
+วิธีหนึ่งที่จัดการ overdispersion ในกรอบ Bayesian คือเปลี่ยน likelihood เป็น beta-binomial (@sec-patterns-distributions-sampling) ซึ่งให้ $p_i$ ของแต่ละสวนแปรผันรอบค่าเฉลี่ยตาม beta distribution ด้วย intra-cluster correlation $\rho$ ความแปรปรวนจึงเป็น $N_i p_i (1 - p_i)[1 + (N_i - 1)\rho]$ โมเดลมีพารามิเตอร์เพิ่มหนึ่งตัว คือ $\rho$ เราใช้ prior แบบ uniform บน $(0, 1)$ สำหรับ $\rho$ และให้ MCMC ทำงานบนสเกล $\text{logit}(\rho)$
 
 ```{r}
 #| label: betabinom
@@ -364,7 +364,7 @@ new_orchards <- tibble(
 knitr::kable(new_orchards)
 ```
 
-ต้นฉบับแนะนำให้เขียน prior ของการวิเคราะห์ใหม่ด้วยค่าเฉลี่ยและ precision ของ posterior จากแบบฝึกหัดที่ 4 คือประมาณ posterior ของแต่ละสัมประสิทธิ์ด้วย normal distribution ที่ค่าเฉลี่ยเท่ากับ posterior mean และส่วนเบี่ยงเบนมาตรฐานเท่ากับ posterior SD (precision $= 1/\text{SD}^2$) เราทำสองแบบเพื่อเทียบกัน แบบแรกใช้ posterior ของ binomial model เป็น prior แล้ววิเคราะห์ 6 สวนใหม่ แบบที่สองวิเคราะห์ทั้ง 21 สวนพร้อมกันด้วย prior ที่คลุมเครือ ถ้าการประมาณ posterior ด้วย normal ใช้ได้ดี สองแบบควรให้ผลใกล้กัน
+ต้นฉบับแนะนำให้เขียน prior ของการวิเคราะห์ใหม่ด้วยค่าเฉลี่ยและ precision ของ posterior จากแบบฝึกหัดที่ 4 คือประมาณ posterior ของแต่ละสัมประสิทธิ์ด้วย normal distribution ที่ค่าเฉลี่ยเท่ากับ posterior mean และส่วนเบี่ยงเบนมาตรฐานเท่ากับ posterior SD (precision $= 1/\text{SD}^2$) เราทำสองแบบเพื่อเทียบกัน แบบแรกใช้ posterior ของ binomial model เป็น prior แล้ววิเคราะห์ 6 สวนใหม่ แบบที่สองวิเคราะห์ทั้ง 21 สวนพร้อมกันด้วย prior แบบไม่ให้ข้อมูล ถ้าการประมาณ posterior ด้วย normal ใช้ได้ดี สองแบบควรให้ผลใกล้กัน
 
 ```{r}
 #| label: updating
@@ -421,7 +421,7 @@ list(
 
 ข้อมูล 6 สวนใหม่เปลี่ยน posterior ไปจากเดิมพอสมควร ผลของ CDD เพิ่มขึ้นและ credibility interval แคบลงจนไม่ครอบศูนย์ ผลของฝนเป็นลบชัดขึ้น การวิเคราะห์ต่อเนื่องสองขั้น (ใช้ posterior เป็น prior) ให้ผลใกล้กับการวิเคราะห์ทั้ง 21 สวนพร้อมกัน ซึ่งเป็นสมบัติที่ควรเป็นของการวิเคราะห์แบบ Bayesian เมื่อ prior ที่ส่งต่อแทน posterior เดิมได้ดี ความต่างที่เหลือ เช่น จุดตัดแกน มาจากการประมาณ posterior ด้วย normal distribution ที่เป็นอิสระต่อกันของแต่ละสัมประสิทธิ์ ซึ่งละทิ้งสหสัมพันธ์ระหว่างสัมประสิทธิ์ไป ถ้าต้องการส่งต่อให้ครบ ควรใช้ multivariate normal ที่มี covariance ของ posterior หรือวิเคราะห์ข้อมูลทั้งหมดพร้อมกัน
 
-ในแง่ชีววิทยา ข้อมูลอีกหนึ่งปีดูเหมือนช่วยยืนยันว่า CDD และฝนมีผลต่อ latent infection แต่ precision นี้เป็นภาพลวงส่วนหนึ่ง เพราะตารางนี้ใช้ likelihood แบบ binomial ซึ่งไม่รับ overdispersion ระหว่างสวน แต่ละสวนจึงถูกนับว่ามีข้อมูลเท่ากับผล 100 ผลที่เป็นอิสระต่อกัน ทั้งที่จริงมีข้อมูลน้อยกว่านั้นมาก ถ้าใช้ beta-binomial credibility interval จะกว้างกว่าในตารางนี้ทุกแถว (แบบฝึกหัดข้อ 7) และข้อมูลสมมติ 6 สวนที่เล่มนี้สร้างขึ้นก็ไม่ควรใช้ตีความทางชีววิทยาจริง
+ในแง่ชีววิทยา ข้อมูลอีกหนึ่งปีดูเหมือนช่วยยืนยันว่า CDD และฝนมีผลต่อ latent infection แต่ precision นี้เป็นภาพลวงส่วนหนึ่ง เพราะตารางนี้ใช้ likelihood แบบ binomial ซึ่งไม่รองรับ overdispersion ระหว่างสวน แต่ละสวนจึงถูกนับว่ามีข้อมูลเท่ากับผล 100 ผลที่เป็นอิสระต่อกัน ทั้งที่จริงมีข้อมูลน้อยกว่านั้นมาก ถ้าใช้ beta-binomial credibility interval จะกว้างกว่าในตารางนี้ทุกแถว (แบบฝึกหัดข้อ 7) และข้อมูลสมมติ 6 สวนที่เล่มนี้สร้างขึ้นก็ไม่ควรใช้ตีความทางชีววิทยาจริง
 
 ---
 
@@ -434,7 +434,7 @@ list(
 5. **ส่งต่อ prior:** จากผลของแบบฝึกหัดที่ 3 เขียน posterior ของ $\alpha_0$ ถึง $\alpha_3$ ในรูปที่ใช้เป็น prior ในภาษา BUGS ได้ (ค่าเฉลี่ยและ precision) แล้วเขียนในรูปที่ `brms` ใช้ (ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐาน)
 6. **ข้อมูลใหม่:** เครื่องมือใดใช้ตรวจการลู่เข้า ค่าสถิติจาก 1,000 รอบและจาก 10,000 รอบ (ตัด 5,000) ต่างกันอย่างไร credibility interval 95% หลังเพิ่มข้อมูลใหม่ต่างจากเดิมเพียงใด และข้อมูลอีกหนึ่งปีมีคุณค่าแค่ไหนในเชิงชีววิทยา
 7. **overdispersion:** ทำการปรับปรุงด้วยข้อมูลใหม่ (แบบฝึกหัดที่ 5) ซ้ำโดยใช้ likelihood แบบ beta-binomial ส่งต่อ prior ของ $\rho$ ด้วย beta distribution ที่มีค่าเฉลี่ยและความแปรปรวนเท่ากับ posterior ของ $\rho$ ผลต่างจากแบบ binomial อย่างไร
-8. **(ขั้นสูง) random effect:** แบบจำลองอีกแบบสำหรับ overdispersion คือใส่ random effect ระดับสวน $\text{logit}(p_i) = \ldots + u_i$, $u_i \sim N(0, \sigma_u^2)$ ถ้ามี `brms` ฟิตด้วย `brm(onfit | trials(N) ~ CDD + rain + ww + (1 | orchard), family = binomial)` (ต้องสร้างคอลัมน์ `orchard` ก่อน) แล้วเทียบกับผลของ beta-binomial
+8. **(ขั้นสูง) random effect:** โมเดลอีกแบบสำหรับ overdispersion คือใส่ random effect ระดับสวน $\text{logit}(p_i) = \ldots + u_i$, $u_i \sim N(0, \sigma_u^2)$ ถ้ามี `brms` ฟิตด้วย `brm(onfit | trials(N) ~ CDD + rain + ww + (1 | orchard), family = binomial)` (ต้องสร้างคอลัมน์ `orchard` ก่อน) แล้วเทียบกับผลของ beta-binomial
 
 ## อ่านเพิ่มเติม {.unnumbered}
 

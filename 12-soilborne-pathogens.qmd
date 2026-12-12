@@ -43,7 +43,7 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 ---
 
-## 1. การวัด *R. solani* ด้วย plating {#sec-plating}
+## การวัด *R. solani* ด้วย plating {#sec-plating}
 
 ### ขั้นตอนโดยย่อ
 
@@ -73,7 +73,8 @@ knitr::kable(spread)
 ```
 
 ```{r}
-#| label: spread-rate
+#| label: tbl-spread-rate
+#| tbl-cap: "Estimated spread rate of damping-off (slope of distance against day) in each potting mix with its standard error. Hypothetical data."
 spread_long <- spread |>
   pivot_longer(-day, names_to = c("Mix", "Container"), names_sep = "_",
                values_to = "distance")
@@ -102,7 +103,7 @@ $$ {#eq-crumb-density}
 
 ```{r}
 #| label: tbl-crumb-plating
-#| tbl-cap: "Soil crumbs (out of 20) yielding R. solani on water agar, with exact binomial 95% confidence intervals and propagule density estimated by the Poisson transformation, assuming a crumb volume of 0.5 mm3. Hypothetical data."
+#| tbl-cap: "Soil crumbs (out of 20) yielding R. solani on water agar, with exact binomial 95% confidence intervals and propagule density estimated by the Poisson transformation, assuming a crumb volume of 0.5 mm$^3$. Hypothetical data."
 crumb_volume_cm3 <- 0.5e-3          # 0.5 mm3 per crumb (assumed)
 plating <- tribble(
   ~Mix,      ~Row,         ~positive, ~plated,
@@ -120,7 +121,7 @@ plating |>
   select(Mix, Row, positive, plated, p_hat, lower, upper, density_per_cm3, density_upper) |>
   knitr::kable(digits = c(0, 0, 0, 0, 2, 2, 2, 0, 0),
                col.names = c("Mix", "Row", "Positive", "Plated", "Proportion", "95% CI lower",
-                             "95% CI upper", "Propagules per cm3", "Upper 95% limit per cm3"))
+                             "95% CI upper", "Propagules per cm$^3$", "Upper 95% limit per cm$^3$"))
 ```
 
 แถวควบคุมไม่มีเม็ดดินที่มีเชื้อเลย แสดงว่าการทดลองไม่ปนเปื้อน แต่ต้องรายงานความหนาแน่นเป็น "น้อยกว่า" ขีดบนของช่วงความเชื่อมั่น ไม่ใช่ศูนย์ การเทียบสัดส่วนระหว่างวัสดุปลูกใช้ Fisher's exact test ได้
@@ -131,11 +132,11 @@ fisher.test(matrix(c(14, 6, 6, 14), nrow = 2,
                    dimnames = list(Mix = c("Peat", "Compost"), Crumb = c("Positive", "Negative"))))
 ```
 
-ข้อจำกัดของ @eq-crumb-density มีสองข้อ ข้อแรก ปริมาตรของเม็ดดินที่หยิบด้วยปากคีบไม่เท่ากันและวัดยาก ค่าความหนาแน่นจึงหยาบตามค่า $v$ ที่สมมติ ข้อสอง *R. solani* ในบริเวณที่มันกำลังเจริญผ่านไม่ได้กระจายแบบสุ่ม แต่เป็นเส้นใยต่อเนื่อง สมมติฐาน Poisson จึงเป็นเพียงการประมาณ
+ข้อจำกัดของ @eq-crumb-density มีสองข้อ ข้อแรก ปริมาตรของเม็ดดินที่หยิบด้วยปากคีบไม่เท่ากันและวัดยาก ค่าความหนาแน่นจึงหยาบตามค่า $v$ ที่สมมติ ข้อสอง *R. solani* ในบริเวณที่เชื้อกำลังเจริญผ่านไม่ได้กระจายแบบสุ่ม แต่เป็นเส้นใยต่อเนื่อง สมมติฐาน Poisson จึงเป็นเพียงการประมาณ
 
 ---
 
-## 2. การนับ sclerotium ด้วย wet sieving {#sec-wet-sieving}
+## การนับ sclerotium ด้วย wet sieving {#sec-wet-sieving}
 
 ### ขั้นตอนโดยย่อ
 
@@ -147,7 +148,7 @@ fisher.test(matrix(c(14, 6, 6, 14), nrow = 2,
 
 ### precision, bias และ efficiency
 
-reliability (ความน่าเชื่อถือ) ของวิธีตรวจดินขึ้นกับคุณสมบัติสามข้อ [@nicot1987] **precision** คือความซ้ำได้ของวิธี วัดด้วยส่วนเบี่ยงเบนมาตรฐานหรือ standard error ของค่าเฉลี่ย **bias** คือความใกล้ของค่าประมาณกับจำนวนหน่วยเชื้อจริง ว่าวิธีนั้นประมาณต่ำหรือสูงเกินอย่างเป็นระบบหรือไม่ **efficiency** คือเวลาที่ใช้ต่อตัวอย่าง วิธีที่เร็วแต่ไม่แม่น หรือแม่นแต่ช้ามาก ใช้ประโยชน์ได้จำกัด วิธีที่แม่น ไม่ลำเอียง และเร็ว เป็นสิ่งที่ต้องการแต่ไม่ค่อยได้สำหรับเชื้อในดิน bias วัดได้ด้วยการเติม sclerotium จำนวนที่รู้ลงในดินปลอดเชื้อแล้วดูว่าวิธีนั้นนับคืนได้กี่เปอร์เซ็นต์ (recovery)
+reliability (ความน่าเชื่อถือ) ของวิธีตรวจดินขึ้นกับคุณสมบัติสามข้อ [@nicot1987] **precision** คือความซ้ำได้ของวิธี วัดด้วยส่วนเบี่ยงเบนมาตรฐานหรือ standard error ของค่าเฉลี่ย **bias** คือความใกล้ของค่าประมาณกับจำนวนหน่วยเชื้อจริง ว่าวิธีนั้นประมาณต่ำหรือสูงเกินอย่างเป็นระบบหรือไม่ **efficiency** คือเวลาที่ใช้ต่อตัวอย่าง วิธีที่เร็วแต่ไม่แม่น หรือแม่นแต่ช้ามาก ใช้ประโยชน์ได้จำกัด วิธีที่แม่น ไม่ลำเอียง และเร็ว เป็นสิ่งที่ต้องการแต่หาได้ยากในงานตรวจเชื้อในดิน bias วัดได้ด้วยการเติม sclerotium จำนวนที่รู้ลงในดินปลอดเชื้อแล้วดูว่าวิธีนั้นนับคืนได้กี่เปอร์เซ็นต์ (recovery)
 
 ### วิเคราะห์ผลการนับ
 
@@ -174,7 +175,7 @@ sclerotia <- tribble(
 
 ```{r}
 #| label: tbl-sclerotia-summary
-#| tbl-cap: "Inoculum density of S. minor sclerotia (per 100 cm3 soil) from five 100-cm3 subsamples per field, with exact Poisson 95% confidence intervals, index of dispersion among subsamples and the proportion of viable sclerotia. Hypothetical data."
+#| tbl-cap: "Inoculum density of S. minor sclerotia (per 100 cm$^3$ soil) from five 100-cm$^3$ subsamples per field, with exact Poisson 95% confidence intervals, index of dispersion among subsamples and the proportion of viable sclerotia. Hypothetical data."
 sclerotia |>
   group_by(field) |>
   summarise(total = sum(sclerotia), n_sub = n(),
@@ -184,7 +185,7 @@ sclerotia |>
             D = var(sclerotia) / mean(sclerotia),
             viable = sum(germinated) / sum(sclerotia)) |>
   knitr::kable(digits = 2,
-               col.names = c("Field", "Sclerotia counted", "Subsamples", "Per 100 cm3",
+               col.names = c("Field", "Sclerotia counted", "Subsamples", "Per 100 cm$^3$",
                              "95% CI lower", "95% CI upper", "Index of dispersion", "Proportion viable"))
 ```
 
@@ -213,11 +214,11 @@ expand_grid(V = seq(0, 10, by = 0.05), lambda = c(0.3, 1, 3)) |>
 
 ---
 
-## 3. การวัดด้วย qPCR {#sec-qpcr}
+## การวัดด้วย qPCR {#sec-qpcr}
 
 ### หลักการ
 
-real-time quantitative PCR (qPCR) เริ่มใช้ในงานโรคพืชตั้งแต่ต้นทศวรรษ 2000 ตรวจ DNA เป้าหมายได้แม้มีจำนวนน้อยมาก (ในทางทฤษฎีถึงหนึ่งสำเนา) และจำเพาะสูง qPCR ใช้การเรืองแสงระบุและวัดปริมาณ DNA เป้าหมายโดยไม่ต้องดูผลบนเจล เครื่อง qPCR กระตุ้นสารเรืองแสงที่ความยาวคลื่นเฉพาะแล้ววัดแสงที่ปล่อยออกมา เมื่อสกัด DNA ได้แล้ว การตรวจ ระบุชนิด และวัดปริมาณเสร็จได้ในไม่ถึงชั่วโมง ขณะที่การเพาะเชื้อบนอาหารอาจใช้หลายวันถึงหลายสัปดาห์ และต้องรู้สัณฐานของเชื้อ ความสามารถในการแยกเชื้อที่ใกล้ชิดกัน เช่น *V. dahliae* กับ *V. tricorpus* และ *V. albo-atrum* ขึ้นกับความจำเพาะของ primer แต่ความสัมพันธ์โดยตรงระหว่างปริมาณ DNA กับจำนวน microsclerotium ที่มีชีวิตยังไม่มี
+real-time quantitative PCR (qPCR) เริ่มใช้ในงานโรคพืชตั้งแต่ต้นทศวรรษ 2000 ตรวจ DNA เป้าหมายได้แม้มีจำนวนน้อยมาก (ในทางทฤษฎีถึงหนึ่งสำเนา) และจำเพาะสูง qPCR ใช้การเรืองแสงระบุและวัดปริมาณ DNA เป้าหมายโดยไม่ต้องดูผลบนเจล เครื่อง qPCR กระตุ้นสารเรืองแสงที่ความยาวคลื่นเฉพาะแล้ววัดแสงที่ปล่อยออกมา เมื่อสกัด DNA ได้แล้ว การตรวจ ระบุชนิด และวัดปริมาณเสร็จได้ในไม่ถึงชั่วโมง ขณะที่การเพาะเชื้อบนอาหารอาจใช้หลายวันถึงหลายสัปดาห์ และต้องรู้สัณฐานของเชื้อ ความสามารถในการแยกเชื้อที่ใกล้ชิดกัน เช่น *V. dahliae* กับ *V. tricorpus* และ *V. albo-atrum* ขึ้นกับความจำเพาะของ primer แต่ยังไม่มีความสัมพันธ์โดยตรงที่ชัดเจนระหว่างปริมาณ DNA กับจำนวน microsclerotium ที่มีชีวิต
 
 qPCR ที่ใช้บ่อยที่สุดใช้สีที่แทรกระหว่างสาย DNA คู่ เช่น SYBR Green ทุกรอบที่ DNA เพิ่มขึ้น สีแทรกได้มากขึ้นและแสงเพิ่มขึ้น วิธีอื่นใช้สารเรืองแสงติดกับ primer หรือกับ probe ที่จับกับ DNA เป้าหมาย ที่นิยมคือ TaqMan probe ซึ่ง exonuclease ของ DNA polymerase ย่อย probe ระหว่างขยาย ปล่อยสารเรืองแสงออกมา SYBR Green ทำ melt curve analysis ได้ ซึ่งช่วยยืนยันว่าสิ่งที่ขยายได้เป็นเป้าหมายจริง TaqMan ทำไม่ได้ ไม่ว่าใช้วิธีใด การออกแบบ primer และ probe คือขั้นที่สำคัญที่สุดต่อความจำเพาะ และควรทดสอบ annealing temperature แบบ gradient ทุกครั้งที่เปลี่ยนเครื่อง สารเคมี หรือภาชนะ
 
@@ -260,7 +261,7 @@ c(intercept = unname(coef(std_fit)[1]), slope = unname(slope),
 
 ```{r}
 #| label: fig-standard-curve
-#| fig-cap: "qPCR standard curve: Ct against log10 DNA amount for a 10-fold dilution series (three replicates per dilution) with the fitted line. Open triangles: unknown samples placed on the curve at their mean Ct. Hypothetical data."
+#| fig-cap: 'qPCR standard curve: Ct against $\log_{10}$ DNA amount for a 10-fold dilution series (three replicates per dilution) with the fitted line. Open triangles: unknown samples placed on the curve at their mean Ct. Hypothetical data.'
 #| fig-width: 6.5
 #| fig-height: 4
 unknowns <- tribble(
@@ -318,7 +319,7 @@ unk |>
 
 **Wet sieving**
 
-5. พบ sclerotium ในดินที่ตรวจหรือไม่ แยกจากเมล็ดวัชพืชที่หน้าตาคล้ายกันได้ง่ายเพียงใด และจะยืนยันได้อย่างไรว่าเป็น sclerotium ของรา
+5. พบ sclerotium ในดินที่ตรวจหรือไม่ แยกจากเมล็ดวัชพืชที่มีลักษณะคล้ายกันได้ง่ายเพียงใด และจะยืนยันได้อย่างไรว่าเป็น sclerotium ของรา
 6. เทียบความหนาแน่นของดินแต่ละตัวอย่างกับเกณฑ์ 7 sclerotium ต่อ 100 cm³ ของ *S. minor* โดยใช้ช่วงความเชื่อมั่นใน @tbl-sclerotia-summary ถ้าต้องการให้ช่วงความเชื่อมั่นของแปลง A ไม่ครอบค่า 7 ต้องตรวจดินกี่ตัวอย่างย่อย (ลองจำลองด้วย `rpois()`) ค้นเอกสารหาเกณฑ์แบบเดียวกันของ sclerotium ของ *R. solani* ในนาข้าว
 7. sclerotium ทุกเม็ดมีชีวิตหรือไม่ ความมีชีวิตใกล้กันในทุกตัวอย่างหรือไม่ (ใช้ `prop.test()` เทียบสองแปลง) เขียนเหตุผลที่ sclerotium บางส่วนไม่มีชีวิต
 

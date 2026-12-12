@@ -8,7 +8,7 @@
 
 ## การเตรียมตัว {.unnumbered}
 
-บทนี้ใช้ `tidyverse` และ `ape` ต้นฉบับใช้โปรแกรมสี่โปรแกรม คือ TFPGA, Arlequin, SAS และ Structure ซึ่งส่วนใหญ่ทำงานบน Windows ในงานจริงด้วย R แพ็กเกจที่นิยมคือ `poppr` [@kamvar2014poppr] และ `adegenet` ซึ่งทำการวิเคราะห์ทุกอย่างในบทนี้ได้ แต่บทนี้เขียนการวิเคราะห์หลักเองด้วย base R เพื่อให้เห็นว่าแต่ละค่าสถิติคำนวณอย่างไร แล้วแสดงคำสั่ง `poppr` ที่เทียบกันไว้ท้ายแต่ละหัวข้อ คำสั่งเหล่านั้นจะทำงานเมื่อติดตั้ง `poppr` แล้วเท่านั้น
+บทนี้ใช้ `tidyverse` และ `ape` ต้นฉบับใช้โปรแกรมสี่โปรแกรม คือ TFPGA, Arlequin, SAS และ Structure ซึ่งส่วนใหญ่ทำงานบน Windows ในงานจริงด้วย R แพ็กเกจที่นิยมคือ `poppr` [@kamvar2014poppr] และ `adegenet` ซึ่งทำการวิเคราะห์ทุกอย่างในบทนี้ได้ แต่บทนี้เขียนการวิเคราะห์หลักเองด้วย base R เพื่อให้เห็นว่าแต่ละค่าสถิติคำนวณอย่างไร แล้วรวบรวมคำสั่ง `poppr` ที่เทียบกันไว้ในหัวข้อท้ายบท คำสั่งเหล่านั้นจะทำงานเมื่อติดตั้ง `poppr` แล้วเท่านั้น
 
 บทนี้ไม่ใช่บทเรียนพันธุศาสตร์ประชากรเบื้องต้น ผู้อ่านควรเข้าใจเครื่องหมายโมเลกุลและพันธุศาสตร์ประชากรพื้นฐานมาก่อน ข้อมูลในต้นฉบับมาจากงานตีพิมพ์ [@grunwald2006aphanomyces; @goss2009ramorum] ซึ่งไม่ได้แนบมากับเล่มนี้ ข้อมูลทุกชุดในบทนี้จึงเป็น**ข้อมูลสมมติ**ที่จำลองให้มีโครงสร้างคล้ายข้อมูลจริง
 
@@ -25,7 +25,7 @@
 
 ทุกโปรแกรมและทุกวิธีมีข้อสมมติเกี่ยวกับโครงสร้างทางพันธุกรรมของประชากรหรือพฤติกรรมทางสถิติของข้อมูล เช่น Structure สมมติว่าเครื่องหมายไม่อยู่ใน linkage disequilibrium ซึ่งไม่จริงสำหรับเชื้อโรคพืชหลายชนิดที่สืบพันธุ์แบบไม่อาศัยเพศ (clonal) ข้อนี้สำคัญมากในงานโรคพืช เพราะเชื้อสำคัญหลายชนิด รวมถึงเชื้อโรคไหม้ข้าว (*Pyricularia oryzae*) ในหลายพื้นที่ มีประชากรเป็น clonal lineage เป็นหลัก
 
-ข้อมูลเครื่องหมายมักจัดเป็นข้อมูลมีหรือไม่มีแถบ (presence/absence) สำหรับ dominant marker หรือข้อมูล allele สำหรับ codominant marker หนึ่งแถวต่อหนึ่ง isolate แต่ละแถวมีหลาย locus
+ข้อมูลเครื่องหมายมักจัดเป็นข้อมูลการมีหรือไม่มีแถบดีเอ็นเอ (presence/absence) สำหรับ dominant marker หรือข้อมูล allele สำหรับ codominant marker หนึ่งแถวต่อหนึ่ง isolate แต่ละแถวมีหลาย locus
 
 ```{r}
 #| label: setup
@@ -39,7 +39,7 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 ---
 
-## 1. ข้อมูล AFLP: ความหลากหลายทางจีโนไทป์ {#sec-genotypic-diversity}
+## ข้อมูล AFLP: ความหลากหลายทางจีโนไทป์ {#sec-genotypic-diversity}
 
 ### ข้อมูล
 
@@ -84,7 +84,7 @@ c(
 
 ### ดัชนีความหลากหลาย
 
-สำหรับเชื้อที่สืบพันธุ์แบบไม่อาศัยเพศ หน่วยที่สนใจคือ **multilocus genotype** (MLG) ซึ่งเป็นสิ่งที่ถูกคัดเลือก ย้ายถิ่น และเปลี่ยนแปลงโดยไม่มีการรวมยีนใหม่ การวิเคราะห์จึงมักเน้นความหลากหลายทางจีโนไทป์มากกว่าความหลากหลายของ allele [@grunwald2003diversity] ความหลากหลายทางจีโนไทป์วัดได้สามแง่ **richness** คือจำนวนจีโนไทป์ที่พบหรือที่ประมาณได้ (เช่น ด้วย rarefaction) **evenness** คือจีโนไทป์กระจายในประชากรสม่ำเสมอเพียงใด และ **diversity** ซึ่งรวมสองแง่แรก ดัชนีที่นิยมมีสองตัว
+สำหรับเชื้อที่สืบพันธุ์แบบไม่อาศัยเพศ หน่วยที่สนใจคือ **multilocus genotype** (MLG) ซึ่งเป็นสิ่งที่ถูกคัดเลือก ย้ายถิ่น และเปลี่ยนแปลงโดยไม่มีการรวมยีนใหม่ การวิเคราะห์จึงมักเน้นความหลากหลายทางจีโนไทป์มากกว่าความหลากหลายของ allele [@grunwald2003diversity] ความหลากหลายทางจีโนไทป์วัดได้สามแง่ **richness** คือจำนวนจีโนไทป์ที่พบหรือที่ประมาณได้ (เช่น ด้วย rarefaction) **evenness** คือจีโนไทป์กระจายในประชากรสม่ำเสมอเพียงใด และ **diversity** ซึ่งรวมสองแง่แรก ดัชนีที่นิยมมี 2 ดัชนี
 
 $$
 G = \frac{1}{\sum_i p_i^2}, \qquad H' = -\sum_i p_i \ln p_i
@@ -93,7 +93,8 @@ $$ {#eq-genotypic-diversity}
 เมื่อ $p_i$ คือความถี่ของจีโนไทป์ที่ $i$ $G$ ของ @stoddart1988 คือจำนวนจีโนไทป์ที่มีความถี่เท่ากัน ซึ่งให้ความหลากหลายเท่ากับที่สังเกตได้ $H'$ คือดัชนีของ Shannon–Wiener ส่วน evenness ที่ใช้บ่อยคือ $E_5 = (G - 1)/(e^{H'} - 1)$ ช่วงความเชื่อมั่นหาได้ด้วย **bootstrap** คือสุ่มตัวอย่างจากข้อมูลเดิมแบบใส่คืนจนได้จำนวนเท่าเดิม คำนวณดัชนีใหม่ ทำซ้ำหลายพันครั้ง แล้วใช้การแจกแจงของค่าที่ได้
 
 ```{r}
-#| label: diversity
+#| label: tbl-diversity
+#| tbl-cap: "Diversity indices for each subpopulation, before and after clone correction (hypothetical AFLP data)."
 diversity_index <- function(mlg) {
   p <- as.vector(table(mlg)) / length(mlg)
   G <- 1 / sum(p^2)
@@ -120,7 +121,7 @@ ci_all
 
 ตัวอย่างทั้งหมด `r div_all[["N"]]` isolate มี `r div_all[["MLG"]]` จีโนไทป์ $G$ = `r round(div_all[["G"]], 1)` (ช่วงความเชื่อมั่น 95% จาก bootstrap 2,000 ครั้ง `r round(ci_all[1, "G"], 1)`–`r round(ci_all[2, "G"], 1)`) ช่วงนี้จะต่างกันเล็กน้อยทุกครั้งที่รัน เพราะ bootstrap สุ่มใหม่ทุกครั้ง
 
-ข้อควรระวังสำคัญคือ bootstrap ของดัชนีความหลากหลายมีความลำเอียง ตัวอย่างที่สุ่มแบบใส่คืนมีจีโนไทป์ซ้ำมากกว่าข้อมูลเดิม ค่าเฉลี่ยของ $G$ จาก bootstrap จึงต่ำกว่าค่าที่สังเกต จะเห็นว่าค่า $G$ ที่สังเกตได้อยู่ที่ขอบบนของช่วงความเชื่อมั่นข้างต้น ไม่ใช่ตรงกลาง @grunwald2003diversity อภิปรายวิธีแก้ (bias-corrected bootstrap) และยังเตือนว่าการเปรียบเทียบดัชนีระหว่างประชากรที่ขนาดตัวอย่างต่างกัน **ห้าม**หารดัชนีด้วยขนาดตัวอย่าง แต่ต้องใช้ตัวปรับที่ถูกต้องตามดัชนี เช่น $H'$ หารด้วย $\ln(g_{max})$ เมื่อ $g_{max}$ คือจำนวนจีโนไทป์สูงสุดที่เป็นไปได้ในตัวอย่าง (เท่ากับจำนวน isolate ที่สุ่ม) หรือใช้ rarefaction ให้ขนาดตัวอย่างเท่ากัน
+ข้อควรระวังสำคัญคือ bootstrap ของดัชนีความหลากหลายมีความลำเอียง ตัวอย่างที่สุ่มแบบใส่คืนมีจีโนไทป์ซ้ำมากกว่าข้อมูลเดิม ค่าเฉลี่ยของ $G$ จาก bootstrap จึงต่ำกว่าค่าที่สังเกตได้ จะเห็นว่าค่า $G$ ที่สังเกตได้อยู่ที่ขอบบนของช่วงความเชื่อมั่นข้างต้น ไม่ใช่ตรงกลาง @grunwald2003diversity อภิปรายวิธีแก้ (bias-corrected bootstrap) และยังเตือนว่าการเปรียบเทียบดัชนีระหว่างประชากรที่ขนาดตัวอย่างต่างกัน **ห้าม**หารดัชนีด้วยขนาดตัวอย่าง แต่ต้องใช้ตัวปรับที่ถูกต้องตามดัชนี เช่น $H'$ หารด้วย $\ln(g_{max})$ เมื่อ $g_{max}$ คือจำนวนจีโนไทป์สูงสุดที่เป็นไปได้ในตัวอย่าง (เท่ากับจำนวน isolate ที่สุ่ม) หรือใช้ rarefaction ให้ขนาดตัวอย่างเท่ากัน
 
 ```{r}
 #| label: fig-rarefaction
@@ -147,7 +148,7 @@ aflp_info |>
 
 ### clone correction
 
-เมื่อประชากรเป็น clonal หรือสืบพันธุ์ทั้งสองแบบ การวิเคราะห์ทั้งแบบมีและไม่มี **clone correction** สำคัญมาก clone correction คือการตัด isolate ที่มีจีโนไทป์ซ้ำกันออก ให้แต่ละจีโนไทป์เหลือหนึ่งตัวต่อหน่วยประชากร เพื่อไม่ให้การเก็บตัวอย่าง clone เดียวกันซ้ำหลายครั้งทำให้ผลลำเอียง [@grunwald2006aphanomyces] เช่น ถ้าเก็บจากต้นที่เป็นโรคต้นเดียวหลายแผล ทุกแผลอาจเป็น clone เดียวกัน ความถี่ของ allele ในประชากรย่อยนั้นจะถูกดึงไปทาง clone นั้น
+เมื่อประชากรเป็น clonal หรือสืบพันธุ์ทั้งสองแบบ การวิเคราะห์ทั้งแบบมีและไม่มี **clone correction** สำคัญมาก clone correction คือการตัด isolate ที่มีจีโนไทป์ซ้ำกันออก ให้แต่ละจีโนไทป์เหลือเพียง 1 isolate ต่อหน่วยประชากร เพื่อไม่ให้การเก็บตัวอย่าง clone เดียวกันซ้ำหลายครั้งทำให้ผลลำเอียง [@grunwald2006aphanomyces] เช่น ถ้าเก็บจากต้นที่เป็นโรคต้นเดียวหลายแผล ทุกแผลอาจเป็น clone เดียวกัน ความถี่ของ allele ในประชากรย่อยนั้นจะถูกดึงไปทาง clone นั้น
 
 ```{r}
 #| label: clone-correct
@@ -157,9 +158,9 @@ c(before = nrow(aflp), after_clone_correction = sum(aflp_cc_idx))
 
 ---
 
-## 2. ข้อมูล AFLP: genetic distance และ dendrogram {#sec-genetic-distance}
+## ข้อมูล AFLP: genetic distance และ dendrogram {#sec-genetic-distance}
 
-**genetic distance** บอกว่าประชากรต่างกันทางพันธุกรรมมากเพียงใด distance ของ Nei [@nei1972; @nei1978] เปรียบเทียบความน่าจะเป็นที่ allele สองตัวที่สุ่มมาจะเหมือนกัน ระหว่างประชากรกับภายในประชากร ให้ $x_{ak}$ และ $y_{ak}$ คือความถี่ของ allele $a$ ที่ locus $k$ ในประชากร X และ Y
+**genetic distance** บอกว่าประชากรต่างกันทางพันธุกรรมมากเพียงใด distance ของ Nei [@nei1972; @nei1978] เปรียบเทียบความน่าจะเป็นที่ 2 alleleที่สุ่มมาจะเหมือนกัน ระหว่างประชากรกับภายในประชากร ให้ $x_{ak}$ และ $y_{ak}$ คือความถี่ของ allele $a$ ที่ locus $k$ ในประชากร X และ Y
 
 $$
 \begin{aligned}
@@ -236,11 +237,11 @@ pop_split_support <- support[root_desc[root_desc > Ntip(tree)] - Ntip(tree)]
 
 ---
 
-## 3. ข้อมูล microsatellite: โครงสร้างประชากร {#sec-population-structure}
+## ข้อมูล microsatellite: โครงสร้างประชากร {#sec-population-structure}
 
 ### ข้อมูล
 
-ต้นฉบับวิเคราะห์ข้อมูล microsatellite 5 locus ของ *Phytophthora ramorum* clonal lineage NA1 จากเรือนเพาะชำในชายฝั่งตะวันตกของสหรัฐอเมริกา [@goss2009ramorum] 150 isolate จากสามรัฐ (California 3 ปี, Oregon 4 ปี, Washington 4 ปี รวม 11 ประชากร) เราจำลองข้อมูลสมมติที่มีลักษณะสองข้อของข้อมูลจริง ข้อแรก isolate ทุกตัวมาจาก clonal lineage เดียว แต่มี MLG สองกลุ่มที่ต่างกันด้วย stepwise mutation ไม่กี่ครั้ง ข้อสอง locus ส่วนใหญ่ **fixed heterozygous** คือทุก isolate มี allele สองตัวที่ต่างกัน ซึ่ง allele หนึ่งคงที่ทั้งประชากร
+ต้นฉบับวิเคราะห์ข้อมูล microsatellite 5 locus ของ *Phytophthora ramorum* clonal lineage NA1 จากเรือนเพาะชำในชายฝั่งตะวันตกของสหรัฐอเมริกา [@goss2009ramorum] 150 isolate จากสามรัฐ (California 3 ปี, Oregon 4 ปี, Washington 4 ปี รวม 11 ประชากร) เราจำลองข้อมูลสมมติที่มีลักษณะสองข้อของข้อมูลจริง ข้อแรก ทุก isolateมาจาก clonal lineage เดียว แต่มี MLG สองกลุ่มที่ต่างกันด้วย stepwise mutation ไม่กี่ครั้ง ข้อสอง locus ส่วนใหญ่ **fixed heterozygous** คือทุก isolate มี 2 alleleที่ต่างกัน ซึ่ง allele หนึ่งคงที่ทั้งประชากร
 
 ```{r}
 #| label: ssr-data
@@ -274,11 +275,11 @@ count(ssr, state)
 
 ### Hardy–Weinberg equilibrium
 
-ถึงจะรู้ว่าทุก isolate มาจาก clonal lineage เดียว ก็ลองทดสอบ HWE ดู สำหรับ diploid ภายใต้ HWE ความถี่ heterozygote ที่คาดหวัง ($H_e$) ของ locus ที่มีความถี่ allele $p_a$ คือ $1 - \sum_a p_a^2$ แล้วเทียบกับ heterozygosity ที่สังเกตได้ ($H_o$)
+แม้จะทราบว่าทุก isolate มาจาก clonal lineage เดียว เราก็ยังทดสอบ HWE เพื่อดูผลลัพธ์ สำหรับ diploid ภายใต้ HWE ความถี่ heterozygote ที่คาดหวัง ($H_e$) ของ locus ที่มีความถี่ allele $p_a$ คือ $1 - \sum_a p_a^2$ แล้วเทียบกับ heterozygosity ที่สังเกตได้ ($H_o$)
 
 ```{r}
 #| label: tbl-hwe
-#| tbl-cap: "Observed (Ho) and expected (He) heterozygosity at five microsatellite loci in the diploid data, with a chi-square test of Ho against He. Hypothetical data."
+#| tbl-cap: "Observed ($H_o$) and expected ($H_e$) heterozygosity at five microsatellite loci in the diploid data, with a chi-square test of $H_o$ against $H_e$. Hypothetical data."
 hwe_locus <- function(a1, a2) {
   alleles <- c(a1, a2)
   p <- table(alleles) / length(alleles)
@@ -300,17 +301,19 @@ map(1:5, \(k) {
     mutate(Locus = colnames(hap)[k], .before = 1)
 }) |>
   bind_rows() |>
+  mutate(`p-value` = if_else(`p-value` < 0.001, "< 0.001", format(round(`p-value`, 3), nsmall = 3))) |>
   knitr::kable(digits = 3)
 ```
 
-heterozygosity ที่สังเกตได้เท่ากับ 1 ทุก locus สูงกว่าที่ HWE คาดไว้มาก การเบี่ยงจาก HWE อย่างรุนแรงนี้ไม่ได้มาจากการผสมพันธุ์แบบไม่สุ่ม แต่มาจากการที่เชื้อไม่มีการสืบพันธุ์แบบอาศัยเพศเลย allele สองตัวที่ต่างกันจึงถูกส่งต่อไปพร้อมกันทุกรุ่น ภาวะนี้ยังทำให้ AMOVA ของข้อมูล diploid เห็นความแปรผันภายในประชากรสูงมาก เพราะทุก isolate มี allele สองตัวที่ต่างกันทุก locus ต้นฉบับจึงยุบข้อมูลเป็น haploid ตามแนวทางของ @mascheretti2008 ก่อนวิเคราะห์โครงสร้าง ซึ่งเราทำต่อไปนี้
+heterozygosity ที่สังเกตได้เท่ากับ 1 ทุก locus สูงกว่าที่ HWE คาดไว้มาก การเบี่ยงเบนจาก HWE อย่างรุนแรงนี้ไม่ได้มาจากการผสมพันธุ์แบบไม่สุ่ม แต่มาจากการที่เชื้อไม่มีการสืบพันธุ์แบบอาศัยเพศเลย 2 alleleที่ต่างกันจึงถูกส่งต่อไปพร้อมกันทุกรุ่น ภาวะนี้ยังทำให้ AMOVA ของข้อมูล diploid เห็นความแปรผันภายในประชากรสูงมาก เพราะทุก isolate มี 2 alleleที่ต่างกันทุก locus ต้นฉบับจึงยุบข้อมูลเป็น haploid ตามแนวทางของ @mascheretti2008 ก่อนวิเคราะห์โครงสร้าง ซึ่งเราทำต่อไปนี้
 
 ### AMOVA
 
-**analysis of molecular variance** (AMOVA) [@excoffier1992amova] แบ่งความแปรผันทางพันธุกรรมเป็นส่วน ๆ ตามลำดับชั้นของการเก็บตัวอย่าง คล้าย ANOVA แบบลำดับชั้น ในที่นี้แบ่งเป็นสามระดับ คือ ระหว่างรัฐ ($\sigma_a^2$) ระหว่างปีภายในรัฐ ($\sigma_b^2$) และภายในปี ($\sigma_c^2$) ระยะห่างระหว่าง haplotype สองตัวใช้จำนวน locus ที่มี allele ต่างกัน ซึ่งตรงกับตัวเลือก "Number of different alleles (FST-like)" ใน Arlequin แล้วคำนวณ sum of squared deviations (SSD) จากระยะห่างเหล่านี้ และแปลงเป็น variance component ด้วยสัมประสิทธิ์ที่รองรับขนาดตัวอย่างไม่เท่ากัน สัดส่วนของความแปรผันระหว่างกลุ่มเรียกว่า $\Phi$-statistic เช่น $\Phi_{ST} = (\sigma_a^2 + \sigma_b^2)/\sigma_T^2$
+**analysis of molecular variance** (AMOVA) [@excoffier1992amova] แบ่งความแปรผันทางพันธุกรรมเป็นส่วน ๆ ตามลำดับชั้นของการเก็บตัวอย่าง คล้าย ANOVA แบบลำดับชั้น ในที่นี้แบ่งเป็นสามระดับ คือ ระหว่างรัฐ ($\sigma_a^2$) ระหว่างปีภายในรัฐ ($\sigma_b^2$) และภายในปี ($\sigma_c^2$) ระยะห่างระหว่าง 2 haplotypeใช้จำนวน locus ที่มี allele ต่างกัน ซึ่งตรงกับตัวเลือก "Number of different alleles (FST-like)" ใน Arlequin แล้วคำนวณ sum of squared deviations (SSD) จากระยะห่างเหล่านี้ และแปลงเป็น variance component ด้วยสัมประสิทธิ์ที่รองรับขนาดตัวอย่างไม่เท่ากัน สัดส่วนของความแปรผันระหว่างกลุ่มเรียกว่า $\Phi$-statistic เช่น $\Phi_{ST} = (\sigma_a^2 + \sigma_b^2)/\sigma_T^2$
 
 ```{r}
-#| label: amova-function
+#| label: tbl-amova-hap
+#| tbl-cap: "AMOVA table for the haploid microsatellite data: degrees of freedom, sums of squares, mean squares and variance components (hypothetical data)."
 amova3 <- function(d2, group, pop) {
   N <- length(pop)
   n_p <- table(pop)
@@ -377,7 +380,8 @@ p_phist
 AMOVA ใช้ประชากรที่กำหนดไว้ก่อน (รัฐ ปี) แต่โครงสร้างจริงอาจไม่ตรงกับเส้นแบ่งเหล่านั้น ต้นฉบับใช้ Structure [@pritchard2000structure] ซึ่งจัด isolate เข้า $K$ กลุ่มให้แต่ละกลุ่มอยู่ใน HWE และ linkage equilibrium แต่ข้อสมมตินี้ไม่เป็นจริงในเชื้อที่เป็น clonal ต้นฉบับเองจึงแนะนำให้เทียบกับวิธีอื่น เช่น principal component analysis และ k-means clustering ซึ่งไม่มีข้อสมมติทางพันธุศาสตร์ประชากร บทนี้ใช้วิธีหลัง แปลงข้อมูลเป็นตัวแปร 0/1 ของแต่ละ allele ทำ PCA แล้ว k-means ที่ $K$ = 2–5 และเลือก $K$ ที่ให้ average silhouette width สูงสุด silhouette width ของ isolate หนึ่งเทียบระยะเฉลี่ยถึงสมาชิกในกลุ่มเดียวกันกับระยะเฉลี่ยถึงกลุ่มที่ใกล้ที่สุดถัดไป ค่าใกล้ 1 แปลว่าอยู่ถูกกลุ่มชัดเจน เกณฑ์ BIC ที่ `find.clusters()` ใน `adegenet` ใช้ก็เป็นอีกทางเลือก แต่กับข้อมูล microsatellite ที่มี stepwise mutation ภายในกลุ่ม BIC มักลดลงเรื่อย ๆ เมื่อเพิ่ม $K$ และไม่ให้จุดต่ำสุดที่ชัด ซึ่งเกิดกับข้อมูลชุดนี้เช่นกัน (แบบฝึกหัดข้อ 5)
 
 ```{r}
-#| label: kmeans-clusters
+#| label: tbl-kmeans-silhouette
+#| tbl-cap: "Average silhouette width for K = 2 to 5 clusters (hypothetical data)."
 # One 0/1 column per allele at each locus
 allele_matrix <- do.call(
   cbind,
@@ -418,11 +422,11 @@ ssr |>
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-average silhouette width สูงสุดที่ $K$ = `r best_k` ซึ่งตรงกับจำนวนกลุ่มของ MLG ที่ใช้สร้างข้อมูล และจัด isolate เข้ากลุ่มจริงได้ถูก (`r sum(diag(table(ssr$km_cluster, ssr$cluster))) |> max(sum(diag(table(ssr$km_cluster, ssr$cluster)[, 2:1])))` จาก `r nrow(ssr)` ตัว) isolate จาก California ส่วนใหญ่อยู่ในกลุ่มหนึ่ง ส่วน Oregon ปีหลัง ๆ อยู่อีกกลุ่ม และ Washington ผสมทั้งสองกลุ่ม รูปแบบแบบนี้ (ซึ่งต้นฉบับพบในข้อมูลจริงด้วย Structure) ชี้ว่าเชื้อถูกนำเข้าหลายครั้งจากแหล่งต่างกันผ่านการค้าต้นไม้ ซึ่ง @goss2009ramorum ใช้อนุมานเส้นทางการย้ายถิ่นของเชื้อระหว่างเรือนเพาะชำ
+average silhouette width สูงสุดที่ $K$ = `r best_k` ซึ่งตรงกับจำนวนกลุ่มของ MLG ที่ใช้สร้างข้อมูล และจัด isolate เข้ากลุ่มจริงได้ถูกต้อง (`r sum(diag(table(ssr$km_cluster, ssr$cluster))) |> max(sum(diag(table(ssr$km_cluster, ssr$cluster)[, 2:1])))` จาก `r nrow(ssr)` ตัว) isolate จาก California ส่วนใหญ่อยู่ในกลุ่มหนึ่ง ส่วน Oregon ปีหลัง ๆ อยู่อีกกลุ่ม และ Washington ผสมทั้งสองกลุ่ม รูปแบบแบบนี้ (ซึ่งต้นฉบับพบในข้อมูลจริงด้วย Structure) ชี้ว่าเชื้อถูกนำเข้าหลายครั้งจากแหล่งต่างกันผ่านการค้าต้นไม้ ซึ่ง @goss2009ramorum ใช้อนุมานเส้นทางการย้ายถิ่นของเชื้อระหว่างเรือนเพาะชำ
 
 ---
 
-## 4. การสืบพันธุ์แบบ clonal: linkage disequilibrium {#sec-linkage-disequilibrium}
+## การสืบพันธุ์แบบ clonal: linkage disequilibrium {#sec-linkage-disequilibrium}
 
 เชื้อโรคพืชหลายชนิดสืบพันธุ์ทั้งแบบอาศัยเพศและไม่อาศัยเพศ [@milgroom1996] การผสมตัวเองและการสืบพันธุ์แบบไม่อาศัยเพศทำให้ allele ที่ต่าง locus ถูกส่งต่อไปด้วยกัน เกิดความสัมพันธ์ระหว่าง locus ที่เรียกว่า **linkage disequilibrium** (หรือ gametic disequilibrium) ส่วนการสืบพันธุ์แบบอาศัยเพศทำให้ allele ต่าง locus รวมกันใหม่ทุกรุ่น ความสัมพันธ์จึงต่ำ ดัชนีที่ใช้วัดคือ **index of association** ($I_A$) ซึ่งเทียบความแปรปรวนของจำนวน locus ที่ต่างกันระหว่างคู่ isolate ($V_D$) กับความแปรปรวนที่คาดถ้า locus เป็นอิสระต่อกัน ($V_E$)
 
@@ -489,11 +493,11 @@ ia(gc, sample = 499, plot = FALSE) # index of association with permutation test
 
 ## แบบฝึกหัดท้ายบท {#sec-ch20-exercises}
 
-1. **clone correction และ genetic distance:** สร้าง dendrogram ใน @fig-upgma ซ้ำโดยใช้ข้อมูลทั้งหมด (ไม่ clone correct) แล้วเทียบโครงสร้างต้นไม้และ bootstrap support clone correction มีผลอย่างไร และทำไม
+1. **clone correction และ genetic distance:** สร้าง dendrogram ใน @fig-upgma ซ้ำโดยใช้ข้อมูลทั้งหมด (ไม่ clone correct) แล้วเทียบโครงสร้างต้นไม้และ bootstrap support พร้อมอธิบายว่า clone correction มีผลอย่างไร และทำไม
 2. **ดัชนีความหลากหลาย:** คำนวณ $G$, $H'$ และ $E_5$ ของแต่ละประชากรย่อย แล้วอธิบายว่าทำไมจึงไม่ควรเปรียบเทียบ $G$ ระหว่างประชากรย่อยที่มี 5 isolate กับที่มี 15 isolate โดยตรง ใช้ rarefaction ที่ขนาดตัวอย่างเท่ากันแทน
 3. **AMOVA กับการกำหนดประชากร:** ทำ AMOVA ซ้ำโดยใช้กลุ่มจาก k-means (`km_cluster`) แทนรัฐ สัดส่วนความแปรผันระหว่างกลุ่มเปลี่ยนไปอย่างไร และบอกอะไรเกี่ยวกับการกำหนดประชากรตามภูมิศาสตร์
-4. **ข้อมูลขาดหาย:** ในข้อมูลจริงของต้นฉบับ locus ที่สามมี null allele (ขยายไม่ขึ้น) จำนวนมาก ลองกำหนดให้ `Loc3` ของ isolate 15% ที่สุ่มเลือกเป็นค่าขาดหาย แล้วเปรียบเทียบผล AMOVA ระหว่าง (a) ตัด locus ที่สามทิ้ง และ (b) ตัด isolate ที่มีค่าขาดหายทิ้ง
-5. **ข้อสมมติของ Structure:** อธิบายว่าทำไมการใช้ Structure ที่สมมติ HWE และ linkage equilibrium กับ clonal lineage จึงอาจให้ผลผิด แล้วอธิบายว่าทำไม PCA และ k-means จึงเป็นทางเลือกที่ปลอดภัยกว่าในกรณีนี้ และมีข้อจำกัดอะไร ลองเลือก $K$ ด้วย BIC $= N\ln(\text{WSS}/N) + K\ln N$ (WSS คือ within-cluster sum of squares ของ `kmeans()`) ที่ $K$ = 1–8 แล้วอธิบายว่าทำไมจึงไม่ได้จุดต่ำสุดที่ชัด
+4. **ข้อมูลขาดหาย:** ในข้อมูลจริงของต้นฉบับ locus ที่สามมี null allele (เพิ่มปริมาณด้วย PCR ไม่ติด) จำนวนมาก ลองกำหนดให้ `Loc3` ของ isolate 15% ที่สุ่มเลือกเป็นค่าขาดหาย แล้วเปรียบเทียบผล AMOVA ระหว่าง (a) ตัด locus ที่สามทิ้ง และ (b) ตัด isolate ที่มีค่าขาดหายทิ้ง
+5. **ข้อสมมติของ Structure:** อธิบายว่าทำไมการใช้ Structure ที่สมมติ HWE และ linkage equilibrium กับ clonal lineage จึงอาจให้ผลที่คลาดเคลื่อน แล้วอธิบายว่าทำไม PCA และ k-means จึงเป็นทางเลือกที่ปลอดภัยกว่าในกรณีนี้ และมีข้อจำกัดอะไร ลองเลือก $K$ ด้วย BIC $= N\ln(\text{WSS}/N) + K\ln N$ (WSS คือ within-cluster sum of squares ของ `kmeans()`) ที่ $K$ = 1–8 แล้วอธิบายว่าทำไมจึงไม่ได้จุดต่ำสุดที่ชัด
 6. **เชื้อโรคไหม้ข้าว:** ถ้าเก็บ isolate ของ *P. oryzae* จากนาข้าวในสามภาค ภาคละ 3 จังหวัด จังหวัดละ 20 isolate แล้ววิเคราะห์ด้วย SSR 10 locus จะวางลำดับชั้นของ AMOVA อย่างไร จะทำ clone correction ที่ระดับใด และจะใช้ $I_A$ ตอบคำถามอะไร
 
 ## อ่านเพิ่มเติม {.unnumbered}
