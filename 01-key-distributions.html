@@ -608,10 +608,10 @@ window.Quarto = {
 <p>แบบฝึกหัดนี้ต้องติดตั้ง R ไว้ก่อน ผู้ที่ยังไม่คุ้นกับการพิมพ์คำสั่งและการสร้างวัตถุ (object) ใน R ควรลองคำสั่งพื้นฐานสักชั่วโมงก่อนเริ่ม ตัวแบบฝึกหัดใช้เวลาประมาณหนึ่งชั่วโมง</p>
 </section><section id="บทนำ" class="level2" data-number="1.1"><h2 data-number="1.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">1.1</span> บทนำ</h2>
-<p>งานระบาดวิทยาโรคพืชแทบทุกเรื่องพึ่งการแจกแจงทางสถิติ (statistical distribution) และแบบจำลองทางคณิตศาสตร์ ไม่ว่าจะเป็นการบรรยายการระบาดในเวลา spatial pattern (รูปแบบเชิงพื้นที่) ของต้นเป็นโรค หรือผลของวิธีการควบคุมโรค การแจกแจงบอกว่าตัวแปรสุ่มมีโอกาสได้ค่าใดค่าหนึ่ง (หรือตกในช่วงใด) มากน้อยเพียงใด</p>
-<p>เราใช้การแจกแจงด้วยเหตุผลหลักสองข้อ ข้อแรกคือย่อข้อมูลจำนวนมากให้เหลือพารามิเตอร์ไม่กี่ตัว ข้อสองคือทำให้การทดสอบสมมติฐานและการประมาณช่วงความเชื่อมั่นง่ายขึ้น เมื่อข้อมูลไม่เป็นไปตาม normal distribution generalized linear model (GLM) ช่วยได้ เพราะยอมให้ตัวแปรตอบสนองมีการแจกแจงแบบ Poisson หรือ binomial ได้โดยตรง</p>
-<p>ในทำนองเดียวกัน การสร้างแบบจำลองทางระบาดวิทยามักเป็นการปรับแบบจำลองเข้ากับข้อมูล เช่น ปรับ exponential model กับความน่าจะเป็นที่สปอร์ปลิวไปถึงระยะต่าง ๆ จากแหล่ง inoculum หรือปรับ logistic model กับ severity (ความรุนแรงของโรค) ของโรค ตามเวลา แล้วนำพารามิเตอร์ที่ได้ไปเปรียบเทียบระหว่างกรรมวิธี</p>
-<p>บทนี้แนะนำการแจกแจงและแบบจำลองที่ใช้บ่อยที่สุดในระบาดวิทยาโรคพืช (<a href="#tbl-dist" class="quarto-xref">ตารางที่&nbsp;<span>1.1</span></a>) และใช้ R สำรวจว่าเมื่อเปลี่ยนพารามิเตอร์แล้วรูปร่างของการแจกแจงเปลี่ยนไปอย่างไร</p>
+<p>งานระบาดวิทยาโรคพืชแทบทุกเรื่องพึ่งการแจกแจงทางสถิติ (statistical distribution) และโมเดลทางคณิตศาสตร์ ไม่ว่าจะเป็นการบรรยายการระบาดตามเวลา spatial pattern (รูปแบบเชิงพื้นที่) ของต้นเป็นโรค หรือผลของวิธีการควบคุมโรค การแจกแจงบอกว่าตัวแปรสุ่มมีโอกาสได้ค่าใดค่าหนึ่ง (หรือตกในช่วงใด) มากน้อยเพียงใด</p>
+<p>เราใช้การแจกแจงด้วยเหตุผลหลักสองข้อ ข้อแรกคือย่อข้อมูลจำนวนมากให้เหลือพารามิเตอร์ไม่กี่ตัว ข้อสองคือทำให้การทดสอบสมมติฐานและการประมาณช่วงความเชื่อมั่นง่ายขึ้น เมื่อข้อมูลไม่เป็นไปตาม normal distribution เราใช้ generalized linear model (GLM) แทนได้ เพราะยอมให้ตัวแปรตอบสนองมีการแจกแจงแบบ Poisson หรือ binomial ได้โดยตรง</p>
+<p>ในทำนองเดียวกัน การสร้างโมเดลทางระบาดวิทยามักเป็นการฟิตโมเดลเข้ากับข้อมูล เช่น ฟิต exponential model เข้ากับความน่าจะเป็นที่สปอร์ปลิวไปถึงระยะต่าง ๆ จากแหล่ง inoculum หรือฟิต logistic model เข้ากับ severity (ความรุนแรงของโรค) ตามเวลา แล้วนำพารามิเตอร์ที่ได้ไปเปรียบเทียบระหว่างกรรมวิธี</p>
+<p>บทนี้แนะนำการแจกแจงและโมเดลที่ใช้บ่อยที่สุดในระบาดวิทยาโรคพืช (<a href="#tbl-dist" class="quarto-xref">ตารางที่&nbsp;<span>1.1</span></a>) และใช้ R สำรวจว่าเมื่อเปลี่ยนพารามิเตอร์แล้วรูปร่างของการแจกแจงเปลี่ยนไปอย่างไร</p>
 <div id="tbl-dist" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;1.1: Main distributions and models in this chapter.
@@ -705,14 +705,14 @@ window.Quarto = {
 </figure>
 </div>
 <p>ฟังก์ชันการแจกแจงใน R ใช้อักษรนำหน้าเป็นระบบ: <code>d</code> คือฟังก์ชันความน่าจะเป็น (density/mass) <code>p</code> คือความน่าจะเป็นสะสม <code>q</code> คือควอนไทล์ และ <code>r</code> คือการสุ่มค่า</p>
-<p>ฟังก์ชัน <code>d</code> มีความหมายต่างกันตามชนิดของตัวแปร สำหรับตัวแปรไม่ต่อเนื่อง เช่น จำนวนแผล ฟังก์ชันนี้เรียกว่า probability mass function (PMF) และให้ความน่าจะเป็นจริง ๆ ของแต่ละค่า เช่น <code>dpois(2, 3)</code> คือความน่าจะเป็นที่จะพบ 2 แผลพอดี ค่าจึงอยู่ระหว่าง 0 ถึง 1 และรวมกันทุกค่าได้ 1 สำหรับตัวแปรต่อเนื่อง เช่น ผลผลิต ฟังก์ชันนี้เรียกว่า probability density function (PDF) ค่าที่ได้เป็นความหนาแน่น ไม่ใช่ความน่าจะเป็น ความน่าจะเป็นที่ตัวแปรต่อเนื่องจะเท่ากับค่าใดค่าหนึ่งพอดีเป็นศูนย์ เราจึงพูดได้เฉพาะความน่าจะเป็นในช่วง ซึ่งคือพื้นที่ใต้เส้น PDF ในช่วงนั้น (หาได้จาก <code>p</code>) ด้วยเหตุนี้ PDF จึงมีค่าเกิน 1 ได้ เช่น <code>dnorm(0, mean = 0, sd = 0.1)</code> ได้ประมาณ 4 ขอแค่พื้นที่ใต้เส้นทั้งหมดเท่ากับ 1</p>
+<p>ฟังก์ชัน <code>d</code> มีความหมายต่างกันตามชนิดของตัวแปร สำหรับตัวแปรไม่ต่อเนื่อง เช่น จำนวนแผล ฟังก์ชันนี้เรียกว่า probability mass function (PMF) และให้ความน่าจะเป็นจริง ๆ ของแต่ละค่า เช่น <code>dpois(2, 3)</code> คือความน่าจะเป็นที่จะพบ 2 แผลพอดี ค่าจึงอยู่ระหว่าง 0 ถึง 1 และรวมกันทุกค่าได้ 1 สำหรับตัวแปรต่อเนื่อง เช่น ผลผลิต ฟังก์ชันนี้เรียกว่า probability density function (PDF) ค่าที่ได้เป็นความหนาแน่น ไม่ใช่ความน่าจะเป็น ความน่าจะเป็นที่ตัวแปรต่อเนื่องจะเท่ากับค่าใดค่าหนึ่งพอดีเป็นศูนย์ เราจึงพิจารณาได้เฉพาะความน่าจะเป็นที่ค่าจะตกอยู่ในช่วงใดช่วงหนึ่ง ซึ่งคือพื้นที่ใต้เส้น PDF ในช่วงนั้น (หาได้จาก <code>p</code>) ด้วยเหตุนี้ PDF จึงมีค่าเกิน 1 ได้ เช่น <code>dnorm(0, mean = 0, sd = 0.1)</code> ได้ประมาณ 4 ตราบใดที่พื้นที่ใต้เส้นโค้งทั้งหมดเท่ากับ 1</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span>   <span class="co"># same random draws on every run</span></span>
 <span><span class="va">n_sim</span> <span class="op">&lt;-</span> <span class="fl">10000</span>   <span class="co"># number of draws per sample</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-normal" class="level2 page-columns page-full" data-number="1.2"><h2 data-number="1.2" class="anchored" data-anchor-id="sec-normal">
 <span class="header-section-number">1.2</span> normal distribution</h2>
-<p>normal distribution หรือ bell curve เหมาะกับตัวแปรต่อเนื่องที่ค่าส่วนใหญ่กองอยู่ตรงกลางและค่าที่ห่างออกไปพบได้น้อยลงอย่างรวดเร็ว เช่น ความสูงต้นหรือผลผลิตข้าวต่อแปลง ฟังก์ชันความหนาแน่นคือ</p>
+<p>normal distribution หรือ bell curve เหมาะกับตัวแปรต่อเนื่องที่ค่าส่วนใหญ่กระจุกตัวอยู่ใกล้ค่าเฉลี่ยและค่าที่ห่างออกไปพบได้น้อยลงอย่างรวดเร็ว เช่น ความสูงต้นหรือผลผลิตข้าวต่อแปลง ฟังก์ชันความหนาแน่นคือ</p>
 <p><span class="math display">\[
 f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right]
 \]</span></p>
@@ -760,7 +760,7 @@ f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\righ
 </div>
 </div>
 </div>
-<p>normal distribution สมมาตรเสมอ และให้ความน่าจะเป็น (แม้น้อยมาก) แก่ค่าติดลบ ซึ่งเป็นไปไม่ได้สำหรับตัวแปรอย่างจำนวนแผลหรือผลผลิต สำหรับตัวแปรต่อเนื่องที่เป็นบวกเสมอและเบ้ขวา เช่น ขนาดแผลหรือความหนาแน่นของสปอร์ในอากาศ ทางเลือกที่ใช้บ่อยคือ lognormal distribution ซึ่งหมายถึงตัวแปรที่เมื่อใส่ลอการิทึมแล้วมี normal distribution (ใน R คือ <code><a href="https://rdrr.io/r/stats/Lognormal.html">dlnorm()</a></code> และ <code><a href="https://rdrr.io/r/stats/Lognormal.html">rlnorm()</a></code>) ในการวิเคราะห์ที่สมมติ normality เราจึงตรวจ residual (ผลต่างระหว่างค่าทำนายกับค่าสังเกต) ก่อนเสมอ เช่น</p>
+<p>normal distribution สมมาตรเสมอ และให้ความน่าจะเป็น (แม้น้อยมาก) แก่ค่าติดลบ ซึ่งเป็นไปไม่ได้สำหรับตัวแปรอย่างจำนวนแผลหรือผลผลิต สำหรับตัวแปรต่อเนื่องที่เป็นบวกเสมอและเบ้ขวา เช่น ขนาดแผลหรือความหนาแน่นของสปอร์ในอากาศ ทางเลือกที่ใช้บ่อยคือ lognormal distribution ซึ่งหมายถึงตัวแปรที่เมื่อแปลงด้วยลอการิทึม (log-transform) แล้วมี normal distribution (ใน R คือ <code><a href="https://rdrr.io/r/stats/Lognormal.html">dlnorm()</a></code> และ <code><a href="https://rdrr.io/r/stats/Lognormal.html">rlnorm()</a></code>) ส่วนการวิเคราะห์ที่สมมติ normality ควรตรวจก่อนเสมอว่าข้อมูลหรือ residual (ค่าสังเกตลบค่าทำนาย) เบี่ยงจาก normal distribution มากเพียงใด ดังตัวอย่างการทดสอบด้วย Shapiro-Wilk test ต่อไปนี้</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">30</span>, mean <span class="op">=</span> <span class="fl">4.5</span>, sd <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span>   <span class="co"># hypothetical data: yield (t/ha) of 30 plots</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/shapiro.test.html">shapiro.test</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -778,7 +778,7 @@ W = 0.96469, p-value = 0.4057</code></pre>
 <p><span class="math display">\[
 P(X = x) = \frac{\lambda^x e^{-\lambda}}{x!}, \qquad x = 0, 1, 2, \ldots
 \]</span></p>
-<p>สมมติฐานเบื้องหลังคือเหตุการณ์เกิดขึ้นอย่างสุ่มและเป็นอิสระต่อกัน Poisson จึงเป็นแบบจำลองอ้างอิงของ spatial pattern แบบสุ่ม เมื่อข้อมูลจริงมีความแปรปรวนมากกว่าค่าเฉลี่ยชัดเจน (overdispersion) แสดงว่าโรคเกาะกลุ่ม</p>
+<p>สมมติฐานเบื้องหลังคือเหตุการณ์เกิดขึ้นอย่างสุ่มและเป็นอิสระต่อกัน Poisson จึงเป็นโมเดลอ้างอิงของ spatial pattern แบบสุ่ม เมื่อข้อมูลจริงมีความแปรปรวนมากกว่าค่าเฉลี่ยชัดเจน (overdispersion) แสดงว่าโรคเกาะกลุ่ม</p>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">lam</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.7</span>, <span class="fl">3</span>, <span class="fl">10</span>, <span class="fl">25</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -799,7 +799,7 @@ P(X = x) = \frac{\lambda^x e^{-\lambda}}{x!}, \qquad x = 0, 1, 2, \ldots
 </div>
 </div>
 </div>
-<p>ตรวจว่าค่าเฉลี่ยกับความแปรปรวนของค่าที่สุ่มได้ใกล้กันจริง</p>
+<p>เราตรวจได้จากการจำลองว่าค่าเฉลี่ยและความแปรปรวนของข้อมูลที่สุ่มได้มีค่าใกล้เคียงกันจริง</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lesions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">rpois</a></span><span class="op">(</span><span class="va">n_sim</span>, lambda <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">lesions</span><span class="op">)</span>, variance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">lesions</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -811,7 +811,7 @@ P(X = x) = \frac{\lambda^x e^{-\lambda}}{x!}, \qquad x = 0, 1, 2, \ldots
 <p>เมื่อ <span class="math inline">\(\lambda\)</span> สูงขึ้น Poisson distribution จะเข้าใกล้ normal distribution แต่ที่ <span class="math inline">\(\lambda\)</span> ต่ำ รูปร่างเบ้ขวาชัดเจนและห่างจาก normal distribution มาก</p>
 </section><section id="sec-binomial" class="level2 page-columns page-full" data-number="1.4"><h2 data-number="1.4" class="anchored" data-anchor-id="sec-binomial">
 <span class="header-section-number">1.4</span> binomial distribution</h2>
-<p>binomial distribution อธิบายจำนวน “ความสำเร็จ” <span class="math inline">\(x\)</span> จากการทดลอง <span class="math inline">\(n\)</span> ครั้งที่แต่ละครั้งมีผลได้สองแบบและมีความน่าจะเป็นสำเร็จ <span class="math inline">\(p\)</span> เท่ากัน เช่น จำนวนต้นเป็นโรคจาก <span class="math inline">\(n\)</span> ต้นในหนึ่งกอหรือหนึ่งจุดสำรวจ คำว่า “สำเร็จ” เป็นเพียงชื่อ จะหมายถึง “ต้นติดเชื้อ” หรือ “เกษตรกรตัดสินใจพ่นสาร” ก็ได้</p>
+<p>binomial distribution อธิบายจำนวน “ความสำเร็จ” <span class="math inline">\(x\)</span> จากการทดลอง <span class="math inline">\(n\)</span> ครั้งที่แต่ละครั้งมีผลได้สองแบบ เป็นอิสระต่อกัน และมีความน่าจะเป็นที่จะสำเร็จเท่ากับ <span class="math inline">\(p\)</span> ทุกครั้ง เช่น จำนวนต้นเป็นโรคจาก <span class="math inline">\(n\)</span> ต้นในหนึ่งกอหรือหนึ่งจุดสำรวจ คำว่า “สำเร็จ” เป็นเพียงชื่อ จะหมายถึง “ต้นติดเชื้อ” หรือ “เกษตรกรตัดสินใจพ่นสาร” ก็ได้</p>
 <p><span class="math display">\[
 P(X = x) = \binom{n}{x} p^x (1-p)^{n-x}, \qquad E(X) = np, \quad \mathrm{Var}(X) = np(1-p)
 \]</span></p>
@@ -836,14 +836,14 @@ P(X = x) = \binom{n}{x} p^x (1-p)^{n-x}, \qquad E(X) = np, \quad \mathrm{Var}(X)
 </div>
 </div>
 </div>
-<p>เมื่อ <span class="math inline">\(n\)</span> มากและ <span class="math inline">\(p\)</span> อยู่ระดับกลาง binomial distribution จะใกล้ normal distribution แต่ที่ <span class="math inline">\(p\)</span> ใกล้ 0 หรือ 1 จะเบ้มาก การวิเคราะห์ข้อมูล disease incidence (อุบัติการณ์ของโรค) จึงควรใช้ GLM แบบ binomial (<code>glm(..., family = binomial)</code>) แทนการถือว่าสัดส่วนมี normal distribution</p>
+<p>เมื่อ <span class="math inline">\(n\)</span> มากและ <span class="math inline">\(p\)</span> อยู่ระดับกลาง binomial distribution จะใกล้ normal distribution แต่ที่ <span class="math inline">\(p\)</span> ใกล้ 0 หรือ 1 จะเบ้มาก การวิเคราะห์ข้อมูล disease incidence จึงควรใช้ GLM แบบ binomial (<code>glm(..., family = binomial)</code>) แทนการสมมติว่าสัดส่วนมี normal distribution</p>
 </section><section id="sec-exponential" class="level2 page-columns page-full" data-number="1.5"><h2 data-number="1.5" class="anchored" data-anchor-id="sec-exponential">
 <span class="header-section-number">1.5</span> exponential distribution และ exponential model</h2>
-<p>exponential distribution เป็นค่าต่อเนื่องไม่ติดลบ ความหนาแน่นลดลงอย่างรวดเร็วเมื่อค่าสูงขึ้น</p>
+<p>exponential distribution ใช้กับตัวแปรต่อเนื่องที่ไม่ติดลบ ความหนาแน่นลดลงอย่างรวดเร็วเมื่อค่าสูงขึ้น</p>
 <p><span class="math display">\[
 f(x) = \lambda e^{-\lambda x}, \qquad x \ge 0
 \]</span></p>
-<p>โดย <span class="math inline">\(\lambda\)</span> คืออัตรา และ <span class="math inline">\(1/\lambda\)</span> คือค่าเฉลี่ย รูปแบบนี้ใช้บรรยาย disease gradient ที่ความเสี่ยงลดลงเร็วเมื่อห่างจากแหล่ง inoculum</p>
+<p>โดย <span class="math inline">\(\lambda\)</span> คือพารามิเตอร์อัตรา (rate parameter) และ <span class="math inline">\(1/\lambda\)</span> คือค่าเฉลี่ย รูปแบบนี้ใช้บรรยาย disease gradient ที่ความเสี่ยงลดลงเร็วเมื่อห่างจากแหล่ง inoculum</p>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">rate</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -864,7 +864,7 @@ f(x) = \lambda e^{-\lambda x}, \qquad x \ge 0
 </div>
 </div>
 </div>
-<p>ในทางกลับกัน ความน่าจะเป็นสะสม <span class="math inline">\(F(x) = 1 - e^{-\lambda x}\)</span> เป็นเส้นที่เพิ่มขึ้นแล้วอิ่มตัวที่ 1 (<a href="#fig-exp-curve" class="quarto-xref">รูปที่&nbsp;<span>1.6</span></a>) ซึ่งมีรูปเดียวกับแบบจำลอง monomolecular ของความก้าวหน้าของโรคตามเวลา</p>
+<p>ในทางกลับกัน ความน่าจะเป็นสะสม <span class="math inline">\(F(x) = 1 - e^{-\lambda x}\)</span> เป็นเส้นที่เพิ่มขึ้นแล้วเข้าใกล้ค่าสูงสุดที่ 1 (<a href="#fig-exp-curve" class="quarto-xref">รูปที่&nbsp;<span>1.6</span></a>) ซึ่งมีรูปเดียวกับโมเดลโมโนโมเลกุลาร์ของการพัฒนาของโรคตามเวลา (เมื่อระดับโรคเริ่มต้นเป็น 0)</p>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lambda</span> <span class="op">&lt;-</span> <span class="fl">0.5</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/curve.html">curve</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html">dexp</a></span><span class="op">(</span><span class="va">x</span>, rate <span class="op">=</span> <span class="va">lambda</span><span class="op">)</span>, from <span class="op">=</span> <span class="fl">0</span>, to <span class="op">=</span> <span class="fl">15</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>,</span>
@@ -882,10 +882,10 @@ f(x) = \lambda e^{-\lambda x}, \qquad x \ge 0
 </div>
 </div>
 </div>
-<p>exponential model ยังใช้กับความก้าวหน้าของโรคในระยะแรกของการระบาด <span class="math inline">\(y = y_0 e^{rt}\)</span> (เมื่อ <span class="math inline">\(y\)</span> คือระดับโรคที่เวลา <span class="math inline">\(t\)</span>, <span class="math inline">\(y_0\)</span> คือระดับโรคเริ่มต้น และ <span class="math inline">\(r\)</span> คืออัตราการเพิ่ม) ซึ่งเพิ่มขึ้นโดยไม่มีขีดจำกัด จึงใช้ได้เฉพาะช่วงที่โรคยังต่ำ</p>
+<p>exponential model ยังใช้กับการพัฒนาของโรคในระยะแรกของการระบาด <span class="math inline">\(y = y_0 e^{rt}\)</span> (เมื่อ <span class="math inline">\(y\)</span> คือระดับโรคที่เวลา <span class="math inline">\(t\)</span>, <span class="math inline">\(y_0\)</span> คือระดับโรคเริ่มต้น และ <span class="math inline">\(r\)</span> คืออัตราการเพิ่ม) ซึ่งเพิ่มขึ้นโดยไม่มีขีดจำกัด จึงใช้ได้เฉพาะช่วงที่โรคยังต่ำ</p>
 </section><section id="sec-logistic" class="level2 page-columns page-full" data-number="1.6"><h2 data-number="1.6" class="anchored" data-anchor-id="sec-logistic">
 <span class="header-section-number">1.6</span> logistic model</h2>
-<p>logistic model เพิ่มขีดจำกัดบน <span class="math inline">\(K\)</span> (carrying capacity) เข้าไปในการเพิ่มแบบ exponential จึงได้เส้นโค้งรูปตัว S ที่ใช้กับความก้าวหน้าของโรคแบบหลายวงจรและการเจริญเติบโตของพืช</p>
+<p>logistic model ขยายจาก exponential model โดยเพิ่มขีดจำกัดบน <span class="math inline">\(K\)</span> (carrying capacity) จึงได้เส้นโค้งรูปตัว S ที่ใช้กับการพัฒนาของโรคแบบหลายวงจรและการเจริญเติบโตของพืช</p>
 <p><span class="math display">\[
 y(t) = \frac{K y_0 e^{rt}}{K + y_0\left(e^{rt} - 1\right)}
 \]</span></p>
@@ -911,7 +911,7 @@ y(t) = \frac{K y_0 e^{rt}}{K + y_0\left(e^{rt} - 1\right)}
 </div>
 </section><section id="sec-beta" class="level2 page-columns page-full" data-number="1.7"><h2 data-number="1.7" class="anchored" data-anchor-id="sec-beta">
 <span class="header-section-number">1.7</span> beta และ beta-binomial distribution</h2>
-<p>ข้อมูล incidence จริงมักแปรปรวนมากกว่าที่ binomial distribution คาดไว้ เพราะต้นเป็นโรคเกาะกลุ่ม ความน่าจะเป็นติดเชื้อ <span class="math inline">\(p\)</span> จึงไม่คงที่ระหว่างหน่วยสุ่ม beta-binomial distribution จัดการเรื่องนี้โดยให้ <span class="math inline">\(p\)</span> เองเป็นตัวแปรสุ่มที่มี beta distribution</p>
+<p>ข้อมูล incidence จริงมักแปรปรวนมากกว่าที่ binomial distribution คาดไว้ เพราะต้นเป็นโรคเกาะกลุ่ม ความน่าจะเป็นติดเชื้อ <span class="math inline">\(p\)</span> จึงไม่คงที่ระหว่างหน่วยสุ่ม beta-binomial distribution จัดการเรื่องนี้โดยกำหนดให้ <span class="math inline">\(p\)</span> เป็นตัวแปรสุ่มที่มี beta distribution แทนที่จะเป็นค่าคงที่</p>
 <p>beta distribution มีค่าระหว่าง 0 ถึง 1 และมีพารามิเตอร์รูปร่างสองตัว <span class="math inline">\(\alpha\)</span> และ <span class="math inline">\(\beta\)</span></p>
 <p><span class="math display">\[
 f(p) = \frac{p^{\alpha-1}(1-p)^{\beta-1}}{B(\alpha,\beta)}, \qquad E(p) = \frac{\alpha}{\alpha+\beta}, \quad \mathrm{Var}(p) = \frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}
@@ -937,7 +937,7 @@ f(p) = \frac{p^{\alpha-1}(1-p)^{\beta-1}}{B(\alpha,\beta)}, \qquad E(p) = \frac{
 </div>
 </div>
 </div>
-<p>ความน่าจะเป็นของ beta-binomial เขียนได้จากฟังก์ชัน beta ของ R โดยตรง</p>
+<p>ฟังก์ชันมวลความน่าจะเป็นของ beta-binomial เขียนในรูปฟังก์ชัน beta <span class="math inline">\(B(\cdot,\cdot)\)</span> ได้ดังนี้ และคำนวณด้วย <code><a href="https://rdrr.io/r/base/Special.html">beta()</a></code> ใน R ได้โดยตรง</p>
 <p><span class="math display">\[
 P(X = x) = \binom{n}{x}\frac{B(x+\alpha,\; n-x+\beta)}{B(\alpha,\beta)}
 \]</span></p>
@@ -979,15 +979,15 @@ beta_binomial 4.0003 13.313631</code></pre>
 <span class="header-section-number">1.8</span> แบบฝึกหัด</h2>
 <ol type="1">
 <li>
-<strong>normal distribution</strong> เปลี่ยนค่าเฉลี่ยโดยคง sd ไว้ แล้วเปลี่ยน sd โดยคงค่าเฉลี่ยไว้ อธิบายว่าพารามิเตอร์แต่ละตัวมีผลต่อรูปร่างและตำแหน่งของเส้นโค้งอย่างไร</li>
-<li>ใช้ <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code> หาความน่าจะเป็นที่ผลผลิตจะติดลบ ถ้าผลผลิตมี normal distribution ค่าเฉลี่ย 4.5 และ sd 0.6 ตัน/เฮกตาร์ แล้วลองกับ sd 3 ผลนี้บอกอะไรเกี่ยวกับความเหมาะสมของ normal distribution</li>
+<strong>normal distribution</strong> เปลี่ยนค่าเฉลี่ยโดยคงส่วนเบี่ยงเบนมาตรฐาน (<span class="math inline">\(\sigma\)</span>) ไว้ แล้วเปลี่ยน <span class="math inline">\(\sigma\)</span> โดยคงค่าเฉลี่ยไว้ อธิบายว่าพารามิเตอร์แต่ละตัวมีผลต่อรูปร่างและตำแหน่งของเส้นโค้งอย่างไร</li>
+<li>ใช้ <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code> หาความน่าจะเป็นที่ผลผลิตจะติดลบ ถ้าผลผลิตมี normal distribution ค่าเฉลี่ย 4.5 และ <span class="math inline">\(\sigma = 0.6\)</span> ตัน/เฮกตาร์ แล้วลองกับ <span class="math inline">\(\sigma = 3\)</span> ผลนี้บอกอะไรเกี่ยวกับความเหมาะสมของ normal distribution</li>
 <li>
 <strong>Poisson distribution</strong> วาดความน่าจะเป็นของ Poisson ที่ <span class="math inline">\(\lambda = 15\)</span> ทับด้วยเส้นโค้ง normal <code>dnorm(x, 15, sqrt(15))</code> การประมาณด้วย normal distribution ใช้ได้ดีเพียงใด แล้วลองที่ <span class="math inline">\(\lambda = 1\)</span>
 </li>
 <li>
 <strong>binomial distribution</strong> ถ้าสำรวจหน่วยสุ่มละ 20 ต้นและ <span class="math inline">\(p = 0.1\)</span> ความน่าจะเป็นที่จะไม่พบต้นเป็นโรคเลยในหน่วยสุ่มหนึ่งเป็นเท่าใด และต้องเพิ่มขนาดหน่วยสุ่มเป็นกี่ต้นจึงจะลดความน่าจะเป็นนี้ให้ต่ำกว่า 0.05</li>
 <li>
-<strong>exponential</strong> ระยะทางเฉลี่ยของการแพร่กระจายเมื่อ rate = 0.2 m⁻¹ เป็นเท่าใด ใช้ <code><a href="https://rdrr.io/r/stats/Exponential.html">pexp()</a></code> หาสัดส่วนของสปอร์ที่ตกภายใน 10 m</li>
+<strong>exponential</strong> ระยะทางเฉลี่ยของการแพร่กระจายเมื่อ <span class="math inline">\(\lambda = 0.2\)</span> ต่อเมตร เป็นเท่าใด ใช้ <code><a href="https://rdrr.io/r/stats/Exponential.html">pexp()</a></code> หาสัดส่วนของสปอร์ที่ตกภายใน 10 เมตร</li>
 <li>
 <strong>logistic</strong> คงค่า <span class="math inline">\(r\)</span> ไว้แล้วเปลี่ยน <span class="math inline">\(y_0\)</span> และ <span class="math inline">\(K\)</span> ทีละตัว เวลาที่โรคถึงครึ่งหนึ่งของ <span class="math inline">\(K\)</span> เปลี่ยนไปอย่างไร (แนะ: แก้สมการหา <span class="math inline">\(t\)</span> ที่ <span class="math inline">\(y = K/2\)</span>)</li>
 <li>

@@ -655,7 +655,7 @@ window.Quarto = {
 <li>ถ้ามี อยู่ที่ระยะเท่าใด</li>
 </ol>
 <p>วิธีใน <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>Chapter 4</span></a> และ <a href="05-patterns-distributions-and-sampling.html" class="quarto-xref"><span>Chapter 5</span></a> นับต้นเป็นโรคใน quadrat แล้วดูการแจกแจงของค่าที่นับได้ บทนี้ใช้ข้อมูลอีกแบบ คือระยะห่างระหว่าง event (interevent distance) ซึ่งตอบคำถามเรื่องระยะได้โดยตรง และไม่ขึ้นกับการเลือกขนาด quadrat</p>
-<p>บทนี้ตั้งข้อสมมติเพื่อให้เรียบง่ายไว้สี่ข้อ ข้อแรก ความเข้ม (intensity) ของ event คงที่ทั่วพื้นที่ศึกษา จึงละสถิติลำดับที่หนึ่ง (first-order statistics) ได้ ข้อสอง กระบวนการที่สร้างรูปแบบไม่ขึ้นกับทิศทาง (isotropic) ข้อสาม event เกิดได้ทุกตำแหน่งในพื้นที่ ซึ่งใกล้ความจริงในแปลงพืชไร่ แต่ไม่จริงสำหรับพืชในพื้นที่ธรรมชาติที่ต้นพืชกระจายไม่สม่ำเสมอ กรณีนั้นต้องวิเคราะห์โดยมีเงื่อนไขอยู่บนตำแหน่งที่เกิด event ได้เท่านั้น ข้อสี่ พื้นที่ศึกษาเป็นสี่เหลี่ยมผืนผ้า ต้นฉบับละการปรับแก้ผลของขอบ (edge correction) แต่ <code>spatstat</code> ปรับแก้ให้อัตโนมัติ</p>
+<p>เพื่อให้การอธิบายไม่ซับซ้อนเกินไป บทนี้จึงตั้งข้อสมมติเบื้องต้นไว้ 4 ข้อ ข้อแรก ความเข้ม (intensity) ของ event คงที่ทั่วพื้นที่ศึกษา จึงสามารถละเว้นการวิเคราะห์สถิติลำดับที่หนึ่ง (first-order statistics) ไว้ก่อนได้ ข้อสอง กระบวนการที่สร้างรูปแบบไม่ขึ้นกับทิศทาง (isotropic) ข้อสาม event เกิดได้ทุกตำแหน่งในพื้นที่ ซึ่งใกล้ความจริงในแปลงพืชไร่ แต่ไม่จริงสำหรับพืชในพื้นที่ธรรมชาติที่ต้นพืชกระจายไม่สม่ำเสมอ กรณีนั้นต้องวิเคราะห์โดยจำกัดเงื่อนไขเฉพาะตำแหน่งที่ event เกิดได้จริงเท่านั้น ข้อสี่ พื้นที่ศึกษาเป็นสี่เหลี่ยมผืนผ้า ต้นฉบับละการปรับแก้ผลของขอบ (edge correction) แต่ <code>spatstat</code> ปรับแก้ให้อัตโนมัติ</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://spatstat.org/">spatstat</a></span><span class="op">)</span></span>
@@ -667,7 +667,7 @@ window.Quarto = {
 </div>
 <hr></section><section id="sec-pp-data" class="level2 page-columns page-full" data-number="8.2"><h2 data-number="8.2" class="anchored" data-anchor-id="sec-pp-data">
 <span class="header-section-number">8.2</span> ข้อมูลจำลอง</h2>
-<p>ข้อมูลของต้นฉบับเป็นไฟล์จำลองที่ไม่ได้แนบมากับเล่มนี้ เราจึงจำลองรูปแบบจุดสี่ชุดในแปลงขนาด 100 × 100 m ให้มีคุณสมบัติตามโจทย์ของต้นฉบับ ทุกชุดเป็นข้อมูลสมมติ</p>
+<p>ข้อมูลของต้นฉบับเป็นไฟล์จำลองที่ไม่ได้แนบมากับเล่มนี้ เราจึงจำลองรูปแบบจุดสี่ชุดในแปลงขนาด 100 × 100 เมตร ให้มีคุณสมบัติตามโจทย์ของต้นฉบับ ทุกชุดเป็นข้อมูลสมมติ</p>
 <ul>
 <li>
 <code>pp_random</code>: รูปแบบสุ่ม (CSR) จาก Poisson process</li>
@@ -676,7 +676,7 @@ window.Quarto = {
 <li>
 <code>pp_regular</code>: รูปแบบสม่ำเสมอ จาก simple sequential inhibition คือวางจุดทีละจุดโดยห้ามใกล้จุดเดิมเกินระยะที่กำหนด</li>
 <li>
-<code>pp_mixed</code>: รูปแบบที่ผลักกันที่ระยะสั้นแต่เกาะกลุ่มที่ระยะยาว สร้างจากรูปแบบเกาะกลุ่มแล้วตัดจุดที่ห่างจากจุดที่เก็บไว้ไม่ถึง 3 m ออก รูปแบบนี้คล้ายตัวอย่างในต้นฉบับ และเกิดได้จริงเมื่อต้นที่เป็นโรคอยู่เป็นหย่อม แต่ต้นพืชปลูกห่างกันอย่างน้อยเท่าระยะปลูก</li>
+<code>pp_mixed</code>: รูปแบบที่ผลักกันที่ระยะสั้นแต่เกาะกลุ่มที่ระยะยาว สร้างจากรูปแบบเกาะกลุ่มแล้วตัดจุดที่ห่างจากจุดที่เก็บไว้ไม่ถึง 3 เมตร ออก รูปแบบนี้คล้ายตัวอย่างในต้นฉบับ และเกิดได้จริงเมื่อต้นที่เป็นโรคอยู่เป็นหย่อม แต่ต้นพืชปลูกห่างกันอย่างน้อยเท่าระยะปลูก</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">808</span><span class="op">)</span></span>
@@ -742,7 +742,7 @@ Inhibition + clustering
 <p><span id="eq-G-F"><span class="math display">\[
 \hat{G}(w) = \frac{\#(w_i \le w)}{n}, \qquad \hat{F}(x) = \frac{\#(x_i \le x)}{m}
 \tag{8.1}\]</span></span></p>
-<p>เมื่อ <span class="math inline">\(\#\)</span> คือ “จำนวนของ” <span class="math inline">\(w_i\)</span> และ <span class="math inline">\(x_i\)</span> คือระยะที่วัดได้ <span class="math inline">\(n\)</span> คือจำนวน event ในพื้นที่ศึกษา และ <span class="math inline">\(m\)</span> คือจำนวนจุดสุ่มที่ใช้วัด <span class="math inline">\(X\)</span></p>
+<p>เมื่อ <span class="math inline">\(\#(\cdot)\)</span> แทนจำนวนรายการที่เข้าเงื่อนไข <span class="math inline">\(w_i\)</span> และ <span class="math inline">\(x_i\)</span> คือระยะที่วัดได้ <span class="math inline">\(n\)</span> คือจำนวน event ในพื้นที่ศึกษา และ <span class="math inline">\(m\)</span> คือจำนวนจุดสุ่มที่ใช้วัด <span class="math inline">\(X\)</span></p>
 <section id="การกระจายของระยะภายใต-csr" class="level3" data-number="8.3.1"><h3 data-number="8.3.1" class="anchored" data-anchor-id="การกระจายของระยะภายใต-csr">
 <span class="header-section-number">8.3.1</span> การกระจายของระยะภายใต้ CSR</h3>
 <p>ภายใต้ CSR event เป็นอิสระต่อกัน และจำนวน event ในพื้นที่ใด ๆ มี Poisson distribution ด้วยค่าเฉลี่ยเท่ากับ <span class="math inline">\(\lambda\)</span> คูณพื้นที่ เมื่อ <span class="math inline">\(\lambda\)</span> คือ intensity (จำนวน event เฉลี่ยต่อหน่วยพื้นที่) ความน่าจะเป็นที่ไม่มี event เลยในวงกลมรัศมี <span class="math inline">\(x\)</span> รอบจุดใดจุดหนึ่งจึงเท่ากับ <span class="math inline">\(e^{-\lambda \pi x^2}\)</span> และได้</p>
@@ -757,7 +757,7 @@ E(X) = \frac{1}{2\sqrt{\lambda}}, \qquad \mathrm{Var}(X) = \frac{4 - \pi}{4 \pi 
 </section><section id="clarkevans-test" class="level3" data-number="8.3.2"><h3 data-number="8.3.2" class="anchored" data-anchor-id="clarkevans-test">
 <span class="header-section-number">8.3.2</span> Clark–Evans test</h3>
 <p>การทดสอบอย่างง่ายคือ Clark–Evans test ซึ่งเทียบค่าเฉลี่ยของระยะ <span class="math inline">\(W\)</span> จาก <span class="math inline">\(n\)</span> event กับ normal distribution ที่มีค่าเฉลี่ยและความแปรปรวนตาม <a href="#eq-nn-moments" class="quarto-xref">สมการ&nbsp;<span>8.3</span></a> คือ <span class="math inline">\(\bar{W} \sim N\!\left(\frac{1}{2\sqrt{\lambda}},\, \frac{4 - \pi}{4 \pi \lambda n}\right)\)</span> (ถ้าใช้ชุดย่อยของ event ตามข้อควรระวังด้านล่าง <span class="math inline">\(n\)</span> คือจำนวน event ในชุดย่อย) อัตราส่วน <span class="math inline">\(R = \bar{W}/E(W)\)</span> เมื่อ <span class="math inline">\(E(W) = 1/(2\sqrt{\lambda})\)</span> คือค่าคาดหมายของ <span class="math inline">\(W\)</span> ภายใต้ CSR เท่ากับ 1 ภายใต้ CSR น้อยกว่า 1 เมื่อเกาะกลุ่ม และมากกว่า 1 เมื่อสม่ำเสมอ</p>
-<p>ข้อควรระวังมีสองข้อ ข้อแรก การทดสอบนี้บอกแค่ว่ารูปแบบเบี่ยงจาก CSR แต่ไม่บอกว่าเบี่ยงอย่างไรที่ระยะใด ข้อสอง ทฤษฎีการแจกแจงข้างต้นสมมติว่าระยะที่ใช้เป็นอิสระต่อกัน แต่ระยะ nearest neighbor ของ event ทุกตัวไม่อิสระ (event สองตัวที่เป็นเพื่อนบ้านใกล้สุดของกันและกันนับระยะเดียวกันสองครั้ง) ต้นฉบับจึงแนะนำให้ใช้เฉพาะชุดย่อยของ event ที่ไม่มีจุดร่วมกัน <code><a href="https://rdrr.io/pkg/spatstat.explore/man/clarkevans.test.html">clarkevans.test()</a></code> ใน <code>spatstat</code> แก้ปัญหานี้อีกทางด้วยการปรับแก้ผลของขอบ หรือใช้ Monte Carlo test แทน normal approximation</p>
+<p>ข้อควรระวังมีสองข้อ ข้อแรก การทดสอบนี้บอกแค่ว่ารูปแบบเบี่ยงจาก CSR แต่ไม่บอกว่าเบี่ยงอย่างไรที่ระยะใด ข้อสอง ทฤษฎีการแจกแจงข้างต้นสมมติว่าระยะที่ใช้เป็นอิสระต่อกัน แต่ระยะ nearest neighbor ของ event ทุกจุดไม่อิสระ (event สองจุดที่เป็นเพื่อนบ้านใกล้สุดของกันและกันนับระยะเดียวกันสองครั้ง) ต้นฉบับจึงแนะนำให้ใช้เฉพาะชุดย่อยของ event ที่ไม่มีจุดร่วมกัน <code><a href="https://rdrr.io/pkg/spatstat.explore/man/clarkevans.test.html">clarkevans.test()</a></code> ใน <code>spatstat</code> แก้ปัญหานี้อีกทางด้วยการปรับแก้ผลของขอบ หรือใช้ Monte Carlo test แทน normal approximation</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">patterns</span>, \<span class="op">(</span><span class="va">X</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/pkg/spatstat.explore/man/clarkevans.test.html">clarkevans.test</a></span><span class="op">(</span><span class="va">X</span>, correction <span class="op">=</span> <span class="st">"Donnelly"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://purrr.tidyverse.org/reference/imap.html">imap</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">t</span>, <span class="va">nm</span><span class="op">)</span> <span class="op">{</span></span>
@@ -765,8 +765,12 @@ E(X) = \frac{1}{2\sqrt{\lambda}}, \qquad \mathrm{Var}(X) = \frac{4 - \pi}{4 \pi 
 <span>  <span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Pattern"</span>, <span class="st">"R"</span>, <span class="st">"p-value (two-sided)"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-clark-evans" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clark-evans-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;8.1: Clark-Evans test (R statistic and two-sided p-value) for the four simulated patterns. Hypothetical data.
+</figcaption><div aria-describedby="tbl-clark-evans-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th style="text-align: left;">Pattern</th>
 <th style="text-align: right;">R</th>
@@ -797,6 +801,9 @@ E(X) = \frac{1}{2\sqrt{\lambda}}, \qquad \mathrm{Var}(X) = \frac{4 - \pi}{4 \pi 
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <p>รูปแบบเกาะกลุ่มได้ <span class="math inline">\(R &lt; 1\)</span> รูปแบบสม่ำเสมอได้ <span class="math inline">\(R &gt; 1\)</span> ส่วนรูปแบบสุ่มได้ค่าใกล้ 1 ตามคาด รูปแบบที่สี่น่าสนใจกว่า แม้จะเกาะกลุ่มที่ระยะยาว แต่ Clark–Evans test ซึ่งดูแค่ระยะถึงเพื่อนบ้านที่ใกล้ที่สุด เห็นเฉพาะการผลักกันที่ระยะสั้น ตัวเลขเดียวจึงอาจให้ภาพที่ไม่ครบ</p>
 </section><section id="simulation-envelope" class="level3 page-columns page-full" data-number="8.3.3"><h3 data-number="8.3.3" class="anchored" data-anchor-id="simulation-envelope">
 <span class="header-section-number">8.3.3</span> Simulation envelope</h3>
@@ -804,7 +811,7 @@ E(X) = \frac{1}{2\sqrt{\lambda}}, \qquad \mathrm{Var}(X) = \frac{4 - \pi}{4 \pi 
 <p><span id="eq-envelope"><span class="math display">\[
 G_{up}(w) = \max_{i = 1, \ldots, k} G_i(w), \qquad G_{lo}(w) = \min_{i = 1, \ldots, k} G_i(w)
 \tag{8.4}\]</span></span></p>
-<p>ถ้า <span class="math inline">\(\hat{G}(w)\)</span> ของข้อมูลอยู่นอก envelope ที่ระยะ <span class="math inline">\(w\)</span> ใด สรุปได้ว่ารูปแบบเบี่ยงจาก CSR ที่ระยะนั้น โดยมีความน่าจะเป็นภายใต้สมมติฐานว่าง</p>
+<p>ถ้า <span class="math inline">\(\hat{G}(w)\)</span> ของข้อมูลอยู่นอก envelope ที่ระยะ <span class="math inline">\(w\)</span> ใด ๆ สรุปได้ว่ารูปแบบเบี่ยงจาก CSR ที่ระยะนั้น โดยมีความน่าจะเป็นภายใต้สมมติฐานว่าง</p>
 <p><span id="eq-envelope-p"><span class="math display">\[
 \Pr\left(\hat{G}(w) &gt; G_{up}(w)\right) = \Pr\left(\hat{G}(w) &lt; G_{lo}(w)\right) = \frac{1}{k + 1}
 \tag{8.5}\]</span></span></p>
@@ -841,7 +848,7 @@ G_{up}(w) = \max_{i = 1, \ldots, k} G_i(w), \qquad G_{lo}(w) = \min_{i = 1, \ldo
 <p><span id="eq-K"><span class="math display">\[
 K(r) = \lambda^{-1} E\left[\#(\text{events within distance } r \text{ of an arbitrary event})\right]
 \tag{8.6}\]</span></span></p>
-<p>เมื่อ <span class="math inline">\(\lambda\)</span> คือ intensity ภายใต้ CSR จำนวน event ในวงกลมรัศมี <span class="math inline">\(r\)</span> มี Poisson distribution ด้วยค่าเฉลี่ยเท่ากับ <span class="math inline">\(\lambda \pi r^2\)</span> จึงได้ <span class="math inline">\(K(r) = \pi r^2\)</span> ค่า <span class="math inline">\(K(r)\)</span> ดูด้วยตายาก จึงนิยมแปลงเป็น <strong>L-function</strong></p>
+<p>เมื่อ <span class="math inline">\(\lambda\)</span> คือ intensity ภายใต้ CSR จำนวน event ในวงกลมรัศมี <span class="math inline">\(r\)</span> มี Poisson distribution ด้วยค่าเฉลี่ยเท่ากับ <span class="math inline">\(\lambda \pi r^2\)</span> จึงได้ <span class="math inline">\(K(r) = \pi r^2\)</span> ค่า <span class="math inline">\(K(r)\)</span> ตีความจากกราฟด้วยตาเปล่าได้ยาก จึงนิยมแปลงเป็น <strong>L-function</strong></p>
 <p><span id="eq-L"><span class="math display">\[
 L(r) = \sqrt{\frac{K(r)}{\pi}} - r
 \tag{8.7}\]</span></span></p>
@@ -867,15 +874,15 @@ L(r) = \sqrt{\frac{K(r)}{\pi}} - r
 <img src="08-distance-based-point-patterns_files/figure-html/fig-L-envelopes-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-L-envelopes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;8.3: L(r) = sqrt(K(r)/pi) - r of four simulated patterns (solid line) with pointwise envelopes from 99 CSR simulations (shaded). Values above the envelope indicate aggregation and values below indicate regularity up to distance r. Hypothetical data.
+รูปที่&nbsp;8.3: <span class="math inline">\(L(r) = \sqrt{K(r)/\pi} - r\)</span> of four simulated patterns (solid line) with pointwise envelopes from 99 CSR simulations (shaded). Values above the envelope indicate aggregation and values below indicate regularity up to distance r. Hypothetical data.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>รูปแบบสุ่มมี <span class="math inline">\(L(r)\)</span> อยู่ใน envelope เกือบตลอด ยกเว้นช่วงสั้นมากที่ <span class="math inline">\(r\)</span> ราว 0.8–0.9 m ซึ่งหลุดลงใต้ envelope เล็กน้อยทั้งที่ข้อมูลมาจาก CSR จริง นี่คือการหลุดโดยบังเอิญเมื่อดูหลายระยะพร้อมกัน ซึ่งจะอธิบายใน callout ท้ายหัวข้อสองตัวแปร รูปแบบเกาะกลุ่มอยู่เหนือ envelope แทบทุกระยะ รูปแบบสม่ำเสมออยู่ใต้ envelope ตั้งแต่ราว 1 ถึง 16.9 m โดยต่ำสุดที่ 5 m ซึ่งเป็นระยะห้ามใกล้ที่ใช้สร้างข้อมูล ส่วนรูปแบบที่สี่อยู่ใต้ envelope ที่ระยะราว 1.1–3.7 m แล้วข้ามขึ้นเหนือ envelope ตั้งแต่ราว 4.3 m ตรงกับวิธีที่เราสร้างข้อมูล ผลแบบนี้ตรงกับตัวอย่างในต้นฉบับที่พบการผลักกันที่ระยะน้อยกว่า 3 และการเกาะกลุ่มที่ระยะมากกว่า 3</p>
+<p>รูปแบบสุ่มมี <span class="math inline">\(L(r)\)</span> อยู่ใน envelope เกือบตลอด ยกเว้นช่วงสั้นมากที่ <span class="math inline">\(r\)</span> ราว 0.8–0.9 เมตร ซึ่งหลุดลงใต้ envelope เล็กน้อยทั้งที่ข้อมูลมาจาก CSR จริง นี่คือการหลุดโดยบังเอิญเมื่อดูหลายระยะพร้อมกัน ซึ่งจะอธิบายใน callout ท้ายหัวข้อสองตัวแปร รูปแบบเกาะกลุ่มอยู่เหนือ envelope แทบทุกระยะ รูปแบบสม่ำเสมออยู่ใต้ envelope ตั้งแต่ราว 1 ถึง 16.9 เมตร โดยต่ำสุดที่ 5 เมตร ซึ่งเป็นระยะห้ามใกล้ที่ใช้สร้างข้อมูล ส่วนรูปแบบที่สี่อยู่ใต้ envelope ที่ระยะราว 1.1–3.7 เมตร แล้วข้ามขึ้นเหนือ envelope ตั้งแต่ราว 4.3 เมตร ตรงกับวิธีที่เราสร้างข้อมูล ผลแบบนี้ตรงกับตัวอย่างในต้นฉบับที่พบการผลักกันที่ระยะน้อยกว่า 3 และการเกาะกลุ่มที่ระยะมากกว่า 3 (ต้นฉบับไม่ระบุหน่วย เล่มนี้ใช้เมตร)</p>
 <hr></section><section id="sec-pcf" class="level2 page-columns page-full" data-number="8.5"><h2 data-number="8.5" class="anchored" data-anchor-id="sec-pcf">
 <span class="header-section-number">8.5</span> Pair correlation function (O-ring)</h2>
-<p>K-function บอกได้ว่ามีการเกาะกลุ่มหรือการผลักกัน “ภายในระยะ <span class="math inline">\(r\)</span>” ซึ่งเหมาะเมื่อกระบวนการที่สนใจทำงานได้ไม่เกินระยะหนึ่ง แต่ไม่บอกว่าเกิดการเกาะกลุ่ม “ที่ระยะ <span class="math inline">\(r\)</span>” พอดี สถิติที่ตอบคำถามหลังคือ neighborhood density function (NDF) ซึ่งเป็นค่าที่ไม่สะสม จึงไม่ปนผลที่ระยะยาวกับระยะสั้น ใน Programita เรียกว่า <strong>O-ring statistic</strong> <span class="math inline">\(O(r)\)</span> ซึ่งนับ event ในวงแหวนรอบ event แทนการนับในวงกลม และมีความสัมพันธ์ใกล้ชิดกับ <strong>pair correlation function</strong> <span class="math inline">\(g(r)\)</span></p>
+<p>K-function บอกได้ว่ามีการเกาะกลุ่มหรือการผลักกัน “ภายในระยะ <span class="math inline">\(r\)</span>” ซึ่งเหมาะเมื่อกระบวนการที่สนใจมีผลครอบคลุมภายในรัศมีหนึ่ง แต่ไม่บอกว่าเกิดการเกาะกลุ่ม “ที่ระยะ <span class="math inline">\(r\)</span>” พอดี สถิติที่ตอบคำถามหลังคือ neighborhood density function (NDF) ซึ่งเป็นค่าที่ไม่สะสม จึงไม่ปนผลที่ระยะยาวกับระยะสั้น ใน Programita เรียกว่า <strong>O-ring statistic</strong> <span class="math inline">\(O(r)\)</span> ซึ่งนับ event ในวงแหวนรอบ event แทนการนับในวงกลม และมีความสัมพันธ์ใกล้ชิดกับ <strong>pair correlation function</strong> <span class="math inline">\(g(r)\)</span></p>
 <p><span id="eq-pcf"><span class="math display">\[
 g(r) = \frac{1}{2\pi r}\,\frac{dK(r)}{dr}, \qquad O(r) = \lambda\, g(r)
 \tag{8.8}\]</span></span></p>
@@ -908,12 +915,12 @@ g(r) = \frac{1}{2\pi r}\,\frac{dK(r)}{dr}, \qquad O(r) = \lambda\, g(r)
 </div>
 </div>
 </div>
-<p><span class="math inline">\(g(r)\)</span> ของรูปแบบที่สี่เป็นศูนย์ที่ระยะสั้น เพราะไม่มีคู่ใดอยู่ใกล้กันกว่า 3 m เลย เส้นเริ่มขึ้นจากศูนย์ก่อน 3 m เล็กน้อย (ราว 2.1 m) เพราะ <code><a href="https://rdrr.io/pkg/spatstat.explore/man/pcf.html">pcf()</a></code> ประมาณ <span class="math inline">\(g(r)\)</span> ด้วย kernel smoothing ซึ่งเกลี่ยคู่ที่ระยะเกิน 3 m มาให้ระยะใกล้เคียงด้วย จากนั้นพุ่งเหนือ 1 ที่ระยะไม่กี่เมตร แล้วค่อย ๆ ลดลงจนเข้า envelope ระยะที่ <span class="math inline">\(g(r)\)</span> กลับมาใกล้ 1 บอกขนาดโดยประมาณของกลุ่ม ซึ่ง <span class="math inline">\(L(r)\)</span> บอกไม่ได้ชัดเพราะเป็นค่าสะสม</p>
+<p><span class="math inline">\(g(r)\)</span> ของรูปแบบที่สี่เป็นศูนย์ที่ระยะสั้น เพราะไม่มีคู่ใดอยู่ใกล้กันกว่า 3 เมตร เลย เส้นเริ่มขึ้นจากศูนย์ก่อน 3 เมตร เล็กน้อย (ราว 2.1 เมตร) เพราะ <code><a href="https://rdrr.io/pkg/spatstat.explore/man/pcf.html">pcf()</a></code> ประมาณ <span class="math inline">\(g(r)\)</span> ด้วย kernel smoothing ซึ่งเกลี่ยน้ำหนักจากคู่จุดที่อยู่ห่างเกิน 3 เมตรเข้ามาสู่ระยะใกล้เคียงด้วย จากนั้นพุ่งเหนือ 1 ที่ระยะไม่กี่เมตร แล้วค่อย ๆ ลดลงจนเข้า envelope ระยะที่ <span class="math inline">\(g(r)\)</span> กลับมาใกล้ 1 บอกขนาดโดยประมาณของกลุ่ม ซึ่ง <span class="math inline">\(L(r)\)</span> บอกไม่ได้ชัดเพราะเป็นค่าสะสม</p>
 <hr></section><section id="sec-bivariate" class="level2 page-columns page-full" data-number="8.6"><h2 data-number="8.6" class="anchored" data-anchor-id="sec-bivariate">
 <span class="header-section-number">8.6</span> รูปแบบสองตัวแปร: โรคแพร่จากต้นเดิมหรือไม่</h2>
-<p>ในระบาดวิทยาโรคพืช เรามักอยากรู้ว่าต้นที่เป็นโรคใหม่ ณ เวลา <span class="math inline">\(t\)</span> ติดเชื้อจากต้นที่เป็นโรคอยู่แล้ว ณ เวลา <span class="math inline">\(t-1\)</span> หรือไม่ คำถามนี้เกี่ยวกับความสัมพันธ์ระหว่างรูปแบบสองชนิด จึงใช้สถิติสองตัวแปร (bivariate) ของ nearest neighbor distance, K-function และ NDF ได้ ในการวิเคราะห์สองตัวแปร <span class="math inline">\(K_{ij}(r)\)</span> คือจำนวน event ชนิด <span class="math inline">\(j\)</span> (เช่น ต้นเป็นโรคใหม่ ณ เวลา <span class="math inline">\(t\)</span>) ในรัศมี <span class="math inline">\(r\)</span> รอบ event ชนิด <span class="math inline">\(i\)</span> (ต้นที่เป็นโรค ณ เวลา <span class="math inline">\(t-1\)</span>) หารด้วย intensity ของชนิด <span class="math inline">\(j\)</span> ส่วน <span class="math inline">\(g_{ij}(r)\)</span> คือรูปไม่สะสมของมัน สองชนิดอาจเป็นตัวแปรอื่นที่เวลาเดียวกันก็ได้ เช่น ต้นไม้เป็นโรคสองชนิด</p>
+<p>ในระบาดวิทยาโรคพืช เรามักอยากรู้ว่าต้นที่เป็นโรคใหม่ ณ เวลา <span class="math inline">\(t\)</span> ติดเชื้อจากต้นที่เป็นโรคอยู่แล้ว ณ เวลา <span class="math inline">\(t-1\)</span> หรือไม่ คำถามนี้เกี่ยวกับความสัมพันธ์ระหว่างรูปแบบสองชนิด จึงใช้สถิติสองตัวแปร (bivariate) ของ nearest neighbor distance, K-function และ NDF ได้ ในการวิเคราะห์สองตัวแปร <span class="math inline">\(K_{ij}(r)\)</span> คือจำนวน event ชนิด <span class="math inline">\(j\)</span> (เช่น ต้นเป็นโรคใหม่ ณ เวลา <span class="math inline">\(t\)</span>) ในรัศมี <span class="math inline">\(r\)</span> รอบ event ชนิด <span class="math inline">\(i\)</span> (ต้นที่เป็นโรค ณ เวลา <span class="math inline">\(t-1\)</span>) หารด้วย intensity ของชนิด <span class="math inline">\(j\)</span> ส่วน <span class="math inline">\(g_{ij}(r)\)</span> คือรูปแบบไม่สะสมของ <span class="math inline">\(K_{ij}(r)\)</span> สองชนิดอาจเป็นตัวแปรอื่นที่เวลาเดียวกันก็ได้ เช่น ต้นไม้เป็นโรคสองชนิด</p>
 <p>สมมติฐานว่างของรูปแบบสองตัวแปรต่างจากแบบตัวแปรเดียว เราไม่ได้สนใจว่าแต่ละรูปแบบสุ่มหรือไม่ แต่สนใจว่าสองรูปแบบ<strong>เป็นอิสระต่อกัน</strong>หรือไม่ ในโจทย์นี้ รูปแบบที่ 1 (ต้นเป็นโรคเดิม) อาจมีผลต่อรูปแบบที่ 2 (ต้นเป็นโรคใหม่) แต่รูปแบบที่ 2 ไม่มีผลย้อนกลับไปที่รูปแบบที่ 1 สมมติฐานว่างที่เหมาะจึงตรึงรูปแบบที่ 1 ไว้ที่เดิม แล้วสุ่มตำแหน่งของรูปแบบที่ 2 ใหม่ทุกครั้ง (Programita เรียกว่า “pattern 1 fix, pattern 2 random”)</p>
-<p>จำลองข้อมูลสองชุด ทั้งสองชุดใช้ต้นเป็นโรค ณ เวลาที่ 1 ชุดเดียวกันซึ่งเกาะกลุ่ม ชุด A ต้นเป็นโรคใหม่ ณ เวลาที่ 2 อยู่ห่างจากต้นเดิม 4–7 m (เช่น สปอร์ปลิวตกที่ระยะนี้มากที่สุด) ชุด B ต้นเป็นโรคใหม่เกิดแบบสุ่มไม่ขึ้นกับต้นเดิม (เช่น เชื้อมาจากนอกแปลง)</p>
+<p>ในตัวอย่างนี้ เราจำลองข้อมูลสองชุดโดยใช้ต้นเป็นโรค ณ เวลาที่ 1 ชุดเดียวกันซึ่งเกาะกลุ่ม ชุด A ต้นเป็นโรคใหม่ ณ เวลาที่ 2 อยู่ห่างจากต้นเดิม 4–7 เมตร (เช่น สปอร์ปลิวตกที่ระยะนี้มากที่สุด) ชุด B ต้นเป็นโรคใหม่เกิดแบบสุ่มไม่ขึ้นกับต้นเดิม (เช่น เชื้อมาจากนอกแปลง)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">808</span><span class="op">)</span></span>
 <span><span class="va">time1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/spatstat.random/man/rThomas.html">rThomas</a></span><span class="op">(</span>kappa <span class="op">=</span> <span class="fl">0.001</span>, scale <span class="op">=</span> <span class="fl">3</span>, mu <span class="op">=</span> <span class="fl">8</span>, win <span class="op">=</span> <span class="va">field</span><span class="op">)</span></span>
@@ -1006,12 +1013,12 @@ g(r) = \frac{1}{2\pi r}\,\frac{dK(r)}{dr}, \qquad O(r) = \lambda\, g(r)
 <img src="08-distance-based-point-patterns_files/figure-html/fig-pcfcross-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-pcfcross-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;8.6: Bivariate pair correlation function g12(r) between plants diseased at time 1 and newly diseased plants at time 2, with envelopes from 99 simulations in which time-1 plants are fixed and time-2 plants are relocated at random. Hypothetical data.
+รูปที่&nbsp;8.6: Bivariate pair correlation function <span class="math inline">\(g_{12}(r)\)</span> between plants diseased at time 1 and newly diseased plants at time 2, with envelopes from 99 simulations in which time-1 plants are fixed and time-2 plants are relocated at random. Hypothetical data.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>ในชุด A <span class="math inline">\(g_{12}(r)\)</span> สูงสุดที่ระยะราว 4.6 m ซึ่งอยู่ในช่วง 4–7 m ที่ใช้สร้างข้อมูล และอยู่เหนือ envelope ตั้งแต่ราว 0.9 ถึง 9.8 m แปลว่ามีต้นเป็นโรคใหม่ในวงแหวนระยะเหล่านี้รอบต้นเป็นโรคเดิมมากกว่าที่คาดหากต้นเป็นโรคใหม่เกิดแบบสุ่ม ช่วงที่หลุดออกนอก envelope กว้างกว่า 4–7 m มาก เพราะต้นเป็นโรคเดิมเองเกาะกลุ่มกัน ต้นเป็นโรคใหม่ที่อยู่ 5 m จากต้นหนึ่งจึงอาจอยู่ 1 m หรือ 9 m จากต้นอื่นในกลุ่มเดียวกัน ระยะที่ <span class="math inline">\(g_{12}(r)\)</span> สูงสุดจึงบอกระยะการแพร่ได้ดีกว่าช่วงที่หลุดออกนอก envelope ส่วนชุด B <span class="math inline">\(g_{12}(r)\)</span> หลุดออกนอก envelope 0 ระยะจาก 502 ระยะที่ประเมิน ซึ่งเข้ากันได้กับความเป็นอิสระของสองรูปแบบ</p>
+<p>ในชุด A <span class="math inline">\(g_{12}(r)\)</span> สูงสุดที่ระยะราว 4.6 เมตร ซึ่งอยู่ในช่วง 4–7 เมตร ที่ใช้สร้างข้อมูล และอยู่เหนือ envelope ตั้งแต่ราว 0.9 ถึง 9.8 เมตร แปลว่ามีต้นเป็นโรคใหม่ในวงแหวนระยะเหล่านี้รอบต้นเป็นโรคเดิมมากกว่าที่คาดหากต้นเป็นโรคใหม่เกิดแบบสุ่ม ช่วงที่หลุดออกนอก envelope กว้างกว่า 4–7 เมตร มาก เพราะต้นเป็นโรคเดิมเองเกาะกลุ่มกัน ต้นเป็นโรคใหม่ที่อยู่ 5 เมตร จากต้นหนึ่งจึงอาจอยู่ 1 เมตร หรือ 9 เมตร จากต้นอื่นในกลุ่มเดียวกัน ระยะที่ <span class="math inline">\(g_{12}(r)\)</span> สูงสุดจึงบอกระยะการแพร่ได้ดีกว่าช่วงที่หลุดออกนอก envelope ส่วนชุด B <span class="math inline">\(g_{12}(r)\)</span> หลุดออกนอก envelope เพียง 0 ระยะจากทั้งหมด 502 ระยะที่ประเมิน ซึ่งเข้ากันได้กับความเป็นอิสระของสองรูปแบบ</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1042,8 +1049,12 @@ g(r) = \frac{1}{2\pi r}\,\frac{dK(r)}{dr}, \qquad O(r) = \lambda\, g(r)
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/unlist.html">unlist</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/enframe.html">enframe</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"Dataset"</span>, value <span class="op">=</span> <span class="st">"DCLF test p-value"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-global-tests" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-global-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;8.2: DCLF test p-values of the bivariate L-function between plants diseased at time 1 and newly diseased plants at time 2 (null hypothesis: time-1 plants fixed, time-2 plants relocated at random). Hypothetical data.
+</figcaption><div aria-describedby="tbl-global-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th style="text-align: left;">Dataset</th>
 <th style="text-align: right;">DCLF test p-value</th>
@@ -1061,9 +1072,12 @@ g(r) = \frac{1}{2\pi r}\,\frac{dK(r)}{dr}, \qquad O(r) = \lambda\, g(r)
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <section id="เลอกสมมตฐานวางใหตรงกบคำถาม" class="level3" data-number="8.6.1"><h3 data-number="8.6.1" class="anchored" data-anchor-id="เลอกสมมตฐานวางใหตรงกบคำถาม">
 <span class="header-section-number">8.6.1</span> เลือกสมมติฐานว่างให้ตรงกับคำถาม</h3>
-<p>ในแปลงพืชไร่ ต้นพืชอยู่ในตำแหน่งที่แน่นอนตามแถวปลูก ต้นเป็นโรคใหม่จึงเกิดได้เฉพาะที่ตำแหน่งของต้นที่ยังไม่เป็นโรค ไม่ใช่ที่ใดก็ได้ในแปลง ถ้าบันทึกตำแหน่งต้นปกติไว้ด้วย สมมติฐานว่างที่ตรงกว่าคือ <strong>random labelling</strong> ตรึงตำแหน่งต้นทั้งหมดไว้ แล้วสุ่มว่าต้นไหนเป็นโรคใหม่จากต้นที่ยังปกติ ใน <code>spatstat</code> ทำได้ด้วย <code><a href="https://rdrr.io/pkg/spatstat.random/man/rlabel.html">rlabel()</a></code> การสุ่มตำแหน่งใหม่แบบต่อเนื่องอย่างที่ใช้ข้างต้นจะคลาดเคลื่อนเมื่อต้นพืชปลูกห่างกันมากเมื่อเทียบกับระยะที่สนใจ</p>
+<p>ในแปลงพืชไร่ ต้นพืชอยู่ในตำแหน่งที่แน่นอนตามแถวปลูก ต้นเป็นโรคใหม่จึงเกิดได้เฉพาะที่ตำแหน่งของต้นที่ยังไม่เป็นโรค ไม่ใช่ที่ใดก็ได้ในแปลง ถ้าบันทึกตำแหน่งต้นปกติไว้ด้วย สมมติฐานว่างที่ตรงกว่าคือ <strong>random labelling</strong> โดยตรึงตำแหน่งต้นทั้งหมดไว้ แล้วสุ่มว่าต้นไหนเป็นโรคใหม่จากต้นที่ยังปกติ ใน <code>spatstat</code> ทำได้ด้วย <code><a href="https://rdrr.io/pkg/spatstat.random/man/rlabel.html">rlabel()</a></code> การสุ่มตำแหน่งใหม่แบบต่อเนื่องอย่างที่ใช้ข้างต้นจะคลาดเคลื่อนเมื่อต้นพืชปลูกห่างกันมากเมื่อเทียบกับระยะที่สนใจ</p>
 <hr></section></section><section id="sec-ch8-exercises" class="level2" data-number="8.7"><h2 data-number="8.7" class="anchored" data-anchor-id="sec-ch8-exercises">
 <span class="header-section-number">8.7</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -1072,12 +1086,12 @@ g(r) = \frac{1}{2\pi r}\,\frac{dK(r)}{dr}, \qquad O(r) = \lambda\, g(r)
 <li>
 <strong>Clark–Evans ด้วยมือ:</strong> สำหรับ <code>pp_cluster</code> คำนวณ <span class="math inline">\(\hat{\lambda} = n/A\)</span> ระยะ nearest neighbor เฉลี่ย (ใช้ <code><a href="https://rdrr.io/pkg/spatstat.geom/man/nndist.html">nndist()</a></code>) ค่าคาดหมาย <span class="math inline">\(E(W)\)</span> และความแปรปรวนจาก <a href="#eq-nn-moments" class="quarto-xref">สมการ&nbsp;<span>8.3</span></a> แล้วคำนวณ <span class="math inline">\(Z\)</span> เทียบกับผลของ <code><a href="https://rdrr.io/pkg/spatstat.explore/man/clarkevans.test.html">clarkevans.test()</a></code> ทำซ้ำโดยใช้เฉพาะชุดย่อยของ event ที่ไม่มีคู่ nearest neighbor ร่วมกัน ผลต่างกันหรือไม่</li>
 <li>
-<strong>ขนาดกลุ่ม:</strong> สร้าง Thomas process ที่ <code>scale</code> = 2, 5 และ 10 m (คงจำนวนจุดรวมไว้ใกล้เคียงกัน) แล้วดูว่าระยะที่ <span class="math inline">\(g(r)\)</span> กลับมาใกล้ 1 เปลี่ยนไปอย่างไร ระยะนี้สัมพันธ์กับ <code>scale</code> อย่างไร</li>
+<strong>ขนาดกลุ่ม:</strong> สร้าง Thomas process ที่ <code>scale</code> = 2, 5 และ 10 เมตร (คงจำนวนจุดรวมไว้ใกล้เคียงกัน) แล้วดูว่าระยะที่ <span class="math inline">\(g(r)\)</span> กลับมาใกล้ 1 เปลี่ยนไปอย่างไร ระยะนี้สัมพันธ์กับ <code>scale</code> อย่างไร</li>
 <li>
-<strong>สองรูปแบบ:</strong> เปลี่ยนระยะการแพร่ใน <code>spread_from()</code> เป็น 0–3 m และ 10–15 m แล้ววิเคราะห์ <span class="math inline">\(g_{12}(r)\)</span> ซ้ำ ผลบอกอะไรเกี่ยวกับ dispersal kernel ของโรค และทำไม <span class="math inline">\(L_{12}(r)\)</span> จึงบอกระยะการแพร่ได้ไม่ชัดเท่า <span class="math inline">\(g_{12}(r)\)</span>
+<strong>สองรูปแบบ:</strong> เปลี่ยนระยะการแพร่ใน <code>spread_from()</code> เป็น 0–3 เมตร และ 10–15 เมตร แล้ววิเคราะห์ <span class="math inline">\(g_{12}(r)\)</span> ซ้ำ ผลบอกอะไรเกี่ยวกับ dispersal kernel ของโรค และทำไม <span class="math inline">\(L_{12}(r)\)</span> จึงบอกระยะการแพร่ได้ไม่ชัดเท่า <span class="math inline">\(g_{12}(r)\)</span>
 </li>
 <li>
-<strong>random labelling:</strong> สร้างแปลงจำลองที่มีต้นพืชปลูกเป็นตาราง 1 × 1 m (ใช้ <code><a href="https://rdrr.io/pkg/spatstat.geom/man/gridcentres.html">gridcentres()</a></code> หรือ <code><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid()</a></code>) กำหนดต้นเป็นโรค ณ เวลาที่ 1 และเวลาที่ 2 แล้วทดสอบความเป็นอิสระด้วย random labelling เทียบกับวิธีสุ่มตำแหน่งต่อเนื่อง ผลต่างกันอย่างไร</li>
+<strong>random labelling:</strong> สร้างแปลงจำลองที่มีต้นพืชปลูกเป็นตาราง 1 × 1 เมตร (ใช้ <code><a href="https://rdrr.io/pkg/spatstat.geom/man/gridcentres.html">gridcentres()</a></code> หรือ <code><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid()</a></code>) กำหนดต้นเป็นโรค ณ เวลาที่ 1 และเวลาที่ 2 แล้วทดสอบความเป็นอิสระด้วย random labelling เทียบกับวิธีสุ่มตำแหน่งต่อเนื่อง ผลต่างกันอย่างไร</li>
 <li>
 <strong>คิดเชิงโรคข้าว:</strong> ถ้าบันทึกตำแหน่งกอข้าวที่เป็นโรคขอบใบแห้งในนาดำสองครั้งห่างกัน 2 สัปดาห์ จะใช้สมมติฐานว่างแบบใด และระยะใดของ <span class="math inline">\(g_{12}(r)\)</span> ที่น่าจะสะท้อนการแพร่ผ่านน้ำในแปลงหรือผ่านการสัมผัสระหว่างกอ</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
@@ -1091,7 +1105,7 @@ Perry, George L. W., Ben P. Miller, and Neal J. Enright. 2006. <span>“A Compar
 </div><div id="ref-baddeley2015spatstat" class="csl-entry" role="listitem">
 Baddeley, Adrian, Ege Rubak, and Rolf Turner. 2015. <em>Spatial Point Patterns: Methodology and Applications with <span>R</span></em>. Chapman; Hall/CRC. <a href="https://doi.org/10.1201/b19708">https://doi.org/10.1201/b19708</a>.
 </div><div id="ref-xu2009ramorum" class="csl-entry" role="listitem">
-Xu, Xiangming, Thomas D. Harwood, Marco Pautasso, and Mike J. Jeger. 2009. <span>“Spatio-Temporal Analysis of an Invasive Plant Pathogen (<em>Phytophthora Ramorum</em>) in England and Wales.”</span> <em>Ecography</em> 32 (3): 504–16. <a href="https://doi.org/10.1111/j.1600-0587.2008.05597.x">https://doi.org/10.1111/j.1600-0587.2008.05597.x</a>.
+Xu, Xiangming, Thomas D. Harwood, Marco Pautasso, and Mike J. Jeger. 2009. <span>“Spatio-Temporal Analysis of an Invasive Plant Pathogen (<em>Phytophthora <span class="nocase">ramorum</span></em>) in England and Wales.”</span> <em>Ecography</em> 32 (3): 504–16. <a href="https://doi.org/10.1111/j.1600-0587.2008.05597.x">https://doi.org/10.1111/j.1600-0587.2008.05597.x</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

@@ -642,9 +642,14 @@ window.Quarto = {
 <p>แบบฝึกหัดนี้ต่อยอดจาก <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>Chapter 4</span></a> โดยเชื่อมโยงระหว่าง spatial pattern (รูปแบบเชิงพื้นที่) เข้ากับ <strong>การแจกแจงทางสถิติ (probability distributions)</strong> และ <strong>การออกแบบแผนการสุ่มตัวอย่าง (sampling plans)</strong> ในแปลงปลูก ต้องติดตั้งแพ็กเกจ <code>tidyverse</code> และ <code>epiphy</code> ใน R ก่อนเริ่ม</p>
 </section><section id="บทนำ" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">5.1</span> บทนำ</h2>
-<p>ในการสำรวจโรคพืชในแปลงเกษตรกรหรือแปลงทดลองขนาดใหญ่ เช่น การประเมิน incidence (อุบัติการณ์) ของโรคใบขีดสีน้ำตาล (narrow brown leaf spot) หรือโรคไหม้ข้าว (rice blast) เราไม่สามารถตรวจนับข้าวได้ทุกกอทั้งทุ่ง การสุ่มตัวอย่าง (sampling) จึงเป็นหัวใจสำคัญของการเก็บข้อมูล</p>
-<p>อย่างไรก็ดี ประสิทธิภาพและ precision ของแผนการสุ่มตัวอย่างขึ้นอยู่กับ <strong>spatial pattern ของโรค</strong> อย่างแยกไม่ออก: 1. หากโรคกระจายตัว <strong>แบบสุ่ม (random)</strong>: จำนวนหน่วยเป็นโรคต่อแปลงย่อยจะเป็นไปตาม <strong>Binomial distribution</strong> (สำหรับข้อมูล incidence) หรือ <strong>Poisson distribution</strong> (สำหรับข้อมูลการนับ) ความแปรปรวนจะถูกกำหนดด้วยค่าเฉลี่ยโดยตรง 2. หากโรคมี <strong>การเกาะกลุ่ม (aggregation)</strong>: ความแปรปรวนจริงในแปลงจะสูงกว่าที่คาดหมายตามแบบสุ่มอย่างมาก (เรียกว่า <strong>Overdispersion</strong>) ข้อมูลจะสอดคล้องกับ <strong>Beta-Binomial distribution</strong> หรือ <strong>Negative Binomial distribution</strong></p>
-<p>หากนักวิจัยเข้าใจ spatial pattern ผิดพลาดและคิดว่าโรคกระจายแบบสุ่ม ทั้งที่ในแปลงจริงโรคเกิดเป็นหย่อม (aggregated) ตัวอย่างที่สุ่มมาจะไม่เพียงพอ ทำให้ค่าประมาณ severity (ความรุนแรงของโรค) ของโรค คลาดเคลื่อนสูงมาก</p>
+<p>ในการสำรวจโรคพืชในแปลงเกษตรกรหรือแปลงทดลองขนาดใหญ่ เช่น การประเมิน incidence ของโรคใบขีดสีน้ำตาล (narrow brown leaf spot) หรือโรคไหม้ข้าว (rice blast) เราไม่สามารถตรวจนับข้าวได้ทุกกอทั้งทุ่ง การสุ่มตัวอย่าง (sampling) จึงเป็นหัวใจสำคัญของการเก็บข้อมูล</p>
+<p>อย่างไรก็ดี ประสิทธิภาพและ precision ของแผนการสุ่มตัวอย่างขึ้นอยู่กับ <strong>spatial pattern ของโรค</strong> โดยตรง:</p>
+<ol type="1">
+<li>หากโรคกระจายตัว <strong>แบบสุ่ม (random)</strong>: จำนวนหน่วยเป็นโรคต่อแปลงย่อยจะเป็นไปตาม <strong>Binomial distribution</strong> (สำหรับข้อมูล incidence) หรือ <strong>Poisson distribution</strong> (สำหรับข้อมูลการนับ) ความแปรปรวนจะถูกกำหนดด้วยค่าเฉลี่ยโดยตรง</li>
+<li>หากโรคมี <strong>การเกาะกลุ่ม (aggregation)</strong>: ความแปรปรวนจริงในแปลงจะสูงกว่าที่คาดหมายตามแบบสุ่มอย่างมาก (เรียกว่า <strong>Overdispersion</strong>) ข้อมูลจะสอดคล้องกับ <strong>Beta-Binomial distribution</strong> หรือ <strong>Negative Binomial distribution</strong>
+</li>
+</ol>
+<p>หากนักวิจัยเข้าใจ spatial pattern ผิดพลาดและคิดว่าโรคกระจายแบบสุ่ม ทั้งที่ในแปลงจริงโรคเกิดเป็นหย่อม (aggregated) ตัวอย่างที่สุ่มมาจะไม่เพียงพอ ทำให้ค่าประมาณ incidence ของโรคคลาดเคลื่อนมาก</p>
 <p>ในบทนี้ เราจะศึกษา: - การเปรียบเทียบและฟิตการแจกแจงแบบสุ่มเทียบกับการแจกแจงแบบเกาะกลุ่มด้วยฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr()</a></code> - กฎยกกำลังของความแปรปรวน (Taylor’s Power Law และ Binary Power Law) ด้วย <code><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law()</a></code> - การคำนวณขนาดตัวอย่างที่เหมาะสม (optimum sample size) ตามระดับการเกาะกลุ่มของโรค</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -717,7 +722,7 @@ rho   0.07479781 0.06449313
 theta 0.08084482 0.07534252</code></pre>
 </div>
 </div>
-<p>ค่าประมาณ <span class="math inline">\(\rho\)</span> ของ beta-binomial เท่ากับ 0.075 (SE 0.064) และ <span class="math inline">\(\theta\)</span> เท่ากับ 0.081 ค่า <span class="math inline">\(\rho\)</span> ที่มากกว่า 0 บ่งว่าต้นในหน่วยตัวอย่างเดียวกันมีสถานะโรคสัมพันธ์กัน แต่ SE ใหญ่เกือบเท่าค่าประมาณ เพราะ <span class="math inline">\(n = 4\)</span> ต้นต่อหน่วยเป็นขนาดเล็ก ก่อนสรุปว่า beta-binomial เหมาะกว่า binomial ต้องดูผลทดสอบสองชุดที่เก็บไว้ในวัตถุ <code>distr_fit</code> คือ likelihood ratio test ที่เทียบสองแบบจำลองโดยตรง (<code>$llr</code>) และ goodness of fit (chi-square) ของแต่ละการแจกแจง (<code>$gof</code>)</p>
+<p>ค่าประมาณ <span class="math inline">\(\rho\)</span> ของ beta-binomial เท่ากับ 0.075 (SE 0.064) และ <span class="math inline">\(\theta\)</span> เท่ากับ 0.081 ค่า <span class="math inline">\(\rho\)</span> ที่มากกว่า 0 บ่งชี้ว่าต้นในหน่วยตัวอย่างเดียวกันมีสถานะโรคสัมพันธ์กัน แต่ SE ใหญ่เกือบเท่าค่าประมาณ เพราะ <span class="math inline">\(n = 4\)</span> ต้นต่อหน่วยเป็นขนาดเล็ก ก่อนสรุปว่า beta-binomial เหมาะกว่า binomial ต้องดูผลทดสอบสองชุดที่เก็บไว้ในวัตถุ <code>distr_fit</code> คือ likelihood ratio test ที่เทียบสองโมเดลโดยตรง (<code>$llr</code>) และ goodness of fit (chi-square) ของแต่ละการแจกแจง (<code>$gof</code>)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">distr_fit</span><span class="op">$</span><span class="va">llr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -745,7 +750,7 @@ data:  freq$observed
 X-squared = 2.6773, df = 2, p-value = 0.2622</code></pre>
 </div>
 </div>
-<p>ผลสองชุดนี้ชี้ไปคนละทาง goodness of fit ปฏิเสธ binomial (<span class="math inline">\(p = 0.02\)</span>) แต่ไม่ปฏิเสธ beta-binomial (<span class="math inline">\(p = 0.26\)</span>) ขณะที่ likelihood ratio test ไม่พบว่า beta-binomial ดีกว่า binomial อย่างมีนัยสำคัญ (<span class="math inline">\(p = 0.18\)</span>) คำเตือน “Chi-squared approximation may be incorrect” ที่ขึ้นตอนฟิตบอกว่าบางคลาสมีความถี่คาดหมายต่ำ (ราวต่ำกว่า 5) ค่า p ของ goodness of fit จึงเชื่อได้น้อย ข้อสรุปที่ระมัดระวังสำหรับข้อมูลชุดนี้คือ มีสัญญาณของการเกาะกลุ่มเล็กน้อย แต่ด้วยหน่วยตัวอย่างขนาด <span class="math inline">\(n = 4\)</span> ต้น หลักฐานยังไม่หนักแน่นพอจะยืนยัน ถ้าใช้หน่วยตัวอย่างใหญ่ขึ้น (เช่น <span class="math inline">\(3 \times 3\)</span> ต้น) หรือใช้ข้อมูลปีที่ incidence สูงกว่า ผลอาจชัดขึ้น ซึ่งผู้อ่านลองได้เอง</p>
+<p>ผลสองชุดนี้ชี้ไปคนละทาง goodness of fit ปฏิเสธ binomial (<span class="math inline">\(p = 0.02\)</span>) แต่ไม่ปฏิเสธ beta-binomial (<span class="math inline">\(p = 0.26\)</span>) ขณะที่ likelihood ratio test ไม่พบว่า beta-binomial ดีกว่า binomial อย่างมีนัยสำคัญ (<span class="math inline">\(p = 0.18\)</span>) คำเตือน “Chi-squared approximation may be incorrect” ที่ขึ้นตอนฟิตบอกว่าบางกลุ่มความถี่มีค่าคาดหมายต่ำกว่า 5 ค่า p ของ goodness of fit จึงมีความน่าเชื่อถือต่ำ ข้อสรุปที่ระมัดระวังสำหรับข้อมูลชุดนี้คือ มีสัญญาณของการเกาะกลุ่มเล็กน้อย แต่ด้วยหน่วยตัวอย่างขนาด <span class="math inline">\(n = 4\)</span> ต้น หลักฐานยังไม่หนักแน่นพอจะยืนยัน ถ้าใช้หน่วยตัวอย่างใหญ่ขึ้น (เช่น <span class="math inline">\(3 \times 3\)</span> ต้น) หรือใช้ข้อมูลปีที่ incidence สูงกว่า ผลอาจชัดขึ้น ซึ่งผู้อ่านสามารถทดลองปรับโค้ดตรวจสอบเองได้</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -756,22 +761,12 @@ X-squared = 2.6773, df = 2, p-value = 0.2622</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>เมื่อต้องการเปรียบเทียบ incidence ระหว่างกรรมวิธี (เช่น พันธุ์หรือสารป้องกันกำจัด) เรามักใช้ GLM แบบ binomial (<code>glm(cbind(i, n - i) ~ treatment, family = binomial)</code>) ซึ่งสมมติว่าความแปรปรวนระหว่างหน่วยตัวอย่างเป็นไปตาม binomial ถ้าโรคเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่านั้นตามตัวคูณ <span class="math inline">\(1 + (n-1)\rho\)</span> แต่แบบจำลองไม่รู้ ผลคือ standard error ของผลต่างระหว่างกรรมวิธีต่ำเกินจริงและค่า p เล็กเกินไป เราจึงสรุปว่ากรรมวิธีต่างกันบ่อยกว่าที่ควร</p>
+<p>เมื่อต้องการเปรียบเทียบ incidence ระหว่างกรรมวิธี (เช่น พันธุ์หรือสารป้องกันกำจัด) เรามักใช้ GLM แบบ binomial (<code>glm(cbind(i, n - i) ~ treatment, family = binomial)</code>) ซึ่งสมมติว่าความแปรปรวนระหว่างหน่วยตัวอย่างเป็นไปตาม binomial ถ้าโรคเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่านั้นตามตัวคูณ <span class="math inline">\(1 + (n-1)\rho\)</span> แต่โมเดลไม่ได้นำความแปรปรวนส่วนเกินนี้มาคิดด้วย ผลคือ standard error ของผลต่างระหว่างกรรมวิธีต่ำเกินจริงและค่า p เล็กเกินไป เราจึงสรุปว่ากรรมวิธีต่างกันบ่อยกว่าที่ควร</p>
 <p>วิธีแก้ที่ใช้ใน R มีสองทาง ทางแรกคือ <code>family = quasibinomial</code> ซึ่งประมาณตัวคูณความแปรปรวน (dispersion parameter) จากข้อมูลแล้วขยาย standard error ตาม ทางที่สองคือใช้ beta-binomial regression โดยตรง เช่น ฟังก์ชัน <code>glmmTMB()</code> ใน <code>glmmTMB</code> ที่ <code>family = betabinomial</code> วิธีตรวจเบื้องต้นว่ามีปัญหาหรือไม่ คือหาร residual deviance ด้วย residual degrees of freedom ถ้าได้ค่ามากกว่า 1 ชัดเจน แสดงว่ามี overdispersion</p>
 </div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">distr_fit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in geom_bar(stat = "identity", position = "dodge", color = "black", :
-Ignoring unknown parameters: `size`</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
-ℹ Please use the `linewidth` argument instead.
-ℹ The deprecated feature was likely used in the epiphy package.
-  Please report the issue at &lt;https://github.com/chgigot/epiphy/issues&gt;.</code></pre>
-</div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-distr-plot" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-distr-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -791,18 +786,23 @@ Hughes, G., and L. V. Madden. 1992. <span>“Aggregation and Incidence of Diseas
 </div></div><p><span class="math display">\[
 V = A \, (V_{bin})^b
 \]</span></p>
-<p>เมื่อ <span class="math inline">\(V\)</span> คือความแปรปรวนที่สังเกตได้ของ incidence ระหว่างหน่วยตัวอย่าง <span class="math inline">\(V_{bin}\)</span> คือความแปรปรวนที่คาดไว้ถ้าโรคเกิดแบบสุ่ม (binomial) และ <span class="math inline">\(A\)</span> กับ <span class="math inline">\(b\)</span> คือพารามิเตอร์ของ power law (<span class="math inline">\(A = b = 1\)</span> เมื่อโรคเกิดแบบสุ่ม) เมื่อใส่ลอการิทึมธรรมชาติทั้งสองข้าง จะได้สมการเชิงเส้น:</p>
+<p>เมื่อ <span class="math inline">\(V\)</span> คือความแปรปรวนที่สังเกตได้ของ incidence ระหว่างหน่วยตัวอย่าง <span class="math inline">\(V_{bin}\)</span> คือความแปรปรวนที่คาดไว้ถ้าโรคเกิดแบบสุ่ม (binomial) และ <span class="math inline">\(A\)</span> กับ <span class="math inline">\(b\)</span> คือพารามิเตอร์ของ power law (<span class="math inline">\(A = b = 1\)</span> เมื่อโรคเกิดแบบสุ่ม) เมื่อแปลงทั้งสองข้างด้วยลอการิทึมธรรมชาติ จะได้สมการเชิงเส้น:</p>
 <p><span id="eq-bpl"><span class="math display">\[
 \ln(V) = \ln(A) + b \ln(V_{bin})
 \tag{5.1}\]</span></span></p>
-<p>การตีความพารามิเตอร์: - ถ้า <span class="math inline">\(A = 1\)</span> และ <span class="math inline">\(b = 1\)</span>: การระบาดเป็นแบบสุ่มสมบูรณ์ในทุกระดับความรุนแรง - ถ้า <span class="math inline">\(A &gt; 1\)</span> และ <span class="math inline">\(b = 1\)</span>: โรคเกาะกลุ่มในระดับคงที่ คือความแปรปรวนจริงสูงกว่า <span class="math inline">\(V_{bin}\)</span> ด้วยสัดส่วนเท่ากันทุกระดับ - ถ้า <span class="math inline">\(b &gt; 1\)</span>: ระดับการเกาะกลุ่ม (อัตราส่วน <span class="math inline">\(V/V_{bin}\)</span>) เพิ่มขึ้นเมื่อ <span class="math inline">\(V_{bin}\)</span> เพิ่มขึ้น</p>
+<p>การตีความพารามิเตอร์:</p>
+<ul>
+<li>ถ้า <span class="math inline">\(A = 1\)</span> และ <span class="math inline">\(b = 1\)</span>: การระบาดเป็นแบบสุ่มสมบูรณ์ในทุกระดับของ incidence</li>
+<li>ถ้า <span class="math inline">\(A &gt; 1\)</span> และ <span class="math inline">\(b = 1\)</span>: โรคเกาะกลุ่มในระดับคงที่ คือความแปรปรวนจริงสูงกว่า <span class="math inline">\(V_{bin}\)</span> ด้วยสัดส่วนเท่ากันทุกระดับ</li>
+<li>ถ้า <span class="math inline">\(b &gt; 1\)</span>: ระดับการเกาะกลุ่ม (อัตราส่วน <span class="math inline">\(V/V_{bin}\)</span>) เพิ่มขึ้นเมื่อ <span class="math inline">\(V_{bin}\)</span> เพิ่มขึ้น</li>
+</ul>
 <p>ข้อควรระวังคือ <span class="math inline">\(V_{bin} = p(1-p)/n\)</span> ไม่ได้เพิ่มตาม incidence ไปตลอด แต่สูงสุดที่ <span class="math inline">\(p = 0.5\)</span> แล้วลดลง ดังนั้น <span class="math inline">\(b &gt; 1\)</span> จึงหมายความว่าการเกาะกลุ่มเด่นชัดขึ้นเมื่อ incidence เข้าใกล้ 0.5 ไม่ใช่ว่ายิ่งโรคมากยิ่งเกาะกลุ่มมาก</p>
 <section id="การวเคราะห-binary-power-law-ดวย-epiphypower_law" class="level3 page-columns page-full" data-number="5.3.1"><h3 data-number="5.3.1" class="anchored" data-anchor-id="การวเคราะห-binary-power-law-ดวย-epiphypower_law">
 <span class="header-section-number">5.3.1</span> การวิเคราะห์ Binary Power Law ด้วย <code>epiphy::power_law</code>
 </h3>
 <p>เราสามารถติดตามการระบาดของโรคไวรัสข้ามหลายช่วงเวลา (เช่น ปี 1991 ถึง 1995) เพื่อประเมินพารามิเตอร์ <span class="math inline">\(A\)</span> และ <span class="math inline">\(b\)</span>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># one incidence object per year, in a list</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># one incidence object per year, in a list</span></span>
 <span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">citrus_ctv</span><span class="op">$</span><span class="va">IVI3and4</span><span class="op">$</span><span class="va">t</span><span class="op">)</span></span>
 <span><span class="va">ctv_multi_year</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">years</span>, <span class="kw">function</span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="va">citrus_ctv</span><span class="op">$</span><span class="va">IVI3and4</span> <span class="op">|&gt;</span> </span>
@@ -827,27 +827,27 @@ Coefficients:
 </div>
 </div>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">bpl_fit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">bpl_fit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-bpl-plot" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-bpl-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="05-patterns-distributions-and-sampling_files/figure-html/fig-bpl-plot-1.png" class="img-fluid figure-img" width="576">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-bpl-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;5.2: Binary power law: linear relationship between ln(V) and ln(V_bin) across epidemic years
+รูปที่&nbsp;5.2: Binary power law: linear relationship between <span class="math inline">\(\ln(V)\)</span> and <span class="math inline">\(\ln(V_{\text{bin}})\)</span> across epidemic years
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>จาก <a href="#fig-bpl-plot" class="quarto-xref">รูปที่&nbsp;<span>5.2</span></a> ได้ <span class="math inline">\(\ln(A) = 1.39\)</span> (<span class="math inline">\(A \approx 4\)</span>) และ <span class="math inline">\(b = 1.36\)</span> (SE 0.18) ค่า <span class="math inline">\(A &gt; 1\)</span> บ่งว่าข้อมูลชุดนี้เกาะกลุ่ม แต่เมื่อทดสอบว่า <span class="math inline">\(b\)</span> ต่างจาก 1 หรือไม่ ได้ <span class="math inline">\(t = 2.03\)</span> (<span class="math inline">\(p = 0.18\)</span>) เพราะกราฟมีเพียง 4 จุด (หนึ่งจุดต่อปี) ข้อมูลนี้จึงยังสรุปไม่ได้ว่าการเกาะกลุ่มเปลี่ยนไปตาม <span class="math inline">\(V_{bin}\)</span> การประมาณ BPL ให้เชื่อถือได้ต้องใช้ข้อมูลหลายชุด (หลายแปลงหรือหลายวันประเมิน) ที่ครอบคลุม incidence กว้าง</p>
+<p>จาก <a href="#fig-bpl-plot" class="quarto-xref">รูปที่&nbsp;<span>5.2</span></a> ได้ <span class="math inline">\(\ln(A) = 1.39\)</span> (<span class="math inline">\(A \approx 4\)</span>) และ <span class="math inline">\(b = 1.36\)</span> (SE 0.18) ค่า <span class="math inline">\(A &gt; 1\)</span> บ่งชี้ว่าข้อมูลชุดนี้เกาะกลุ่ม แต่เมื่อทดสอบว่า <span class="math inline">\(b\)</span> ต่างจาก 1 หรือไม่ ได้ <span class="math inline">\(t = 2.03\)</span> (<span class="math inline">\(p = 0.18\)</span>) เพราะกราฟมีเพียง 4 จุด (หนึ่งจุดต่อปี) ข้อมูลนี้จึงยังสรุปไม่ได้ว่าการเกาะกลุ่มเปลี่ยนไปตาม <span class="math inline">\(V_{bin}\)</span> การประมาณ BPL ให้เชื่อถือได้ต้องใช้ข้อมูลหลายชุด (หลายแปลงหรือหลายวันประเมิน) ที่ครอบคลุม incidence กว้าง</p>
 <hr></section></section><section id="sec-count-nb-taylor" class="level2 page-columns page-full" data-number="5.4"><h2 data-number="5.4" class="anchored" data-anchor-id="sec-count-nb-taylor">
 <span class="header-section-number">5.4</span> ข้อมูล count: negative binomial และ Taylor’s power law</h2>
-<p>หัวข้อที่ผ่านมาเป็นข้อมูล incidence ส่วนข้อมูล count ที่ไม่มีขีดบน เช่น จำนวนแผลต่อใบหรือจำนวนแมลงพาหะต่อต้น ใช้ Poisson เป็นแบบจำลองของรูปแบบสุ่ม และ negative binomial เป็นแบบจำลองของรูปแบบเกาะกลุ่ม (<a href="04-analysis-of-spatial-pattern.html#sec-count-data" class="quarto-xref"><span>Section 4.6</span></a>) หัวข้อนี้ขยายความเรื่องพารามิเตอร์ <span class="math inline">\(k\)</span> และกฎยกกำลังของ Taylor ซึ่งเป็นคู่ของ BPL สำหรับข้อมูล count</p>
+<p>หัวข้อที่ผ่านมาเป็นข้อมูล incidence ส่วนข้อมูล count ที่ไม่มีขีดบน เช่น จำนวนแผลต่อใบหรือจำนวนแมลงพาหะต่อต้น ใช้ Poisson เป็นโมเดลของรูปแบบสุ่ม และ negative binomial เป็นโมเดลของรูปแบบเกาะกลุ่ม (<a href="04-analysis-of-spatial-pattern.html#sec-count-data" class="quarto-xref"><span>Section 4.6</span></a>) หัวข้อนี้ขยายความเรื่องพารามิเตอร์ <span class="math inline">\(k\)</span> และกฎยกกำลังของ Taylor ซึ่งเป็นคู่ของ BPL สำหรับข้อมูล count</p>
 <section id="พารามเตอร-k-ของ-negative-binomial" class="level3 page-columns page-full" data-number="5.4.1"><h3 data-number="5.4.1" class="anchored" data-anchor-id="พารามเตอร-k-ของ-negative-binomial">
 <span class="header-section-number">5.4.1</span> พารามิเตอร์ <span class="math inline">\(k\)</span> ของ negative binomial</h3>
-<p>จาก <a href="04-analysis-of-spatial-pattern.html#eq-nb-var" class="quarto-xref">สมการ&nbsp;<span>4.2</span></a> ความแปรปรวนของ negative binomial คือ <span class="math inline">\(\sigma^2 = \mu + \mu^2/k\)</span> พจน์ <span class="math inline">\(\mu\)</span> คือส่วนที่มีอยู่แล้วในรูปแบบสุ่ม (Poisson) ส่วน <span class="math inline">\(\mu^2/k\)</span> คือความแปรปรวนส่วนเกินที่มาจากการเกาะกลุ่ม <a href="#fig-nb-k" class="quarto-xref">รูปที่&nbsp;<span>5.3</span></a> แสดงว่าที่ค่าเฉลี่ยเท่ากัน <span class="math inline">\(k\)</span> ที่เล็กลงทำให้มีหน่วยที่นับได้ 0 มากขึ้นและมีหน่วยที่นับได้สูงมากบ้าง ซึ่งคือภาพของการเกาะกลุ่ม</p>
+<p>จาก <a href="04-analysis-of-spatial-pattern.html#eq-nb-var" class="quarto-xref">สมการ&nbsp;<span>4.2</span></a> ความแปรปรวนของ negative binomial คือ <span class="math inline">\(\sigma^2 = \mu + \mu^2/k\)</span> พจน์ <span class="math inline">\(\mu\)</span> คือส่วนที่มีอยู่แล้วในรูปแบบสุ่ม (Poisson) ส่วน <span class="math inline">\(\mu^2/k\)</span> คือความแปรปรวนส่วนเกินที่มาจากการเกาะกลุ่ม <a href="#fig-nb-k" class="quarto-xref">รูปที่&nbsp;<span>5.3</span></a> แสดงว่าที่ค่าเฉลี่ยเท่ากัน <span class="math inline">\(k\)</span> ที่เล็กลงทำให้มีหน่วยที่นับได้ 0 มากขึ้นและมีบางหน่วยที่นับได้ค่าสูงมาก ซึ่งคือภาพของการเกาะกลุ่ม</p>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">nb_k</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">20</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">Inf</span>, <span class="fl">5</span>, <span class="fl">1</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">nb_k</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">20</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">Inf</span>, <span class="fl">5</span>, <span class="fl">1</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    prob <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/is.finite.html">is.infinite</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">dpois</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">4</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/NegBinomial.html">dnbinom</a></span><span class="op">(</span><span class="va">x</span>, size <span class="op">=</span> <span class="va">k</span>, mu <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    Distribution <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/is.finite.html">is.infinite</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span>, <span class="st">"Poisson"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"NB, k ="</span>, <span class="va">k</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -870,24 +870,16 @@ Coefficients:
 </div>
 <p>ใน R ฟังก์ชัน <code><a href="https://rdrr.io/r/stats/NegBinomial.html">dnbinom()</a></code> เรียก <span class="math inline">\(k\)</span> ว่า <code>size</code> และค่าเฉลี่ยว่า <code>mu</code> ตัวอย่างข้อมูลจริงใช้ชุด <code>aphids</code> ใน <code>epiphy</code> ซึ่งเป็นจำนวนเพลี้ยอ่อนใน 63 หน่วยตัวอย่าง แม้จะเป็นแมลง แต่หลักการเดียวกับการนับจำนวนแผลหรือจำนวนพาหะของโรคพืช และต้นฉบับของบทนี้ก็ใช้ข้อมูลแมลงเช่นกัน</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cnt_aphids</span> <span class="op">&lt;-</span> <span class="fu">epiphy</span><span class="fu">::</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/intensity.html">count</a></span><span class="op">(</span><span class="va">aphids</span>, <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/mapping.html">mapping</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, i <span class="op">=</span> <span class="va">i</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">fit_aphids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in chisq.test2(freq$observed, freq$random, n_est = n_est[["random"]], :
-Chi-squared approximation may be incorrect.</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in chisq.test2(freq$observed, freq$aggregated, n_est =
-n_est[["aggregated"]], : Chi-squared approximation may be incorrect.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_aphids</span><span class="op">$</span><span class="va">param</span><span class="op">$</span><span class="va">aggregated</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cnt_aphids</span> <span class="op">&lt;-</span> <span class="fu">epiphy</span><span class="fu">::</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/intensity.html">count</a></span><span class="op">(</span><span class="va">aphids</span>, <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/mapping.html">mapping</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, i <span class="op">=</span> <span class="va">i</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit_aphids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr</a></span><span class="op">(</span><span class="va">cnt_aphids</span><span class="op">)</span></span>
+<span><span class="va">fit_aphids</span><span class="op">$</span><span class="va">param</span><span class="op">$</span><span class="va">aggregated</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       Estimate    Std.Err  Z value       Pr(&gt;z)
 k    0.39265019 0.07637472 5.141101 2.731324e-07
 mu   8.79365079 1.80709815 4.866172 1.137804e-06
 prob 0.04274301 0.01157750 3.691905 2.225808e-04</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_aphids</span><span class="op">$</span><span class="va">llr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_aphids</span><span class="op">$</span><span class="va">llr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Likelihood ratio test
 
@@ -903,7 +895,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <span class="header-section-number">5.4.2</span> ขนาดหน่วยตัวอย่าง</h3>
 <p><span class="math inline">\(k\)</span> และดัชนีการเกาะกลุ่มอื่นขึ้นกับขนาดหน่วยตัวอย่าง (<a href="04-analysis-of-spatial-pattern.html#sec-count-data" class="quarto-xref"><span>Section 4.6</span></a>) <code>epiphy</code> มีฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> ที่รวมหน่วยตัวอย่างข้างเคียงเข้าเป็นหน่วยใหญ่ขึ้น เราจึงเห็นผลของขนาดหน่วยได้จากข้อมูลชุดเดียวกัน</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">aph_2x2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump</a></span><span class="op">(</span><span class="va">cnt_aphids</span>, unit_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">2</span>, y <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">aph_2x2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump</a></span><span class="op">(</span><span class="va">cnt_aphids</span>, unit_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">2</span>, y <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fit_aph_2x2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr</a></span><span class="op">(</span><span class="va">aph_2x2</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
 <span>  unit_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1 x 1"</span>, <span class="st">"2 x 2"</span><span class="op">)</span>,</span>
@@ -920,7 +912,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 2 2 x 2          12 28.2   28.9 1.55 </code></pre>
 </div>
 </div>
-<p><code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> ต้องตัดหน่วยที่เหลือเศษทิ้งเพื่อให้ได้กลุ่มขนาดเท่ากัน (มีคำเตือนบอกจำนวนหน่วยที่ตัด) การเปรียบเทียบ <span class="math inline">\(k\)</span> หรือ <span class="math inline">\(I_D\)</span> ระหว่างการศึกษาจึงทำได้เฉพาะเมื่อใช้หน่วยตัวอย่างขนาดเดียวกัน</p>
+<p><code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> ต้องตัดหน่วยที่เหลือเศษทิ้งเพื่อให้ได้กลุ่มขนาดเท่ากัน (ฟังก์ชันจะแจ้งเตือนจำนวนหน่วยที่ถูกตัดออกขณะรัน) การเปรียบเทียบ <span class="math inline">\(k\)</span> หรือ <span class="math inline">\(I_D\)</span> ระหว่างการศึกษาจึงทำได้เฉพาะเมื่อใช้หน่วยตัวอย่างขนาดเดียวกัน</p>
 </section><section id="taylors-power-law" class="level3 page-columns page-full" data-number="5.4.3"><h3 data-number="5.4.3" class="anchored" data-anchor-id="taylors-power-law">
 <span class="header-section-number">5.4.3</span> Taylor’s power law</h3>
 <p><span class="citation" data-cites="taylor1961">Taylor (<a href="references.html#ref-taylor1961" role="doc-biblioref">1961</a>)</span> พบว่าในข้อมูล count หลายชุด ความแปรปรวนสัมพันธ์กับค่าเฉลี่ยแบบยกกำลัง</p>
@@ -931,7 +923,7 @@ s^2 = a\, \bar{x}^{\,b}, \qquad \ln(s^2) = \ln(a) + b \ln(\bar{x})
 \tag{5.2}\]</span></span></p>
 <p>โดย <span class="math inline">\(\bar{x}\)</span> และ <span class="math inline">\(s^2\)</span> คือค่าเฉลี่ยและความแปรปรวนของ count จากข้อมูลแต่ละชุด (แต่ละแปลงหรือแต่ละวันสำรวจ) รูปแบบสุ่ม (Poisson) ได้ <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 1\)</span> ส่วน <span class="math inline">\(b &gt; 1\)</span> หมายถึงการเกาะกลุ่มเพิ่มขึ้นตามความหนาแน่น กฎนี้เป็นต้นแบบของ BPL (<a href="#sec-binary-power-law" class="quarto-xref"><span>Section 5.3</span></a>) โดย BPL แทน <span class="math inline">\(\bar{x}\)</span> ด้วยความแปรปรวนของ binomial เพราะข้อมูล incidence มีขีดบน ฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law()</a></code> ตัวเดียวกันคำนวณ Taylor’s power law ให้เมื่อใส่ข้อมูล count ตัวอย่างข้างล่างใช้ชุด <code>arthropods</code> ซึ่งนับซ้ำในแปลงเดิม 6 ครั้ง</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">arth_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html">split</a></span><span class="op">(</span><span class="va">arthropods</span>, <span class="va">arthropods</span><span class="op">$</span><span class="va">t</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">arth_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html">split</a></span><span class="op">(</span><span class="va">arthropods</span>, <span class="va">arthropods</span><span class="op">$</span><span class="va">t</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu">epiphy</span><span class="fu">::</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/intensity.html">count</a></span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/mapping.html">mapping</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, i <span class="op">=</span> <span class="va">i</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">taylor_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/power_law.html">power_law</a></span><span class="op">(</span><span class="va">arth_list</span><span class="op">)</span></span>
 <span><span class="va">taylor_fit</span><span class="op">$</span><span class="va">param</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, <span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -942,7 +934,7 @@ log(x): b                 1.171002  0.2566057 4.563428 0.01031201</code></pre>
 </div>
 </div>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">taylor_fit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">taylor_fit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-taylor" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-taylor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -963,7 +955,7 @@ log(x): b                 1.171002  0.2566057 4.563428 0.01031201</code></pre>
 \tag{5.3}\]</span></span></p>
 <p>เพิ่มจำนวนหน่วยสี่เท่า SE จึงลดลงเพียงครึ่งเดียว และที่สำคัญคือ <span class="math inline">\(\sigma^2\)</span> ขึ้นกับ spatial pattern แปลงที่เกาะกลุ่มมี <span class="math inline">\(\sigma^2\)</span> สูงกว่า จึงต้องใช้ <span class="math inline">\(N\)</span> มากกว่าเพื่อให้ได้ precision เท่ากัน สูตรขนาดตัวอย่างทั้งหมดในหัวข้อนี้มาจากการกำหนดให้ <span class="math inline">\(\mathrm{SE}(\bar{x})\)</span> หรือช่วงความเชื่อมั่นของค่าเฉลี่ยไม่เกินสัดส่วน <span class="math inline">\(D\)</span> ของค่าเฉลี่ย แล้วแก้สมการหา <span class="math inline">\(N\)</span> ตัวอย่างการจำลองข้างล่างยืนยัน <a href="#eq-var-mean" class="quarto-xref">สมการ&nbsp;<span>5.3</span></a> ด้วยข้อมูล <code>aphids</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">aph_counts</span> <span class="op">&lt;-</span> <span class="va">aphids</span><span class="op">$</span><span class="va">i</span></span>
 <span><span class="va">sim_se</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>N <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">20</span>, <span class="fl">40</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
@@ -981,12 +973,12 @@ log(x): b                 1.171002  0.2566057 4.563428 0.01031201</code></pre>
 4    40         2.65           2.68</code></pre>
 </div>
 </div>
-<p>เป้าหมายสูงสุดของการศึกษา spatial pattern คือการกำหนด <strong>ขนาดตัวอย่างที่เหมาะสม (<span class="math inline">\(N\)</span>)</strong> เพื่อให้การประมาณ incidence เฉลี่ยมีความคลาดเคลื่อนไม่เกินระดับที่ยอมรับได้ (เช่น relative error <span class="math inline">\(D = 0.10\)</span> หรือ 10% ของค่าเฉลี่ย)</p>
-<p>สมการคำนวณจำนวนหน่วยตัวอย่าง (quadrats) ตาม <span class="citation" data-cites="karandinos1976">Karandinos (<a href="references.html#ref-karandinos1976" role="doc-biblioref">1976</a>)</span> และ <span class="citation" data-cites="madden2007study">Madden et al. (<a href="references.html#ref-madden2007study" role="doc-biblioref">2007</a>)</span>:</p>
+<p>เป้าหมายสำคัญประการหนึ่งของการศึกษา spatial pattern คือการกำหนด <strong>ขนาดตัวอย่างที่เหมาะสม (<span class="math inline">\(N\)</span>)</strong> เพื่อให้การประมาณ incidence เฉลี่ยมีความคลาดเคลื่อนไม่เกินระดับที่ยอมรับได้ (เช่น relative error <span class="math inline">\(D = 0.10\)</span> หรือ 10% ของค่าเฉลี่ย)</p>
+<p>สมการคำนวณจำนวนหน่วยตัวอย่าง (quadrats) ตาม <span class="citation" data-cites="karandinos1976">Karandinos (<a href="references.html#ref-karandinos1976" role="doc-biblioref">1976</a>)</span> และ <span class="citation" data-cites="madden2007study"><span class="nocase">Madden et al.</span> (<a href="references.html#ref-madden2007study" role="doc-biblioref">2007</a>)</span>:</p>
 <div class="no-row-height column-margin column-container"><div id="ref-karandinos1976" class="csl-entry" role="listitem">
 Karandinos, Michael G. 1976. <span>“Optimum Sample Size and Comments on Some Published Formulae.”</span> <em>Bulletin of the Entomological Society of America</em> 22 (4): 417–21. <a href="https://doi.org/10.1093/besa/22.4.417">https://doi.org/10.1093/besa/22.4.417</a>.
 </div><div id="ref-madden2007study" class="csl-entry" role="listitem">
-Madden, L. V., G. Hughes, and F. van den Bosch. 2007. <em>The Study of Plant Disease Epidemics</em>. APS Press.
+<span class="nocase">Madden, L. V., G. Hughes, and F. van den Bosch</span>. 2007. <em>The Study of Plant Disease Epidemics</em>. APS Press.
 </div></div><ol type="1">
 <li>
 <p><strong>กรณีโรคกระจายแบบสุ่ม (Binomial):</strong> <span class="math display">\[
@@ -999,7 +991,7 @@ N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
 \]</span></p></li>
 </ol>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p_seq</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.50</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p_seq</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.50</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
 <span><span class="va">n_per_quad</span> <span class="op">&lt;-</span> <span class="fl">10</span></span>
 <span><span class="va">D</span> <span class="op">&lt;-</span> <span class="fl">0.10</span></span>
 <span><span class="va">z_crit</span> <span class="op">&lt;-</span> <span class="fl">1.96</span></span>
@@ -1013,7 +1005,7 @@ N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">df_sample</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">p</span>, y <span class="op">=</span> <span class="va">N_required</span>, color <span class="op">=</span> <span class="va">Pattern</span>, linetype <span class="op">=</span> <span class="va">Pattern</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3000</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian</a></span><span class="op">(</span>ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3000</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">"Required Sample Size vs. Disease Incidence"</span>,</span>
 <span>    x <span class="op">=</span> <span class="st">"Mean Disease Incidence (p)"</span>,</span>
@@ -1021,10 +1013,6 @@ N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
 <span>    color <span class="op">=</span> <span class="st">"Aggregation level"</span>,</span>
 <span>    linetype <span class="op">=</span> <span class="st">"Aggregation level"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 3 rows containing missing values or values outside the scale range
-(`geom_line()`).</code></pre>
-</div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-sample-size-curve" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sample-size-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1036,7 +1024,12 @@ N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
 </div>
 </div>
 </div>
-<p><a href="#fig-sample-size-curve" class="quarto-xref">รูปที่&nbsp;<span>5.5</span></a> ชี้ให้เห็นหลักการที่สำคัญมากในทางปฏิบัติ: - เมื่อ incidence ของโรคต่ำ (<span class="math inline">\(p &lt; 0.10\)</span>) ต้องใช้จำนวนตัวอย่างมหาศาลเพื่อตรวจจับโรคให้แม่นยำ - <strong>การเกาะกลุ่ม (<span class="math inline">\(\rho &gt; 0\)</span>) เพิ่มจำนวนตัวอย่างที่ต้องสุ่มอย่างทวีคูณ</strong> เช่น ที่ <span class="math inline">\(\rho = 0.25\)</span> และ <span class="math inline">\(n = 10\)</span> เราต้องสุ่มตัวอย่างเพิ่มขึ้นถึง <span class="math inline">\(1 + 9(0.25) = 3.25\)</span> เท่า เมื่อเทียบกับกรณีที่สมมติว่าโรคกระจายแบบสุ่ม</p>
+<p><a href="#fig-sample-size-curve" class="quarto-xref">รูปที่&nbsp;<span>5.5</span></a> ชี้ให้เห็นหลักการที่สำคัญมากในทางปฏิบัติ:</p>
+<ul>
+<li>เมื่อ incidence ของโรคต่ำ (<span class="math inline">\(p &lt; 0.10\)</span>) ต้องใช้จำนวนตัวอย่างสูงมากเพื่อตรวจจับโรคให้แม่นยำ</li>
+<li>
+<strong>การเกาะกลุ่ม (<span class="math inline">\(\rho &gt; 0\)</span>) เพิ่มจำนวนตัวอย่างที่ต้องสุ่มขึ้นหลายเท่าตัว</strong> เช่น ที่ <span class="math inline">\(\rho = 0.25\)</span> และ <span class="math inline">\(n = 10\)</span> เราต้องสุ่มตัวอย่างเพิ่มขึ้นถึง <span class="math inline">\(1 + 9(0.25) = 3.25\)</span> เท่า เมื่อเทียบกับกรณีที่สมมติว่าโรคกระจายแบบสุ่ม</li>
+</ul>
 <hr></section><section id="sec-ch5-exercises" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="sec-ch5-exercises">
 <span class="header-section-number">5.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -1071,10 +1064,9 @@ N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
 <li>
 <strong>ความน่าจะเป็นของศูนย์:</strong> ใช้ <code>dnbinom(0, size = k, mu = 4)</code> เทียบกับ <code>dpois(0, 4)</code> เมื่อโรคเกาะกลุ่มมาก (<span class="math inline">\(k = 0.3\)</span>) สัดส่วนใบที่ไม่มีแผลเลยเป็นเท่าใด ผลนี้มีความหมายอย่างไรถ้าผู้สำรวจตัดสินว่า “แปลงนี้ไม่มีโรค” จากการสุ่มดูใบเพียงไม่กี่ใบ</li>
 <li>
-<strong>ขนาดหน่วยตัวอย่าง:</strong> ใช้ <code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> กับ <code>cnt_aphids</code> ที่ขนาด <code>c(x = 3, y = 3)</code> แล้วเทียบ <span class="math inline">\(I_D\)</span> และ <span class="math inline">\(k\)</span> กับหน่วย 1 × 1 และ 2 × 2 ในหัวข้อ <a href="#sec-count-nb-taylor" class="quarto-xref"><span>Section 5.4</span></a> แนวโน้มเป็นอย่างไร</li>
+<strong>ขนาดหน่วยตัวอย่าง:</strong> ใช้ <code><a href="https://chgigot.github.io/epiphy/reference/clump.html">clump()</a></code> กับ <code>cnt_aphids</code> ที่ขนาด <code>c(x = 3, y = 3)</code> แล้วเทียบ <span class="math inline">\(I_D\)</span> และ <span class="math inline">\(k\)</span> กับหน่วย 1 × 1 และ 2 × 2 ใน <a href="#sec-count-nb-taylor" class="quarto-xref"><span>Section 5.4</span></a> แนวโน้มเป็นอย่างไร</li>
 <li>
-<strong>SE ของค่าเฉลี่ย:</strong> จาก <a href="#eq-var-mean" class="quarto-xref">สมการ&nbsp;<span>5.3</span></a> ถ้าต้องการลด SE ของค่าเฉลี่ยลงเหลือหนึ่งในสาม ต้องเพิ่มจำนวนหน่วยตัวอย่างกี่เท่า ตรวจคำตอบด้วยโค้ดใน chunk <code>sim-var-mean</code>
-</li>
+<strong>SE ของค่าเฉลี่ย:</strong> จาก <a href="#eq-var-mean" class="quarto-xref">สมการ&nbsp;<span>5.3</span></a> ถ้าต้องการลด SE ของค่าเฉลี่ยลงเหลือหนึ่งในสาม ต้องเพิ่มจำนวนหน่วยตัวอย่างกี่เท่า ตรวจคำตอบด้วยการปรับโค้ดจำลองใน@sec-sample-size</li>
 </ol>
 
 

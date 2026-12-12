@@ -604,7 +604,7 @@ window.Quarto = {
 <em>คำไทยใกล้เคียง:</em> (เล่มนี้ใช้ AFT model)
 </dd>
 <dd>
-แบบจำลองของ survival analysis ที่สมมติว่าตัวแปรอิสระคูณเวลาจนเกิดเหตุการณ์ด้วยค่าคงที่ เขียนเป็น regression ของ <span class="math inline">\(\log T\)</span> และต้องระบุการแจกแจง เช่น Weibull, log-logistic หรือ lognormal สัมประสิทธิ์บวกแปลว่ารอดนานขึ้น (<a href="16-survival-analysis.html#sec-aft-ph" class="quarto-xref"><span>Section 16.5</span></a>)
+โมเดลของ survival analysis ที่สมมติว่าตัวแปรอิสระคูณเวลาจนเกิดเหตุการณ์ด้วยค่าคงที่ เขียนเป็น regression ของ <span class="math inline">\(\log T\)</span> และต้องระบุการแจกแจง เช่น Weibull, log-logistic หรือ lognormal สัมประสิทธิ์บวกแปลว่ารอดนานขึ้น (<a href="16-survival-analysis.html#sec-aft-ph" class="quarto-xref"><span>Section 16.5</span></a>)
 </dd>
 <dt><span id="gl-accuracy"><strong>accuracy</strong></span></dt>
 <dd>
@@ -693,7 +693,7 @@ spatial pattern ที่หน่วยเป็นโรคอยู่ใก�
 <em>คำไทยใกล้เคียง:</em> แผนภาพการแตกแขนง (เล่มนี้ใช้ bifurcation diagram)
 </dd>
 <dd>
-กราฟที่ไล่ค่าพารามิเตอร์หนึ่งตัวบนแกนนอน แล้วพล็อตค่าระยะยาวทั้งหมดของตัวแปรสถานะบนแกนตั้ง ใช้ดูว่าระบบเปลี่ยนจากสมดุลไปเป็นการแกว่งเป็นรอบและเป็น chaos ที่ค่าพารามิเตอร์ใด รูปแบบที่พบบ่อยคือ period doubling ซึ่งรอบเพิ่มเป็นสองเท่าซ้ำ ๆ จนเข้าสู่ chaos (<a href="06-chaotic-dynamics.html#sec-bifurcation" class="quarto-xref"><span>Section 6.6</span></a>)
+กราฟที่ไล่ค่าพารามิเตอร์หนึ่งค่าบนแกนนอน แล้วพล็อตค่าระยะยาวทั้งหมดของตัวแปรสถานะบนแกนตั้ง ใช้ดูว่าระบบเปลี่ยนจากสมดุลไปเป็นการแกว่งเป็นรอบและเป็น chaos ที่ค่าพารามิเตอร์ใด รูปแบบที่พบบ่อยคือ period doubling ซึ่งรอบเพิ่มเป็นสองเท่าซ้ำ ๆ จนเข้าสู่ chaos (<a href="06-chaotic-dynamics.html#sec-bifurcation" class="quarto-xref"><span>Section 6.6</span></a>)
 </dd>
 <dt><span id="gl-binary-power-law"><strong>binary power law</strong></span></dt>
 <dd>
@@ -733,7 +733,7 @@ spatial pattern ที่หน่วยเป็นโรคอยู่ใก�
 <em>คำไทยใกล้เคียง:</em> ออโตมาตาเซลลูลาร์ (เล่มนี้ใช้ cellular automaton)
 </dd>
 <dd>
-แบบจำลองที่แบ่งพื้นที่เป็นตารางช่อง แต่ละช่องมีสถานะ (เช่น ปกติหรือติดเชื้อ) และเปลี่ยนสถานะทีละช่วงเวลาตามกติกาที่ขึ้นกับสถานะของช่องข้างเคียง ใช้จำลองการแพร่ของโรคในแปลงได้ทั้งด้วยมือและด้วยคอมพิวเตอร์ (<a href="13-epidemiology-games.html" class="quarto-xref"><span>Chapter 13</span></a>)
+โมเดลที่แบ่งพื้นที่เป็นตารางช่อง แต่ละช่องมีสถานะ (เช่น ปกติหรือติดเชื้อ) และเปลี่ยนสถานะทีละช่วงเวลาตามกติกาที่ขึ้นกับสถานะของช่องข้างเคียง ใช้จำลองการแพร่ของโรคในแปลงได้ทั้งด้วยมือและด้วยคอมพิวเตอร์ (<a href="13-epidemiology-games.html" class="quarto-xref"><span>Chapter 13</span></a>)
 </dd>
 <dt><span id="gl-censoring"><strong>censoring</strong></span></dt>
 <dd>
@@ -747,14 +747,14 @@ spatial pattern ที่หน่วยเป็นโรคอยู่ใก�
 <em>คำไทยใกล้เคียง:</em> ความอลวน (เล่มนี้ใช้ chaos)
 </dd>
 <dd>
-พลวัตของระบบที่กำหนดได้ (deterministic) ซึ่งไม่เข้าสู่สมดุลและไม่ซ้ำรอยเดิม และไวต่อค่าเริ่มต้นมาก สองเส้นทางที่เริ่มต่างกันเพียงเล็กน้อยจะแยกห่างกันแบบเอกซ์โพเนนเชียล ทำให้ทำนายระยะยาวไม่ได้แม้แบบจำลองไม่มีส่วนสุ่ม วัดได้ด้วย <a href="#gl-lyapunov">Lyapunov exponent</a> ที่เป็นบวก (<a href="06-chaotic-dynamics.html" class="quarto-xref"><span>Chapter 6</span></a>)
+พลวัตของระบบที่กำหนดได้ (deterministic) ซึ่งไม่เข้าสู่สมดุลและไม่ซ้ำรอยเดิม และไวต่อค่าเริ่มต้นมาก สองเส้นทางที่เริ่มต่างกันเพียงเล็กน้อยจะแยกห่างกันแบบเอกซ์โพเนนเชียล ทำให้ทำนายระยะยาวไม่ได้แม้โมเดลไม่มีส่วนสุ่ม วัดได้ด้วย <a href="#gl-lyapunov">Lyapunov exponent</a> ที่เป็นบวก (<a href="06-chaotic-dynamics.html" class="quarto-xref"><span>Chapter 6</span></a>)
 </dd>
 <dt><span id="gl-clone-correction"><strong>clone correction</strong></span></dt>
 <dd>
 <em>คำไทยใกล้เคียง:</em> การตัดโคลนซ้ำ (เล่มนี้ใช้ clone correction)
 </dd>
 <dd>
-การตัด isolate ที่มี multilocus genotype ซ้ำกันภายในหน่วยประชากรเดียวกันออก ให้แต่ละจีโนไทป์เหลือหนึ่งตัว เพื่อไม่ให้การเก็บตัวอย่าง clone เดียวกันซ้ำหลายครั้งทำให้ความถี่ของ allele และดัชนี linkage disequilibrium ลำเอียง (<a href="20-population-genetics.html#sec-genotypic-diversity" class="quarto-xref"><span>Section 19.2</span></a>)
+การตัด isolate ที่มี multilocus genotype ซ้ำกันภายในหน่วยประชากรเดียวกันออก ให้แต่ละจีโนไทป์เหลือหนึ่ง isolate เพื่อไม่ให้การเก็บตัวอย่าง clone เดียวกันซ้ำหลายครั้งทำให้ความถี่ของ allele และดัชนี linkage disequilibrium ลำเอียง (<a href="20-population-genetics.html#sec-genotypic-diversity" class="quarto-xref"><span>Section 19.2</span></a>)
 </dd>
 <dt><span id="gl-cluster-sampling"><strong>cluster sampling</strong></span></dt>
 <dd>
@@ -789,7 +789,7 @@ spatial pattern ที่หน่วยเป็นโรคอยู่ใก�
 <em>คำไทยใกล้เคียง:</em> สัมประสิทธิ์สหสัมพันธ์ความสอดคล้อง
 </dd>
 <dd>
-สถิติของ Lin ที่วัดว่าค่าที่วัดได้ตรงกับค่าอ้างอิงเพียงใด โดยรวมทั้ง precision และ accuracy ไว้ในตัวเดียว <span class="math inline">\(\rho_c = r \times C_b\)</span> เมื่อ <span class="math inline">\(r\)</span> คือสัมประสิทธิ์สหสัมพันธ์ของเพียร์สัน (วัด precision) และ <span class="math inline">\(C_b\)</span> คือ bias correction factor (วัด accuracy) ค่า 1 หมายถึงทุกจุดอยู่บนเส้น 1:1 พอดี ต่างจาก <span class="math inline">\(r\)</span> ที่สูงได้แม้ค่าที่วัดจะเอนห่างจากเส้น 1:1
+สถิติของ Lin ที่วัดว่าค่าที่วัดได้ตรงกับค่าอ้างอิงเพียงใด โดยรวมทั้ง precision และ accuracy ไว้ในค่าเดียว <span class="math inline">\(\rho_c = r \times C_b\)</span> เมื่อ <span class="math inline">\(r\)</span> คือสัมประสิทธิ์สหสัมพันธ์ของเพียร์สัน (วัด precision) และ <span class="math inline">\(C_b\)</span> คือ bias correction factor (วัด accuracy) ค่า 1 หมายถึงทุกจุดอยู่บนเส้น 1:1 พอดี ต่างจาก <span class="math inline">\(r\)</span> ที่สูงได้แม้ค่าที่วัดจะเอนห่างจากเส้น 1:1
 </dd>
 <dt><span id="gl-conditional-incidence"><strong>conditional incidence</strong></span></dt>
 <dd>
@@ -885,7 +885,7 @@ dispersal kernel ที่ปรับสเกลแล้ว เขียน�
 <em>คำไทยใกล้เคียง:</em> การถ่ายทอดเชื้อที่ขึ้นกับความหนาแน่น (เล่มนี้ใช้ density-dependent transmission)
 </dd>
 <dd>
-รูปของพจน์การถ่ายทอดเชื้อในแบบจำลอง ที่อัตราการติดเชื้อของพืชหนึ่งต้นแปรตาม<strong>จำนวน</strong>แมลงพาหะที่มีเชื้อ การลดจำนวนแมลงพาหะจึงลดการแพร่ของโรคได้โดยตรง ต่างจาก <a href="#gl-frequency-dependent">frequency-dependent transmission</a> (<a href="07-natural-enemies-virus.html#sec-transmission-form" class="quarto-xref"><span>Section 7.5</span></a>)
+รูปของพจน์การถ่ายทอดเชื้อในโมเดล ที่อัตราการติดเชื้อของพืชหนึ่งต้นแปรตาม<strong>จำนวน</strong>แมลงพาหะที่มีเชื้อ การลดจำนวนแมลงพาหะจึงลดการแพร่ของโรคได้โดยตรง ต่างจาก <a href="#gl-frequency-dependent">frequency-dependent transmission</a> (<a href="07-natural-enemies-virus.html#sec-transmission-form" class="quarto-xref"><span>Section 7.5</span></a>)
 </dd>
 <dt><span id="gl-deff"><strong>design effect (deff)</strong></span></dt>
 <dd>
@@ -1023,7 +1023,7 @@ dispersal kernel ที่ปรับสเกลแล้ว เขียน�
 <em>คำไทยใกล้เคียง:</em> ค่าขีดแบ่งการระบาด (เล่มนี้ใช้ epidemic threshold)
 </dd>
 <dd>
-ค่าวิกฤตของพารามิเตอร์การแพร่เชื้อที่แบ่งระหว่างกรณีที่โรคหายไปกับกรณีที่โรคระบาดได้ ในแบบจำลอง SISc บนเครือข่าย threshold ของความน่าจะเป็นในการถ่ายทอดคือ <span class="math inline">\((1 - p_p)/\lambda_{max}\)</span> เมื่อ <span class="math inline">\(\lambda_{max}\)</span> คือ eigenvalue ที่ใหญ่ที่สุดของ adjacency matrix (<a href="10-small-directed-networks.html#sec-sisc" class="quarto-xref"><span>Section 10.7</span></a>)
+ค่าวิกฤตของพารามิเตอร์การแพร่เชื้อที่แบ่งระหว่างกรณีที่โรคหายไปกับกรณีที่โรคระบาดได้ ในโมเดล SISc บนเครือข่าย threshold ของความน่าจะเป็นในการถ่ายทอดคือ <span class="math inline">\((1 - p_p)/\lambda_{max}\)</span> เมื่อ <span class="math inline">\(\lambda_{max}\)</span> คือ eigenvalue ที่ใหญ่ที่สุดของ adjacency matrix (<a href="10-small-directed-networks.html#sec-sisc" class="quarto-xref"><span>Section 10.7</span></a>)
 </dd>
 <dt><span id="gl-exponential-model"><strong>exponential model</strong></span></dt>
 <dd>
@@ -1056,7 +1056,7 @@ dispersal kernel ที่หางลดลงช้ากว่าฟังก
 <em>คำไทยใกล้เคียง:</em> การถ่ายทอดเชื้อที่ขึ้นกับสัดส่วน (เล่มนี้ใช้ frequency-dependent transmission)
 </dd>
 <dd>
-รูปของพจน์การถ่ายทอดเชื้อในแบบจำลอง ที่อัตราการติดเชื้อของพืชหนึ่งต้นแปรตาม<strong>สัดส่วน</strong>ของแมลงพาหะที่มีเชื้อ ไม่ขึ้นกับจำนวนแมลงทั้งหมด การลดจำนวนแมลงพาหะจึงไม่ลดการแพร่ของโรคถ้าสัดส่วนไม่เปลี่ยน (<a href="07-natural-enemies-virus.html#sec-transmission-form" class="quarto-xref"><span>Section 7.5</span></a>)
+รูปของพจน์การถ่ายทอดเชื้อในโมเดล ที่อัตราการติดเชื้อของพืชหนึ่งต้นแปรตาม<strong>สัดส่วน</strong>ของแมลงพาหะที่มีเชื้อ ไม่ขึ้นกับจำนวนแมลงทั้งหมด การลดจำนวนแมลงพาหะจึงไม่ลดการแพร่ของโรคถ้าสัดส่วนไม่เปลี่ยน (<a href="07-natural-enemies-virus.html#sec-transmission-form" class="quarto-xref"><span>Section 7.5</span></a>)
 </dd>
 </dl>
 </section>
@@ -1082,7 +1082,7 @@ dispersal kernel ที่หางลดลงช้ากว่าฟังก
 <em>คำไทยใกล้เคียง:</em> การสุ่มแบบกิบส์ (เล่มนี้ใช้ Gibbs sampling)
 </dd>
 <dd>
-MCMC แบบหนึ่งที่สุ่มพารามิเตอร์ทีละตัวจาก full conditional distribution คือการแจกแจงของพารามิเตอร์นั้นเมื่อกำหนดค่าปัจจุบันของพารามิเตอร์อื่น ทำวนซ้ำจนได้ชุดตัวอย่างที่แทน posterior เป็นวิธีที่ BUGS และ JAGS ใช้ (<a href="14-bayesian-introduction.html#sec-bayes-model" class="quarto-xref"><span>Section 14.2</span></a>)
+MCMC แบบหนึ่งที่สุ่มพารามิเตอร์ทีละค่าจาก full conditional distribution คือการแจกแจงของพารามิเตอร์นั้นเมื่อกำหนดค่าปัจจุบันของพารามิเตอร์อื่น ทำวนซ้ำจนได้ชุดตัวอย่างที่แทน posterior เป็นวิธีที่ BUGS และ JAGS ใช้ (<a href="14-bayesian-introduction.html#sec-bayes-model" class="quarto-xref"><span>Section 14.2</span></a>)
 </dd>
 <dt><span id="gl-gompertz"><strong>Gompertz model</strong></span></dt>
 <dd>
@@ -1122,7 +1122,7 @@ MCMC แบบหนึ่งที่สุ่มพารามิเตอร
 <em>คำไทยใกล้เคียง:</em> สมดุลฮาร์ดี–ไวน์เบิร์ก (เล่มนี้ใช้ Hardy–Weinberg equilibrium หรือ HWE)
 </dd>
 <dd>
-สภาพที่ความถี่ของจีโนไทป์ใน diploid เป็นไปตามความถี่ของ allele เมื่อผสมพันธุ์แบบสุ่ม คือ <span class="math inline">\(p^2\)</span>, <span class="math inline">\(2pq\)</span> และ <span class="math inline">\(q^2\)</span> การสืบพันธุ์แบบไม่อาศัยเพศ การผสมตัวเอง และการคัดเลือก ทำให้ประชากรเบี่ยงจากสมดุลนี้ (<a href="20-population-genetics.html#sec-population-structure" class="quarto-xref"><span>Section 19.4</span></a>)
+สภาพที่ความถี่ของจีโนไทป์ใน diploid เป็นไปตามความถี่ของ allele เมื่อผสมพันธุ์แบบสุ่ม คือ <span class="math inline">\(p^2\)</span>, <span class="math inline">\(2pq\)</span> และ <span class="math inline">\(q^2\)</span> การสืบพันธุ์แบบไม่อาศัยเพศ การผสมตัวเอง และการคัดเลือก ทำให้ประชากรเบี่ยงเบนจากสมดุลนี้ (<a href="20-population-genetics.html#sec-population-structure" class="quarto-xref"><span>Section 19.4</span></a>)
 </dd>
 <dt><span id="gl-hazard"><strong>hazard function</strong></span></dt>
 <dd>
@@ -1150,14 +1150,14 @@ MCMC แบบหนึ่งที่สุ่มพารามิเตอร
 <em>คำไทยในเล่ม:</em> resistance แนวราบ (คำไทยใกล้เคียง: ความต้านทานแนวนอน)
 </dd>
 <dd>
-resistance ที่ไม่จำเพาะกับ race ของเชื้อ ให้ผลต้านทานในระดับใกล้เคียงกันต่อทุก race ตามแนวคิดของ Vanderplank มักควบคุมด้วยหลายยีนและแสดงเป็นresistance เชิงปริมาณ เช่น latent period ยาวขึ้นหรือแผลเล็กลง ลดอัตราการเพิ่มของโรคแต่ไม่ป้องกันการติดเชื้อ มีแนวโน้มคงทนกว่า <a href="#gl-vertical-resistance">vertical resistance</a>
+resistance ที่ไม่จำเพาะกับ race ของเชื้อ ให้ผลต้านทานในระดับใกล้เคียงกันต่อทุก race ตามแนวคิดของ Vanderplank มักควบคุมด้วยหลายยีนและแสดงเป็น resistance เชิงปริมาณ เช่น latent period ยาวขึ้นหรือแผลเล็กลง ลดอัตราการเพิ่มของโรคแต่ไม่ป้องกันการติดเชื้อ มีแนวโน้มคงทนกว่า <a href="#gl-vertical-resistance">vertical resistance</a>
 </dd>
 <dt><span id="gl-hb"><strong>Horsfall-Barratt scale</strong></span></dt>
 <dd>
 <em>คำไทยในเล่ม:</em> สเกล Horsfall-Barratt
 </dd>
 <dd>
-สเกลประเมิน severity ที่แบ่งร้อยละ 0–100 เป็น 12 ชั้น โดยช่วงชั้นแคบที่ปลายทั้งสองข้างและกว้างที่ร้อยละ 50 อาศัยสมมติฐานว่าสายตาคนแยกความต่างได้ตามหลักลอการิทึม งานในระยะหลังพบว่าสมมติฐานนี้ไม่ค่อยเป็นจริง และการแปลงชั้นกลับเป็นร้อยละทำให้ค่าประมาณคลาดเคลื่อนได้ โดยเฉพาะช่วงกลางของสเกล
+สเกลประเมิน severity ที่แบ่งร้อยละ 0–100 เป็น 12 ชั้น โดยช่วงชั้นแคบที่ปลายทั้งสองข้างและกว้างที่ร้อยละ 50 อาศัยสมมติฐานว่าสายตามนุษย์แยกความแตกต่างได้ตามหลักลอการิทึม งานในระยะหลังพบว่าสมมติฐานนี้ไม่ค่อยเป็นจริง และการแปลงชั้นกลับเป็นร้อยละทำให้ค่าประมาณคลาดเคลื่อนได้ โดยเฉพาะช่วงกลางของสเกล
 </dd>
 <dt><span id="gl-host-growth-dilution"><strong>host growth dilution</strong></span></dt>
 <dd>
@@ -1225,7 +1225,7 @@ resistance ที่ไม่จำเพาะกับ race ของเชื
 <em>คำไทยใกล้เคียง:</em> ประสิทธิภาพการติดเชื้อ
 </dd>
 <dd>
-สัดส่วนของหน่วยเชื้อที่ตกบนพืชแล้วทำให้เกิดแผลได้สำเร็จ เช่น จากสปอร์ 100 สปอร์ที่ตกบนใบ เกิดแผล 5 แผล infection efficiency เท่ากับ 0.05 ขึ้นกับresistance ของพันธุ์ ระยะเวลาที่ใบเปียก และอุณหภูมิ เป็นองค์ประกอบหนึ่งของ aggressiveness และresistance เชิงปริมาณ
+สัดส่วนของหน่วยเชื้อที่ตกบนพืชแล้วทำให้เกิดแผลได้สำเร็จ เช่น จากสปอร์ 100 สปอร์ที่ตกบนใบ เกิดแผล 5 แผล infection efficiency เท่ากับ 0.05 ขึ้นกับ resistance ของพันธุ์ ระยะเวลาที่ใบเปียก และอุณหภูมิ เป็นองค์ประกอบหนึ่งของ aggressiveness และ resistance เชิงปริมาณ
 </dd>
 <dt><span id="gl-infectious-period"><strong>infectious period</strong></span></dt>
 <dd>
@@ -1234,12 +1234,19 @@ resistance ที่ไม่จำเพาะกับ race ของเชื
 <dd>
 ช่วงเวลาตั้งแต่หน่วยเป็นโรคเริ่มสร้างหน่วยติดเชื้อจนหยุดสร้าง หลังจากนั้นหน่วยนั้นอยู่ในสถานะ <a href="#gl-removed">removed</a> infectious period ที่ยาวขึ้นทำให้หน่วยเป็นโรคแต่ละหน่วยก่อการติดเชื้อรุ่นใหม่ได้มากขึ้น จึงเพิ่ม <span class="math inline">\(R_0\)</span>
 </dd>
+<dt><span id="gl-infectious-unit"><strong>infectious unit</strong></span></dt>
+<dd>
+<em>คำไทยในเล่ม:</em> หน่วยติดเชื้อ
+</dd>
+<dd>
+หน่วยของเชื้อที่หน่วยเป็นโรคสร้างขึ้น และทำให้หน่วยพืชอื่นติดเชื้อได้ เช่น สปอร์ของเชื้อรา เซลล์แบคทีเรียในหยดน้ำ หรือแมลงพาหะที่มีเชื้อ ในโมเดลการระบาด จำนวนหน่วยติดเชื้อที่สร้างต่อวันคูณด้วย infection efficiency ได้เป็นจำนวนการติดเชื้อใหม่
+</dd>
 <dt><span id="gl-interrater"><strong>interrater agreement</strong></span></dt>
 <dd>
 <em>คำไทยในเล่ม:</em> ความสอดคล้องระหว่างผู้ประเมิน
 </dd>
 <dd>
-ความตรงกันของการให้คะแนนหรือการวัดระดับโรคระหว่างผู้ประเมินต่างคนกัน เมื่อประเมินตัวอย่างชุดเดียวกันภายใต้สภาพเดียวกัน วัดได้ด้วยสมการถดถอยเชิงเส้น แผนภาพ Bland-Altman และ Lin’s concordance correlation coefficient (<a href="25-intrarater-interrater-agreement.html" class="quarto-xref"><span>Chapter 24</span></a>)
+ความตรงกันของการให้คะแนนหรือการวัดระดับโรคระหว่างผู้ประเมินต่างคนกัน เมื่อประเมินตัวอย่างชุดเดียวกันภายใต้สภาพเดียวกัน วัดได้ด้วยสมการถดถอยเชิงเส้น แผนภาพ Bland–Altman และ Lin’s concordance correlation coefficient (<a href="25-intrarater-interrater-agreement.html" class="quarto-xref"><span>Chapter 24</span></a>)
 </dd>
 <dt><span id="gl-intrarater"><strong>intrarater agreement</strong></span></dt>
 <dd>
@@ -1247,13 +1254,6 @@ resistance ที่ไม่จำเพาะกับ race ของเชื
 </dd>
 <dd>
 ความสามารถในการประเมินซ้ำของผู้ประเมินคนเดิมในการให้ค่าที่ตรงกันเมื่อประเมินตัวอย่างชุดเดิมในเวลาต่างกัน (repeatability / test-retest reliability) (<a href="25-intrarater-interrater-agreement.html" class="quarto-xref"><span>Chapter 24</span></a>)
-</dd>
-<dt><span id="gl-infectious-unit"><strong>infectious unit</strong></span></dt>
-<dd>
-<em>คำไทยในเล่ม:</em> หน่วยติดเชื้อ
-</dd>
-<dd>
-หน่วยของเชื้อที่หน่วยเป็นโรคสร้างขึ้น และทำให้หน่วยพืชอื่นติดเชื้อได้ เช่น สปอร์ของเชื้อรา เซลล์แบคทีเรียในหยดน้ำ หรือแมลงพาหะที่มีเชื้อ ในโมเดลการระบาด จำนวนหน่วยติดเชื้อที่สร้างต่อวันคูณด้วย infection efficiency ได้เป็นจำนวนการติดเชื้อใหม่
 </dd>
 <dt><span id="gl-injury"><strong>injury</strong></span></dt>
 <dd>
@@ -1373,14 +1373,14 @@ resistance ที่ไม่จำเพาะกับ race ของเชื
 <em>คำไทยใกล้เคียง:</em> ระยะแฝง (เล่มนี้ใช้ latent period, สัญลักษณ์ <span class="math inline">\(p\)</span>)
 </dd>
 <dd>
-ช่วงเวลาตั้งแต่เชื้อเริ่มกระบวนการติดเชื้อจนหน่วยเป็นโรคเริ่มสร้างหน่วยติดเชื้อ เช่น จากสปอร์ตกบนใบจนแผลเริ่มสร้างสปอร์รุ่นใหม่ เป็นพารามิเตอร์ที่สำคัญที่สุดตัวหนึ่งของโรคหลายวงจร เพราะกำหนดว่าในหนึ่งฤดูมีการติดเชื้อได้กี่รอบ latent period ที่ยาวขึ้นเป็นองค์ประกอบหลักของresistance เชิงปริมาณ ต่างจาก <a href="#gl-incubation-period">incubation period</a> ที่นับถึงเมื่อเห็นอาการ
+ช่วงเวลาตั้งแต่เชื้อเริ่มกระบวนการติดเชื้อจนหน่วยเป็นโรคเริ่มสร้างหน่วยติดเชื้อ เช่น จากสปอร์ตกบนใบจนแผลเริ่มสร้างสปอร์รุ่นใหม่ เป็นพารามิเตอร์ที่สำคัญที่สุดตัวหนึ่งของโรคหลายวงจร เพราะกำหนดว่าในหนึ่งฤดูมีการติดเชื้อได้กี่รอบ latent period ที่ยาวขึ้นเป็นองค์ประกอบหลักของ resistance เชิงปริมาณ ต่างจาก <a href="#gl-incubation-period">incubation period</a> ที่นับถึงเมื่อเห็นอาการ
 </dd>
 <dt><span id="gl-lefkovitch"><strong>Lefkovitch matrix</strong></span></dt>
 <dd>
-<em>คำไทยในเล่ม:</em> เมทริกซ์เลฟโควิชต์
+<em>คำไทยในเล่ม:</em> เมทริกซ์เลฟโควิช
 </dd>
 <dd>
-แบบจำลองเมทริกซ์ประชากรศาสตร์ที่จัดจำแนกสิ่งมีชีวิตตามระยะการเติบโต ขนาด หรือสถานะโรค แทนการใช้อายุ ค่าไอเกนเด่น (dominant eigenvalue; <span class="math inline">\(\lambda\)</span>) บอกอัตราการเพิ่มของประชากร และเวกเตอร์ไอเกนบอกโครงสร้างประชากรที่เสถียรและมูลค่าการสืบพันธุ์ (<a href="22-natural-plant-populations.html" class="quarto-xref"><span>Chapter 21</span></a>)
+โมเดลเมทริกซ์ประชากรศาสตร์ที่จัดจำแนกสิ่งมีชีวิตตามระยะการเติบโต ขนาด หรือสถานะโรค แทนการใช้อายุ ค่าไอเกนเด่น (dominant eigenvalue; <span class="math inline">\(\lambda\)</span>) บอกอัตราการเพิ่มของประชากร และเวกเตอร์ไอเกนบอกโครงสร้างประชากรที่เสถียรและมูลค่าการสืบพันธุ์ (<a href="22-natural-plant-populations.html" class="quarto-xref"><span>Chapter 21</span></a>)
 </dd>
 <dt><span id="gl-likelihood-ratio"><strong>likelihood ratio</strong></span></dt>
 <dd>
@@ -1448,7 +1448,7 @@ resistance ที่ไม่จำเพาะกับ race ของเชื
 <em>คำไทยใกล้เคียง:</em> (เล่มนี้ใช้ Metropolis algorithm)
 </dd>
 <dd>
-MCMC แบบหนึ่งที่เสนอค่าพารามิเตอร์ใหม่ด้วยการสุ่มรอบค่าปัจจุบัน แล้วยอมรับค่าใหม่ด้วยความน่าจะเป็นเท่ากับอัตราส่วนของ posterior ที่ค่าใหม่ต่อค่าเดิม (ไม่เกิน 1) ใช้ได้กับแบบจำลองที่ไม่มี full conditional รูปปิด เช่น logistic regression ประสิทธิภาพขึ้นกับขนาดก้าวของค่าเสนอ (<a href="15-bayesian-methods.html#sec-bayes2-ex2" class="quarto-xref"><span>Section 15.3</span></a>)
+MCMC แบบหนึ่งที่เสนอค่าพารามิเตอร์ใหม่ด้วยการสุ่มรอบค่าปัจจุบัน แล้วยอมรับค่าใหม่ด้วยความน่าจะเป็นเท่ากับอัตราส่วนของ posterior ที่ค่าใหม่ต่อค่าเดิม (ไม่เกิน 1) ใช้ได้กับโมเดลที่ไม่มี full conditional รูปปิด เช่น logistic regression ประสิทธิภาพขึ้นกับขนาดก้าวของค่าเสนอ (<a href="15-bayesian-methods.html#sec-bayes2-ex2" class="quarto-xref"><span>Section 15.3</span></a>)
 </dd>
 <dt><span id="gl-microplot"><strong>microplot</strong></span></dt>
 <dd>
@@ -1603,7 +1603,7 @@ MCMC แบบหนึ่งที่เสนอค่าพารามิเ
 <em>คำไทยใกล้เคียง:</em> ระนาบเฟส (เล่มนี้ใช้ phase plane)
 </dd>
 <dd>
-กราฟที่วางตัวแปรสถานะตัวหนึ่งบนแกนนอนและอีกตัวบนแกนตั้ง แต่ละจุดคือคู่ค่าที่เกิดพร้อมกัน ณ เวลาหนึ่ง บอกว่าคู่ค่าใดเกิดร่วมกันแต่ไม่บอกว่าเกิดเมื่อใด จึงใช้คู่กับกราฟอนุกรมเวลา (<a href="06-chaotic-dynamics.html" class="quarto-xref"><span>Chapter 6</span></a>)
+กราฟที่วางตัวแปรสถานะตัวหนึ่งบนแกนนอนและอีกตัวแปรบนแกนตั้ง แต่ละจุดคือคู่ค่าที่เกิดพร้อมกัน ณ เวลาหนึ่ง บอกว่าคู่ค่าใดเกิดร่วมกันแต่ไม่บอกว่าเกิดเมื่อใด จึงใช้คู่กับกราฟอนุกรมเวลา (<a href="06-chaotic-dynamics.html" class="quarto-xref"><span>Chapter 6</span></a>)
 </dd>
 <dt><span id="gl-poisson"><strong>Poisson distribution</strong></span></dt>
 <dd>
@@ -1659,7 +1659,7 @@ MCMC แบบหนึ่งที่เสนอค่าพารามิเ
 <em>คำไทยในเล่ม:</em> ความน่าจะเป็นก่อน
 </dd>
 <dd>
-ความน่าจะเป็นที่ต้องจัดการโรคก่อนนำผลของระบบพยากรณ์มาพิจารณา มักประมาณจากความถี่ในอดีตว่ากี่ปีหรือกี่แปลงที่โรคถึงเกณฑ์ เป็นตัวกำหนดสำคัญของ PPV และ NPV ระบบพยากรณ์ตัวเดียวกันจึงมีประโยชน์ไม่เท่ากันในพื้นที่ที่ prior ต่างกัน
+ความน่าจะเป็นที่ต้องจัดการโรคก่อนนำผลของระบบพยากรณ์มาพิจารณา มักประมาณจากความถี่ในอดีตว่ากี่ปีหรือกี่แปลงที่โรคถึงเกณฑ์ เป็นตัวกำหนดสำคัญของ PPV และ NPV ระบบพยากรณ์เดียวกันจึงมีประโยชน์ไม่เท่ากันในพื้นที่ที่ prior ต่างกัน
 </dd>
 <dt><span id="gl-propagule"><strong>propagule</strong></span></dt>
 <dd>
@@ -1673,7 +1673,7 @@ MCMC แบบหนึ่งที่เสนอค่าพารามิเ
 <em>คำไทยใกล้เคียง:</em> แบบจำลองความเสี่ยงเป็นสัดส่วน (เล่มนี้ใช้ PH model หรือ Cox model)
 </dd>
 <dd>
-แบบจำลองของ survival analysis ที่สมมติว่าตัวแปรอิสระคูณ hazard ด้วยค่าคงที่ตลอดเวลา โดยไม่ต้องระบุรูปของ baseline hazard <span class="math inline">\(e^{\beta}\)</span> คือ hazard ratio ต้องตรวจข้อสมมติว่า hazard ratio คงที่ตามเวลา (<a href="16-survival-analysis.html#sec-aft-ph" class="quarto-xref"><span>Section 16.5</span></a>)
+โมเดลของ survival analysis ที่สมมติว่าตัวแปรอิสระคูณ hazard ด้วยค่าคงที่ตลอดเวลา โดยไม่ต้องระบุรูปของ baseline hazard <span class="math inline">\(e^{\beta}\)</span> คือ hazard ratio ต้องตรวจข้อสมมติว่า hazard ratio คงที่ตามเวลา (<a href="16-survival-analysis.html#sec-aft-ph" class="quarto-xref"><span>Section 16.5</span></a>)
 </dd>
 </dl>
 </section>
@@ -1685,7 +1685,7 @@ MCMC แบบหนึ่งที่เสนอค่าพารามิเ
 <em>คำไทยในเล่ม:</em> ควอแดรต
 </dd>
 <dd>
-กรอบหรือหน่วยพื้นที่ขนาดคงที่ที่ใช้เป็นหน่วยสุ่มในแปลง เช่น กรอบ 1 × 1 เมตร หรือกลุ่มกอข้าวจำนวนเท่ากัน ข้อมูลโรคในแต่ละควอแดรตใช้วิเคราะห์spatial pattern ขนาดควอแดรตมีผลต่อผลการวิเคราะห์ โรคที่เกาะกลุ่มเป็นหย่อมเล็กอาจดูเหมือนเกิดแบบสุ่มเมื่อใช้ควอแดรตใหญ่เกินไป
+กรอบหรือหน่วยพื้นที่ขนาดคงที่ที่ใช้เป็นหน่วยสุ่มในแปลง เช่น กรอบ 1 × 1 เมตร หรือกลุ่มกอข้าวจำนวนเท่ากัน ข้อมูลโรคในแต่ละควอแดรตใช้วิเคราะห์ spatial pattern ขนาดควอแดรตมีผลต่อผลการวิเคราะห์ โรคที่เกาะกลุ่มเป็นหย่อมเล็กอาจดูเหมือนเกิดแบบสุ่มเมื่อใช้ควอแดรตใหญ่เกินไป
 </dd>
 </dl>
 </section>
@@ -1734,13 +1734,6 @@ MCMC แบบหนึ่งที่เสนอค่าพารามิเ
 <dd>
 พารามิเตอร์ของโมเดลการพัฒนาของโรคที่กำหนดความเร็วของการระบาด เช่น <span class="math inline">\(r_E\)</span>, <span class="math inline">\(r_M\)</span>, <span class="math inline">\(r_L\)</span> และ <span class="math inline">\(r_G\)</span> ของโมเดลเอกซ์โพเนนเชียล โมโนโมเลกุลาร์ โลจิสติก และ Gompertz ตามลำดับ ค่าจากโมเดลต่างกันเทียบกันตรง ๆ ไม่ได้ เพราะความหมายเชิงตัวเลขต่างกัน จะเทียบอัตราได้เมื่อใช้โมเดลเดียวกันเท่านั้น
 </dd>
-<dt><span id="gl-reliability-ratio"><strong>reliability ratio (<span class="math inline">\(\lambda_{rel}\)</span>)</strong></span></dt>
-<dd>
-<em>คำไทยใกล้เคียง:</em> อัตราส่วนความเชื่อถือได้
-</dd>
-<dd>
-สัดส่วนระหว่างความแปรปรวนที่แท้จริงต่อความแปรปรวนที่สังเกตได้ของตัวแปรต้น <span class="math inline">\(\lambda_{rel} = \text{Var}(X_{true})/\text{Var}(X_{obs})\)</span> ใช้ปรับแก้ค่าความชันของสมการถดถอยเมื่อตัวแปรต้นมีความคลาดเคลื่อนในการวัด เพื่อแก้ปัญหา attenuation bias (<span class="math inline">\(b_{true} = b_{estimated} / \lambda_{rel}\)</span>) (<a href="26-yield-loss-estimation.html" class="quarto-xref"><span>Chapter 25</span></a>)
-</dd>
 <dt><span id="gl-relative-rate"><strong>relative rate</strong></span></dt>
 <dd>
 <em>คำไทยในเล่ม:</em> อัตราสัมพัทธ์
@@ -1755,6 +1748,13 @@ MCMC แบบหนึ่งที่เสนอค่าพารามิเ
 <dd>
 ความสอดคล้องของผลประเมินเมื่อประเมินซ้ำ ทั้งระหว่างผู้ประเมินต่างคน (inter-rater reliability) และผู้ประเมินคนเดิมต่างครั้ง (intra-rater reliability) วัดด้วยสถิติ เช่น intraclass correlation coefficient หรือ concordance correlation coefficient reliability สูงไม่ได้รับรองว่าค่าตรงกับความจริง ถ้าทุกคนเอนเอียงไปทางเดียวกัน
 </dd>
+<dt><span id="gl-reliability-ratio"><strong>reliability ratio (<span class="math inline">\(\lambda_{rel}\)</span>)</strong></span></dt>
+<dd>
+<em>คำไทยใกล้เคียง:</em> อัตราส่วนความเชื่อถือได้
+</dd>
+<dd>
+สัดส่วนระหว่างความแปรปรวนที่แท้จริงต่อความแปรปรวนที่สังเกตได้ของตัวแปรต้น <span class="math inline">\(\lambda_{rel} = \text{Var}(X_{true})/\text{Var}(X_{obs})\)</span> ใช้ปรับแก้ค่าความชันของสมการถดถอยเมื่อตัวแปรต้นมีความคลาดเคลื่อนในการวัด เพื่อแก้ปัญหา attenuation bias (<span class="math inline">\(b_{true} = b_{estimated} / \lambda_{rel}\)</span>) (<a href="26-yield-loss-estimation.html" class="quarto-xref"><span>Chapter 25</span></a>)
+</dd>
 <dt><span id="gl-removed"><strong>removed</strong></span></dt>
 <dd>
 <em>คำไทยใกล้เคียง:</em> สถานะหยุดแพร่เชื้อ
@@ -1767,7 +1767,7 @@ MCMC แบบหนึ่งที่เสนอค่าพารามิเ
 <em>คำไทยใกล้เคียง:</em> ความต้านทาน (เล่มนี้ใช้ resistance)
 </dd>
 <dd>
-ความสามารถของพืชในการจำกัดการเข้าทำลายหรือการเพิ่มจำนวนของเชื้อ ทำให้ระดับโรคต่ำกว่าพันธุ์อ่อนแอ อาจเป็นresistance เชิงคุณภาพจากยีน <em>R</em> ยีนเดียว หรือresistance เชิงปริมาณที่ลดอัตราการเพิ่มของโรค ต่างจาก <a href="#gl-tolerance">tolerance</a> ที่ระดับโรคไม่ต่ำลง แต่ผลผลิตลดน้อยกว่า
+ความสามารถของพืชในการจำกัดการเข้าทำลายหรือการเพิ่มจำนวนของเชื้อ ทำให้ระดับโรคต่ำกว่าพันธุ์อ่อนแอ อาจเป็น resistance เชิงคุณภาพจากยีน <em>R</em> ยีนเดียว หรือ resistance เชิงปริมาณที่ลดอัตราการเพิ่มของโรค ต่างจาก <a href="#gl-tolerance">tolerance</a> ที่ระดับโรคไม่ต่ำลง แต่ผลผลิตลดน้อยกว่า
 </dd>
 <dt><span id="gl-return-map"><strong>return map</strong></span></dt>
 <dd>
@@ -1800,14 +1800,14 @@ MCMC แบบหนึ่งที่เสนอค่าพารามิเ
 <em>คำไทยใกล้เคียง:</em> การวิเคราะห์เชิงพื้นที่ด้วยดัชนีระยะทาง (เล่มนี้ใช้ SADIE)
 </dd>
 <dd>
-ย่อจาก spatial analysis by distance indices คือวิธีวิเคราะห์spatial pattern จากระยะทางรวมที่ต้องย้ายหน่วยเพื่อให้ทุกจุดมีค่าเท่ากัน เทียบกับระยะทางเมื่อสุ่มสลับตำแหน่ง ดัชนี <span class="math inline">\(I_a\)</span> มากกว่า 1 แปลว่าเกาะกลุ่ม ใช้ตำแหน่งจริงของจุดเก็บตัวอย่าง และระบุได้ว่าตรงไหนเป็นหย่อมโรค (patch) และตรงไหนเป็นช่องว่าง (gap)
+ย่อจาก spatial analysis by distance indices คือวิธีวิเคราะห์ spatial pattern จากระยะทางรวมที่ต้องย้ายหน่วยเพื่อให้ทุกจุดมีค่าเท่ากัน เทียบกับระยะทางเมื่อสุ่มสลับตำแหน่ง ดัชนี <span class="math inline">\(I_a\)</span> มากกว่า 1 แปลว่าเกาะกลุ่ม ใช้ตำแหน่งจริงของจุดเก็บตัวอย่าง และระบุได้ว่าบริเวณใดเป็นหย่อมโรค (patch) และบริเวณใดเป็นช่องว่าง (gap)
 </dd>
 <dt><span id="gl-sampling-design"><strong>sampling design</strong></span></dt>
 <dd>
 <em>คำไทยในเล่ม:</em> แผนการสุ่มตัวอย่าง
 </dd>
 <dd>
-วิธีเลือกหน่วยสุ่มจากประชากร เช่น การสุ่มอย่างง่าย การสุ่มแบบชั้นภูมิ การสุ่มแบบกลุ่ม และการสุ่มแบบมีระบบ แผนที่ต่างกันให้ค่าประมาณที่มี precision ต่างกันที่ต้นทุนเท่ากัน การเลือกแผนจึงต้องคิดถึงspatial pattern ของโรคและแรงงานที่มี
+วิธีเลือกหน่วยสุ่มจากประชากร เช่น การสุ่มอย่างง่าย การสุ่มแบบชั้นภูมิ การสุ่มแบบกลุ่ม และการสุ่มแบบมีระบบ แผนที่ต่างกันให้ค่าประมาณที่มี precision ต่างกันที่ต้นทุนเท่ากัน การเลือกแผนจึงต้องคิดถึง spatial pattern ของโรคและแรงงานที่มี
 </dd>
 <dt><span id="gl-sampling-unit"><strong>sampling unit</strong></span></dt>
 <dd>
@@ -1898,7 +1898,7 @@ MCMC แบบหนึ่งที่เสนอค่าพารามิเ
 <em>คำไทยใกล้เคียง:</em> ขอบเขตจากการจำลอง (เล่มนี้ใช้ simulation envelope)
 </dd>
 <dd>
-ช่วงระหว่างค่าต่ำสุดและสูงสุดของสถิติ (เช่น <span class="math inline">\(L(r)\)</span> หรือ <span class="math inline">\(g(r)\)</span>) จากรูปแบบที่จำลองภายใต้สมมติฐานว่าง <span class="math inline">\(k\)</span> ครั้ง ถ้าค่าของข้อมูลจริงอยู่นอก envelope ที่ระยะหนึ่ง ถือว่าเบี่ยงจากสมมติฐานว่างที่ระยะนั้นด้วยระดับนัยสำคัญ <span class="math inline">\(1/(k+1)\)</span> ต่อด้าน ระดับนี้ใช้ได้กับระยะเดียวที่กำหนดไว้ล่วงหน้า ไม่ใช่การทดสอบรวมทุกระยะ (<a href="08-distance-based-point-patterns.html#sec-nearest-neighbor" class="quarto-xref"><span>Section 8.3</span></a>)
+ช่วงระหว่างค่าต่ำสุดและสูงสุดของสถิติ (เช่น <span class="math inline">\(L(r)\)</span> หรือ <span class="math inline">\(g(r)\)</span>) จากรูปแบบที่จำลองภายใต้สมมติฐานว่าง <span class="math inline">\(k\)</span> ครั้ง ถ้าค่าของข้อมูลจริงอยู่นอก envelope ที่ระยะหนึ่ง ถือว่าเบี่ยงเบนจากสมมติฐานว่างที่ระยะนั้นด้วยระดับนัยสำคัญ <span class="math inline">\(1/(k+1)\)</span> ต่อด้าน ระดับนี้ใช้ได้กับระยะเดียวที่กำหนดไว้ล่วงหน้า ไม่ใช่การทดสอบรวมทุกระยะ (<a href="08-distance-based-point-patterns.html#sec-nearest-neighbor" class="quarto-xref"><span>Section 8.3</span></a>)
 </dd>
 <dt><span id="gl-single-point-model"><strong>single-point model</strong></span></dt>
 <dd>

@@ -597,7 +597,7 @@ window.Quarto = {
   <ul>
 <li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
   <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">31.1</span> บทนำ</a></li>
-  <li><a href="#sec-logistic-classification" id="toc-sec-logistic-classification" class="nav-link" data-scroll-target="#sec-logistic-classification"><span class="header-section-number">31.2</span> การถดถอยลอจิสติกและการจำแนกด้วยเกณฑ์ <span class="math inline">\(p_T\)</span></a></li>
+  <li><a href="#sec-logistic-classification" id="toc-sec-logistic-classification" class="nav-link" data-scroll-target="#sec-logistic-classification"><span class="header-section-number">31.2</span> การถดถอยโลจิสติกและการจำแนกด้วยเกณฑ์ <span class="math inline">\(p_T\)</span></a></li>
   <li>
 <a href="#sec-expected-cost" id="toc-sec-expected-cost" class="nav-link" data-scroll-target="#sec-expected-cost"><span class="header-section-number">31.3</span> ต้นทุนคาดหมาย</a>
   <ul class="collapse">
@@ -628,10 +628,10 @@ window.Quarto = {
      ต้นฉบับใช้ SAS กับไฟล์ FHB data set.xlsx และ Excel Solver ไฟล์ข้อมูลไม่มีในมือ ในเล่มนี้จำลองข้อมูลและคำนวณด้วย R
      พี่ต้นข้าว (22 พ.ย. 2026): ใช้ข้อสมมติของต้นฉบับว่า C_TP = C_TN = 0 ทำให้ cost ratio = C_FP / C_FN ตรงตามนิยาม
      (ร่างก่อนหน้าตั้ง C_TP = ค่าพ่นสาร แต่ยังเรียก cost ratio ว่า 0.25 และ 0.50 ซึ่งไม่ตรงนิยาม) ตัวเลขทุกตัวคำนวณจากโค้ด --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
-<p>บทนี้ใช้ <code>tidyverse</code> หาเกณฑ์ความน่าจะเป็นที่เหมาะสม (optimal threshold probability; <span class="math inline">\(p_T\)</span>) สำหรับตัดสินใจจากระบบพยากรณ์โรค โดยรวม accuracy ของการพยากรณ์เข้ากับต้นทุนของการตัดสินใจผิด ต้นฉบับใช้ SAS และ Excel Solver กับข้อมูลโรค Fusarium head blight ของข้าวสาลี ซึ่งเราไม่มีไฟล์ จึงจำลองข้อมูลและเขียนการคำนวณทั้งหมดด้วย R</p>
+<p>บทนี้ใช้ <code>tidyverse</code> หาเกณฑ์ความน่าจะเป็นที่เหมาะสม (optimal threshold probability; <span class="math inline">\(p_T\)</span>) สำหรับตัดสินใจจากระบบพยากรณ์โรค โดยรวม accuracy ของการพยากรณ์เข้ากับต้นทุนของการตัดสินใจผิด ต้นฉบับใช้ SAS และ Excel Solver กับข้อมูลโรค Fusarium head blight ของข้าวสาลี ซึ่งไม่มีไฟล์ข้อมูลต้นฉบับเผยแพร่ จึงจำลองข้อมูลและเขียนการคำนวณทั้งหมดด้วย R</p>
 <p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
 <ul>
-<li>ใช้การถดถอยลอจิสติก (logistic regression) เป็นตัวพยากรณ์ความเสี่ยงของโรค และจำแนกกรณีด้วยเกณฑ์ <span class="math inline">\(p_T\)</span>
+<li>ใช้การถดถอยโลจิสติก (logistic regression) เป็นตัวพยากรณ์ความเสี่ยงของโรค และจำแนกกรณีด้วยเกณฑ์ <span class="math inline">\(p_T\)</span>
 </li>
 <li>อธิบายการแลกเปลี่ยนระหว่าง sensitivity กับ specificity เมื่อเปลี่ยน <span class="math inline">\(p_T\)</span>
 </li>
@@ -640,7 +640,7 @@ window.Quarto = {
 <li>เปรียบเทียบการใช้ตัวพยากรณ์กับการพ่นทุกครั้ง (treat all) และการไม่พ่นเลย (treat never)</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="31.1"><h2 data-number="31.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">31.1</span> บทนำ</h2>
-<p>ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค (<span class="math inline">\(p\)</span>; 0 ถึง 1) ไม่ใช่คำตอบว่าใช่หรือไม่ใช่ ตัวอย่างคือแบบจำลองการถดถอยลอจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู <span class="citation" data-cites="dewolf2003">(<a href="references.html#ref-dewolf2003" role="doc-biblioref">De Wolf et al. 2003</a>)</span> ข้อมูลที่ใช้สร้างแบบจำลองแบบนี้แบ่งเป็น “กรณี” (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ “กรณีควบคุม” (controls) คือกรณีที่ไม่เป็นเช่นนั้น ตาราง <span class="math inline">\(2 \times 2\)</span>, sensitivity, specificity และ ROC curve ที่ใช้ในบทนี้อธิบายไว้แล้วใน <a href="31-binary-decision-risk-indicators.html#sec-confusion-matrix" class="quarto-xref"><span>Section 30.2</span></a> และ <a href="31-binary-decision-risk-indicators.html#sec-roc-analysis" class="quarto-xref"><span>Section 30.5</span></a> สถานะของแต่ละกรณีรู้แล้วและไม่ขึ้นกับ <span class="math inline">\(p_T\)</span></p>
+<p>ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค (<span class="math inline">\(p\)</span>; 0 ถึง 1) ไม่ใช่คำตอบแบบสองสถานะ (ใช่หรือไม่ใช่) ตัวอย่างคือโมเดลการถดถอยโลจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู <span class="citation" data-cites="dewolf2003">(<a href="references.html#ref-dewolf2003" role="doc-biblioref">De Wolf et al. 2003</a>)</span> ข้อมูลที่ใช้สร้างโมเดลแบบนี้แบ่งเป็น “กรณี” (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ “กรณีควบคุม” (controls) คือกรณีที่ไม่เป็นเช่นนั้น ตาราง <span class="math inline">\(2 \times 2\)</span>, sensitivity, specificity และ ROC curve ที่ใช้ในบทนี้อธิบายไว้แล้วใน <a href="31-binary-decision-risk-indicators.html#sec-confusion-matrix" class="quarto-xref"><span>Section 30.2</span></a> และ <a href="31-binary-decision-risk-indicators.html#sec-roc-analysis" class="quarto-xref"><span>Section 30.5</span></a> สถานะการเกิดโรคจริงของแต่ละแปลงทราบอยู่แล้วและไม่ขึ้นกับเกณฑ์ <span class="math inline">\(p_T\)</span></p>
 <div class="no-row-height column-margin column-container"></div><p>คำถามในทางปฏิบัติคือ ความน่าจะเป็นเท่าใดจึงควรตัดสินใจพ่นสาร เกณฑ์ <span class="math inline">\(p_T = 0.5\)</span> เป็นเพียงทางเลือกหนึ่ง และมักไม่ใช่ทางเลือกที่ดีที่สุด <span class="citation" data-cites="madden2006 gent2015">(<a href="references.html#ref-madden2006" role="doc-biblioref">Madden 2006</a>; <a href="references.html#ref-gent2015" role="doc-biblioref">Gent and Turechek 2015</a>)</span> ผลลบเท็จ (ไม่พ่นแล้วโรคระบาด) มักมีต้นทุนสูงกว่าผลบวกเท็จ (พ่นโดยไม่จำเป็น) ถ้าเป็นเช่นนั้น เราควรเลือก <span class="math inline">\(p_T\)</span> ที่ให้ sensitivity สูงขึ้น โดยยอมให้ specificity ลดลง ซึ่งหมายถึง <span class="math inline">\(p_T\)</span> ที่ต่ำลง</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -648,7 +648,7 @@ window.Quarto = {
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-logistic-classification" class="level2 page-columns page-full" data-number="31.2"><h2 data-number="31.2" class="anchored" data-anchor-id="sec-logistic-classification">
-<span class="header-section-number">31.2</span> การถดถอยลอจิสติกและการจำแนกด้วยเกณฑ์ <span class="math inline">\(p_T\)</span>
+<span class="header-section-number">31.2</span> การถดถอยโลจิสติกและการจำแนกด้วยเกณฑ์ <span class="math inline">\(p_T\)</span>
 </h2>
 <p><span id="eq-logistic-risk"><span class="math display">\[
 \operatorname{logit}(p) = \ln\left(\frac{p}{1 - p}\right) = \beta_0 + \beta_1 x \quad \Longrightarrow \quad p = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x)}}
@@ -670,7 +670,11 @@ window.Quarto = {
 <span><span class="va">prevalence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">fhb_df</span><span class="op">$</span><span class="va">status</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">mod_fhb</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">mod_fhb</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/rownames.html">rownames_to_column</a></span><span class="op">(</span><span class="st">"Term"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>`Pr(&gt;|z|)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">`Pr(&gt;|z|)`</span> <span class="op">&lt;</span> <span class="fl">0.0001</span>, <span class="st">"&lt; 0.0001"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.4f"</span>, <span class="va">`Pr(&gt;|z|)`</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-logistic" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;31.1: Logistic regression predicting a severe epidemic from hours of high relative humidity (simulated data, 200 fields).
@@ -678,11 +682,11 @@ window.Quarto = {
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
-<th style="text-align: left;"></th>
+<th style="text-align: left;">Term</th>
 <th style="text-align: right;">Estimate</th>
 <th style="text-align: right;">Std. Error</th>
 <th style="text-align: right;">z value</th>
-<th style="text-align: right;">Pr(&gt;|z|)</th>
+<th style="text-align: left;">Pr(&gt;|z|)</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -690,14 +694,14 @@ window.Quarto = {
 <td style="text-align: right;">-2.2897</td>
 <td style="text-align: right;">0.4712</td>
 <td style="text-align: right;">-4.8589</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">&lt; 0.0001</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">rh_hours</td>
 <td style="text-align: right;">0.0617</td>
 <td style="text-align: right;">0.0129</td>
 <td style="text-align: right;">4.7681</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">&lt; 0.0001</td>
 </tr>
 </tbody>
 </table>
@@ -723,11 +727,12 @@ window.Quarto = {
 <span><span class="va">pt_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.99</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
 <span><span class="va">roc_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html">map_dfr</a></span><span class="op">(</span><span class="va">pt_grid</span>, <span class="va">classify_at</span><span class="op">)</span></span>
 <span><span class="va">best_j</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">roc_df</span>, <span class="va">Youden_J</span>, n <span class="op">=</span> <span class="fl">1</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="va">pt_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">roc_df</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">pT</span>, <span class="fl">2</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.8</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">pt_row</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">roc_df</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">pT</span> <span class="op">-</span> <span class="va">x</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-9</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">pt_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">roc_df</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">pT</span>, <span class="fl">2</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.8</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">pt_table</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pt_table</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename_with</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_replace.html">str_replace_all</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"_"</span>, <span class="st">" "</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-varying-pt" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-varying-pt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;31.2: Sensitivity, specificity, numbers of false positives (FP) and false negatives (FN), and Youden’s index J at different threshold probabilities (simulated data).
@@ -740,7 +745,7 @@ window.Quarto = {
 <th style="text-align: right;">Specificity</th>
 <th style="text-align: right;">FP</th>
 <th style="text-align: right;">FN</th>
-<th style="text-align: right;">Youden_J</th>
+<th style="text-align: right;">Youden J</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -874,16 +879,16 @@ p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
 <span>    cost_treat_all <span class="op">=</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">prevalence</span><span class="op">)</span> <span class="op">*</span> <span class="va">c_fp</span>,</span>
 <span>    cost_treat_never <span class="op">=</span> <span class="va">prevalence</span> <span class="op">*</span> <span class="va">c_fn</span>,</span>
 <span>    Scenario <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"CR = %.2f (C_FP = %d, C_FN = %d USD/ha)"</span>, <span class="va">c_fp</span> <span class="op">/</span> <span class="va">c_fn</span>, <span class="va">c_fp</span>, <span class="va">c_fn</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">cfp</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">scenarios</span>, <span class="va">c_fp</span> <span class="op">==</span> <span class="va">cfp</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">Scenario</span>, <span class="va">pT_opt</span>, <span class="va">pT_theory</span>, <span class="va">cost_opt</span>, <span class="va">cost_treat_all</span>, <span class="va">cost_treat_never</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename_with</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_replace.html">str_replace_all</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"_"</span>, <span class="st">" "</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-cost-opt" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cost-opt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;31.3: Threshold probability minimizing expected cost (pT_opt), its theoretical value CR / (1 + CR), and expected costs per hectare of using the predictor at pT_opt, treating every field, and never treating (simulated data).
+ตารางที่&nbsp;31.3: Threshold probability minimizing expected cost (<span class="math inline">\(p_{T,opt}\)</span>), its theoretical value CR / (1 + CR), and expected costs per hectare of using the predictor at pT_opt, treating every field, and never treating (simulated data).
 </figcaption><div aria-describedby="tbl-cost-opt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
@@ -897,11 +902,11 @@ p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Scenario</th>
-<th style="text-align: right;">pT_opt</th>
-<th style="text-align: right;">pT_theory</th>
-<th style="text-align: right;">cost_opt</th>
-<th style="text-align: right;">cost_treat_all</th>
-<th style="text-align: right;">cost_treat_never</th>
+<th style="text-align: right;">pT opt</th>
+<th style="text-align: right;">pT theory</th>
+<th style="text-align: right;">cost opt</th>
+<th style="text-align: right;">cost treat all</th>
+<th style="text-align: right;">cost treat never</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -943,7 +948,7 @@ p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
 <img src="32-roc-action-thresholds_files/figure-html/fig-cost-optimization-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-cost-optimization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;31.2: Expected disease management cost per hectare as a function of the threshold probability pT for two cost ratios (simulated data). Triangles mark the minimum; horizontal dotted lines mark the cost of treating every field for each cost ratio.
+รูปที่&nbsp;31.2: Expected disease management cost per hectare as a function of the threshold probability <span class="math inline">\(p_T\)</span> for two cost ratios (simulated data). Triangles mark the minimum; horizontal grey lines mark the cost of treating every field for each cost ratio.
 </figcaption></figure>
 </div>
 </div>
@@ -958,12 +963,11 @@ p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
 <span>    predictor <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">CR</span>, \<span class="op">(</span><span class="va">cr</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="fu">cost_curve</span><span class="op">(</span><span class="va">cr</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">100</span><span class="op">)</span><span class="op">$</span><span class="va">Expected_cost</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    best_default <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">prevalence</span><span class="op">)</span> <span class="op">*</span> <span class="va">CR</span> <span class="op">*</span> <span class="fl">100</span>, <span class="va">prevalence</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="va">cr_useful</span> <span class="op">&lt;-</span> <span class="va">value_df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">predictor</span> <span class="op">&lt;</span> <span class="va">best_default</span> <span class="op">-</span> <span class="fl">0.01</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html">pull</a></span><span class="op">(</span><span class="va">CR</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">value_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">predictor</span>, <span class="va">best_default</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"Strategy"</span>, values_to <span class="op">=</span> <span class="st">"Cost"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Strategy <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/recode.html">recode</a></span><span class="op">(</span><span class="va">Strategy</span>, predictor <span class="op">=</span> <span class="st">"Use predictor at optimal pT"</span>,</span>
-<span>                           best_default <span class="op">=</span> <span class="st">"Better of treat all / treat never"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Strategy <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html">case_when</a></span><span class="op">(</span><span class="va">Strategy</span> <span class="op">==</span> <span class="st">"predictor"</span> <span class="op">~</span> <span class="st">"Use predictor at optimal pT"</span>,</span>
+<span>                           <span class="va">Strategy</span> <span class="op">==</span> <span class="st">"best_default"</span> <span class="op">~</span> <span class="st">"Better of treat all / treat never"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">CR</span>, <span class="va">Cost</span>, linetype <span class="op">=</span> <span class="va">Strategy</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_log10</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -975,19 +979,19 @@ p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
 <img src="32-roc-action-thresholds_files/figure-html/fig-value-of-predictor-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-value-of-predictor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;31.3: Minimum expected cost per hectare of using the predictor compared with the cheaper of treating every field and never treating, across cost ratios with C_FN fixed at $100 (simulated data).
+รูปที่&nbsp;31.3: Minimum expected cost per hectare of using the predictor compared with the cheaper of treating every field and never treating, across cost ratios with <span class="math inline">\(C_{FN}\)</span> fixed at $100 (simulated data).
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-value-of-predictor" class="quarto-xref">รูปที่&nbsp;<span>31.3</span></a> แสดงว่าตัวพยากรณ์ในข้อมูลนี้ช่วยลดต้นทุนได้เมื่อ cost ratio สูงกว่าราว 0.27 ถ้าต่ำกว่านั้น การพ่นทุกครั้งถูกกว่า เมื่อ cost ratio สูงมาก (สารแพงเมื่อเทียบกับความเสียหาย) ต้นทุนของการใช้ตัวพยากรณ์เข้าใกล้ต้นทุนของการไม่พ่นเลย เพราะเกณฑ์ที่เหมาะสมสูงจนแทบไม่แนะนำให้พ่น ประโยชน์ของตัวพยากรณ์จึงมากที่สุดในช่วง cost ratio กลาง ๆ ช่วงที่ตัวพยากรณ์มีประโยชน์จะกว้างขึ้นเมื่อตัวพยากรณ์แยกกรณีได้ดีขึ้น และขึ้นกับ prevalence ด้วย การประเมินระบบพยากรณ์จึงไม่ควรดูเฉพาะ AUC หรือ Youden’s index แต่ต้องดูต้นทุนและ prevalence ในพื้นที่ที่จะใช้</p>
+<p><a href="#fig-value-of-predictor" class="quarto-xref">รูปที่&nbsp;<span>31.3</span></a> แสดงว่าตัวพยากรณ์ในข้อมูลนี้ช่วยลดต้นทุนได้เมื่อ cost ratio สูงกว่าราว 0.27 ถ้าต่ำกว่านั้น การพ่นทุกครั้งถูกกว่า เมื่อ cost ratio สูงมาก (สารแพงเมื่อเทียบกับความเสียหาย) ต้นทุนของการใช้ตัวพยากรณ์เข้าใกล้ต้นทุนของการไม่พ่นเลย เพราะเกณฑ์ที่เหมาะสมสูงจนแทบไม่แนะนำให้พ่น ประโยชน์ของตัวพยากรณ์จึงมากที่สุดในช่วง cost ratio ระดับกลาง ช่วงที่ตัวพยากรณ์มีประโยชน์จะกว้างขึ้นเมื่อตัวพยากรณ์แยกกรณีได้ดีขึ้น และขึ้นกับ prevalence ด้วย การประเมินระบบพยากรณ์จึงไม่ควรดูเฉพาะ AUC หรือ Youden’s index แต่ต้องดูต้นทุนและ prevalence ในพื้นที่ที่จะใช้</p>
 </section></section><section id="sec-ch32-exercises" class="level2" data-number="31.4"><h2 data-number="31.4" class="anchored" data-anchor-id="sec-ch32-exercises">
 <span class="header-section-number">31.4</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
 <li>
 <strong>Prevalence ต่ำ:</strong> ถ้าในพื้นที่หนึ่งการระบาดรุนแรงเกิดเพียง 1 ปีใน 10 ปี (<span class="math inline">\(\text{Prev} = 0.10\)</span>) ให้ใช้ <code>cost_curve(25, 100, prev = 0.10)</code> คำนวณ <span class="math inline">\(p_T\)</span> ที่เหมาะสม และเปรียบเทียบต้นทุนกับการพ่นทุกครั้งและการไม่พ่นเลย ผลต่างจากกรณี Prev = 0.46 อย่างไร (สังเกตว่า Se และ Sp ยังมาจากข้อมูลชุดเดิม ซึ่งเป็นข้อสมมติที่ต้องระวัง)</li>
 <li>
-<strong>เกษตรกรที่กลัวความเสี่ยง:</strong> ถ้าเกษตรกรรายย่อยรู้สึกว่าการสูญเสียผลผลิตหนักกว่ามูลค่าเงินจริงสองเท่า (<span class="math inline">\(C_{FN} = \$200\)</span>) <span class="math inline">\(p_T\)</span> ที่เหมาะสมจะเปลี่ยนไปอย่างไร คำนวณทั้งจากข้อมูลและจาก <a href="#eq-pt-theory" class="quarto-xref">สมการ&nbsp;<span>31.5</span></a>
+<strong>เกษตรกรที่กลัวความเสี่ยง:</strong> ถ้าเกษตรกรรายย่อยประเมินความเสียหายจากการสูญเสียผลผลิตสูงกว่ามูลค่าตัวเงินจริงสองเท่า (<span class="math inline">\(C_{FN} = \$200\)</span>) <span class="math inline">\(p_T\)</span> ที่เหมาะสมจะเปลี่ยนไปอย่างไร คำนวณทั้งจากข้อมูลและจาก <a href="#eq-pt-theory" class="quarto-xref">สมการ&nbsp;<span>31.5</span></a>
 </li>
 <li>
 <strong>ต้นทุนของการตัดสินใจถูก:</strong> ถ้าสารป้องกันกำจัดโรคควบคุมโรคได้ไม่สมบูรณ์ แปลงที่พ่นและเป็นโรคยังเสียผลผลิตบางส่วน (<span class="math inline">\(C_{TP} &gt; 0\)</span>) และการพ่นมีต้นทุนแม้ในแปลงที่เป็นโรค แก้ <code>cost_curve()</code> ให้ใช้ <a href="#eq-expected-cost-formula" class="quarto-xref">สมการ&nbsp;<span>31.2</span></a> แบบเต็ม แล้วตรวจว่า <span class="math inline">\(p_T\)</span> ที่เหมาะสมเปลี่ยนไปอย่างไร</li>

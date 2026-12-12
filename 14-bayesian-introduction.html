@@ -598,7 +598,7 @@ window.Quarto = {
 <li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
   <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">14.1</span> บทนำ</a></li>
   <li>
-<a href="#sec-bayes-model" id="toc-sec-bayes-model" class="nav-link" data-scroll-target="#sec-bayes-model"><span class="header-section-number">14.2</span> ข้อมูลและแบบจำลอง</a>
+<a href="#sec-bayes-model" id="toc-sec-bayes-model" class="nav-link" data-scroll-target="#sec-bayes-model"><span class="header-section-number">14.2</span> ข้อมูลและโมเดล</a>
   <ul class="collapse">
 <li><a href="#gibbs-sampler-%E0%B8%97%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%80%E0%B8%AD%E0%B8%87" id="toc-gibbs-sampler-ทเขยนเอง" class="nav-link" data-scroll-target="#gibbs-sampler-%E0%B8%97%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%80%E0%B8%AD%E0%B8%87"><span class="header-section-number">14.2.1</span> Gibbs sampler ที่เขียนเอง</a></li>
   </ul>
@@ -635,10 +635,10 @@ window.Quarto = {
 
 
 </header><!-- เรียบเรียงจาก Chapter 14: Introduction to Bayesian Methods (J. Yuen and A. L. Mila), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
-     ต้นฉบับใช้ WinBUGS/OpenBUGS ผ่านเมนูของโปรแกรม เล่มนี้เขียน Gibbs sampler ของแบบจำลองเดียวกันเองใน R
+     ต้นฉบับใช้ WinBUGS/OpenBUGS ผ่านเมนูของโปรแกรม เล่มนี้เขียน Gibbs sampler ของโมเดลเดียวกันเองใน R
      เพราะ full conditional ของ linear regression ที่ใช้ prior แบบ conjugate มีรูปปิด ผู้อ่านจึงเห็นทุกขั้นของ Gibbs sampling
      ข้อมูลโรคใบไหม้มันฝรั่งในสวีเดน 6 และ 11 จุด มาจากต้นฉบับ --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
-<p>ต้นฉบับใช้โปรแกรม WinBUGS หรือ OpenBUGS (“BUGS” ย่อจาก Bayesian inference Using Gibbs Sampling ซึ่งเป็น Markov chain Monte Carlo หรือ MCMC แบบหนึ่ง) เล่มนี้ทำทุกอย่างใน R โดยเขียน Gibbs sampler เองด้วยโค้ดไม่ถึง 30 บรรทัด ใช้ <code>tidyverse</code> สำหรับจัดการและพล็อตข้อมูล และ <code>coda</code> สำหรับค่าวินิจฉัยการลู่เข้า ถ้าต้องการใช้แบบจำลองที่ซับซ้อนกว่านี้ในงานจริง ใน R มีแพ็กเกจ <code>brms</code> และ <code>rstan</code> (ใช้ Stan) หรือ <code>rjags</code> (ใช้ JAGS ซึ่งใช้ภาษาเดียวกับ BUGS) แต่การเขียนเองสักครั้งช่วยให้เข้าใจว่าโปรแกรมเหล่านั้นทำอะไร</p>
+<p>ต้นฉบับใช้โปรแกรม WinBUGS หรือ OpenBUGS (“BUGS” ย่อจาก Bayesian inference Using Gibbs Sampling ซึ่งเป็น Markov chain Monte Carlo หรือ MCMC แบบหนึ่ง) เล่มนี้ทำทุกอย่างใน R โดยเขียน Gibbs sampler เองด้วยโค้ดไม่ถึง 30 บรรทัด ใช้ <code>tidyverse</code> สำหรับจัดการและพล็อตข้อมูล และ <code>coda</code> สำหรับค่าวินิจฉัยการลู่เข้า ถ้าต้องการใช้โมเดลที่ซับซ้อนกว่านี้ในงานจริง ใน R มีแพ็กเกจ <code>brms</code> และ <code>rstan</code> (ใช้ Stan) หรือ <code>rjags</code> (ใช้ JAGS ซึ่งใช้ภาษาเดียวกับ BUGS) แต่การเขียนเองสักครั้งช่วยให้เข้าใจว่าโปรแกรมเหล่านั้นทำอะไร</p>
 <p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
 <ul>
 <li>อธิบายความต่างระหว่างแนวคิดแบบ Bayesian กับแบบ frequentist รวมถึงความหมายของ prior, posterior และ credibility interval</li>
@@ -655,8 +655,8 @@ Sutton, A. J., and K. R. Abrams. 2001. <span>“<span>Bayesian</span> Methods in
 p(\theta \mid y) = \frac{p(y \mid \theta)\,p(\theta)}{p(y)} \;\propto\; p(y \mid \theta)\,p(\theta)
 \tag{14.1}\]</span></span></p>
 <p>เมื่อ <span class="math inline">\(\theta\)</span> คือพารามิเตอร์ <span class="math inline">\(y\)</span> คือข้อมูล <span class="math inline">\(p(\theta)\)</span> คือ prior <span class="math inline">\(p(y \mid \theta)\)</span> คือ likelihood และ <span class="math inline">\(p(\theta \mid y)\)</span> คือ posterior</p>
-<p>ผลของการทดลองจึงตีความต่างกัน การวิเคราะห์แบบ frequentist ให้ค่าประมาณแบบจุดและตัววัดความไม่แน่นอน เช่น confidence interval ส่วนการวิเคราะห์แบบ Bayesian ให้ posterior distribution ของพารามิเตอร์ ซึ่งมักสรุปด้วย <strong>credibility interval</strong> การตีความสองช่วงนี้ต่างกันโดยสิ้นเชิง <span class="citation" data-cites="gelman1995 mila2011bayesian">(<a href="references.html#ref-gelman1995" role="doc-biblioref">Gelman et al. 1995</a>; <a href="references.html#ref-mila2011bayesian" role="doc-biblioref">Mila and Ngugi 2011</a>)</span> credibility interval 95% ที่เป็น 0.15–0.45 แปลว่าพื้นที่ใต้ posterior 95% อยู่ในช่วงนี้ ซึ่งบางครั้งเรียกว่า “Bayesian confidence interval” แต่ไม่ควรสับสนกับ confidence interval แบบ frequentist</p>
-<div class="no-row-height column-margin column-container"></div><p>ปัญหาง่าย ๆ บางอย่าง เช่น ผลของ sensitivity และ specificity ของตัวทำนาย คำนวณแบบ Bayesian ได้ด้วยมือ แต่ปัญหาที่ซับซ้อนกว่าต้องใช้วิธีเชิงตัวเลข ปัญหาเหล่านี้เขียนได้เป็นชุดของตัวแปรสุ่มกับความน่าจะเป็นแบบมีเงื่อนไขระหว่างกัน (Bayesian network) เมื่อกำหนดเครือข่ายนี้แล้ว จะประมาณการแจกแจงร่วมของพารามิเตอร์ด้วย MCMC ซึ่งมักใช้ Metropolis–Hastings algorithm หรือรูปพิเศษของมันคือ <strong>Gibbs sampling</strong></p>
+<p>ผลของการทดลองจึงตีความต่างกัน การวิเคราะห์แบบ frequentist ให้ค่าประมาณแบบจุดและตัววัดความไม่แน่นอน เช่น confidence interval ส่วนการวิเคราะห์แบบ Bayesian ให้ posterior distribution ของพารามิเตอร์ ซึ่งมักสรุปด้วย <strong>credibility interval</strong> (ช่วงความน่าเชื่อ) การตีความสองช่วงนี้ต่างกันโดยสิ้นเชิง <span class="citation" data-cites="gelman1995 mila2011bayesian">(<a href="references.html#ref-gelman1995" role="doc-biblioref">Gelman et al. 1995</a>; <a href="references.html#ref-mila2011bayesian" role="doc-biblioref">Mila and Ngugi 2011</a>)</span> credibility interval 95% ที่เป็น 0.15–0.45 แปลว่าพื้นที่ใต้ posterior 95% อยู่ในช่วงนี้ ซึ่งบางครั้งเรียกว่า “Bayesian confidence interval” แต่ไม่ควรสับสนกับ confidence interval แบบ frequentist</p>
+<div class="no-row-height column-margin column-container"></div><p>ปัญหาง่าย ๆ บางอย่าง เช่น ผลของ sensitivity และ specificity ของตัวทำนาย คำนวณแบบ Bayesian ได้ด้วยมือ แต่ปัญหาที่ซับซ้อนกว่าต้องใช้วิธีเชิงตัวเลข ปัญหาเหล่านี้เขียนได้เป็นชุดของตัวแปรสุ่มกับความน่าจะเป็นแบบมีเงื่อนไขระหว่างกัน (Bayesian network) เมื่อกำหนดเครือข่ายนี้แล้ว จะประมาณการแจกแจงร่วมของพารามิเตอร์ด้วย MCMC ซึ่งมักใช้ Metropolis–Hastings algorithm หรือกรณีเฉพาะอย่างหนึ่งคือ <strong>Gibbs sampling</strong></p>
 <p>Gibbs sampling เป็นกระบวนการวนซ้ำ ใช้ค่าปัจจุบันของพารามิเตอร์สุ่มค่าถัดไปของพารามิเตอร์ทีละตัวจากการแจกแจงแบบมีเงื่อนไข ทำซ้ำหลายพันครั้ง แล้วใช้ชุดค่าที่ได้บรรยายการแจกแจงของพารามิเตอร์ วิธีนี้ต้องมีค่าเริ่มต้น ซึ่งมีผลต่อค่าช่วงแรก จึงมักตัดค่าช่วงแรกทิ้ง เรียกว่า <strong>burn-in</strong> การจำลองจากค่าเริ่มต้นชุดเดียวเรียกว่า chain เดียว ถ้าจำลองหลาย chain จากค่าเริ่มต้นต่างกัน จะคำนวณค่าสถิติช่วยตัดสินการลู่เข้าได้</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -664,7 +664,7 @@ p(\theta \mid y) = \frac{p(y \mid \theta)\,p(\theta)}{p(y)} \;\propto\; p(y \mid
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="sec-bayes-model" class="level2 page-columns page-full" data-number="14.2"><h2 data-number="14.2" class="anchored" data-anchor-id="sec-bayes-model">
-<span class="header-section-number">14.2</span> ข้อมูลและแบบจำลอง</h2>
+<span class="header-section-number">14.2</span> ข้อมูลและโมเดล</h2>
 <p>ข้อมูลเป็น severity (ความรุนแรงของโรค) ของโรคใบไหม้ (late blight, <em>Phytophthora infestans</em>) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) <span class="citation" data-cites="vanderplank1963">(<a href="references.html#ref-vanderplank1963" role="doc-biblioref">Vanderplank 1963</a>)</span></p>
 <div class="no-row-height column-margin column-container"><div id="ref-vanderplank1963" class="csl-entry" role="listitem">
 Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academic Press.
@@ -679,8 +679,12 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span>  digits <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Julian day"</span>, <span class="st">"Severity (%)"</span>, <span class="st">"logit(severity)"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-blight-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-blight-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;14.1: Disease severity (percent) on six assessment dates (Julian day) and its logit transformation.
+</figcaption><div aria-describedby="tbl-blight-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th style="text-align: right;">Julian day</th>
 <th style="text-align: right;">Severity (%)</th>
@@ -721,7 +725,10 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 </table>
 </div>
 </div>
-<p>แบบจำลองแบบ Bayesian ที่ต้นฉบับเขียนในภาษา BUGS คือ</p>
+</figure>
+</div>
+</div>
+<p>โมเดลแบบ Bayesian ที่ต้นฉบับเขียนในภาษา BUGS คือ</p>
 <p><span id="eq-bayes-apparent"><span class="math display">\[
 \begin{aligned}
 \text{logit}(y_i) &amp;\sim N\!\left(\alpha + \beta\,t_i,\; \sigma^2 = 1/\tau\right) \\
@@ -733,7 +740,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <p>เมื่อ <span class="math inline">\(y_i\)</span> คือสัดส่วนความรุนแรงที่วัน <span class="math inline">\(t_i\)</span> <span class="math inline">\(\alpha\)</span> คือจุดตัดแกน (ในต้นฉบับชื่อ <code>alpha</code>) <span class="math inline">\(\beta\)</span> คือ apparent infection rate (<code>app_inf</code>) และ <span class="math inline">\(\tau\)</span> คือ precision ของความคลาดเคลื่อน (<code>tau</code>) ภาษา BUGS เขียน normal distribution ด้วยค่าเฉลี่ยและ <strong>precision</strong> ซึ่งเท่ากับหนึ่งหารด้วย<strong>ความแปรปรวน</strong><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> prior ที่มี precision <span class="math inline">\(10^{-6}\)</span> (ส่วนเบี่ยงเบนมาตรฐาน 1,000) แทบไม่ให้ข้อมูลใดเลย เรียกว่า noninformative, weak หรือ flat prior</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;ต้นฉบับเขียนว่า precision คือส่วนกลับของ standard deviation ซึ่งไม่ถูก precision คือส่วนกลับของความแปรปรวน <span class="math inline">\(\tau = 1/\sigma^2\)</span> ตามที่ต้นฉบับเองใช้ในแบบฝึกหัดที่ 3</p></div></div><section id="gibbs-sampler-ทเขยนเอง" class="level3" data-number="14.2.1"><h3 data-number="14.2.1" class="anchored" data-anchor-id="gibbs-sampler-ทเขยนเอง">
 <span class="header-section-number">14.2.1</span> Gibbs sampler ที่เขียนเอง</h3>
-<p>ข้อดีของแบบจำลองนี้คือการแจกแจงแบบมีเงื่อนไขของพารามิเตอร์แต่ละตัว เมื่อรู้ค่าของตัวอื่น (full conditional) มีรูปปิด ให้ prior ของ <span class="math inline">\(\alpha\)</span> และ <span class="math inline">\(\beta\)</span> มีค่าเฉลี่ย <span class="math inline">\(m_\alpha, m_\beta\)</span> และ precision <span class="math inline">\(p_\alpha, p_\beta\)</span> และ prior ของ <span class="math inline">\(\tau\)</span> เป็น Gamma(<span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>) จะได้</p>
+<p>ข้อดีของโมเดลนี้คือการแจกแจงแบบมีเงื่อนไขของพารามิเตอร์แต่ละตัว เมื่อรู้ค่าของตัวอื่น (full conditional) มีรูปปิด ให้ prior ของ <span class="math inline">\(\alpha\)</span> และ <span class="math inline">\(\beta\)</span> มีค่าเฉลี่ย <span class="math inline">\(m_\alpha, m_\beta\)</span> และ precision <span class="math inline">\(p_\alpha, p_\beta\)</span> และ prior ของ <span class="math inline">\(\tau\)</span> เป็น Gamma(<span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>) จะได้</p>
 <p><span id="eq-full-conditionals"><span class="math display">\[
 \begin{aligned}
 \alpha \mid \beta, \tau, y &amp;\sim N\!\left(\frac{\tau \sum_i (y_i - \beta t_i) + p_\alpha m_\alpha}{n\tau + p_\alpha},\; \frac{1}{n\tau + p_\alpha}\right) \\
@@ -815,8 +822,12 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span>        digits <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>        col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Iterations"</span>, <span class="st">"Mean alpha"</span>, <span class="st">"Mean app_inf"</span>, <span class="st">"Mean tau"</span><span class="op">)</span></span>
 <span>    <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-one-chain" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-one-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;14.2: Posterior means of the parameters after increasing numbers of MCMC iterations (single chain).
+</figcaption><div aria-describedby="tbl-one-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th style="text-align: right;">Iterations</th>
 <th style="text-align: right;">Mean alpha</th>
@@ -912,6 +923,9 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">chain1</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">iter</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -995,7 +1009,7 @@ original     6       6  114
 centred   2790    2798 1580</code></pre>
 </div>
 </div>
-<p>หลัง center แล้ว effective sample size ของ <span class="math inline">\(\beta\)</span> เพิ่มจาก 6 เป็น 2798 จาก 3,000 รอบเท่ากัน การเปลี่ยนรูปแบบจำลอง (reparameterization) แบบนี้เป็นเทคนิคพื้นฐานของการทำ MCMC ให้มีประสิทธิภาพ ซอฟต์แวร์รุ่นใหม่อย่าง Stan ใช้ algorithm ที่ไม่ไวต่อปัญหานี้เท่า Gibbs sampling</p>
+<p>หลัง center แล้ว effective sample size ของ <span class="math inline">\(\beta\)</span> เพิ่มจาก 6 เป็น 2798 จาก 3,000 รอบเท่ากัน การเปลี่ยนรูปโมเดล (reparameterization) แบบนี้เป็นเทคนิคพื้นฐานของการทำ MCMC ให้มีประสิทธิภาพ ซอฟต์แวร์รุ่นใหม่อย่าง Stan ใช้ algorithm ที่ไม่ไวต่อปัญหานี้เท่า Gibbs sampling</p>
 </section><section id="สอง-chain-และ-gelmanrubin-statistic" class="level3 page-columns page-full" data-number="14.3.3"><h3 data-number="14.3.3" class="anchored" data-anchor-id="สอง-chain-และ-gelmanrubin-statistic">
 <span class="header-section-number">14.3.3</span> สอง chain และ Gelman–Rubin statistic</h3>
 <p>ต้นฉบับให้เริ่ม chain ที่สองจาก <span class="math inline">\(\alpha = 100\)</span>, <span class="math inline">\(\beta = 10\)</span>, <span class="math inline">\(\tau = 2\)</span> ซึ่งไกลจาก chain แรกมาก ถ้าทั้งสอง chain ลู่เข้าสู่ posterior เดียวกัน ค่าของทั้งคู่ควรปนกันจนแยกไม่ออก</p>
@@ -1056,8 +1070,12 @@ centred   2790    2798 1580</code></pre>
 <span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">rhat_by_n</span>, digits <span class="op">=</span> <span class="fl">3</span>, caption <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-gelman-rubin" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gelman-rubin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;14.3: Gelman-Rubin potential scale reduction factor against the number of iterations.
+</figcaption><div aria-describedby="tbl-gelman-rubin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th style="text-align: right;">iterations</th>
 <th style="text-align: right;">alpha</th>
@@ -1099,6 +1117,9 @@ centred   2790    2798 1580</code></pre>
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1406</span><span class="op">)</span></span>
 <span><span class="va">chains_c</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
@@ -1121,8 +1142,12 @@ centred   2790    2798 1580</code></pre>
 <span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">rhat_c</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-gelman-rubin-centred" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gelman-rubin-centred-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;14.4: Gelman-Rubin potential scale reduction factor against the number of iterations after centring the predictor.
+</figcaption><div aria-describedby="tbl-gelman-rubin-centred-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th style="text-align: right;">iterations</th>
 <th style="text-align: right;">alpha</th>
@@ -1164,7 +1189,10 @@ centred   2790    2798 1580</code></pre>
 </table>
 </div>
 </div>
-<p>แม้ที่ 5,000 รอบ <span class="math inline">\(\hat{R}\)</span> ของ <span class="math inline">\(\alpha\)</span> และ <span class="math inline">\(\beta\)</span> จากแบบจำลองเดิมยังเป็น 1.36 ซึ่ง<strong>ยังไม่ลู่เข้า</strong> chain ที่สองยังเดินทางมาจากค่าเริ่มต้นที่ไกลตามสันแคบ ๆ ของ posterior ไม่เสร็จ ถ้าดูแค่ค่าเฉลี่ยของ chain เดียวใน 5,000 รอบ เราอาจคิดว่าได้คำตอบแล้ว ซึ่งเป็นอันตรายที่พบบ่อยของ MCMC เมื่อ center ตัวแปรเวลา (ตารางที่สอง) <span class="math inline">\(\hat{R}\)</span> ลดลงใกล้ 1 ตั้งแต่หลักร้อยรอบ ข้อสรุปจาก trace plot และจาก <span class="math inline">\(\hat{R}\)</span> ควรตรงกัน ถ้าไม่ตรง ให้เชื่อสิ่งที่บอกว่ายังไม่ลู่เข้า</p>
+</figure>
+</div>
+</div>
+<p>แม้ที่ 5,000 รอบ <span class="math inline">\(\hat{R}\)</span> ของ <span class="math inline">\(\alpha\)</span> และ <span class="math inline">\(\beta\)</span> จากโมเดลเดิมยังเป็น 1.36 ซึ่ง<strong>ยังไม่ลู่เข้า</strong> chain ที่สองยังเดินทางมาจากค่าเริ่มต้นที่ไกลตามสันแคบ ๆ ของ posterior ไม่เสร็จ ถ้าดูแค่ค่าเฉลี่ยของ chain เดียวใน 5,000 รอบ เราอาจคิดว่าได้คำตอบแล้ว ซึ่งเป็นอันตรายที่พบบ่อยของ MCMC เมื่อ center ตัวแปรเวลา (ตารางที่สอง) <span class="math inline">\(\hat{R}\)</span> ลดลงใกล้ 1 ตั้งแต่หลักร้อยรอบ ข้อสรุปจาก trace plot และจาก <span class="math inline">\(\hat{R}\)</span> ควรตรงกัน ถ้าไม่ตรง ให้เชื่อสิ่งที่บอกว่ายังไม่ลู่เข้า</p>
 <hr></section></section><section id="sec-bayes-ex2" class="level2" data-number="14.4"><h2 data-number="14.4" class="anchored" data-anchor-id="sec-bayes-ex2">
 <span class="header-section-number">14.4</span> แบบฝึกหัดที่ 2: burn-in และจำนวนรอบ</h2>
 <p>ต้นฉบับให้รัน 2,000 รอบแรกโดยไม่เก็บค่า แล้วจึงเริ่มเก็บ ค่าช่วงแรกที่ตัดทิ้งนี้คือ burn-in คำถามต่อมาคือ หลัง burn-in ต้องเก็บกี่รอบ ค่าสรุปจึงนิ่ง</p>
@@ -1192,7 +1220,7 @@ centred   2790    2798 1580</code></pre>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-after-burnin" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-after-burnin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;14.1: Posterior summaries of the apparent infection rate after a burn-in of 2,000 iterations, using increasing numbers of retained iterations (single chain).
+ตารางที่&nbsp;14.5: Posterior summaries of the apparent infection rate after a burn-in of 2,000 iterations, using increasing numbers of retained iterations (single chain).
 </figcaption><div aria-describedby="tbl-after-burnin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
@@ -1253,10 +1281,10 @@ centred   2790    2798 1580</code></pre>
 </figure>
 </div>
 </div>
-<p>ตารางนี้ใช้แบบจำลองเดิม (ไม่ center) และแสดงอันตรายที่ไม่ชัดในตอนแรก ค่าเฉลี่ยของ apparent infection rate แกว่งอยู่แถว 0.22–0.24 ตลอด ดูเหมือนนิ่ง แต่ส่วนเบี่ยงเบนมาตรฐานจาก 100 รอบเป็นเพียง 0.0065 ขณะที่จาก 20,000 รอบเป็น 0.039 ช่วงสั้น ๆ ของ chain ที่มี autocorrelation สูงสำรวจ posterior ได้เพียงส่วนเล็ก ความไม่แน่นอนจึงถูกประเมินต่ำเกินมาก ค่าจาก 20,000 รอบใกล้กับ posterior SD จาก chain ที่ center แล้ว (<a href="#tbl-priors" class="quarto-xref">ตารางที่&nbsp;<span>14.2</span></a> แถวแรก) การใช้รอบมากไม่ทำให้ผลผิด แต่เปลืองเวลาและหน่วยความจำ สิ่งที่ควรดูจึงเป็น effective sample size และ <span class="math inline">\(\hat{R}\)</span> ไม่ใช่จำนวนรอบ และวิธีที่ดีกว่าการเพิ่มรอบคือแก้ให้ chain ผสมดีขึ้นตั้งแต่ต้น</p>
+<p>ตารางนี้ใช้โมเดลเดิม (ไม่ center) และแสดงอันตรายที่ไม่ชัดในตอนแรก ค่าเฉลี่ยของ apparent infection rate แกว่งอยู่แถว 0.22–0.24 ตลอด ดูเหมือนนิ่ง แต่ส่วนเบี่ยงเบนมาตรฐานจาก 100 รอบเป็นเพียง 0.0065 ขณะที่จาก 20,000 รอบเป็น 0.039 ช่วงสั้น ๆ ของ chain ที่มี autocorrelation สูงสำรวจ posterior ได้เพียงส่วนเล็ก ความไม่แน่นอนจึงถูกประเมินต่ำกว่าความเป็นจริงมาก ค่าจาก 20,000 รอบใกล้กับ posterior SD จาก chain ที่ center แล้ว (<a href="#tbl-priors" class="quarto-xref">ตารางที่&nbsp;<span>14.6</span></a> แถวแรก) การใช้รอบมากไม่ทำให้ผลผิด แต่เปลืองเวลาและหน่วยความจำ สิ่งที่ควรดูจึงเป็น effective sample size และ <span class="math inline">\(\hat{R}\)</span> ไม่ใช่จำนวนรอบ และวิธีที่ดีกว่าการเพิ่มรอบคือแก้ให้ chain ผสมดีขึ้น (mix well)ตั้งแต่ต้น</p>
 <hr></section><section id="sec-bayes-ex3" class="level2 page-columns page-full" data-number="14.5"><h2 data-number="14.5" class="anchored" data-anchor-id="sec-bayes-ex3">
 <span class="header-section-number">14.5</span> แบบฝึกหัดที่ 3: ผลของ prior และขนาดข้อมูล</h2>
-<p>prior ของ apparent infection rate ในแบบจำลองเดิมมีค่าเฉลี่ย 0 และ precision ต่ำมาก ข้อมูลนี้มาจากพันธุ์อ่อนแอที่ไม่พ่นสาร ซึ่งจากการทดลองอื่นทราบว่า apparent infection rate มักอยู่ระหว่าง 0.2–0.5 ต่อวัน prior ที่สมจริงกว่าจึงเป็น <span class="math inline">\(N(0.3,\ \text{precision } 16)\)</span> ซึ่งมีส่วนเบี่ยงเบนมาตรฐาน <span class="math inline">\(1/\sqrt{16} = 0.25\)</span> และลองเทียบกับ prior ที่แคบมาก <span class="math inline">\(N(0.45,\ \text{precision } 400)\)</span> (ส่วนเบี่ยงเบนมาตรฐาน 0.05) แล้วลองเพิ่มข้อมูลเป็น 11 จุดตามต้นฉบับ ทุกกรณีใช้ burn-in 2,000 รอบและเก็บ 5,000 รอบ ใช้ตัวแปรเวลาที่ center แล้วเพื่อให้ chain ผสมดี</p>
+<p>prior ของ apparent infection rate ในโมเดลเดิมมีค่าเฉลี่ย 0 และ precision ต่ำมาก ข้อมูลนี้มาจากพันธุ์อ่อนแอที่ไม่พ่นสาร ซึ่งจากการทดลองอื่นทราบว่า apparent infection rate มักอยู่ระหว่าง 0.2–0.5 ต่อวัน prior ที่สมจริงกว่าจึงเป็น <span class="math inline">\(N(0.3,\ \text{precision } 16)\)</span> ซึ่งมีส่วนเบี่ยงเบนมาตรฐาน <span class="math inline">\(1/\sqrt{16} = 0.25\)</span> และลองเทียบกับ prior ที่แคบมาก <span class="math inline">\(N(0.45,\ \text{precision } 400)\)</span> (ส่วนเบี่ยงเบนมาตรฐาน 0.05) แล้วลองเพิ่มข้อมูลเป็น 11 จุดตามต้นฉบับ ทุกกรณีใช้ burn-in 2,000 รอบและเก็บ 5,000 รอบ ใช้ตัวแปรเวลาที่ center แล้วเพื่อให้ chain ผสมดี</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">blight11</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
 <span>  julian_day <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">204</span>, <span class="fl">215</span>, <span class="fl">221</span>, <span class="fl">228</span>, <span class="fl">235</span>, <span class="fl">243</span>, <span class="fl">202</span>, <span class="fl">206</span>, <span class="fl">209</span>, <span class="fl">218</span>, <span class="fl">224</span><span class="op">)</span>,</span>
@@ -1318,7 +1346,7 @@ centred   2790    2798 1580</code></pre>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-priors" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-priors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;14.2: Posterior mean, standard deviation, median and 95% credibility interval of the apparent infection rate (per day) under different priors and data sizes (burn-in 2,000, 5,000 retained iterations).
+ตารางที่&nbsp;14.6: Posterior mean, standard deviation, median and 95% credibility interval of the apparent infection rate (per day) under different priors and data sizes (burn-in 2,000, 5,000 retained iterations).
 </figcaption><div aria-describedby="tbl-priors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
@@ -1409,7 +1437,7 @@ centred   2790    2798 1580</code></pre>
 </div>
 </div>
 </div>
-<p>prior <span class="math inline">\(N(0.3,\ \text{precision } 16)\)</span> แทบไม่เปลี่ยน posterior เทียบกับ flat prior เพราะกว้างมากเมื่อเทียบกับข้อมูล prior <span class="math inline">\(N(0.45,\ \text{precision } 400)\)</span> ดึงค่าเฉลี่ยของ posterior จาก 0.215 ขึ้นไปเป็น 0.376 แต่ posterior ไม่ได้แคบลงอย่างที่อาจคาด กลับกว้างขึ้น (SD 0.06 เทียบกับ 0.037 ภายใต้ flat prior) และกว้างกว่าตัว prior เอง (SD 0.05) ด้วย นี่คืออาการของ <strong>prior–data conflict</strong> prior บอกว่าความชันควรอยู่ราว 0.45 ± 0.05 แต่ข้อมูล 6 จุดชี้ไปที่ราว 0.22 สองแหล่งขัดกันเกินกว่าที่ความไม่แน่นอนของแต่ละฝั่งจะรองรับได้ แบบจำลองจึงอธิบายความไม่เข้ากันด้วยการเพิ่มความแปรปรวนของ residual ค่ามัธยฐานของ <span class="math inline">\(\sigma = 1/\sqrt{\tau}\)</span> เพิ่มจาก 0.9 เป็น 2.52 ซึ่งทำให้ likelihood แบนลงและ posterior กว้างขึ้น ในงานจริง ถ้าพบว่า posterior ภายใต้ prior ที่มีข้อมูลกว้างกว่าภายใต้ flat prior ต้องย้อนกลับไปถามว่า prior มาจากระบบที่เทียบกันได้จริงหรือไม่</p>
+<p>prior <span class="math inline">\(N(0.3,\ \text{precision } 16)\)</span> แทบไม่เปลี่ยน posterior เทียบกับ flat prior เพราะกว้างมากเมื่อเทียบกับข้อมูล prior <span class="math inline">\(N(0.45,\ \text{precision } 400)\)</span> ดึงค่าเฉลี่ยของ posterior จาก 0.215 ขึ้นไปเป็น 0.376 แต่ posterior ไม่ได้แคบลงอย่างที่อาจคาด กลับกว้างขึ้น (SD 0.06 เทียบกับ 0.037 ภายใต้ flat prior) และกว้างกว่าตัว prior เอง (SD 0.05) ด้วย นี่คืออาการของ <strong>prior–data conflict</strong> prior บอกว่าความชันควรอยู่ราว 0.45 ± 0.05 แต่ข้อมูล 6 จุดชี้ไปที่ราว 0.22 สองแหล่งขัดกันเกินกว่าที่ความไม่แน่นอนของแต่ละฝั่งจะรองรับได้ โมเดลจึงอธิบายความไม่เข้ากันด้วยการเพิ่มความแปรปรวนของ residual ค่ามัธยฐานของ <span class="math inline">\(\sigma = 1/\sqrt{\tau}\)</span> เพิ่มจาก 0.9 เป็น 2.52 ซึ่งทำให้ likelihood แบนลงและ posterior กว้างขึ้น ในงานจริง ถ้าพบว่า posterior ภายใต้ prior ที่มีข้อมูลกว้างกว่าภายใต้ flat prior ต้องย้อนกลับไปถามว่า prior มาจากระบบที่เทียบกันได้จริงหรือไม่</p>
 <p>ส่วนการเพิ่มข้อมูลเป็น 11 จุดทำให้ posterior แคบลงภายใต้ flat prior (SD 0.017) และลดอิทธิพลของ prior ที่ขัดกับข้อมูล ค่าเฉลี่ยของ posterior ภายใต้ prior สองแบบจึงเข้าใกล้กัน (0.222 และ 0.256) เมื่อข้อมูลมากขึ้น ข้อมูลจะมีน้ำหนักเหนือ prior ซึ่งเป็นหลักทั่วไปของการวิเคราะห์แบบ Bayesian</p>
 <p>ข้อควรสังเกตคือ ข้อมูล 11 จุดเป็นการประเมินที่ปะปนจากสองชุด จุดที่เพิ่มเข้ามาอยู่ในช่วงต้นการระบาด และความสัมพันธ์บนสเกล logit อาจไม่เป็นเส้นตรงตลอดช่วง การเพิ่มข้อมูลจึงเปลี่ยนค่าประมาณด้วย ไม่ใช่แค่ทำให้แคบลง</p>
 <hr></section><section id="sec-bayes-ex4" class="level2" data-number="14.6"><h2 data-number="14.6" class="anchored" data-anchor-id="sec-bayes-ex4">
@@ -1444,8 +1472,12 @@ centred   2790    2798 1580</code></pre>
 <span>      <span class="st">"95% upper"</span></span>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-frequentist" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-frequentist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;14.7: Frequentist and Bayesian (flat prior) estimates of the apparent infection rate.
+</figcaption><div aria-describedby="tbl-frequentist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 31%">
 <col style="width: 13%">
@@ -1479,9 +1511,12 @@ centred   2790    2798 1580</code></pre>
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <p>ค่าประมาณแบบจุดของสองวิธีเกือบเท่ากัน เพราะ prior แทบไม่มีข้อมูล posterior จึงถูกกำหนดโดย likelihood ซึ่งเป็นสิ่งเดียวกับที่ least squares ใช้ (ภายใต้ความคลาดเคลื่อนแบบ normal) ช่วงทั้งสองก็แทบเท่ากัน แต่ posterior SD (0.037) กว้างกว่า standard error (0.026) ราว <span class="math inline">\(\sqrt{2}\)</span> เท่า เหตุผลคือภายใต้ flat prior posterior ของความชันมีรูปใกล้ t-distribution ที่ degrees of freedom <span class="math inline">\(\nu = n - 2 = 4\)</span> ซึ่งมี scale เท่ากับ standard error แต่หางหนา ส่วนเบี่ยงเบนมาตรฐานของ t-distribution คือ scale คูณ <span class="math inline">\(\sqrt{\nu/(\nu - 2)} = \sqrt{2}\)</span> ส่วน confidence interval แบบ frequentist ก็ใช้ t-distribution ที่ 4 degrees of freedom เช่นกัน ช่วงทั้งสองจึงตรงกัน ข้อนี้เตือนว่าเมื่อข้อมูลน้อย posterior SD กับ standard error เทียบกันตรง ๆ ไม่ได้ ให้เทียบช่วงแทน</p>
 <p>ตัวเลขใกล้กัน แต่ความหมายต่างกัน confidence interval 95% แปลว่า ถ้าทำการทดลองซ้ำหลายครั้งภายใต้สภาพเดิมทุกประการ แล้วสร้างช่วงด้วยวิธีเดียวกัน ช่วง 95% ของทั้งหมดจะครอบค่า apparent infection rate จริง ส่วน credibility interval 95% แปลว่า มีโอกาส 95% ที่ apparent infection rate อยู่ในช่วงนี้ เมื่อพิจารณาจากข้อมูลและ prior ข้อความแบบหลังคือสิ่งที่คนส่วนใหญ่อยากพูดถึงช่วงความเชื่อมั่น แต่ใช้ได้กับ credibility interval เท่านั้น</p>
-<p>ข้อสังเกตอีกข้อคือ ข้อมูลชุดนี้มีจุดที่ระดับโรคสูงมาก (96.9% และ 99.1%) ซึ่งบนสเกล logit ไวต่อความคลาดเคลื่อนเล็กน้อยของการประเมิน การสมมติว่าความคลาดเคลื่อนบนสเกล logit มีความแปรปรวนเท่ากันทุกจุดจึงอาจไม่เป็นจริง ข้อนี้เป็นปัญหาของแบบจำลอง ไม่ใช่ของวิธี Bayesian หรือ frequentist และเป็นเหตุผลหนึ่งที่ <a href="03-visualizing-describing-dpc.html" class="quarto-xref"><span>Chapter 3</span></a> แนะนำให้ฟิตแบบจำลองไม่เชิงเส้นบนสเกลเดิม</p>
+<p>ข้อสังเกตอีกข้อคือ ข้อมูลชุดนี้มีจุดที่ระดับโรคสูงมาก (96.9% และ 99.1%) ซึ่งบนสเกล logit ไวต่อความคลาดเคลื่อนเล็กน้อยของการประเมิน การสมมติว่าความคลาดเคลื่อนบนสเกล logit มีความแปรปรวนเท่ากันทุกจุดจึงอาจไม่เป็นจริง ข้อนี้เป็นปัญหาของโมเดล ไม่ใช่ของวิธี Bayesian หรือ frequentist และเป็นเหตุผลหนึ่งที่ <a href="03-visualizing-describing-dpc.html" class="quarto-xref"><span>Chapter 3</span></a> แนะนำให้ฟิตโมเดลไม่เชิงเส้นบนสเกลเดิม</p>
 <hr></section><section id="sec-ch14-exercises" class="level2" data-number="14.7"><h2 data-number="14.7" class="anchored" data-anchor-id="sec-ch14-exercises">
 <span class="header-section-number">14.7</span> แบบฝึกหัดท้ายบท</h2>
 <p><strong>แบบฝึกหัดที่ 1</strong></p>
@@ -1504,15 +1539,15 @@ centred   2790    2798 1580</code></pre>
 </ol>
 <p><strong>แบบฝึกหัดที่ 4</strong></p>
 <ol start="9" type="1">
-<li>เทียบค่าประมาณแบบจุดจาก regression แบบดั้งเดิมกับผลแบบ Bayesian สรุปได้อย่างไรเกี่ยวกับพารามิเตอร์และค่าสถิติที่บรรยายพารามิเตอร์จากสองแนวทาง</li>
-<li>ข้อความใดบรรยาย confidence interval 95% ได้ถูกกว่า และข้อความใดบรรยาย credibility interval ได้ถูกกว่า
+<li><p>เทียบค่าประมาณแบบจุดจาก regression แบบดั้งเดิมกับผลแบบ Bayesian สรุปได้อย่างไรเกี่ยวกับพารามิเตอร์และค่าสถิติที่บรรยายพารามิเตอร์จากสองแนวทาง</p></li>
+<li>
+<p>ข้อความใดบรรยาย confidence interval 95% ได้ถูกกว่า และข้อความใดบรรยาย credibility interval ได้ถูกกว่า</p>
 <ol type="a">
 <li>มีโอกาส 95% ที่ apparent infection rate อยู่ในช่วงนี้</li>
 <li>ถ้าทำการทดลองนี้ซ้ำหลายครั้ง (ภายใต้สภาพเดิมทุกประการ) และสร้างช่วงด้วยวิธีเดียวกัน ช่วง 95% ของทั้งหมดจะครอบค่า apparent infection rate</li>
 </ol>
 </li>
-<li>
-<strong>(ขั้นสูง)</strong> ถ้ามี <code>brms</code> ฟิตแบบจำลองเดียวกันด้วย <code>brm(ldisease ~ julian_day, data = blight, prior = prior(normal(0.3, 0.25), class = "b"))</code> แล้วเทียบ posterior กับ Gibbs sampler ของเรา สังเกตว่า <code>brms</code> กำหนด prior ด้วยส่วนเบี่ยงเบนมาตรฐาน ไม่ใช่ precision</li>
+<li><p><strong>(ขั้นสูง)</strong> ถ้ามี <code>brms</code> ฟิตโมเดลเดียวกันด้วย <code>brm(ldisease ~ julian_day, data = blight, prior = prior(normal(0.3, 0.25), class = "b"))</code> แล้วเทียบ posterior กับ Gibbs sampler ของเรา สังเกตว่า <code>brms</code> กำหนด prior ด้วยส่วนเบี่ยงเบนมาตรฐาน ไม่ใช่ precision</p></li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
 <p><span class="citation" data-cites="bolstad2007">Bolstad (<a href="references.html#ref-bolstad2007" role="doc-biblioref">2007</a>)</span> เป็นตำราเบื้องต้นของสถิติแบบ Bayesian ที่อ่านง่าย <span class="citation" data-cites="gelman1995">Gelman et al. (<a href="references.html#ref-gelman1995" role="doc-biblioref">1995</a>)</span> เป็นตำราหลักที่ละเอียดกว่า <span class="citation" data-cites="gelman1992">Gelman and Rubin (<a href="references.html#ref-gelman1992" role="doc-biblioref">1992</a>)</span> อธิบายการวินิจฉัยการลู่เข้าด้วยหลาย chain ส่วน <span class="citation" data-cites="mila2011bayesian">Mila and Ngugi (<a href="references.html#ref-mila2011bayesian" role="doc-biblioref">2011</a>)</span> แสดงการใช้วิธี Bayesian ใน meta-analysis ของงานโรคพืช ซึ่งต่อยอดในบทถัดไป</p>
 

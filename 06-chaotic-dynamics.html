@@ -598,9 +598,9 @@ window.Quarto = {
 <li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
   <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">6.1</span> บทนำ</a></li>
   <li>
-<a href="#sec-hyperparasite-model" id="toc-sec-hyperparasite-model" class="nav-link" data-scroll-target="#sec-hyperparasite-model"><span class="header-section-number">6.2</span> แบบจำลองเชื้อโรคกับ hyperparasite</a>
+<a href="#sec-hyperparasite-model" id="toc-sec-hyperparasite-model" class="nav-link" data-scroll-target="#sec-hyperparasite-model"><span class="header-section-number">6.2</span> โมเดลเชื้อโรคกับ hyperparasite</a>
   <ul class="collapse">
-<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%99-r" id="toc-การเขยนแบบจำลองใน-r" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%99-r"><span class="header-section-number">6.2.1</span> การเขียนแบบจำลองใน R</a></li>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B8%A5%E0%B9%83%E0%B8%99-r" id="toc-การเขยนโมเดลใน-r" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B8%A2%E0%B8%99%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B8%A5%E0%B9%83%E0%B8%99-r"><span class="header-section-number">6.2.1</span> การเขียนโมเดลใน R</a></li>
   </ul>
 </li>
   <li>
@@ -639,23 +639,23 @@ window.Quarto = {
 
 
 </header><!-- เรียบเรียงจาก Chapter 6: Chaotic Dynamics of Pathosystems (M. W. Shaw), Exercises in Plant Disease Epidemiology 2nd ed. (APS)
-     ต้นฉบับใช้ Mathematica demonstration สองไฟล์ เล่มนี้เขียนแบบจำลองเดียวกันใหม่ด้วย deSolve ใน R ตามข้อตกลง R ก่อนเสมอ
+     ต้นฉบับใช้ Mathematica demonstration สองไฟล์ เล่มนี้เขียนโมเดลเดียวกันใหม่ด้วย deSolve ใน R ตามข้อตกลง R ก่อนเสมอ
      พี่ต้นข้าว (22 พ.ย. 2026): ต้นฉบับไม่ได้ระบุความยาวฤดู T ที่ใช้ใน demonstration จึงตั้ง T = 150 วัน
      ซึ่งทำให้ค่าตั้งต้นของต้นฉบับ (rh = 0.1, b = 0.15, a = 0.02) ให้พลวัตแบบ chaos ตรงตามที่ต้นฉบับบรรยาย น้องกันต์ควรเทียบกับ Shaw (1994) อีกครั้ง --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
-<p>บทนี้ใช้แพ็กเกจ <code>tidyverse</code> และ <code>deSolve</code> สำหรับแก้สมการเชิงอนุพันธ์ ต้นฉบับใช้ Mathematica demonstration สองไฟล์ เล่มนี้เขียนแบบจำลองเดียวกันใหม่ใน R ทั้งหมด ผู้อ่านจึงเปลี่ยนค่าพารามิเตอร์และเก็บผลเป็นตารางได้เอง การทำแบบฝึกหัด คิด และอภิปรายใช้เวลาราว 2 ชั่วโมง</p>
+<p>บทนี้ใช้แพ็กเกจ <code>tidyverse</code> และ <code>deSolve</code> สำหรับแก้สมการเชิงอนุพันธ์ ต้นฉบับใช้ Mathematica demonstration สองไฟล์ เล่มนี้เขียนโมเดลเดียวกันใหม่ใน R ทั้งหมด ผู้อ่านจึงเปลี่ยนค่าพารามิเตอร์และเก็บผลเป็นตารางได้เอง การทำแบบฝึกหัด คิด และอภิปรายใช้เวลาราว 2 ชั่วโมง</p>
 <p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
 <ul>
 <li>อธิบายความต่างระหว่างสมดุล (equilibrium) การแกว่งเป็นรอบ (periodic oscillation) และ chaos ของระบบประชากรสองชนิด</li>
 <li>อ่านกราฟอนุกรมเวลา (time series) คู่กับ phase plane และบอกได้ว่ากราฟแต่ละแบบให้ข้อมูลอะไร</li>
-<li>จำลองแบบจำลองเชื้อโรค–hyperparasite ทั้งภายในฤดูและข้ามปีด้วย <code>deSolve</code>
+<li>จำลองโมเดลเชื้อโรค–hyperparasite ทั้งภายในฤดูและข้ามปีด้วย <code>deSolve</code>
 </li>
 <li>ประเมินความไวต่อค่าเริ่มต้นด้วย Lyapunov exponent และอธิบายว่าทำไมข้อมูลอนุกรมเวลาสั้น ๆ จึงอาจหลอกเราได้</li>
 </ul></section><section id="บทนำ" class="level2" data-number="6.1"><h2 data-number="6.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">6.1</span> บทนำ</h2>
 <p>ระบบโรคพืช (pathosystem) แทบทุกระบบมีความแปรปรวน ภายในฤดูปลูกหนึ่ง ๆ มักมีรอบที่ค่อนข้างสม่ำเสมอ ซึ่งผูกอยู่กับสามเรื่อง คือ การมีพืชอาศัยให้เชื้อเข้าทำลาย การฟื้นตัวของประชากรเชื้อหลังผ่านช่วงที่ไม่เหมาะสม (สภาพอากาศไม่เอื้อหรือไม่มีพืชอาศัย) และช่วงที่สภาพอากาศหรือแมลงพาหะเอื้อต่อการระบาด แต่ถ้าวัดประชากรเชื้อ ณ เวลาเดียวกันของทุกปี ค่าที่ได้มักผันผวนจากปีหนึ่งไปอีกปีหนึ่งมาก</p>
-<p>เรามักโยนความผันผวนนี้ให้สภาพอากาศ ซึ่งบ่อยครั้งก็ถูก แต่ชีววิทยาของเชื้อเองก็สร้างความผันผวนแบบนี้ได้ แม้สภาพแวดล้อมจะคงที่ทุกปี บทนี้ใช้แบบจำลองอุดมคติหนึ่งแบบเพื่อแสดงว่าเรื่องนี้เกิดขึ้นได้อย่างไร</p>
-<p>แบบจำลองติดตามประชากรสองชนิดไปตามเวลา เนื่องจากสมมติให้สภาพแวดล้อมคงที่ การทำนายปีถัดไปจึงต้องรู้แค่ขนาดของสองประชากรในปีนี้ ผลการจำลองแสดงได้สองแบบที่เสริมกัน แบบแรกคือกราฟประชากรแต่ละชนิดเทียบกับเวลา แบบที่สองคือ <strong>phase plane</strong> (ระนาบเฟส) ซึ่งวางประชากรชนิดหนึ่งบนแกนนอนและอีกชนิดบนแกนตั้ง แต่ละจุดคือคู่ค่าที่เกิดพร้อมกันในเวลาหนึ่ง phase plane บอกว่าคู่ค่าใดเกิดร่วมกัน แต่ไม่บอกว่าเกิดเมื่อใด ส่วนอนุกรมเวลาบอกเวลาแต่ไม่บอกความสัมพันธ์ระหว่างสองชนิดโดยตรง</p>
-<p>ในระยะยาว ระบบแบบนี้มีทางเป็นไปได้สามแบบ แบบแรกคือเข้าสู่ <strong>สมดุล</strong> ประชากรหยุดเปลี่ยน แบบที่สองคือ <strong>แกว่งเป็นรอบ</strong> วนอยู่ระหว่างสถานะจำนวนจำกัด เช่น สลับสองค่าปีเว้นปี แบบที่สามคือ <strong>chaos</strong> ระบบไม่หยุดนิ่งและไม่ซ้ำรอยเดิมเลย ตำแหน่งของระบบ ณ เวลาใดขึ้นกับค่าเริ่มต้นอย่างละเอียด การจำลองสองครั้งที่เริ่มจากค่าต่างกันเพียงเล็กน้อยจะแยกห่างกันมากเมื่อเวลาผ่านไป</p>
+<p>เรามักอธิบายความผันผวนนี้ว่าเป็นผลจากสภาพอากาศ ซึ่งบ่อยครั้งก็ถูก แต่ชีววิทยาของเชื้อเองก็สร้างความผันผวนแบบนี้ได้ แม้สภาพแวดล้อมจะคงที่ทุกปี บทนี้ใช้โมเดลอย่างง่าย (idealized model) หนึ่งแบบเพื่อแสดงว่าเรื่องนี้เกิดขึ้นได้อย่างไร</p>
+<p>โมเดลติดตามประชากรสองชนิดไปตามเวลา เนื่องจากสมมติให้สภาพแวดล้อมคงที่ การทำนายปีถัดไปจึงต้องรู้แค่ขนาดของสองประชากรในปีนี้ ผลการจำลองแสดงได้สองแบบที่เสริมกัน แบบแรกคือกราฟประชากรแต่ละชนิดเทียบกับเวลา แบบที่สองคือ <strong>phase plane</strong> (ระนาบเฟส) ซึ่งวางประชากรชนิดหนึ่งบนแกนนอนและอีกชนิดบนแกนตั้ง แต่ละจุดคือคู่ค่าที่เกิดพร้อมกันในเวลาหนึ่ง phase plane บอกว่าคู่ค่าใดเกิดร่วมกัน แต่ไม่บอกว่าเกิดเมื่อใด ส่วนอนุกรมเวลาบอกเวลาแต่ไม่บอกความสัมพันธ์ระหว่างสองชนิดโดยตรง</p>
+<p>ในระยะยาว ระบบแบบนี้มีทางเป็นไปได้สามแบบ แบบแรกคือเข้าสู่ <strong>สมดุล</strong> ประชากรหยุดเปลี่ยน แบบที่สองคือ <strong>แกว่งเป็นรอบ</strong> วนอยู่ระหว่างสถานะจำนวนจำกัด เช่น สลับสองค่าปีเว้นปี แบบที่สามคือ <strong>chaos</strong> ระบบไม่หยุดนิ่งและไม่ซ้ำรอยเดิมเลย ตำแหน่งของระบบ ณ เวลาใดไวต่อค่าเริ่มต้นมาก การจำลองสองครั้งที่เริ่มจากค่าต่างกันเพียงเล็กน้อยจะแยกห่างกันมากเมื่อเวลาผ่านไป</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/tpetzoldt/deSolve/">deSolve</a></span><span class="op">)</span></span>
@@ -663,10 +663,10 @@ window.Quarto = {
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="sec-hyperparasite-model" class="level2" data-number="6.2"><h2 data-number="6.2" class="anchored" data-anchor-id="sec-hyperparasite-model">
-<span class="header-section-number">6.2</span> แบบจำลองเชื้อโรคกับ hyperparasite</h2>
-<p>พืชอาศัยในแบบจำลองเป็นพืชฤดูเดียว เมื่อสิ้นฤดูพืชถูกเก็บเกี่ยวออกเกือบทั้งหมด ประชากรเชื้อจึงถูกนำออกไปพร้อมพืชเกือบหมด ฤดูถัดไปเมื่อปลูกพืชใหม่ ประชากรเชื้อจึงเริ่มเพิ่มขึ้นอีกครั้งจากส่วนที่เหลือรอด สถานการณ์นี้คล้ายนาข้าวที่ตัดตอซังแล้วเว้นช่วงก่อนปลูกรอบใหม่</p>
-<p>ภายในฤดู เชื้อเพิ่มขึ้นตาม logistic model แต่ relative rate ลดลงเป็นเส้นตรงจนเป็นศูนย์เมื่อสิ้นฤดู การลดลงนี้แทนผลรวมของหลายปัจจัย เช่น เนื้อเยื่อพืชแก่ขึ้น induced resistance สภาพอากาศที่ค่อย ๆ ไม่เอื้อ และศัตรูธรรมชาติที่ไม่ได้อยู่ในแบบจำลอง ทั้งหมดนี้เพิ่มความสมจริงโดยไม่ทำให้แบบจำลองซับซ้อนขึ้น และทำให้เส้นการพัฒนาของโรคคล้ายการระบาดจริงส่วนใหญ่มากขึ้น</p>
-<p>เชื้อไม่ได้เพิ่มอย่างอิสระ เพราะถูก <strong>hyperparasite</strong> (ปรสิตซ้อน) ซึ่งเป็นสิ่งมีชีวิตที่เข้าทำลายเชื้อโรคพืชโดยเฉพาะ เช่น <em>Ampelomyces quisqualis</em> บนราแป้ง และ <em>Eudarluca caricis</em> บนราสนิม แบบจำลองไม่ติดตามพลวัตของพืชอาศัยเพื่อให้เรียบง่าย</p>
+<span class="header-section-number">6.2</span> โมเดลเชื้อโรคกับ hyperparasite</h2>
+<p>พืชอาศัยในโมเดลเป็นพืชฤดูเดียว เมื่อสิ้นฤดูพืชถูกเก็บเกี่ยวออกเกือบทั้งหมด ประชากรเชื้อจึงถูกนำออกไปพร้อมพืชเกือบหมด ฤดูถัดไปเมื่อปลูกพืชใหม่ ประชากรเชื้อจึงเริ่มเพิ่มขึ้นอีกครั้งจากส่วนที่เหลือรอด สถานการณ์นี้คล้ายนาข้าวที่ตัดตอซังแล้วเว้นช่วงก่อนปลูกรอบใหม่</p>
+<p>ภายในฤดู เชื้อเพิ่มขึ้นตาม logistic model แต่ relative rate ลดลงเป็นเส้นตรงจนเป็นศูนย์เมื่อสิ้นฤดู การลดลงนี้แทนผลรวมของหลายปัจจัย เช่น เนื้อเยื่อพืชแก่ขึ้น induced resistance สภาพอากาศที่ค่อย ๆ ไม่เอื้อ และศัตรูธรรมชาติที่ไม่ได้อยู่ในโมเดล ทั้งหมดนี้เพิ่มความสมจริงโดยไม่ทำให้โมเดลซับซ้อนขึ้น และทำให้เส้นการพัฒนาของโรคคล้ายการระบาดจริงส่วนใหญ่มากขึ้น</p>
+<p>เชื้อไม่ได้เพิ่มอย่างอิสระ เพราะถูก <strong>hyperparasite</strong> (ปรสิตซ้อน) ซึ่งเป็นสิ่งมีชีวิตที่เข้าทำลายเชื้อโรคพืชโดยเฉพาะ เช่น <em>Ampelomyces quisqualis</em> บนราแป้ง และ <em>Eudarluca caricis</em> บนราสนิม โมเดลไม่ติดตามพลวัตของพืชอาศัยเพื่อให้เรียบง่าย</p>
 <p>ให้ <span class="math inline">\(t\)</span> คือเวลาภายในฤดู (วัน) ตั้งแต่ <span class="math inline">\(0\)</span> ถึงความยาวฤดู <span class="math inline">\(T\)</span> ให้ <span class="math inline">\(h(t)\)</span> คือความหนาแน่นของประชากรเชื้อเทียบกับค่าสูงสุดที่เป็นไปได้ (<span class="math inline">\(0 \le h \le 1\)</span>) และ <span class="math inline">\(s(t)\)</span> คือความหนาแน่นของ hyperparasite ภายในฤดูพลวัตเป็นไปตาม</p>
 <p><span id="eq-hyper-within"><span class="math display">\[
 \begin{aligned}
@@ -693,9 +693,9 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <p>การอินทิเกรต relative rate ของเชื้อเมื่อไม่มี hyperparasite และ <span class="math inline">\(h\)</span> ยังเล็ก (<span class="math inline">\(1 - h \approx 1\)</span>) ให้ <span class="math inline">\(\int_0^T r_h(1 - t/T)\,dt = r_h T/2\)</span> เชื้อจึงเพิ่มได้ไม่เกิน <span class="math inline">\(e^{r_h T/2}\)</span> เท่าต่อฤดู ถ้าตัวเลขนี้น้อยกว่า <span class="math inline">\(1/a\)</span> เชื้อจะลดลงทุกปีจนสูญพันธุ์ เงื่อนไข <span class="math inline">\(a\,e^{r_h T/2} &gt; 1\)</span> จึงเป็นเงื่อนไขขั้นต่ำที่เชื้อจะอยู่รอดข้ามปี</p>
 </div>
 </div>
-<section id="การเขยนแบบจำลองใน-r" class="level3" data-number="6.2.1"><h3 data-number="6.2.1" class="anchored" data-anchor-id="การเขยนแบบจำลองใน-r">
-<span class="header-section-number">6.2.1</span> การเขียนแบบจำลองใน R</h3>
-<p>ความหนาแน่นในแบบจำลองนี้อาจลดลงจนเหลือค่าเล็กมาก เช่น <span class="math inline">\(10^{-20}\)</span> การแก้สมการบนสเกลเดิมจึงมีปัญหาเชิงตัวเลข เราแก้ปัญหาด้วยการเปลี่ยนตัวแปรเป็น <span class="math inline">\(u = \ln h\)</span> และ <span class="math inline">\(v = \ln s\)</span> เพราะ <span class="math inline">\(du/dt = (1/h)(dh/dt)\)</span> ด้านขวาของ <a href="#eq-hyper-within" class="quarto-xref">สมการ&nbsp;<span>6.1</span></a> จึงเป็นสมการของ <span class="math inline">\(u\)</span> และ <span class="math inline">\(v\)</span> ได้ทันที และการลดลงข้ามปีกลายเป็นการบวก <span class="math inline">\(\ln a\)</span></p>
+<section id="การเขยนโมเดลใน-r" class="level3" data-number="6.2.1"><h3 data-number="6.2.1" class="anchored" data-anchor-id="การเขยนโมเดลใน-r">
+<span class="header-section-number">6.2.1</span> การเขียนโมเดลใน R</h3>
+<p>ความหนาแน่นในโมเดลนี้อาจลดลงจนเหลือค่าเล็กมาก เช่น <span class="math inline">\(10^{-20}\)</span> การแก้สมการบนสเกลเดิมจึงมีปัญหาเชิงตัวเลข เราแก้ปัญหาด้วยการเปลี่ยนตัวแปรเป็น <span class="math inline">\(u = \ln h\)</span> และ <span class="math inline">\(v = \ln s\)</span> เพราะ <span class="math inline">\(du/dt = (1/h)(dh/dt)\)</span> ด้านขวาของ <a href="#eq-hyper-within" class="quarto-xref">สมการ&nbsp;<span>6.1</span></a> จึงเป็นสมการของ <span class="math inline">\(u\)</span> และ <span class="math inline">\(v\)</span> ได้ทันที และการลดลงข้ามปีกลายเป็นการบวก <span class="math inline">\(\ln a\)</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Right-hand side of the within-season model on the log scale (u = log h, v = log s)</span></span>
 <span><span class="va">hyper_rhs</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">t</span>, <span class="va">y</span>, <span class="va">p</span><span class="op">)</span> <span class="op">{</span></span>
@@ -728,7 +728,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </div>
 <hr></section></section><section id="sec-within-season" class="level2 page-columns page-full" data-number="6.3"><h2 data-number="6.3" class="anchored" data-anchor-id="sec-within-season">
 <span class="header-section-number">6.3</span> พลวัตภายในหนึ่งฤดู</h2>
-<p>เริ่มจากดูว่าแบบจำลองทำงานอย่างไรในฤดูเดียว ก่อนจะไปดูข้ามหลายปี <a href="#fig-within-season" class="quarto-xref">รูปที่&nbsp;<span>6.1</span></a> แสดงเชื้อที่ relative rate เริ่มต้นสามระดับ เมื่อไม่มี hyperparasite (ตั้ง <span class="math inline">\(b = 0\)</span>) เทียบกับเมื่อมี hyperparasite (<span class="math inline">\(b = 0.15\)</span> ต่อวัน) โดยเริ่มที่ <span class="math inline">\(h(0) = s(0) = 0.001\)</span></p>
+<p>เริ่มจากดูว่าโมเดลทำงานอย่างไรในฤดูเดียว ก่อนจะไปดูข้ามหลายปี <a href="#fig-within-season" class="quarto-xref">รูปที่&nbsp;<span>6.1</span></a> แสดงเชื้อที่ relative rate เริ่มต้นสามระดับ เมื่อไม่มี hyperparasite (ตั้ง <span class="math inline">\(b = 0\)</span>) เทียบกับเมื่อมี hyperparasite (<span class="math inline">\(b = 0.15\)</span> ต่อวัน) โดยเริ่มที่ <span class="math inline">\(h(0) = s(0) = 0.001\)</span></p>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">within</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/expand_grid.html">expand_grid</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span><span class="op">)</span>, b <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.15</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>out <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map2.html">map2</a></span><span class="op">(</span><span class="va">rh</span>, <span class="va">b</span>, \<span class="op">(</span><span class="va">r</span>, <span class="va">bb</span><span class="op">)</span></span>
@@ -757,12 +757,12 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <img src="06-chaotic-dynamics_files/figure-html/fig-within-season-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-within-season-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;6.1: Pathogen density h within one 150-day season for three initial relative rates r_h, without (b = 0) and with (b = 0.15 per day) a hyperparasite. Initial densities h(0) = s(0) = 0.001. Top: natural scale; bottom: logit scale.
+รูปที่&nbsp;6.1: Pathogen density h within one 150-day season for three initial relative rates <span class="math inline">\(r_h\)</span>, without (b = 0) and with (b = 0.15 per day) a hyperparasite. Initial densities h(0) = s(0) = 0.001. Top: natural scale; bottom: logit scale.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>เมื่อไม่มี hyperparasite การเพิ่ม <span class="math inline">\(r_h\)</span> ทำให้เชื้อขึ้นถึงระดับสูงเร็วขึ้นและสูงขึ้นเมื่อสิ้นฤดู บนสเกล logit เส้นไม่ตรงแม้ไม่มี hyperparasite เพราะ logistic model ให้เส้นตรงบนสเกล logit ก็ต่อเมื่อ relative rate คงที่ (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) แต่แบบจำลองนี้คูณอัตราด้วย <span class="math inline">\((1 - t/T)\)</span> ความชันบนสเกล logit จึงลดลงเรื่อย ๆ จนเป็นศูนย์เมื่อสิ้นฤดู เส้นจึงโค้งลงและแบนในช่วงท้าย</p>
+<p>เมื่อไม่มี hyperparasite การเพิ่ม <span class="math inline">\(r_h\)</span> ทำให้เชื้อขึ้นถึงระดับสูงเร็วขึ้นและสูงขึ้นเมื่อสิ้นฤดู บนสเกล logit เส้นไม่ตรงแม้ไม่มี hyperparasite เพราะ logistic model ให้เส้นตรงบนสเกล logit ก็ต่อเมื่อ relative rate คงที่ (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) แต่โมเดลนี้คูณอัตราด้วย <span class="math inline">\((1 - t/T)\)</span> ความชันบนสเกล logit จึงลดลงเรื่อย ๆ จนเป็นศูนย์เมื่อสิ้นฤดู เส้นจึงโค้งลงและแบนในช่วงท้าย</p>
 <p>เมื่อมี hyperparasite เชื้อขึ้นถึงจุดสูงสุดแล้วลดลง เพราะ hyperparasite เพิ่มตามเชื้อ และเมื่อ <span class="math inline">\(b\,s\)</span> มากกว่าอัตราการเพิ่มของเชื้อ เชื้อก็ลดลง การตั้ง <span class="math inline">\(b = 0\)</span> หรือ <span class="math inline">\(s(0) = 0\)</span> ให้ผลเหมือนกัน เพราะทั้งสองทางทำให้พจน์ <span class="math inline">\(b\,s\)</span> เป็นศูนย์ตลอดฤดู ถ้า <span class="math inline">\(s(0) = 0\)</span> อัตราการเพิ่มของ <span class="math inline">\(s\)</span> คือ <span class="math inline">\(b\,h\,s = 0\)</span> hyperparasite จึงไม่มีทางเกิดขึ้นเอง</p>
 <section id="เวลาและความสงของจดสงสด" class="level3" data-number="6.3.1"><h3 data-number="6.3.1" class="anchored" data-anchor-id="เวลาและความสงของจดสงสด">
 <span class="header-section-number">6.3.1</span> เวลาและความสูงของจุดสูงสุด</h3>
@@ -774,18 +774,19 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>peak_day <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">out</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="va">d</span><span class="op">$</span><span class="va">day</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">h</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>         peak_h <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">out</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">h</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>         end_h <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">out</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/nth.html">last</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">h</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">out</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">out</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>s0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html">format</a></span><span class="op">(</span><span class="va">s0</span>, scientific <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">peak_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span>,</span>
 <span>               col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"s(0)"</span>, <span class="st">"b (per day)"</span>, <span class="st">"Peak day"</span>, <span class="st">"Peak h"</span>, <span class="st">"End-of-season h"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-peak" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-peak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;6.1: Day and height of the within-season peak of pathogen density for combinations of initial hyperparasite density s(0) and attack rate b (r_h = 0.1 per day, h(0) = 0.001, T = 150 days).
+ตารางที่&nbsp;6.1: Day and height of the within-season peak of pathogen density for combinations of initial hyperparasite density s(0) and attack rate b (<span class="math inline">\(r_h\)</span> = 0.1 per day, h(0) = 0.001, T = 150 days).
 </figcaption><div aria-describedby="tbl-peak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
-<th style="text-align: right;">s(0)</th>
+<th style="text-align: left;">s(0)</th>
 <th style="text-align: right;">b (per day)</th>
 <th style="text-align: right;">Peak day</th>
 <th style="text-align: right;">Peak h</th>
@@ -793,63 +794,63 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">1e-04</td>
+<td style="text-align: left;">0.0001</td>
 <td style="text-align: right;">0.05</td>
 <td style="text-align: right;">150.0</td>
 <td style="text-align: right;">0.643</td>
 <td style="text-align: right;">0.6434</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">1e-04</td>
+<td style="text-align: left;">0.0001</td>
 <td style="text-align: right;">0.15</td>
 <td style="text-align: right;">140.0</td>
 <td style="text-align: right;">0.619</td>
 <td style="text-align: right;">0.6001</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">1e-04</td>
+<td style="text-align: left;">0.0001</td>
 <td style="text-align: right;">0.30</td>
 <td style="text-align: right;">115.5</td>
 <td style="text-align: right;">0.511</td>
 <td style="text-align: right;">0.0198</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">1e-03</td>
+<td style="text-align: left;">0.0010</td>
 <td style="text-align: right;">0.05</td>
 <td style="text-align: right;">148.5</td>
 <td style="text-align: right;">0.637</td>
 <td style="text-align: right;">0.6368</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">1e-03</td>
+<td style="text-align: left;">0.0010</td>
 <td style="text-align: right;">0.15</td>
 <td style="text-align: right;">126.5</td>
 <td style="text-align: right;">0.553</td>
 <td style="text-align: right;">0.3766</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">1e-03</td>
+<td style="text-align: left;">0.0010</td>
 <td style="text-align: right;">0.30</td>
 <td style="text-align: right;">104.5</td>
 <td style="text-align: right;">0.408</td>
 <td style="text-align: right;">0.0033</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">1e-02</td>
+<td style="text-align: left;">0.0100</td>
 <td style="text-align: right;">0.05</td>
 <td style="text-align: right;">140.5</td>
 <td style="text-align: right;">0.587</td>
 <td style="text-align: right;">0.5773</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">1e-02</td>
+<td style="text-align: left;">0.0100</td>
 <td style="text-align: right;">0.15</td>
 <td style="text-align: right;">112.0</td>
 <td style="text-align: right;">0.401</td>
 <td style="text-align: right;">0.1013</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">1e-02</td>
+<td style="text-align: left;">0.0100</td>
 <td style="text-align: right;">0.30</td>
 <td style="text-align: right;">94.0</td>
 <td style="text-align: right;">0.242</td>
@@ -900,16 +901,16 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <img src="06-chaotic-dynamics_files/figure-html/fig-across-years-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-across-years-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;6.2: End-of-season pathogen density over 100 years (left) and the corresponding phase plane of pathogen against log10 hyperparasite density (right), with lines joining successive years. The phase plane of scenario C is omitted because the hyperparasite goes extinct. r_h = 0.1 per day, T = 150 days; the first 100 simulated years are discarded.
+รูปที่&nbsp;6.2: End-of-season pathogen density over 100 years (left) and the corresponding phase plane of pathogen against <span class="math inline">\(\log_{10}\)</span> hyperparasite density (right), with lines joining successive years. The phase plane of scenario C is omitted because the hyperparasite goes extinct. <span class="math inline">\(r_h\)</span> = 0.1 per day, T = 150 days; the first 100 simulated years are discarded.
 </figcaption></figure>
 </div>
 </div>
 </div>
 <p>สามกรณีนี้ให้พฤติกรรมต่างกันชัดเจน (<a href="#fig-across-years" class="quarto-xref">รูปที่&nbsp;<span>6.2</span></a>)</p>
-<p>กรณี A ใช้ค่าตั้งต้นของต้นฉบับ ระดับเชื้อเมื่อสิ้นฤดูไม่หยุดนิ่ง ใน 100 ปีที่แสดงมีค่าไม่ซ้ำกันถึง 96 ค่า และแกว่งตั้งแต่ 0.0069 ถึง 0.19 ระดับเชื้อสลับสูงต่ำปีเว้นปีเกือบตลอด แต่ค่าสูงและค่าต่ำไม่ซ้ำเดิมเลย แม้แบบจำลองไม่มีสภาพอากาศหรือปัจจัยสุ่มใดเลย บน phase plane จุดไม่กระจายทั่วระนาบแต่เรียงตัวเป็นโครงสร้างที่ชัดเจน ลักษณะนี้คือ <strong>strange attractor</strong> ระบบวนอยู่ในบริเวณจำกัด แต่ไม่กลับมาซ้ำจุดเดิม</p>
+<p>กรณี A ใช้ค่าตั้งต้นของต้นฉบับ ระดับเชื้อเมื่อสิ้นฤดูไม่หยุดนิ่ง ใน 100 ปีที่แสดงมีค่าไม่ซ้ำกันถึง 96 ค่า และแกว่งตั้งแต่ 0.0069 ถึง 0.19 ระดับเชื้อสลับสูงต่ำปีเว้นปีเกือบตลอด แต่ค่าสูงและค่าต่ำไม่ซ้ำเดิมเลย แม้โมเดลไม่มีสภาพอากาศหรือปัจจัยสุ่มใดเลย บน phase plane จุดไม่กระจายทั่วระนาบแต่เรียงตัวเป็นโครงสร้างที่ชัดเจน ลักษณะนี้คือ <strong>strange attractor</strong> ระบบวนอยู่ในบริเวณจำกัด แต่ไม่กลับมาซ้ำจุดเดิม</p>
 <p>กรณี B ลดอัตราการทำลายของ hyperparasite เหลือ 0.05 ระบบเข้าสู่สมดุลที่ <span class="math inline">\(h \approx\)</span> 0.52 ทุกปีเหมือนกัน บน phase plane จึงเหลือจุดเดียว</p>
-<p>กรณี C ลดการรอดข้ามฤดูลงเหลือ <span class="math inline">\(a = 0.001\)</span> hyperparasite ลดลงทุกปีจนเป็นศูนย์ในทางปฏิบัติ คือสูญพันธุ์ เหลือแต่เชื้อซึ่งเข้าสู่สมดุลที่ <span class="math inline">\(h \approx\)</span> 0.447 ต่ำกว่ากรณี B แต่ลดลงเพียง 14% ทั้งที่การรอดข้ามฤดูลดลงถึง 20 เท่า เพราะ hyperparasite ซึ่งเป็นตัวกดเชื้อในกรณี B หายไปแล้ว เหตุที่ hyperparasite หายไปก่อนคือมันเพิ่มจำนวนได้ก็ต่อเมื่อมีเชื้อให้กิน ภายในฤดูมันจึงเพิ่มได้ช้ากว่าเชื้อ เมื่อทั้งสองถูกตัดลงในสัดส่วนเดียวกันทุกปี hyperparasite ฟื้นกลับไม่ทัน</p>
-<p>ผลนี้ชัดขึ้นอีกเมื่อลองค่ากลาง <span class="math inline">\(a = 0.005\)</span> (ไม่ได้แสดงในรูป) hyperparasite ก็สูญพันธุ์เช่นกัน แต่เชื้อยังรอดข้ามฤดูได้มากพอจะขึ้นถึงสมดุลที่ <span class="math inline">\(h \approx\)</span> 0.89 ซึ่ง<strong>สูงกว่า</strong>กรณี B ราว 1.7 เท่า ความสัมพันธ์ระหว่างการรอดข้ามฤดูกับระดับโรคจึงไม่เป็นทางเดียว การลดการรอดข้ามฤดูของ “ทุกอย่าง” ลงบ้างอาจเพิ่มโรค เพราะตัดศัตรูธรรมชาติออกไปก่อน ต้องลดลงมากจนเชื้อเองก็ฟื้นตัวไม่ทันโรคจึงจะลดลง ข้อนี้เกี่ยวกับการจัดการโรคจริง มาตรการสุขอนามัยที่ทำลายเชื้อในตอซังอาจทำลายศัตรูธรรมชาติของเชื้อไปด้วย</p>
+<p>กรณี C ลดการรอดข้ามฤดูลงเหลือ <span class="math inline">\(a = 0.001\)</span> hyperparasite ลดลงทุกปีจนเข้าใกล้ศูนย์ ซึ่งในทางปฏิบัติคือสูญพันธุ์ เหลือแต่เชื้อซึ่งเข้าสู่สมดุลที่ <span class="math inline">\(h \approx\)</span> 0.447 ต่ำกว่ากรณี B แต่ลดลงเพียง 14% ทั้งที่การรอดข้ามฤดูลดลงถึง 20 เท่า เพราะ hyperparasite ซึ่งเป็นตัวกดเชื้อในกรณี B หายไปแล้ว เหตุที่ hyperparasite หายไปก่อนคือมันเพิ่มจำนวนได้ก็ต่อเมื่อมีเชื้อให้กิน ภายในฤดูมันจึงเพิ่มได้ช้ากว่าเชื้อ เมื่อทั้งสองถูกตัดลงในสัดส่วนเดียวกันทุกปี hyperparasite ฟื้นกลับไม่ทัน</p>
+<p>ผลนี้ชัดขึ้นอีกเมื่อลองค่ากลาง <span class="math inline">\(a = 0.005\)</span> (ไม่ได้แสดงในรูป) hyperparasite ก็สูญพันธุ์เช่นกัน แต่เชื้อยังรอดข้ามฤดูได้มากพอจะขึ้นถึงสมดุลที่ <span class="math inline">\(h \approx\)</span> 0.89 ซึ่ง<strong>สูงกว่า</strong>กรณี B ราว 1.7 เท่า ความสัมพันธ์ระหว่างการรอดข้ามฤดูกับระดับโรคจึงไม่ได้เปลี่ยนไปในทิศทางเดียว (non-monotonic) การลดอัตราการรอดข้ามฤดูของทั้งเชื้อโรคและศัตรูธรรมชาติลงพร้อมกันอาจเพิ่มโรค เพราะตัดศัตรูธรรมชาติออกไปก่อน ต้องลดลงมากจนเชื้อเองก็ฟื้นตัวไม่ทันโรคจึงจะลดลง ข้อนี้เกี่ยวกับการจัดการโรคจริง มาตรการสุขอนามัยที่ทำลายเชื้อในตอซังอาจทำลายศัตรูธรรมชาติของเชื้อไปด้วย</p>
 <hr></section><section id="sec-sensitivity" class="level2 page-columns page-full" data-number="6.5"><h2 data-number="6.5" class="anchored" data-anchor-id="sec-sensitivity">
 <span class="header-section-number">6.5</span> ความไวต่อค่าเริ่มต้น</h2>
 <p>ลักษณะสำคัญของ chaos คือความไวต่อค่าเริ่มต้น (sensitive dependence on initial conditions) ทดลองโดยจำลองกรณี A สองครั้ง ครั้งแรกเริ่มที่ <span class="math inline">\(h(0) = 0.01\)</span> ครั้งที่สองเริ่มที่ <span class="math inline">\(h(0) = 0.01 \times (1 + 10^{-6})\)</span> ซึ่งต่างกันน้อยกว่าที่เครื่องมือวัดโรคใด ๆ จะแยกได้</p>
@@ -929,12 +930,12 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <img src="06-chaotic-dynamics_files/figure-html/fig-divergence-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-divergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;6.3: Two simulations of scenario A (r_h = 0.1, b = 0.15, a = 0.02) whose initial pathogen densities differ by one part in a million. Solid line: h(0) = 0.01; dashed line: h(0) = 0.01 x (1 + 1e-6).
+รูปที่&nbsp;6.3: Two simulations of scenario A (<span class="math inline">\(r_h\)</span> = 0.1, b = 0.15, a = 0.02) whose initial pathogen densities differ by one part in a million. Solid line: h(0) = 0.01; dashed line: h(0) = 0.01 x (1 + <span class="math inline">\(10^{-6}\)</span>).
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>สองเส้นทับกันสนิทในช่วงแรก แต่แยกจากกันจนต่างเกิน 0.05 ตั้งแต่ปีที่ 47 และหลังจากนั้นไม่สัมพันธ์กันเลย ถ้าเราต้องการทำนายระดับเชื้อในปีที่ 40 ล่วงหน้า เราต้องรู้ค่าเริ่มต้นแม่นถึงหลักที่หกขึ้นไป ซึ่งเป็นไปไม่ได้ในทางปฏิบัติ</p>
+<p>สองเส้นทับกันสนิทในช่วงแรก แต่แยกจากกันจนต่างเกิน 0.05 ตั้งแต่ปีที่ 47 และหลังจากนั้นไม่สัมพันธ์กันเลย ถ้าเราต้องการทำนายระดับเชื้อให้แม่นเกินปีที่ 47 ไปแล้ว เราต้องรู้ค่าเริ่มต้นแม่นเกินหลักที่หก ซึ่งเป็นไปไม่ได้ในทางปฏิบัติ</p>
 <section id="lyapunov-exponent" class="level3" data-number="6.5.1"><h3 data-number="6.5.1" class="anchored" data-anchor-id="lyapunov-exponent">
 <span class="header-section-number">6.5.1</span> Lyapunov exponent</h3>
 <p>ความไวต่อค่าเริ่มต้นวัดเป็นตัวเลขได้ด้วย <strong>Lyapunov exponent</strong> (<span class="math inline">\(\lambda\)</span>) ซึ่งเป็นอัตราเฉลี่ยที่ระยะห่างระหว่างสองเส้นทางที่เริ่มใกล้กันเพิ่มขึ้นต่อปีบนสเกลลอการิทึม ให้ <span class="math inline">\(d_0\)</span> คือระยะห่างเริ่มต้นที่เล็กมาก และ <span class="math inline">\(d_k\)</span> คือระยะห่างหลังจำลองไปอีกหนึ่งปีจากจุดที่ห่างกัน <span class="math inline">\(d_0\)</span> ในปีที่ <span class="math inline">\(k\)</span></p>
@@ -964,12 +965,23 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>lambda <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pmap.html">pmap_dbl</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">rh</span>, <span class="va">b</span>, <span class="va">a</span><span class="op">)</span>, \<span class="op">(</span><span class="va">r</span>, <span class="va">bb</span>, <span class="va">aa</span><span class="op">)</span></span>
 <span>    <span class="fu">lyapunov</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="va">r</span>, b <span class="op">=</span> <span class="va">bb</span>, a <span class="op">=</span> <span class="va">aa</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">lyap_tbl</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Scenario"</span>, <span class="st">"r_h"</span>, <span class="st">"b"</span>, <span class="st">"a"</span>, <span class="st">"Lyapunov exponent"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Scenario"</span>, <span class="st">"$r_h$"</span>, <span class="st">"b"</span>, <span class="st">"a"</span>, <span class="st">"Lyapunov exponent"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-lyapunov" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lyapunov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;6.2: Lyapunov exponent (per year) of the three scenarios; the three columns r_h, b and a are the model parameters.
+</figcaption><div aria-describedby="tbl-lyapunov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 47%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 26%">
+</colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Scenario</th>
-<th style="text-align: right;">r_h</th>
+<th style="text-align: right;"><span class="math inline">\(r_h\)</span></th>
 <th style="text-align: right;">b</th>
 <th style="text-align: right;">a</th>
 <th style="text-align: right;">Lyapunov exponent</th>
@@ -1000,7 +1012,10 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </table>
 </div>
 </div>
-<p>กรณี A ได้ <span class="math inline">\(\lambda \approx\)</span> 0.27 ต่อปี ความคลาดเคลื่อนเริ่มต้นจึงขยายราว <span class="math inline">\(e\)</span> เท่าทุก 3.7 ปี ซึ่งยืนยันว่าเป็น chaos กรณี B ได้ค่าลบชัดเจน เพราะเข้าสู่สมดุลที่เสถียร กรณี C ได้ค่าใกล้ศูนย์ เพราะเมื่อ hyperparasite สูญพันธุ์ ระยะห่างในทิศของ <span class="math inline">\(\ln s\)</span> ไม่ขยายและไม่หดอย่างมีนัยสำคัญ ส่วนทิศของ <span class="math inline">\(\ln h\)</span> หดเข้าหาสมดุลของเชื้อ ค่านี้จึงไม่ได้แปลว่าเป็น chaos</p>
+</figure>
+</div>
+</div>
+<p>จาก <a href="#tbl-lyapunov" class="quarto-xref">ตารางที่&nbsp;<span>6.2</span></a> กรณี A ได้ <span class="math inline">\(\lambda \approx\)</span> 0.27 ต่อปี ความคลาดเคลื่อนเริ่มต้นจึงขยายราว <span class="math inline">\(e\)</span> เท่าทุก 3.7 ปี ซึ่งยืนยันว่าเป็น chaos กรณี B ได้ค่าลบชัดเจน เพราะเข้าสู่สมดุลที่เสถียร กรณี C ได้ค่าใกล้ศูนย์ เพราะเมื่อ hyperparasite สูญพันธุ์ ระยะห่างในทิศของ <span class="math inline">\(\ln s\)</span> ไม่ขยายและไม่หดอย่างมีนัยสำคัญ ส่วนทิศของ <span class="math inline">\(\ln h\)</span> หดเข้าหาสมดุลของเชื้อ ค่านี้จึงไม่ได้แปลว่าเป็น chaos</p>
 <hr></section></section><section id="sec-bifurcation" class="level2 page-columns page-full" data-number="6.6"><h2 data-number="6.6" class="anchored" data-anchor-id="sec-bifurcation">
 <span class="header-section-number">6.6</span> Bifurcation diagram: จากสมดุลสู่ chaos</h2>
 <p>กรณี A และ B ต่างกันแค่ค่า <span class="math inline">\(b\)</span> คำถามที่ตามมาคือ ระบบเปลี่ยนจากสมดุลไปเป็น chaos ทันทีหรือค่อยเป็นค่อยไป <strong>bifurcation diagram</strong> ตอบคำถามนี้ได้ โดยไล่ค่า <span class="math inline">\(b\)</span> ทีละน้อย ที่แต่ละค่าจำลองให้ผ่านช่วงเริ่มต้นไปก่อน แล้วพล็อตระดับเชื้อเมื่อสิ้นฤดูของทุกปีที่เหลือบนแกนตั้งเดียวกัน ถ้าระบบอยู่ในสมดุลจะเห็นจุดเดียว ถ้าแกว่งเป็นรอบสองปีจะเห็นสองจุด ถ้าเป็น chaos จะเห็นจุดกระจายเป็นแถบ</p>
@@ -1021,16 +1036,16 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <img src="06-chaotic-dynamics_files/figure-html/fig-bifurcation-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-bifurcation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;6.4: Bifurcation diagram of end-of-season pathogen density against the hyperparasite attack rate b (r_h = 0.1 per day, a = 0.02, T = 150 days). Each column shows years 201-300 of one simulation.
+รูปที่&nbsp;6.4: Bifurcation diagram of end-of-season pathogen density against the hyperparasite attack rate b (<span class="math inline">\(r_h\)</span> = 0.1 per day, a = 0.02, T = 150 days). Each column shows years 201-300 of one simulation.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>ที่ <span class="math inline">\(b\)</span> ต่ำ ระบบมีสมดุลเดียว และระดับเชื้อที่สมดุลลดลงเมื่อ <span class="math inline">\(b\)</span> เพิ่ม ตามที่คาด เมื่อ <span class="math inline">\(b\)</span> ถึงราว 0.095 สมดุลแตกออกเป็นการแกว่งรอบสองปี (ปีสูงสลับปีต่ำ) ที่ราว 0.1275 แตกเป็นรอบสี่ปี จากนั้นช่วงห่างระหว่างการแตกแต่ละครั้งแคบลงเรื่อย ๆ จนเข้าสู่ chaos ที่ <span class="math inline">\(b\)</span> ราว 0.145 (ค่าเหล่านี้หยาบตามช่วงห่าง 0.0025 ของ <span class="math inline">\(b\)</span> ที่ใช้) รูปแบบนี้เรียกว่า <strong>period-doubling route to chaos</strong> ซึ่ง <span class="citation" data-cites="may1976">May (<a href="references.html#ref-may1976" role="doc-biblioref">1976</a>)</span> แสดงให้เห็นในแบบจำลองประชากรอย่างง่ายแบบ logistic map ภายในช่วง chaos ยังมี “หน้าต่าง” ที่ระบบกลับมาแกว่งเป็นรอบไม่กี่ปีได้อีก เช่น ช่วง <span class="math inline">\(b\)</span> ราว 0.152–0.156 ที่ระบบกลับมาเป็นรอบสั้น ๆ และระดับเชื้อแกว่งกว้างมาก จากเกือบศูนย์จนเกิน 0.6</p>
+<p>ที่ <span class="math inline">\(b\)</span> ต่ำ ระบบมีสมดุลเดียว และระดับเชื้อที่สมดุลลดลงเมื่อ <span class="math inline">\(b\)</span> เพิ่ม ตามที่คาด เมื่อ <span class="math inline">\(b\)</span> ถึงราว 0.095 สมดุลแตกออกเป็นการแกว่งรอบสองปี (ปีสูงสลับปีต่ำ) ที่ราว 0.1275 แตกเป็นรอบสี่ปี จากนั้นช่วงห่างระหว่างการแตกแต่ละครั้งแคบลงเรื่อย ๆ จนเข้าสู่ chaos ที่ <span class="math inline">\(b\)</span> ราว 0.145 (ค่าเหล่านี้หยาบตามช่วงห่าง 0.0025 ของ <span class="math inline">\(b\)</span> ที่ใช้) รูปแบบนี้เรียกว่า <strong>period-doubling route to chaos</strong> ซึ่ง <span class="citation" data-cites="may1976">May (<a href="references.html#ref-may1976" role="doc-biblioref">1976</a>)</span> แสดงให้เห็นในโมเดลประชากรอย่างง่ายแบบ logistic map ภายในช่วง chaos ยังมี “หน้าต่าง” ที่ระบบกลับมาแกว่งเป็นรอบไม่กี่ปีได้อีก เช่น ช่วง <span class="math inline">\(b\)</span> ราว 0.152–0.156 ที่ระบบกลับมาเป็นรอบสั้น ๆ และระดับเชื้อแกว่งกว้างมาก จากเกือบศูนย์จนเกิน 0.6</p>
 <div class="no-row-height column-margin column-container"></div><p>จาก <a href="#fig-bifurcation" class="quarto-xref">รูปที่&nbsp;<span>6.4</span></a> จะเห็นว่าการเพิ่ม <span class="math inline">\(b\)</span> ไม่ได้ลดโรคเมื่อสิ้นฤดูเสมอไป ในช่วง chaos บางปีเชื้อสูงกว่าระดับสมดุลที่ <span class="math inline">\(b\)</span> ต่ำ ข้อนี้เป็นคำถามในแบบฝึกหัดข้อ 4 ด้วย</p>
 <hr></section><section id="sec-short-series" class="level2 page-columns page-full" data-number="6.7"><h2 data-number="6.7" class="anchored" data-anchor-id="sec-short-series">
 <span class="header-section-number">6.7</span> อนุกรมเวลาสั้นซ่อนโครงสร้างไว้</h2>
-<p>ข้อมูลการระบาดของโรคพืชที่มีจริงส่วนใหญ่ยาวแค่ 5–20 ปี ลองนึกว่าเรามีข้อมูลระดับเชื้อเมื่อสิ้นฤดูของกรณี A เพียง 12 ปี สิ่งที่เห็นคือระดับเชื้อสลับสูงต่ำปีเว้นปีเกือบตลอด แต่ค่าสูงและค่าต่ำไม่เท่ากันในแต่ละรอบ ผู้วิเคราะห์ส่วนใหญ่จะสรุปว่ามีรอบสองปีซึ่งอาจมาจากชีววิทยาของเชื้อ และส่วนที่ผันผวนรอบ ๆ รอบนั้นมาจากสภาพอากาศที่สุ่มแปรไปแต่ละปี ข้อสรุปครึ่งหลังผิด เพราะแบบจำลองไม่มีส่วนสุ่มเลย</p>
+<p>ข้อมูลการระบาดของโรคพืชที่มีจริงส่วนใหญ่ยาวแค่ 5–20 ปี ลองนึกว่าเรามีข้อมูลระดับเชื้อเมื่อสิ้นฤดูของกรณี A เพียง 12 ปี สิ่งที่เห็นคือระดับเชื้อสลับสูงต่ำปีเว้นปีเกือบตลอด แต่ค่าสูงและค่าต่ำไม่เท่ากันในแต่ละรอบ ผู้วิเคราะห์ส่วนใหญ่จะสรุปว่ามีรอบสองปีซึ่งอาจมาจากชีววิทยาของเชื้อ และส่วนที่ผันผวนรอบ ๆ รอบนั้นมาจากสภาพอากาศที่สุ่มแปรไปแต่ละปี ข้อสรุปครึ่งหลังผิด เพราะโมเดลไม่มีส่วนสุ่มเลย</p>
 <p>เครื่องมือง่าย ๆ ที่ช่วยแยกสองกรณีนี้คือ <strong>return map</strong> ซึ่งพล็อตระดับเชื้อปีถัดไป (<span class="math inline">\(h_{k+1}\)</span>) เทียบกับปีนี้ (<span class="math inline">\(h_k\)</span>) ถ้าระดับเชื้อปีหน้าถูกกำหนดโดยปีนี้ จุดจะเรียงตัวเป็นเส้นหรือแถบบาง ๆ ถ้าความผันผวนเป็นการสุ่มอิสระแต่ละปี จุดจะกระจายเป็นกลุ่มก้อน <a href="#fig-return-map" class="quarto-xref">รูปที่&nbsp;<span>6.5</span></a> เทียบสามชุด คือ 12 ปีของกรณี A, 500 ปีของกรณี A และ 500 ปีเดิมที่สลับลำดับปีแบบสุ่ม ชุดสุดท้ายมีค่าชุดเดียวกันทุกค่า ต่างกันแค่ลำดับ จึงแทนข้อมูลที่ผันผวนแบบสุ่มโดยไม่มีพลวัตเชื่อมปีต่อปี</p>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">long_A</span> <span class="op">&lt;-</span> <span class="fu">simulate_years</span><span class="op">(</span><span class="va">pA</span>, n_years <span class="op">=</span> <span class="fl">600</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1062,9 +1077,9 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </div>
 </div>
 </div>
-<p>เมื่อมีข้อมูล 500 ปี return map ของแบบจำลองเป็นเส้นโค้งบาง ๆ ที่ชัดเจน ระดับเชื้อปีหน้าจึงถูกกำหนดโดยระดับเชื้อปีนี้เกือบทั้งหมด ส่วนชุดที่สลับลำดับเป็นกลุ่มจุดที่ไม่มีโครงสร้าง แม้ทั้งสองชุดมีค่าเฉลี่ยและความแปรปรวนเท่ากันทุกประการ ส่วนข้อมูล 12 ปีมีเพียง 11 จุด มองไม่ออกว่าเป็นเส้นหรือเป็นกลุ่มก้อน ค่าสถิติพื้นฐานอย่าง autocorrelation ที่ lag 1 (-0.93) ก็บอกได้แค่ว่ามีรอบสลับปีเว้นปี ไม่ได้บอกว่าส่วนที่เหลือเป็นการสุ่มหรือเป็นพลวัตที่กำหนดได้</p>
-<p>ข้อสังเกตอีกข้อคือ แม้ return map จะบอกว่าระบบกำหนดได้ แต่ความไวต่อค่าเริ่มต้นใน <a href="#sec-sensitivity" class="quarto-xref"><span>Section 6.5</span></a> ทำให้การทำนายล่วงหน้าหลายปียังทำไม่ได้ เราทำนายปีหน้าได้ดีถ้ารู้ปีนี้แม่น แต่ accuracy นั้นหายไปเร็วเมื่อทำนายไกลขึ้น การทดสอบที่ใช้ลักษณะนี้แยก chaos ออกจากความคลาดเคลื่อนแบบสุ่มในข้อมูลจริงคือ nonlinear forecasting ซึ่งดูว่า accuracy ของการทำนายลดลงตามระยะทำนายอย่างไร <span class="citation" data-cites="sugihara1990">(<a href="references.html#ref-sugihara1990" role="doc-biblioref">Sugihara et al. 1990</a>)</span></p>
-<div class="no-row-height column-margin column-container"></div><p>ข้อสรุปของบทนี้มีสองข้อ ข้อแรก พลวัตที่ซับซ้อนเกิดได้จากเหตุผลทางชีววิทยาล้วน ๆ เราจึงควรระวังการโยนความแปรปรวนให้สภาพอากาศโดยไม่มีหลักฐานชัดเจน และระวังมากเป็นพิเศษเมื่อวิเคราะห์อนุกรมเวลาสั้น ๆ ซึ่งมักเป็นข้อมูลเดียวที่มี ข้อสอง อนุกรมเวลาสั้นที่เรามีสำหรับเชื้อโรคพืชส่วนใหญ่อาจทำให้เข้าใจพลวัตของประชากรเชื้อได้ไม่ครบเลย การแยก chaos ออกจากความคลาดเคลื่อนแบบสุ่มในข้อมูลจริงต้องใช้วิธีเฉพาะและข้อมูลยาวพอ แบบจำลองในบทนี้เป็นภาพล้อของระบบจริง ระบบจริงซับซ้อนกว่ามาก แต่ภาพล้อนี้แสดงพฤติกรรมที่ต้องคิดถึงเสมอเมื่อศึกษาระบบจริง รายละเอียดของแบบจำลองและผลต่อการทำนายโรคอยู่ใน <span class="citation" data-cites="shaw1994chaos">Shaw (<a href="references.html#ref-shaw1994chaos" role="doc-biblioref">1994</a>)</span></p>
+<p>เมื่อมีข้อมูล 500 ปี return map ของโมเดลเป็นเส้นโค้งบาง ๆ ที่ชัดเจน ระดับเชื้อปีหน้าจึงถูกกำหนดโดยระดับเชื้อปีนี้เกือบทั้งหมด ส่วนชุดที่สลับลำดับเป็นกลุ่มจุดที่ไม่มีโครงสร้าง แม้ทั้งสองชุดมีค่าเฉลี่ยและความแปรปรวนเท่ากันทุกประการ ส่วนข้อมูล 12 ปีมีเพียง 11 จุด มองไม่ออกว่าเป็นเส้นหรือเป็นกลุ่มก้อน ค่าสถิติพื้นฐานอย่าง autocorrelation ที่ lag 1 (-0.93) ก็บอกได้แค่ว่ามีรอบสลับปีเว้นปี ไม่ได้บอกว่าส่วนที่เหลือเป็นการสุ่มหรือเป็นพลวัตที่กำหนดได้</p>
+<p>ข้อสังเกตอีกข้อคือ แม้ return map จะบอกว่าระบบกำหนดได้ แต่ความไวต่อค่าเริ่มต้นใน <a href="#sec-sensitivity" class="quarto-xref"><span>Section 6.5</span></a> ทำให้การทำนายล่วงหน้าหลายปียังทำไม่ได้ เราทำนายปีหน้าได้ดีถ้ารู้ปีนี้แม่น แต่ความแม่นยำนั้นหายไปเร็วเมื่อทำนายไกลขึ้น การทดสอบที่ใช้ลักษณะนี้แยก chaos ออกจากความคลาดเคลื่อนแบบสุ่มในข้อมูลจริงคือ nonlinear forecasting ซึ่งดูว่าความแม่นยำของการทำนายลดลงตามระยะทำนายอย่างไร <span class="citation" data-cites="sugihara1990">(<a href="references.html#ref-sugihara1990" role="doc-biblioref">Sugihara et al. 1990</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>ข้อสรุปของบทนี้มีสองข้อ ข้อแรก พลวัตที่ซับซ้อนเกิดได้จากเหตุผลทางชีววิทยาล้วน ๆ เราจึงควรระวังการอธิบายความแปรปรวนว่าเป็นผลจากสภาพอากาศโดยไม่มีหลักฐานชัดเจน และระวังมากเป็นพิเศษเมื่อวิเคราะห์อนุกรมเวลาสั้น ๆ ซึ่งมักเป็นข้อมูลเดียวที่มี ข้อสอง อนุกรมเวลาสั้นที่เรามีสำหรับเชื้อโรคพืชส่วนใหญ่อาจทำให้เข้าใจพลวัตของประชากรเชื้อได้ไม่ครบเลย การแยก chaos ออกจากความคลาดเคลื่อนแบบสุ่มในข้อมูลจริงต้องใช้วิธีเฉพาะและข้อมูลยาวพอ โมเดลในบทนี้เป็นภาพจำลองอย่างหยาบ (caricature) ของระบบจริง ระบบจริงซับซ้อนกว่ามาก แต่ภาพจำลองนี้แสดงพฤติกรรมที่ต้องคิดถึงเสมอเมื่อศึกษาระบบจริง รายละเอียดของโมเดลและผลต่อการทำนายโรคอยู่ใน <span class="citation" data-cites="shaw1994chaos">Shaw (<a href="references.html#ref-shaw1994chaos" role="doc-biblioref">1994</a>)</span></p>
 <hr></section><section id="sec-ch6-exercises" class="level2" data-number="6.8"><h2 data-number="6.8" class="anchored" data-anchor-id="sec-ch6-exercises">
 <span class="header-section-number">6.8</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -1080,7 +1095,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <li>
 <strong>พลวัตระยะยาวของกรณี A:</strong> จำลองกรณี A (<span class="math inline">\(r_h = 0.1\)</span>, <span class="math inline">\(b = 0.15\)</span>, <span class="math inline">\(a = 0.02\)</span>) นาน 1,000 ปี ระบบเข้าสู่สมดุลหรือไม่ ค่าที่คล้ายกันเกิดซ้ำหรือไม่ ถ้าเกิดซ้ำ ทำไมระบบจึงยังไม่เข้าสู่สมดุล ในอนุกรมเวลามีรูปแบบอะไรให้เห็นหรือไม่ และรูปแบบนั้นเชื่อถือได้แค่ไหน จุดบน phase plane เรียงตัวเป็นรูปแบบใด</li>
 <li>
-<strong>เปรียบเทียบกรณี B และ C:</strong> ที่ <span class="math inline">\(b = 0.05\)</span> ไล่ค่า <span class="math inline">\(a\)</span> ตั้งแต่ 0.001 ถึง 0.02 แล้ววาดระดับเชื้อที่สมดุลเทียบกับ <span class="math inline">\(a\)</span> อธิบายด้วยชีววิทยาว่าทำไมเส้นนี้จึงไม่เป็นทางเดียว ใช้ <code>simulate_years()</code> ดูความหนาแน่นของ hyperparasite ทุกปีประกอบคำตอบ แล้วคำนวณเงื่อนไข <span class="math inline">\(a\,e^{r_h T/2} &gt; 1\)</span> ว่าที่ <span class="math inline">\(a = 0.001\)</span> เชื้อยังรอดได้ที่ <span class="math inline">\(r_h\)</span> ต่ำสุดเท่าใด</li>
+<strong>เปรียบเทียบกรณี B และ C:</strong> ที่ <span class="math inline">\(b = 0.05\)</span> ไล่ค่า <span class="math inline">\(a\)</span> ตั้งแต่ 0.001 ถึง 0.02 แล้ววาดระดับเชื้อที่สมดุลเทียบกับ <span class="math inline">\(a\)</span> อธิบายด้วยชีววิทยาว่าทำไมเส้นนี้จึงไม่ได้เปลี่ยนไปในทิศทางเดียว (non-monotonic) ใช้ <code>simulate_years()</code> ดูความหนาแน่นของ hyperparasite ทุกปีประกอบคำตอบ แล้วคำนวณเงื่อนไข <span class="math inline">\(a\,e^{r_h T/2} &gt; 1\)</span> ว่าที่ <span class="math inline">\(a = 0.001\)</span> เชื้อยังรอดได้ที่ <span class="math inline">\(r_h\)</span> ต่ำสุดเท่าใด</li>
 <li>
 <strong>ทดลองอย่างเป็นระบบ:</strong> ทำ bifurcation diagram เทียบกับ <span class="math inline">\(a\)</span> (เช่น 0.001–0.05) ที่ <span class="math inline">\(b = 0.15\)</span> และเทียบกับ <span class="math inline">\(r_h\)</span> (0.05–0.2) ที่ <span class="math inline">\(a = 0.02\)</span> แล้วตอบว่า
 <ul>
@@ -1091,16 +1106,16 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </ul>
 </li>
 <li>
-<strong>ความยาวฤดู:</strong> เปลี่ยน <span class="math inline">\(T\)</span> เป็น 100 และ 200 วันโดยคงพารามิเตอร์อื่นของกรณี A แล้วคำนวณ Lyapunov exponent ผลที่ได้บอกอะไรเกี่ยวกับความไวของข้อสรุปต่อสมมติฐานที่ดูเหมือนเป็นรายละเอียดเล็ก ๆ ของแบบจำลอง</li>
+<strong>ความยาวฤดู:</strong> เปลี่ยน <span class="math inline">\(T\)</span> เป็น 100 และ 200 วันโดยคงพารามิเตอร์อื่นของกรณี A แล้วคำนวณ Lyapunov exponent ผลที่ได้บอกอะไรเกี่ยวกับความไวของข้อสรุปต่อสมมติฐานที่ดูเหมือนเป็นรายละเอียดเล็ก ๆ ของโมเดล</li>
 <li>
 <strong>อภิปรายหรือโต้วาที:</strong> เห็นด้วยกับข้อความใดมากกว่ากัน พร้อมให้เหตุผล
 <ol type="a">
-<li>แบบจำลองนี้ง่ายเกินจริงมาก ในโลกจริงยังมีความเชื่อมโยงและปัจจัยอื่นอีกมากที่ช่วยให้ระบบเสถียร เราจึงคาดหวังแนวโน้มระยะยาวที่เชื่อถือได้ เว้นแต่มีปัจจัยขับเคลื่อนอย่างสภาพภูมิอากาศเปลี่ยนไปอย่างเป็นระบบ ยิ่งกว่านั้นยังไม่มีใครเคยเห็นรูปแบบแบบนี้ในระบบจริง และการเปลี่ยนแปลงส่วนใหญ่ที่เรารู้ก็เป็นผลจากเขตกรรมหรือการปรับปรุงพันธุ์</li>
-<li>ถ้าแบบจำลองง่ายขนาดนี้ยังมีพฤติกรรมซับซ้อนได้ รูปแบบในโลกจริงย่อมซับซ้อนยิ่งกว่า เราไม่ควรคาดหวังว่าจะทำนายความสำคัญของโรคพืชในระยะยาวได้ และหลักฐานก็บอกว่าเราทำไม่ได้ หลายโรคเกิดเป็นปัญหาใหม่โดยไม่คาดคิด ขณะที่บางโรค “หายไป” หรือกลายเป็นปัญหาเล็กน้อย</li>
+<li>โมเดลนี้ง่ายเกินจริงมาก ในโลกจริงยังมีความเชื่อมโยงและปัจจัยอื่นอีกมากที่ช่วยให้ระบบเสถียร เราจึงคาดหวังแนวโน้มระยะยาวที่เชื่อถือได้ เว้นแต่มีปัจจัยขับเคลื่อนอย่างสภาพภูมิอากาศเปลี่ยนไปอย่างเป็นระบบ ยิ่งกว่านั้นยังไม่มีใครเคยเห็นรูปแบบแบบนี้ในระบบจริง และการเปลี่ยนแปลงส่วนใหญ่ที่เรารู้ก็เป็นผลจากเขตกรรมหรือการปรับปรุงพันธุ์</li>
+<li>ถ้าโมเดลง่ายขนาดนี้ยังมีพฤติกรรมซับซ้อนได้ รูปแบบในโลกจริงย่อมซับซ้อนยิ่งกว่า เราไม่ควรคาดหวังว่าจะทำนายความสำคัญของโรคพืชในระยะยาวได้ และหลักฐานก็บอกว่าเราทำไม่ได้ หลายโรคเกิดเป็นปัญหาใหม่โดยไม่คาดคิด ขณะที่บางโรค “หายไป” หรือกลายเป็นปัญหาเล็กน้อย</li>
 </ol>
 </li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="shaw1994chaos">Shaw (<a href="references.html#ref-shaw1994chaos" role="doc-biblioref">1994</a>)</span> อธิบายแบบจำลองในบทนี้และผลต่อการทำนายโรค <span class="citation" data-cites="may1976">May (<a href="references.html#ref-may1976" role="doc-biblioref">1976</a>)</span> เป็นบทความคลาสสิกที่แสดง period doubling และ chaos ในแบบจำลองประชากรอย่างง่าย <span class="citation" data-cites="allen1990chaos">Allen (<a href="references.html#ref-allen1990chaos" role="doc-biblioref">1990</a>)</span> วิเคราะห์ปัจจัยที่ทำให้ระบบ feedback ของประชากรเกิด chaos และ <span class="citation" data-cites="sugihara1990">Sugihara et al. (<a href="references.html#ref-sugihara1990" role="doc-biblioref">1990</a>)</span> เสนอวิธีแยก chaos ออกจากความคลาดเคลื่อนในอนุกรมเวลาทางนิเวศวิทยา</p>
+<p><span class="citation" data-cites="shaw1994chaos">Shaw (<a href="references.html#ref-shaw1994chaos" role="doc-biblioref">1994</a>)</span> อธิบายโมเดลในบทนี้และผลต่อการทำนายโรค <span class="citation" data-cites="may1976">May (<a href="references.html#ref-may1976" role="doc-biblioref">1976</a>)</span> เป็นบทความคลาสสิกที่แสดง period doubling และ chaos ในโมเดลประชากรอย่างง่าย <span class="citation" data-cites="allen1990chaos">Allen (<a href="references.html#ref-allen1990chaos" role="doc-biblioref">1990</a>)</span> วิเคราะห์ปัจจัยที่ทำให้ระบบ feedback ของประชากรเกิด chaos และ <span class="citation" data-cites="sugihara1990">Sugihara et al. (<a href="references.html#ref-sugihara1990" role="doc-biblioref">1990</a>)</span> เสนอวิธีแยก chaos ออกจากความคลาดเคลื่อนในอนุกรมเวลาทางนิเวศวิทยา</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-shaw1994chaos" class="csl-entry" role="listitem">

@@ -524,8 +524,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">ในบทนี้</h2>
+   
+  <ul>
+  <li><a href="#เลมนเหมาะกบใคร" id="toc-เลมนเหมาะกบใคร" class="nav-link active" data-scroll-target="#เลมนเหมาะกบใคร">เล่มนี้เหมาะกับใคร</a></li>
+  <li><a href="#โครงสรางของเลม" id="toc-โครงสรางของเลม" class="nav-link" data-scroll-target="#โครงสรางของเลม">โครงสร้างของเล่ม</a></li>
+  <li><a href="#ขอตกลงทควรรกอนอาน" id="toc-ขอตกลงทควรรกอนอาน" class="nav-link" data-scroll-target="#ขอตกลงทควรรกอนอาน">ข้อตกลงที่ควรรู้ก่อนอ่าน</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/00-preface.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -550,9 +558,33 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>[คำนำ ผู้เขียนจะเขียนใหม่]</p>
+<!--
+ร่างคำนำโดยพี่ต้นข้าว (12 ธ.ค. 2026) จากร่างที่น้องกันต์วางมา ปรับให้ตรงกับโครงเล่มจริง 32 บท
+ที่ต้องตรวจก่อนเผยแพร่: (1) ข้อความเรื่องต้นฉบับ APS ฉบับที่ 2 (2) ชื่อ-สังกัด-วันที่ท้ายคำนำ
+(3) เนื้อหาในกลุ่มบทว่าตรงกับที่ผู้เขียนต้องการเน้น
+-->
+<p>ระบาดวิทยาโรคพืชเชื่อมชีววิทยาของเชื้อก่อโรค พืชอาศัย และสภาพแวดล้อมเข้ากับเครื่องมือเชิงปริมาณ เพื่อตอบว่าโรคเริ่มต้นอย่างไร แพร่กระจายอย่างไร ก่อความสูญเสียเท่าใด และควรตัดสินใจจัดการอย่างไร ตำราและงานวิจัยด้านนี้มีมาก แต่เอกสารภาษาไทยที่อธิบายแนวคิดทางชีววิทยาควบคู่กับขั้นตอนวิเคราะห์ข้อมูลด้วยโค้ดที่รันซ้ำได้จริงยังมีจำกัด โดยเฉพาะสำหรับโรคข้าวซึ่งเป็นพืชหลักของประเทศ</p>
+<p>เล่มนี้เป็นตำราแบบฝึกหัดที่เน้นการลงมือทำด้วยภาษา R เรียบเรียงใหม่เป็นภาษาไทยจากโครงสร้างแบบฝึกหัดใน <em>Exercises in Plant Disease Epidemiology</em> ของ APS ผู้เขียนเขียนการวิเคราะห์ทั้งหมดใหม่ใน R โดยไม่คัดลอกข้อความหรือรูปจากต้นฉบับ และอธิบายข้อสมมติกับข้อจำกัดของแต่ละวิธีตรง ๆ ในจุดที่ต้นฉบับหรือวิธีวิเคราะห์มีจุดอ่อน ก็บอกไว้พร้อมเหตุผล บางบทจึงให้ผลต่างจากเฉลยของต้นฉบับ และเนื้อหาจะอธิบายไว้ว่าต่างเพราะอะไร</p>
+<section id="เลมนเหมาะกบใคร" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="เลมนเหมาะกบใคร">เล่มนี้เหมาะกับใคร</h2>
+<p>เล่มนี้เขียนให้นักศึกษาปริญญาตรีตอนปลาย นักศึกษาบัณฑิตศึกษา และนักวิจัยหรือนักวิชาการเกษตรที่ต้องการวิเคราะห์ข้อมูลระบาดวิทยาโรคพืชด้วยตนเอง ผู้อ่านไม่จำเป็นต้องมีพื้นฐานคณิตศาสตร์ขั้นสูง เพราะเนื้อหาหลักเน้นความเข้าใจเชิงแนวคิดและการแปลผลทางชีววิทยา ส่วนรายละเอียดทางคณิตศาสตร์สำหรับผู้ที่ต้องการเจาะลึกแยกไว้ในกล่องเสริมและที่ขอบหน้า อ่านข้ามไปได้โดยไม่เสียเนื้อหาหลัก</p>
+</section>
+<section id="โครงสรางของเลม" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="โครงสรางของเลม">โครงสร้างของเล่ม</h2>
+<p>เล่มแบ่งเป็น 32 บท เรียงจากเครื่องมือพื้นฐานไปสู่การตัดสินใจจัดการโรค บทที่ 1–5 วางพื้นฐาน ได้แก่ การแจกแจงความน่าจะเป็น โมเดลการพัฒนาของโรค การสร้างภาพและบรรยายเส้นโค้งการพัฒนาของโรค การวิเคราะห์ spatial pattern และการสุ่มตัวอย่าง บทที่ 6–10 ว่าด้วยพลวัตและการแพร่กระจาย ตั้งแต่พลวัตแบบโกลาหล ผลของศัตรูธรรมชาติต่อโรคไวรัส สถิติเชิงระยะห่างของ point pattern การจำลองการขยายตัวของจุดโรค ไปจนถึงเครือข่ายแบบมีทิศทางขนาดเล็ก</p>
+<p>บทที่ 11–13 เป็นเรื่องการวัดปริมาณเชื้อในอากาศและในดิน และเกมจำลองการระบาด บทที่ 14–17 รวมวิธีสถิติที่ใช้กับข้อมูลระบาดวิทยา ได้แก่ Bayesian สองบท survival analysis และ sequential sampling บทที่ 18–22 หันไปทางชีววิทยาของเชื้อและประชากร ได้แก่ ลักษณะวงจรชีวิตของเชื้อ พันธุศาสตร์ประชากร การวางยีนต้านทานกับวิวัฒนาการของเชื้อ ผลของโรคต่อประชากรพืชธรรมชาติ และการตายที่เกิดจากเชื้อ</p>
+<p>บทที่ 23–28 ว่าด้วยการประเมินโรคและความสูญเสียผลผลิต เริ่มจากการฝึกประเมิน severity และความสอดคล้องของผู้ประเมิน ตามด้วยการประมาณและสร้างโมเดลความสูญเสียผลผลิต โมเดลจำลองการเจริญเติบโตของพืชที่ผูกกับโรค และผลของสุขอนามัย พาหะ และความอ่อนแอของพืชต่อการระบาด บทที่ 29–32 ปิดท้ายด้วยการพยากรณ์และการตัดสินใจ ได้แก่ การควบคุม spatial autocorrelation ในโมเดล การประเมินความน่าเชื่อถือของตัวชี้วัดความเสี่ยงแบบสองทางเลือก การหาเกณฑ์ตัดสินใจจากเส้นโค้ง ROC และเศรษฐศาสตร์การจัดการโรค ภาคผนวก ก เป็นอภิธานศัพท์ที่รวบรวมข้อตกลงการใช้คำทั้งเล่ม</p>
+</section>
+<section id="ขอตกลงทควรรกอนอาน" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ขอตกลงทควรรกอนอาน">ข้อตกลงที่ควรรู้ก่อนอ่าน</h2>
+<p>โค้ด R ในทุกบทรันซ้ำได้ ผู้อ่านควรคัดลอกไปรัน ปรับค่าพารามิเตอร์ และทำแบบฝึกหัดท้ายบทเพื่อดูว่าข้อสรุปเปลี่ยนอย่างไร เล่มนี้ใช้แพ็กเกจหลักด้านระบาดวิทยาโรคพืชใน R ได้แก่ <code>r4pde</code>, <code>epifitter</code> และ <code>epiphy</code> ควบคู่กับ <code>tidyverse</code></p>
+<p>ไฟล์ข้อมูลเสริมของต้นฉบับไม่มีให้ใช้ในหลายบท เล่มนี้จึงใช้ข้อมูลที่จำลองขึ้นให้มีโครงสร้างสอดคล้องกับระบบโรคจริง และบอกไว้ชัดเจนในเนื้อหาและคำบรรยายรูปทุกครั้งว่าเป็นข้อมูลสมมติ ตัวเลขจากข้อมูลสมมติจึงใช้เรียนวิธีวิเคราะห์ได้ แต่ไม่ควรอ้างเป็นผลของระบบโรคจริง</p>
+<p>เรื่องศัพท์ เล่มนี้ใช้ศัพท์ที่ตกลงไว้ในอภิธานศัพท์ตลอดทั้งเล่ม และคงคำอังกฤษไว้ในกรณีที่คำแปลไทยอาจทำให้ความหมายคลาดเคลื่อน เช่น incidence, severity และ overdispersion ผู้อ่านดูเหตุผลของแต่ละคำได้ในภาคผนวก ก</p>
+<p>ฉบับออนไลน์นี้ยังเป็นฉบับร่างที่ปรับปรุงต่อเนื่อง หากพบข้อผิดพลาดในเนื้อหา สมการ หรือโค้ด แจ้งได้ที่ <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues">GitHub Issues</a> ของโปรเจกต์</p>
+<p>ดร.กันต์ธณวิชญ์ ใจสงฆ์ ศูนย์วิจัยข้าวปทุมธานี กรมการข้าว [เดือน ปี พ.ศ.]</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1099,7 +1131,7 @@ ul.task-list li input[type="checkbox"] {
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/00-preface.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/00-preface.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
