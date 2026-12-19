@@ -101,7 +101,7 @@ p_gof_rand <- distr_fit$gof$random$p.value
 p_gof_agg <- distr_fit$gof$aggregated$p.value
 ```
 
-ผลสองชุดนี้ชี้ไปคนละทาง goodness of fit ปฏิเสธ binomial ($p = `r signif(p_gof_rand, 2)`$) แต่ไม่ปฏิเสธ beta-binomial ($p = `r signif(p_gof_agg, 2)`$) ขณะที่ likelihood ratio test ไม่พบว่า beta-binomial ดีกว่า binomial อย่างมีนัยสำคัญ ($p = `r signif(p_llr, 2)`$) คำเตือน "Chi-squared approximation may be incorrect" ที่ขึ้นตอนฟิตบอกว่าบางกลุ่มความถี่มีค่าคาดหมายต่ำกว่า 5 ค่า p ของ goodness of fit จึงมีความน่าเชื่อถือต่ำ ข้อสรุปที่ระมัดระวังสำหรับข้อมูลชุดนี้คือ มีสัญญาณของการเกาะกลุ่มเล็กน้อย แต่ด้วยหน่วยตัวอย่างขนาด $n = 4$ ต้น หลักฐานยังไม่หนักแน่นพอจะยืนยัน ถ้าใช้หน่วยตัวอย่างใหญ่ขึ้น (เช่น $3 \times 3$ ต้น) หรือใช้ข้อมูลปีที่ incidence สูงกว่า ผลอาจชัดขึ้น ซึ่งผู้อ่านสามารถทดลองปรับโค้ดตรวจสอบเองได้
+ผลสองชุดนี้ชี้ไปคนละทาง goodness of fit ปฏิเสธ binomial ($p = `r signif(p_gof_rand, 2)`$) แต่ไม่ปฏิเสธ beta-binomial ($p = `r signif(p_gof_agg, 2)`$) ขณะที่ likelihood ratio test ไม่พบว่า beta-binomial ดีกว่า binomial อย่างมีนัยสำคัญ ($p = `r signif(p_llr, 2)`$) คำเตือน "Chi-squared approximation may be incorrect" ที่ขึ้นตอนฟิตบอกว่าบางกลุ่มความถี่มีค่าคาดหมายต่ำกว่า 5 ค่า p ของ goodness of fit จึงน่าเชื่อถือต่ำ ข้อสรุปที่ระมัดระวังสำหรับข้อมูลชุดนี้คือ มีสัญญาณของการเกาะกลุ่มเล็กน้อย แต่ด้วยหน่วยตัวอย่างขนาด $n = 4$ ต้น หลักฐานยังไม่หนักแน่นพอจะยืนยัน ถ้าใช้หน่วยตัวอย่างใหญ่ขึ้น (เช่น $3 \times 3$ ต้น) หรือใช้ข้อมูลปีที่ incidence สูงกว่า ผลอาจชัดขึ้น ซึ่งผู้อ่านสามารถทดลองปรับโค้ดตรวจสอบเองได้
 
 ::: {.callout-note}
 ### overdispersion กับการเปรียบเทียบกรรมวิธีด้วย GLM

@@ -19,7 +19,7 @@
 
 - อธิบายว่า spatial autocorrelation เกิดได้อย่างไรในข้อมูลโรคพืช
 - อธิบายว่าทำไมการถดถอยแบบกำลังสองน้อยที่สุด (OLS) กับข้อมูลที่มี spatial autocorrelation อาจให้ค่า P และค่าสัมประสิทธิ์ที่คลาดเคลื่อน
-- ทดสอบ spatial autocorrelation ของresidualด้วย Moran's $I$
+- ทดสอบ spatial autocorrelation ของ residual ด้วย Moran's $I$
 - สร้างโมเดล generalized least squares (GLS) ที่มีโครงสร้างความแปรปรวนร่วมเชิงพื้นที่แบบ exponential, Gaussian และ linear และเลือกโครงสร้างด้วย AIC
 - เปรียบเทียบค่าสัมประสิทธิ์และค่า P ก่อนและหลังควบคุม spatial autocorrelation
 
@@ -132,7 +132,7 @@ model_formula <- log_inc ~ altitude + log_host + log_pop + log_area
 mod_ols <- lm(model_formula, data = swiss_df)
 ```
 
-ถ้าข้อสมมตินี้จริง residualของโมเดลต้องไม่มี spatial pattern เราตรวจด้วย Moran's $I$ โดยใช้น้ำหนักเป็นส่วนกลับของระยะทางสำหรับเทศบาลที่ห่างกันไม่เกิน 40 km และให้น้ำหนักเป็นศูนย์เมื่อไกลกว่านั้น
+ถ้าข้อสมมตินี้จริง residual ของโมเดลต้องไม่มี spatial pattern เราตรวจด้วย Moran's $I$ โดยใช้น้ำหนักเป็นส่วนกลับของระยะทางสำหรับเทศบาลที่ห่างกันไม่เกิน 40 km และให้น้ำหนักเป็นศูนย์เมื่อไกลกว่านั้น
 
 ```{r}
 #| label: moran-test
@@ -142,7 +142,7 @@ inv_dist[dists > 40] <- 0
 moran_ols <- Moran.I(residuals(mod_ols), inv_dist)
 ```
 
-Moran's $I$ ของresidualเท่ากับ `r sprintf("%.3f", moran_ols$observed)` (ค่าคาดหมายเมื่อไม่มี autocorrelation $= `r sprintf("%.4f", moran_ols$expected)`$, $P `r if (moran_ols$p.value < 0.001) "< 0.001" else paste("=", signif(moran_ols$p.value, 2))`$) residualจึงมี spatial autocorrelation อย่างชัดเจน และข้อสมมติความเป็นอิสระของโมเดล OLS ไม่เป็นจริง
+Moran's $I$ ของ residual เท่ากับ `r sprintf("%.3f", moran_ols$observed)` (ค่าคาดหมายเมื่อไม่มี autocorrelation $= `r sprintf("%.4f", moran_ols$expected)`$, $P `r if (moran_ols$p.value < 0.001) "< 0.001" else paste("=", signif(moran_ols$p.value, 2))`$) residual จึงมี spatial autocorrelation อย่างชัดเจน และข้อสมมติความเป็นอิสระของโมเดล OLS ไม่เป็นจริง
 
 ## Spatial GLS {#sec-spatial-gls}
 
@@ -200,7 +200,7 @@ cor_par <- coef(gls_exp$modelStruct$corStruct, unconstrained = FALSE)
 moran_gls <- Moran.I(residuals(gls_exp, type = "normalized"), inv_dist)
 ```
 
-ใน @tbl-gls-aic โครงสร้างที่มี AIC ต่ำที่สุดคือ `r best_structure$Structure` ซึ่งต่ำกว่าโมเดลที่ไม่มีสหสัมพันธ์ `r sprintf("%.0f", aic_tbl$AIC[1] - best_structure$AIC)` หน่วย `r if (is.null(gls_lin)) "(โมเดล linear หาคำตอบไม่ได้กับข้อมูลชุดนี้) " else ""`โมเดล exponential มีพารามิเตอร์ range `r sprintf("%.0f", cor_par["range"])` km และ nugget `r sprintf("%.2f", cor_par["nugget"])` ซึ่งเราจะใช้ในหัวข้อต่อไป หลังควบคุมด้วยโครงสร้างนี้ Moran's $I$ ของresidualที่ปรับมาตรฐานแล้ว (normalized residuals) เหลือ `r sprintf("%.3f", moran_gls$observed)` ($P = `r sprintf("%.2f", moran_gls$p.value)`$) โครงสร้างนี้จึงอธิบาย spatial autocorrelation ได้เกือบทั้งหมด
+ใน @tbl-gls-aic โครงสร้างที่มี AIC ต่ำที่สุดคือ `r best_structure$Structure` ซึ่งต่ำกว่าโมเดลที่ไม่มีสหสัมพันธ์ `r sprintf("%.0f", aic_tbl$AIC[1] - best_structure$AIC)` หน่วย `r if (is.null(gls_lin)) "(โมเดล linear หาคำตอบไม่ได้กับข้อมูลชุดนี้) " else ""`โมเดล exponential มีพารามิเตอร์ range `r sprintf("%.0f", cor_par["range"])` km และ nugget `r sprintf("%.2f", cor_par["nugget"])` ซึ่งเราจะใช้ในหัวข้อต่อไป หลังควบคุมด้วยโครงสร้างนี้ Moran's $I$ ของ residual ที่ปรับมาตรฐานแล้ว (normalized residuals) เหลือ `r sprintf("%.3f", moran_gls$observed)` ($P = `r sprintf("%.2f", moran_gls$p.value)`$) โครงสร้างนี้จึงอธิบาย spatial autocorrelation ได้เกือบทั้งหมด
 
 ## เปรียบเทียบ OLS กับ spatial GLS {#sec-gls-comparison}
 
@@ -246,7 +246,7 @@ comparison_tbl |>
 ## แบบฝึกหัดท้ายบท {#sec-ch30-exercises}
 
 1. **ระยะของ spatial autocorrelation:** ดูพารามิเตอร์ range และ nugget จาก `gls_exp$modelStruct$corStruct` ที่ระยะกี่กิโลเมตร สหสัมพันธ์ของความคลาดเคลื่อนจะลดลงเหลือราว 5% ของค่าที่ระยะศูนย์ (สำหรับ exponential คือราว $3\phi$) ระยะนี้บอกอะไรเกี่ยวกับกระบวนการที่ไม่ได้วัด
-2. **Semivariogram ของresidual:** ใช้ `plot(Variogram(gls_none, form = ~ x + y, maxDist = 100))` และ `plot(Variogram(gls_exp, form = ~ x + y, resType = "normalized", maxDist = 100))` เปรียบเทียบ semivariogram ของresidualก่อนและหลังควบคุม spatial autocorrelation
+2. **Semivariogram ของ residual:** ใช้ `plot(Variogram(gls_none, form = ~ x + y, maxDist = 100))` และ `plot(Variogram(gls_exp, form = ~ x + y, resType = "normalized", maxDist = 100))` เปรียบเทียบ semivariogram ของ residual ก่อนและหลังควบคุม spatial autocorrelation
 3. **ตัวแปรที่มีผลจริงและมี spatial pattern:** แก้การจำลองให้ประชากรมีผลจริง เช่น สัมประสิทธิ์ 0.2 โดยยังสัมพันธ์กับ $S$ เหมือนเดิม แล้วฟิต OLS และ GLS ใหม่ GLS ยังประมาณผลของประชากรได้ใกล้ค่าจริงหรือไม่
 4. **ข้อมูลระดับจังหวัด:** ถ้ากรมการข้าวสำรวจพื้นที่ระบาดของโรคใบสีส้มใน 77 จังหวัด แล้วต้องการวิเคราะห์ความสัมพันธ์กับปริมาณฝน ทำไมจึงไม่ควรใช้ OLS โดยไม่ตรวจ spatial autocorrelation และจำนวนหน่วยที่น้อยเพียง 77 จังหวัดมีผลต่อการเลือกวิธีอย่างไร
 

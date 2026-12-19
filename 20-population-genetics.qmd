@@ -160,7 +160,7 @@ c(before = nrow(aflp), after_clone_correction = sum(aflp_cc_idx))
 
 ## ข้อมูล AFLP: genetic distance และ dendrogram {#sec-genetic-distance}
 
-**genetic distance** บอกว่าประชากรต่างกันทางพันธุกรรมมากเพียงใด distance ของ Nei [@nei1972; @nei1978] เปรียบเทียบความน่าจะเป็นที่ 2 alleleที่สุ่มมาจะเหมือนกัน ระหว่างประชากรกับภายในประชากร ให้ $x_{ak}$ และ $y_{ak}$ คือความถี่ของ allele $a$ ที่ locus $k$ ในประชากร X และ Y
+**genetic distance** บอกว่าประชากรต่างกันทางพันธุกรรมมากเพียงใด distance ของ Nei [@nei1972; @nei1978] เปรียบเทียบความน่าจะเป็นที่ 2 allele ที่สุ่มมาจะเหมือนกัน ระหว่างประชากรกับภายในประชากร ให้ $x_{ak}$ และ $y_{ak}$ คือความถี่ของ allele $a$ ที่ locus $k$ ในประชากร X และ Y
 
 $$
 \begin{aligned}
@@ -241,7 +241,7 @@ pop_split_support <- support[root_desc[root_desc > Ntip(tree)] - Ntip(tree)]
 
 ### ข้อมูล
 
-ต้นฉบับวิเคราะห์ข้อมูล microsatellite 5 locus ของ *Phytophthora ramorum* clonal lineage NA1 จากเรือนเพาะชำในชายฝั่งตะวันตกของสหรัฐอเมริกา [@goss2009ramorum] 150 isolate จากสามรัฐ (California 3 ปี, Oregon 4 ปี, Washington 4 ปี รวม 11 ประชากร) เราจำลองข้อมูลสมมติที่มีลักษณะสองข้อของข้อมูลจริง ข้อแรก ทุก isolateมาจาก clonal lineage เดียว แต่มี MLG สองกลุ่มที่ต่างกันด้วย stepwise mutation ไม่กี่ครั้ง ข้อสอง locus ส่วนใหญ่ **fixed heterozygous** คือทุก isolate มี 2 alleleที่ต่างกัน ซึ่ง allele หนึ่งคงที่ทั้งประชากร
+ต้นฉบับวิเคราะห์ข้อมูล microsatellite 5 locus ของ *Phytophthora ramorum* clonal lineage NA1 จากเรือนเพาะชำในชายฝั่งตะวันตกของสหรัฐอเมริกา [@goss2009ramorum] 150 isolate จากสามรัฐ (California 3 ปี, Oregon 4 ปี, Washington 4 ปี รวม 11 ประชากร) เราจำลองข้อมูลสมมติที่มีลักษณะสองข้อของข้อมูลจริง ข้อแรก ทุก isolate มาจาก clonal lineage เดียว แต่มี MLG สองกลุ่มที่ต่างกันด้วย stepwise mutation ไม่กี่ครั้ง ข้อสอง locus ส่วนใหญ่ **fixed heterozygous** คือทุก isolate มี 2 allele ที่ต่างกัน ซึ่ง allele หนึ่งคงที่ทั้งประชากร
 
 ```{r}
 #| label: ssr-data
@@ -305,11 +305,11 @@ map(1:5, \(k) {
   knitr::kable(digits = 3)
 ```
 
-heterozygosity ที่สังเกตได้เท่ากับ 1 ทุก locus สูงกว่าที่ HWE คาดไว้มาก การเบี่ยงเบนจาก HWE อย่างรุนแรงนี้ไม่ได้มาจากการผสมพันธุ์แบบไม่สุ่ม แต่มาจากการที่เชื้อไม่มีการสืบพันธุ์แบบอาศัยเพศเลย 2 alleleที่ต่างกันจึงถูกส่งต่อไปพร้อมกันทุกรุ่น ภาวะนี้ยังทำให้ AMOVA ของข้อมูล diploid เห็นความแปรผันภายในประชากรสูงมาก เพราะทุก isolate มี 2 alleleที่ต่างกันทุก locus ต้นฉบับจึงยุบข้อมูลเป็น haploid ตามแนวทางของ @mascheretti2008 ก่อนวิเคราะห์โครงสร้าง ซึ่งเราทำต่อไปนี้
+heterozygosity ที่สังเกตได้เท่ากับ 1 ทุก locus สูงกว่าที่ HWE คาดไว้มาก การเบี่ยงเบนจาก HWE อย่างรุนแรงนี้ไม่ได้มาจากการผสมพันธุ์แบบไม่สุ่ม แต่มาจากการที่เชื้อไม่มีการสืบพันธุ์แบบอาศัยเพศเลย 2 allele ที่ต่างกันจึงถูกส่งต่อไปพร้อมกันทุกรุ่น ภาวะนี้ยังทำให้ AMOVA ของข้อมูล diploid เห็นความแปรผันภายในประชากรสูงมาก เพราะทุก isolate มี 2 allele ที่ต่างกันทุก locus ต้นฉบับจึงยุบข้อมูลเป็น haploid ตามแนวทางของ @mascheretti2008 ก่อนวิเคราะห์โครงสร้าง ซึ่งเราทำต่อไปนี้
 
 ### AMOVA
 
-**analysis of molecular variance** (AMOVA) [@excoffier1992amova] แบ่งความแปรผันทางพันธุกรรมเป็นส่วน ๆ ตามลำดับชั้นของการเก็บตัวอย่าง คล้าย ANOVA แบบลำดับชั้น ในที่นี้แบ่งเป็นสามระดับ คือ ระหว่างรัฐ ($\sigma_a^2$) ระหว่างปีภายในรัฐ ($\sigma_b^2$) และภายในปี ($\sigma_c^2$) ระยะห่างระหว่าง 2 haplotypeใช้จำนวน locus ที่มี allele ต่างกัน ซึ่งตรงกับตัวเลือก "Number of different alleles (FST-like)" ใน Arlequin แล้วคำนวณ sum of squared deviations (SSD) จากระยะห่างเหล่านี้ และแปลงเป็น variance component ด้วยสัมประสิทธิ์ที่รองรับขนาดตัวอย่างไม่เท่ากัน สัดส่วนของความแปรผันระหว่างกลุ่มเรียกว่า $\Phi$-statistic เช่น $\Phi_{ST} = (\sigma_a^2 + \sigma_b^2)/\sigma_T^2$
+**analysis of molecular variance** (AMOVA) [@excoffier1992amova] แบ่งความแปรผันทางพันธุกรรมเป็นส่วน ๆ ตามลำดับชั้นของการเก็บตัวอย่าง คล้าย ANOVA แบบลำดับชั้น ในที่นี้แบ่งเป็นสามระดับ คือ ระหว่างรัฐ ($\sigma_a^2$) ระหว่างปีภายในรัฐ ($\sigma_b^2$) และภายในปี ($\sigma_c^2$) ระยะห่างระหว่าง 2 haplotype ใช้จำนวน locus ที่มี allele ต่างกัน ซึ่งตรงกับตัวเลือก "Number of different alleles (FST-like)" ใน Arlequin แล้วคำนวณ sum of squared deviations (SSD) จากระยะห่างเหล่านี้ และแปลงเป็น variance component ด้วยสัมประสิทธิ์ที่รองรับขนาดตัวอย่างไม่เท่ากัน สัดส่วนของความแปรผันระหว่างกลุ่มเรียกว่า $\Phi$-statistic เช่น $\Phi_{ST} = (\sigma_a^2 + \sigma_b^2)/\sigma_T^2$
 
 ```{r}
 #| label: tbl-amova-hap
@@ -422,7 +422,7 @@ ssr |>
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-average silhouette width สูงสุดที่ $K$ = `r best_k` ซึ่งตรงกับจำนวนกลุ่มของ MLG ที่ใช้สร้างข้อมูล และจัด isolate เข้ากลุ่มจริงได้ถูกต้อง (`r sum(diag(table(ssr$km_cluster, ssr$cluster))) |> max(sum(diag(table(ssr$km_cluster, ssr$cluster)[, 2:1])))` จาก `r nrow(ssr)` ตัว) isolate จาก California ส่วนใหญ่อยู่ในกลุ่มหนึ่ง ส่วน Oregon ปีหลัง ๆ อยู่อีกกลุ่ม และ Washington ผสมทั้งสองกลุ่ม รูปแบบแบบนี้ (ซึ่งต้นฉบับพบในข้อมูลจริงด้วย Structure) ชี้ว่าเชื้อถูกนำเข้าหลายครั้งจากแหล่งต่างกันผ่านการค้าต้นไม้ ซึ่ง @goss2009ramorum ใช้อนุมานเส้นทางการย้ายถิ่นของเชื้อระหว่างเรือนเพาะชำ
+average silhouette width สูงสุดที่ $K$ = `r best_k` ซึ่งตรงกับจำนวนกลุ่มของ MLG ที่ใช้สร้างข้อมูล และจัด isolate เข้ากลุ่มจริงได้ถูกต้อง (`r sum(diag(table(ssr$km_cluster, ssr$cluster))) |> max(sum(diag(table(ssr$km_cluster, ssr$cluster)[, 2:1])))` จาก `r nrow(ssr)` ตัว) isolate จาก California ส่วนใหญ่อยู่ในกลุ่มหนึ่ง ส่วน Oregon ปีหลัง ๆ อยู่อีกกลุ่ม และ Washington ผสมทั้งสองกลุ่ม รูปแบบเช่นนี้ (ซึ่งต้นฉบับพบในข้อมูลจริงด้วย Structure) ชี้ว่าเชื้อถูกนำเข้าหลายครั้งจากแหล่งต่างกันผ่านการค้าต้นไม้ ซึ่ง @goss2009ramorum ใช้อนุมานเส้นทางการย้ายถิ่นของเชื้อระหว่างเรือนเพาะชำ
 
 ---
 
