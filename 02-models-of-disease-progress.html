@@ -767,7 +767,7 @@ y(t) = \frac{1}{1 + \left(\frac{1 - y_0}{y_0}\right)e^{-r_L t}}
 <p>เส้นโค้ง <span class="math inline">\(y(t)\)</span> เป็นรูปตัว S (sigmoid curve) ที่มีความสมมาตรรอบ <strong>จุดเปลี่ยนเว้า</strong> (inflection point) ที่ระดับโรค <span class="math inline">\(y = 0.5\)</span> ซึ่งเป็นจุดที่อัตราการเพิ่มของโรคสูงสุด (<span class="math inline">\(dy/dt = r_L/4\)</span>)</p>
 <hr></section><section id="โมเดล-gompertz" class="level3" data-number="2.2.4"><h3 data-number="2.2.4" class="anchored" data-anchor-id="โมเดล-gompertz">
 <span class="header-section-number">2.2.4</span> โมเดล Gompertz</h3>
-<p>โมเดล Gompertzเป็นอีกหนึ่งโมเดลสำหรับโรคหลายวงจร แต่ต่างจากโลจิสติกตรงที่ <strong>เส้นโค้งรูปตัว S ไม่สมมาตร</strong> โดยอัตราการเพิ่มของโรคจะพุ่งขึ้นสูงสุดเร็วกว่า:</p>
+<p>โมเดล Gompertz เป็นอีกหนึ่งโมเดลสำหรับโรคหลายวงจร แต่ต่างจากโลจิสติกตรงที่ <strong>เส้นโค้งรูปตัว S ไม่สมมาตร</strong> โดยอัตราการเพิ่มของโรคจะพุ่งขึ้นสูงสุดเร็วกว่า:</p>
 <p><span id="eq-gomp-diff"><span class="math display">\[
 \frac{dy}{dt} = r_G y \ln\left(\frac{1}{y}\right) = -r_G y \ln(y)
 \tag{2.7}\]</span></span></p>
@@ -775,7 +775,7 @@ y(t) = \frac{1}{1 + \left(\frac{1 - y_0}{y_0}\right)e^{-r_L t}}
 <p><span id="eq-gomp-int"><span class="math display">\[
 y(t) = \exp\left[\ln(y_0) e^{-r_G t}\right]
 \tag{2.8}\]</span></span></p>
-<p>จุดเปลี่ยนเว้าของโมเดล Gompertzเกิดขึ้นที่ระดับโรคต่ำกว่าโลจิสติก คือ <span class="math inline">\(y = 1/e \approx 0.368\)</span> เหมาะกับการระบาดที่อัตราการเพิ่มสัมพัทธ์ (<span class="math inline">\(\frac{1}{y}\frac{dy}{dt} = -r_G \ln y\)</span>) สูงในช่วงแรกแล้วลดลงเรื่อย ๆ เส้นโค้งจึงขึ้นชันเร็วกว่า logistic ในช่วงต้นและค่อย ๆ ชะลอลงในช่วงท้าย ในทางปฏิบัติ Gompertz model มัก fit ข้อมูลโรคหลายวงจรได้ดีกว่า logistic model ซึ่งต้องตัดสินจากข้อมูลแต่ละชุด (<a href="03-visualizing-describing-dpc.html#sec-model-selection" class="quarto-xref"><span>Section 3.5</span></a>) ไม่ใช่ตัดสินล่วงหน้าจากชนิดของโรค</p>
+<p>จุดเปลี่ยนเว้าของโมเดล Gompertz เกิดขึ้นที่ระดับโรคต่ำกว่าโลจิสติก คือ <span class="math inline">\(y = 1/e \approx 0.368\)</span> เหมาะกับการระบาดที่อัตราการเพิ่มสัมพัทธ์ (<span class="math inline">\(\frac{1}{y}\frac{dy}{dt} = -r_G \ln y\)</span>) สูงในช่วงแรกแล้วลดลงเรื่อย ๆ เส้นโค้งจึงขึ้นชันเร็วกว่า logistic ในช่วงต้นและค่อย ๆ ชะลอลงในช่วงท้าย ในทางปฏิบัติ Gompertz model มัก fit ข้อมูลโรคหลายวงจรได้ดีกว่า logistic model ซึ่งต้องตัดสินจากข้อมูลแต่ละชุด (<a href="03-visualizing-describing-dpc.html#sec-model-selection" class="quarto-xref"><span>Section 3.5</span></a>) ไม่ใช่ตัดสินล่วงหน้าจากชนิดของโรค</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1185,7 +1185,7 @@ Exponential    0.02835623 -3.56290835 0.29322175  0.01442087 0.05575781</code></
 <li>
 <strong>เทียบ <span class="math inline">\(R^2\)</span> ข้ามโมเดลไม่ได้:</strong> แต่ละโมเดลมีสเกลแปลงรูปของตัวเอง <span class="math inline">\(R^2\)</span> ของแต่ละแบบจึงวัดบนสเกลต่างกัน</li>
 </ol>
-<p>ในปัจจุบัน วิธีที่แนะนำคือ <strong>Nonlinear Regression</strong> ซึ่งปรับสมการ <span class="math inline">\(y(t)\)</span> เข้ากับข้อมูลสเกลดั้งเดิมโดยตรงด้วยฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin()</a></code>:</p>
+<p>วิธีที่แนะนำคือ <strong>Nonlinear Regression</strong> ซึ่งปรับสมการ <span class="math inline">\(y(t)\)</span> เข้ากับข้อมูลสเกลดั้งเดิมโดยตรงด้วยฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin()</a></code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_all_nlin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">time</span>, y <span class="op">=</span> <span class="va">df_demo</span><span class="op">$</span><span class="va">sev</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">

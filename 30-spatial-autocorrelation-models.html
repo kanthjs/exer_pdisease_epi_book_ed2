@@ -631,7 +631,7 @@ window.Quarto = {
 <ul>
 <li>อธิบายว่า spatial autocorrelation เกิดได้อย่างไรในข้อมูลโรคพืช</li>
 <li>อธิบายว่าทำไมการถดถอยแบบกำลังสองน้อยที่สุด (OLS) กับข้อมูลที่มี spatial autocorrelation อาจให้ค่า P และค่าสัมประสิทธิ์ที่คลาดเคลื่อน</li>
-<li>ทดสอบ spatial autocorrelation ของresidualด้วย Moran’s <span class="math inline">\(I\)</span>
+<li>ทดสอบ spatial autocorrelation ของ residual ด้วย Moran’s <span class="math inline">\(I\)</span>
 </li>
 <li>สร้างโมเดล generalized least squares (GLS) ที่มีโครงสร้างความแปรปรวนร่วมเชิงพื้นที่แบบ exponential, Gaussian และ linear และเลือกโครงสร้างด้วย AIC</li>
 <li>เปรียบเทียบค่าสัมประสิทธิ์และค่า P ก่อนและหลังควบคุม spatial autocorrelation</li>
@@ -725,14 +725,14 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">model_formula</span> <span class="op">&lt;-</span> <span class="va">log_inc</span> <span class="op">~</span> <span class="va">altitude</span> <span class="op">+</span> <span class="va">log_host</span> <span class="op">+</span> <span class="va">log_pop</span> <span class="op">+</span> <span class="va">log_area</span></span>
 <span><span class="va">mod_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">model_formula</span>, data <span class="op">=</span> <span class="va">swiss_df</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>ถ้าข้อสมมตินี้จริง residualของโมเดลต้องไม่มี spatial pattern เราตรวจด้วย Moran’s <span class="math inline">\(I\)</span> โดยใช้น้ำหนักเป็นส่วนกลับของระยะทางสำหรับเทศบาลที่ห่างกันไม่เกิน 40 km และให้น้ำหนักเป็นศูนย์เมื่อไกลกว่านั้น</p>
+<p>ถ้าข้อสมมตินี้จริง residual ของโมเดลต้องไม่มี spatial pattern เราตรวจด้วย Moran’s <span class="math inline">\(I\)</span> โดยใช้น้ำหนักเป็นส่วนกลับของระยะทางสำหรับเทศบาลที่ห่างกันไม่เกิน 40 km และให้น้ำหนักเป็นศูนย์เมื่อไกลกว่านั้น</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">inv_dist</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">dists</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">inv_dist</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
 <span><span class="va">inv_dist</span><span class="op">[</span><span class="va">dists</span> <span class="op">&gt;</span> <span class="fl">40</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
 <span><span class="va">moran_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/MoranI.html">Moran.I</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">mod_ols</span><span class="op">)</span>, <span class="va">inv_dist</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Moran’s <span class="math inline">\(I\)</span> ของresidualเท่ากับ 0.421 (ค่าคาดหมายเมื่อไม่มี autocorrelation <span class="math inline">\(= -0.0013\)</span>, <span class="math inline">\(P &lt; 0.001\)</span>) residualจึงมี spatial autocorrelation อย่างชัดเจน และข้อสมมติความเป็นอิสระของโมเดล OLS ไม่เป็นจริง</p>
+<p>Moran’s <span class="math inline">\(I\)</span> ของ residual เท่ากับ 0.421 (ค่าคาดหมายเมื่อไม่มี autocorrelation <span class="math inline">\(= -0.0013\)</span>, <span class="math inline">\(P &lt; 0.001\)</span>) residual จึงมี spatial autocorrelation อย่างชัดเจน และข้อสมมติความเป็นอิสระของโมเดล OLS ไม่เป็นจริง</p>
 </section><section id="sec-spatial-gls" class="level2" data-number="29.4"><h2 data-number="29.4" class="anchored" data-anchor-id="sec-spatial-gls">
 <span class="header-section-number">29.4</span> Spatial GLS</h2>
 <p>GLS ให้ความคลาดเคลื่อนมีความแปรปรวนร่วมที่ลดลงตามระยะทาง <span class="math inline">\(d_{ij}\)</span> ระหว่างเทศบาล <span class="math inline">\(i\)</span> กับ <span class="math inline">\(j\)</span></p>
@@ -817,7 +817,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cor_par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">gls_exp</span><span class="op">$</span><span class="va">modelStruct</span><span class="op">$</span><span class="va">corStruct</span>, unconstrained <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">moran_gls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/MoranI.html">Moran.I</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">gls_exp</span>, type <span class="op">=</span> <span class="st">"normalized"</span><span class="op">)</span>, <span class="va">inv_dist</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>ใน <a href="#tbl-gls-aic" class="quarto-xref">ตารางที่&nbsp;<span>29.1</span></a> โครงสร้างที่มี AIC ต่ำที่สุดคือ Exponential ซึ่งต่ำกว่าโมเดลที่ไม่มีสหสัมพันธ์ 657 หน่วย โมเดล exponential มีพารามิเตอร์ range 221 km และ nugget 0.12 ซึ่งเราจะใช้ในหัวข้อต่อไป หลังควบคุมด้วยโครงสร้างนี้ Moran’s <span class="math inline">\(I\)</span> ของresidualที่ปรับมาตรฐานแล้ว (normalized residuals) เหลือ 0.002 (<span class="math inline">\(P = 0.75\)</span>) โครงสร้างนี้จึงอธิบาย spatial autocorrelation ได้เกือบทั้งหมด</p>
+<p>ใน <a href="#tbl-gls-aic" class="quarto-xref">ตารางที่&nbsp;<span>29.1</span></a> โครงสร้างที่มี AIC ต่ำที่สุดคือ Exponential ซึ่งต่ำกว่าโมเดลที่ไม่มีสหสัมพันธ์ 657 หน่วย โมเดล exponential มีพารามิเตอร์ range 221 km และ nugget 0.12 ซึ่งเราจะใช้ในหัวข้อต่อไป หลังควบคุมด้วยโครงสร้างนี้ Moran’s <span class="math inline">\(I\)</span> ของ residual ที่ปรับมาตรฐานแล้ว (normalized residuals) เหลือ 0.002 (<span class="math inline">\(P = 0.75\)</span>) โครงสร้างนี้จึงอธิบาย spatial autocorrelation ได้เกือบทั้งหมด</p>
 </section><section id="sec-gls-comparison" class="level2" data-number="29.5"><h2 data-number="29.5" class="anchored" data-anchor-id="sec-gls-comparison">
 <span class="header-section-number">29.5</span> เปรียบเทียบ OLS กับ spatial GLS</h2>
 <div class="cell">
@@ -935,7 +935,7 @@ window.Quarto = {
 <li>
 <strong>ระยะของ spatial autocorrelation:</strong> ดูพารามิเตอร์ range และ nugget จาก <code>gls_exp$modelStruct$corStruct</code> ที่ระยะกี่กิโลเมตร สหสัมพันธ์ของความคลาดเคลื่อนจะลดลงเหลือราว 5% ของค่าที่ระยะศูนย์ (สำหรับ exponential คือราว <span class="math inline">\(3\phi\)</span>) ระยะนี้บอกอะไรเกี่ยวกับกระบวนการที่ไม่ได้วัด</li>
 <li>
-<strong>Semivariogram ของresidual:</strong> ใช้ <code>plot(Variogram(gls_none, form = ~ x + y, maxDist = 100))</code> และ <code>plot(Variogram(gls_exp, form = ~ x + y, resType = "normalized", maxDist = 100))</code> เปรียบเทียบ semivariogram ของresidualก่อนและหลังควบคุม spatial autocorrelation</li>
+<strong>Semivariogram ของ residual:</strong> ใช้ <code>plot(Variogram(gls_none, form = ~ x + y, maxDist = 100))</code> และ <code>plot(Variogram(gls_exp, form = ~ x + y, resType = "normalized", maxDist = 100))</code> เปรียบเทียบ semivariogram ของ residual ก่อนและหลังควบคุม spatial autocorrelation</li>
 <li>
 <strong>ตัวแปรที่มีผลจริงและมี spatial pattern:</strong> แก้การจำลองให้ประชากรมีผลจริง เช่น สัมประสิทธิ์ 0.2 โดยยังสัมพันธ์กับ <span class="math inline">\(S\)</span> เหมือนเดิม แล้วฟิต OLS และ GLS ใหม่ GLS ยังประมาณผลของประชากรได้ใกล้ค่าจริงหรือไม่</li>
 <li>

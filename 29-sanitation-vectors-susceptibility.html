@@ -597,7 +597,7 @@ window.Quarto = {
   <ul>
 <li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7" id="toc-การเตรยมตว" class="nav-link active" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%A7">การเตรียมตัว</a></li>
   <li><a href="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3" id="toc-บทนำ" class="nav-link" data-scroll-target="#%E0%B8%9A%E0%B8%97%E0%B8%99%E0%B8%B3"><span class="header-section-number">28.1</span> บทนำ</a></li>
-  <li><a href="#sec-sanitation-dynamics" id="toc-sec-sanitation-dynamics" class="nav-link" data-scroll-target="#sec-sanitation-dynamics"><span class="header-section-number">28.2</span> สุขอนามัยกับโมเดลโลจิสติก</a></li>
+  <li><a href="#sec-sanitation-dynamics" id="toc-sec-sanitation-dynamics" class="nav-link" data-scroll-target="#sec-sanitation-dynamics"><span class="header-section-number">28.2</span> สุขอนามัยกับ logistic model</a></li>
   <li><a href="#sec-vector-dynamics" id="toc-sec-vector-dynamics" class="nav-link" data-scroll-target="#sec-vector-dynamics"><span class="header-section-number">28.3</span> ประชากรพาหะที่เปลี่ยนตามเวลา</a></li>
   <li><a href="#sec-mature-resistance" id="toc-sec-mature-resistance" class="nav-link" data-scroll-target="#sec-mature-resistance"><span class="header-section-number">28.4</span> ความอ่อนแอของพืชที่ลดลงตามอายุ</a></li>
   <li><a href="#sec-ch29-exercises" id="toc-sec-ch29-exercises" class="nav-link" data-scroll-target="#sec-ch29-exercises"><span class="header-section-number">28.5</span> แบบฝึกหัดท้ายบท</a></li>
@@ -627,14 +627,14 @@ window.Quarto = {
 <p>บทนี้ใช้ <code>tidyverse</code> คำนวณและพล็อตเส้นการพัฒนาของโรค (disease progress curve) ภายใต้การเปลี่ยนแปลงของระบบโรคพืช ต้นฉบับตั้งใจให้ผู้เรียนฝึกสัญชาตญาณทางระบาดวิทยาด้วยการร่างเส้นโค้งด้วยมือก่อน การวาดด้วยมือบังคับให้คิดถึงภาพรวมโดยไม่หลงไปกับรายละเอียดบนจอ ผู้อ่านจึงควรลองร่างเส้นโค้งของแต่ละสถานการณ์บนกระดาษก่อนรันโค้ด แล้วค่อยเทียบกับรูปในบท</p>
 <p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
 <ul>
-<li>อธิบายผลของสุขอนามัย (sanitation) ต่อการระบาดด้วยโมเดลโลจิสติก และเหตุที่ผลนั้นขึ้นกับอัตราการเพิ่มของโรค</li>
+<li>อธิบายผลของสุขอนามัย (sanitation) ต่อการระบาดด้วย logistic model และเหตุที่ผลนั้นขึ้นกับอัตราการเพิ่มของโรค</li>
 <li>คำนวณเวลาที่สุขอนามัยชะลอการระบาดได้</li>
 <li>อธิบายผลของประชากรพาหะที่เปลี่ยนตามเวลาต่อเส้นการพัฒนาของโรค เมื่อเชื้อมาจากภายนอกแปลง</li>
 <li>อธิบายผลของความอ่อนแอของพืชที่ลดลงตามอายุ และรู้จักรูปร่างเส้นโค้งที่เกิดขึ้น</li>
-<li>เลือกระหว่างโมเดลโลจิสติกกับ monomolecular ตามแหล่งของเชื้อ</li>
+<li>เลือกระหว่าง logistic model กับ monomolecular ตามแหล่งของเชื้อ</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="28.1"><h2 data-number="28.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">28.1</span> บทนำ</h2>
-<p>โมเดลการพัฒนาของโรคอย่างง่ายช่วยให้วิเคราะห์ผลของการเปลี่ยนแปลงในระบบโรคพืชได้อย่างเป็นระบบ บทนี้ใช้สองแบบที่ง่ายที่สุด คือโมเดล monomolecular และโมเดลโลจิสติก ทั้งสองมีพารามิเตอร์อัตราที่บอกว่าโรคเพิ่มเร็วเพียงใด <span class="citation" data-cites="vanderplank1963">(<a href="references.html#ref-vanderplank1963" role="doc-biblioref">Vanderplank 1963</a>)</span> แต่ในแปลงจริงอัตรานี้ไม่คงที่เสมอไป ต้นฉบับยกตัวอย่างสามเรื่องที่มีความสำคัญในทางปฏิบัติ คือ</p>
+<p>โมเดลการพัฒนาของโรคอย่างง่ายช่วยให้วิเคราะห์ผลของการเปลี่ยนแปลงในระบบโรคพืชได้อย่างเป็นระบบ บทนี้ใช้สองแบบที่ง่ายที่สุด คือโมเดล monomolecular และ logistic model ทั้งสองมีพารามิเตอร์อัตราที่บอกว่าโรคเพิ่มเร็วเพียงใด <span class="citation" data-cites="vanderplank1963">(<a href="references.html#ref-vanderplank1963" role="doc-biblioref">Vanderplank 1963</a>)</span> แต่ในแปลงจริงอัตรานี้ไม่คงที่เสมอไป ต้นฉบับยกตัวอย่างสามเรื่องที่มีความสำคัญในทางปฏิบัติ คือ</p>
 <div class="no-row-height column-margin column-container"></div><ol type="1">
 <li>
 <strong>สุขอนามัย:</strong> ลดหรือกำจัดเชื้อเริ่มต้น เช่น ปลูกเมล็ดพันธุ์ที่มีเชื้อน้อยมากสำหรับโรคใบด่างผักกาดหอม (Lettuce mosaic virus) ซึ่งถ่ายทอดทางเมล็ดและมีเพลี้ยอ่อน <em>Myzus persicae</em> เป็นพาหะ แช่หัวพันธุ์มันฝรั่งในน้ำร้อนที่ควบคุมอุณหภูมิและเวลาเพื่อลดโรคแข้งดำ (blackleg) หรือตากดินด้วยแสงอาทิตย์ (solarization) เพื่อลดโรคเหี่ยวของมะเขือเทศ</li>
@@ -650,8 +650,8 @@ window.Quarto = {
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-sanitation-dynamics" class="level2 page-columns page-full" data-number="28.2"><h2 data-number="28.2" class="anchored" data-anchor-id="sec-sanitation-dynamics">
-<span class="header-section-number">28.2</span> สุขอนามัยกับโมเดลโลจิสติก</h2>
-<p>พิจารณาพืชฤดูเดียวที่เชื้อมาจากต้นที่เป็นโรคในแปลงเท่านั้น และการระบาดอธิบายได้ด้วยโมเดลโลจิสติกที่มีอัตราคงที่ ตัวอย่างคือมันสำปะหลังที่ปลูกจากท่อนพันธุ์ ซึ่งเชื้อเริ่มต้นมาจากท่อนพันธุ์ที่ตัดจากต้นที่ติดเชื้อในปีก่อน ให้ <span class="math inline">\(y\)</span> คือสัดส่วนต้นที่เป็นโรค <span class="math inline">\(t\)</span> คือเวลา <span class="math inline">\(y_0\)</span> คือสัดส่วนต้นที่เป็นโรค ณ เวลา <span class="math inline">\(0\)</span> และ <span class="math inline">\(r_L\)</span> คืออัตราการเพิ่มต่อหน่วยของโรคเมื่อแปลงเกือบปลอดโรคทั้งหมด</p>
+<span class="header-section-number">28.2</span> สุขอนามัยกับ logistic model</h2>
+<p>พิจารณาพืชฤดูเดียวที่เชื้อมาจากต้นที่เป็นโรคในแปลงเท่านั้น และการระบาดอธิบายได้ด้วย logistic model ที่มีอัตราคงที่ ตัวอย่างคือมันสำปะหลังที่ปลูกจากท่อนพันธุ์ ซึ่งเชื้อเริ่มต้นมาจากท่อนพันธุ์ที่ตัดจากต้นที่ติดเชื้อในปีก่อน ให้ <span class="math inline">\(y\)</span> คือสัดส่วนต้นที่เป็นโรค <span class="math inline">\(t\)</span> คือเวลา <span class="math inline">\(y_0\)</span> คือสัดส่วนต้นที่เป็นโรค ณ เวลา <span class="math inline">\(0\)</span> และ <span class="math inline">\(r_L\)</span> คืออัตราการเพิ่มต่อหน่วยของโรคเมื่อแปลงเกือบปลอดโรคทั้งหมด</p>
 <p><span id="eq-logistic-basic"><span class="math display">\[
 \begin{aligned}
 \frac{dy}{dt} &amp;= r_L \, y \, (1 - y) \\
@@ -891,7 +891,7 @@ window.Quarto = {
 <li>
 <strong>ร่างก่อนคำนวณ:</strong> ร่างเส้นโค้งของระบบที่ระบาดช้าเมื่อ <span class="math inline">\(y_0 = 10\%\)</span> บนกระดาษก่อน แล้วเทียบกับ <a href="#fig-sanitation-comparison" class="quarto-xref">รูปที่&nbsp;<span>28.1</span></a> A เส้นที่ร่างแตกต่างจากเส้นที่คำนวณอย่างไร</li>
 <li>
-<strong>เชื้อจากภายนอกกับสุขอนามัย:</strong> ถ้าเชื้อมาจากภายนอกด้วยอัตราคงที่ตาม <a href="#eq-monomolecular" class="quarto-xref">สมการ&nbsp;<span>28.3</span></a> การลด <span class="math inline">\(y_0\)</span> ในแปลงจะชะลอการระบาดได้หรือไม่ เปรียบเทียบผลของการลด <span class="math inline">\(y_0\)</span> จาก 10% เป็น 1% ในโมเดล monomolecular (<span class="math inline">\(r_M = 1\)</span> ต่อเดือน) กับในโมเดลโลจิสติก</li>
+<strong>เชื้อจากภายนอกกับสุขอนามัย:</strong> ถ้าเชื้อมาจากภายนอกด้วยอัตราคงที่ตาม <a href="#eq-monomolecular" class="quarto-xref">สมการ&nbsp;<span>28.3</span></a> การลด <span class="math inline">\(y_0\)</span> ในแปลงจะชะลอการระบาดได้หรือไม่ เปรียบเทียบผลของการลด <span class="math inline">\(y_0\)</span> จาก 10% เป็น 1% ในโมเดล monomolecular (<span class="math inline">\(r_M = 1\)</span> ต่อเดือน) กับใน logistic model</li>
 <li>
 <strong>เวลาปลูกกับพาหะ:</strong> เพลี้ยจักจั่นสีเขียว (<em>Nephotettix virescens</em>) ซึ่งเป็นพาหะของโรคใบสีส้ม มักเข้าสู่แปลงในช่วงไม่กี่สัปดาห์หลังปักดำ ถ้าใช้พันธุ์ข้าวที่ต้านทานแมลงพาหะ หรือเลื่อนวันปลูก ปัจจัยใดในบทนี้ที่จะเปลี่ยนไป (<span class="math inline">\(r_M(t)\)</span> หรือความอ่อนแอของพืช) และควรเลือกวันปลูกอย่างไร</li>
 <li>

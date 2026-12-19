@@ -639,7 +639,7 @@ window.Quarto = {
 <li>สร้างและแปลผล single-point (critical-point) model ของ yield loss (ความสูญเสียผลผลิต)</li>
 <li>สร้าง multiple-point model และอธิบายปัญหาภาวะร่วมเส้นตรงพหุ (multicollinearity) ของการวัดโรคต่อเนื่องกัน</li>
 <li>สร้าง integral model จาก AUDPC (พื้นที่ใต้เส้นการพัฒนาของโรค)</li>
-<li>เปรียบเทียบโมเดลด้วย <span class="math inline">\(R^2\)</span>, สัมประสิทธิ์ความแปรผัน (CV), AIC และการตรวจresidual</li>
+<li>เปรียบเทียบโมเดลด้วย <span class="math inline">\(R^2\)</span>, สัมประสิทธิ์ความแปรผัน (CV), AIC และการตรวจ residual</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="26.1"><h2 data-number="26.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">26.1</span> บทนำ</h2>
 <p>สาขาวิชาโรคพืชวิทยาเกิดขึ้นเพราะโรคพืชก่อให้เกิดความสูญเสียต่อผลผลิต การลดความสูญเสียให้อยู่ในระดับที่ยอมรับได้ต้องรู้ก่อนว่าสูญเสียเท่าใด และการระบาดสัมพันธ์กับผลผลิตอย่างไร ความรู้นี้ใช้ประเมินวิธีจัดการโรค จัดลำดับความสำคัญของงานวิจัย และเป็นข้อมูลประกอบการตัดสินใจเชิงนโยบาย <span class="citation" data-cites="gaunt1995 madden2007">(<a href="references.html#ref-gaunt1995" role="doc-biblioref">Gaunt 1995</a>; <a href="references.html#ref-madden2007" role="doc-biblioref"><span class="nocase">Madden et al.</span> 2007</a>)</span> วิธีสร้างโมเดล yield loss มีหลายแบบ ได้แก่ single-point model, multiple-point model, integral model (เช่น จาก AUDPC), โมเดลจำลองสถานการณ์เชิงกลไก (simulation model) และ synoptic model แต่ละแบบมีข้อดีข้อเสีย และยังไม่มีแบบใดดีกว่าแบบอื่นอย่างสม่ำเสมอ <span class="citation" data-cites="stevenson2015">(<a href="references.html#ref-stevenson2015" role="doc-biblioref">Stevenson and Bowen 2015</a>)</span></p>
@@ -942,7 +942,7 @@ W = 12.69 -0.0266 \, y_{7}
 <p><span id="eq-multiple-point"><span class="math display">\[
 W = \beta_0 + \sum_{k=1}^{7} \beta_k y_k + \varepsilon
 \tag{26.3}\]</span></span></p>
-<p><span class="math inline">\(\beta_k\)</span> เปรียบเสมือนน้ำหนักที่บอกอิทธิพลของโรค ณ เวลาที่ <span class="math inline">\(k\)</span> ต่อผลผลิต ค่าสัมบูรณ์ยิ่งมาก อิทธิพลยิ่งมาก แต่ severity ต่างวันของผลเดียวกันสัมพันธ์กันสูง เราจึงตรวจด้วย variance inflation factor (VIF) ซึ่งคำนวณเป็น <span class="math inline">\(1 / (1 - R_k^2)\)</span> โดย <span class="math inline">\(R_k^2\)</span> มาจากการถดถอยของ <span class="math inline">\(y_k\)</span> เทียบกับตัวแปรอิสระที่เหลือ ค่า VIF เกิน 10 มักถือว่ามี multicollinearity รุนแรง</p>
+<p><span class="math inline">\(\beta_k\)</span> เหมือนน้ำหนักที่บอกอิทธิพลของโรค ณ เวลาที่ <span class="math inline">\(k\)</span> ต่อผลผลิต ค่าสัมบูรณ์ยิ่งมาก อิทธิพลยิ่งมาก แต่ severity ต่างวันของผลเดียวกันสัมพันธ์กันสูง เราจึงตรวจด้วย variance inflation factor (VIF) ซึ่งคำนวณเป็น <span class="math inline">\(1 / (1 - R_k^2)\)</span> โดย <span class="math inline">\(R_k^2\)</span> มาจากการถดถอยของ <span class="math inline">\(y_k\)</span> เทียบกับตัวแปรอิสระที่เหลือ ค่า VIF เกิน 10 มักถือว่ามี multicollinearity รุนแรง</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_multi_y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">W</span> <span class="op">~</span> <span class="va">y1</span> <span class="op">+</span> <span class="va">y2</span> <span class="op">+</span> <span class="va">y3</span> <span class="op">+</span> <span class="va">y4</span> <span class="op">+</span> <span class="va">y5</span> <span class="op">+</span> <span class="va">y6</span> <span class="op">+</span> <span class="va">y7</span>, data <span class="op">=</span> <span class="va">pecan_df</span><span class="op">)</span></span>
 <span></span>
@@ -1220,7 +1220,7 @@ W = \beta_0 + \beta_1 \, \text{AUDPC} + \varepsilon
 </div>
 </div>
 </div>
-<p>Integral model ให้สมการ <span class="math inline">\(W = 12.64 -0.00084 \, \text{AUDPC}\)</span> (<span class="math inline">\(R^2 = 0.596\)</span>) ใน <a href="#fig-audpc-yield" class="quarto-xref">รูปที่&nbsp;<span>26.2</span></a> ความสัมพันธ์ดูเป็นเส้นตรง แต่ผลที่ AUDPC สูงกระจายมากกว่า ซึ่งควรตรวจด้วยกราฟresidual (แบบฝึกหัดข้อ 1)</p>
+<p>Integral model ให้สมการ <span class="math inline">\(W = 12.64 -0.00084 \, \text{AUDPC}\)</span> (<span class="math inline">\(R^2 = 0.596\)</span>) ใน <a href="#fig-audpc-yield" class="quarto-xref">รูปที่&nbsp;<span>26.2</span></a> ความสัมพันธ์ดูเป็นเส้นตรง แต่ผลที่ AUDPC สูงกระจายมากกว่า ซึ่งควรตรวจด้วยกราฟ residual (แบบฝึกหัดข้อ 1)</p>
 </section><section id="sec-model-comparison" class="level2" data-number="26.6"><h2 data-number="26.6" class="anchored" data-anchor-id="sec-model-comparison">
 <span class="header-section-number">26.6</span> เปรียบเทียบโมเดล</h2>
 <div class="cell">
@@ -1309,7 +1309,7 @@ W = \beta_0 + \beta_1 \, \text{AUDPC} + \varepsilon
 <span class="header-section-number">26.7</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
 <li>
-<strong>การตรวจresidual:</strong> พล็อตresidualเทียบกับค่าทำนายของ single-point model ที่ดีที่สุดและของ integral model มีแนวโน้มหรือความแปรปรวนไม่คงที่หรือไม่ ถ้ามี ลองแปลง <span class="math inline">\(W\)</span> หรือตัวแปรโรค (เช่น <span class="math inline">\(\sqrt{y}\)</span> หรือ <span class="math inline">\(\log W\)</span>) แล้วเปรียบเทียบอีกครั้ง</li>
+<strong>การตรวจ residual:</strong> พล็อต residual เทียบกับค่าทำนายของ single-point model ที่ดีที่สุดและของ integral model มีแนวโน้มหรือความแปรปรวนไม่คงที่หรือไม่ ถ้ามี ลองแปลง <span class="math inline">\(W\)</span> หรือตัวแปรโรค (เช่น <span class="math inline">\(\sqrt{y}\)</span> หรือ <span class="math inline">\(\log W\)</span>) แล้วเปรียบเทียบอีกครั้ง</li>
 <li>
 <strong>ความไม่แน่นอนของการเลือกตัวแปร:</strong> จำลองข้อมูลใหม่ด้วย seed อื่นหลาย ๆ ครั้ง แล้วรัน backward selection ใน <a href="#sec-multiple-point" class="quarto-xref"><span>Section 26.4</span></a> ซ้ำ ตัวแปรที่เหลือในโมเดลเหมือนเดิมทุกครั้งหรือไม่ ผลนี้บอกอะไรเกี่ยวกับการแปลผลโมเดลที่ได้จาก backward selection</li>
 <li>

@@ -642,13 +642,13 @@ window.Quarto = {
 <p>เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้</p>
 <ul>
 <li>อธิบายกลไกที่ขับเคลื่อนวิวัฒนาการของโครงสร้างประชากรเชื้อสาเหตุโรคพืชเมื่อเผชิญกับยีนต้านทานจำเพาะ (major <span class="math inline">\(R\)</span> genes) และ partial resistance (ความต้านทานเชิงปริมาณ)</li>
-<li>คำนวณค่าfitness สัมพัทธ์ (<span class="math inline">\(u_{ij}\)</span>), ความถี่ของอัลลีลและจีโนไทป์, ค่าเฉลี่ยfitness ของประชากร (<span class="math inline">\(\bar{w}\)</span>) และค่า linkage disequilibrium (<span class="math inline">\(D_{xy}, D_{xyz}\)</span>)</li>
+<li>คำนวณค่า fitness สัมพัทธ์ (<span class="math inline">\(u_{ij}\)</span>), ความถี่ของอัลลีลและจีโนไทป์, ค่าเฉลี่ย fitness ของประชากร (<span class="math inline">\(\bar{w}\)</span>) และค่า linkage disequilibrium (<span class="math inline">\(D_{xy}, D_{xyz}\)</span>)</li>
 <li>วิเคราะห์ผลของการหมุนเวียนพันธุ์ (gene rotation) การรวมยีนต้านทาน (gene pyramiding) และการจัดสัดส่วนแปลงปลูกร่วมกับพันธุ์อ่อนแอ (refugia) และพันธุ์ที่มี partial resistance</li>
 <li>ประเมินต้นทุน fitness ของการกลายพันธุ์เป็นสายพันธุ์เข้าทำลายได้ (fitness cost of virulence) ต่อความยั่งยืนของการใช้ยีนต้านทานโรคพืช</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="20.1"><h2 data-number="20.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">20.1</span> บทนำ</h2>
 <p>การใช้พันธุ์พืชต้านทานโรคเป็นหัวใจสำคัญของการจัดการโรคพืชที่เป็นมิตรต่อสิ่งแวดล้อมและคุ้มค่าทางเศรษฐกิจ แต่ประสิทธิภาพของพันธุ์ต้านทานมักถูกบั่นทอนลงด้วยวิวัฒนาการของประชากรเชื้อสาเหตุโรคที่สามารถปรับตัวเอาชนะยีนต้านทาน (<span class="math inline">\(R\)</span> genes) ได้ ปรากฏการณ์ “วัฏจักรรุ่งเรืองและล่มสลาย” (boom-and-bust cycle) นี้พบเห็นได้บ่อยในประวัติศาสตร์การปลูกพืช เช่น การพังทลายของยีนต้านทานโรคไหม้ข้าว (<em>Pyricularia oryzae</em>) และโรคขอบใบแห้ง (<em>Xanthomonas oryzae</em> pv. <em>oryzae</em>) หลังปล่อยพันธุ์ปลูกเป็นการค้าเพียงไม่กี่ปี <span class="citation" data-cites="leach2001">(<a href="references.html#ref-leach2001" role="doc-biblioref">Leach et al. 2001</a>)</span></p>
-<div class="no-row-height column-margin column-container"></div><p>วิวัฒนาการของประชากรเชื้อถูกขับเคลื่อนด้วยแรงคัดเลือก (selection pressure) จากพืชอาศัย โดยเชื้อจีโนไทป์ที่สามารถขยายพันธุ์บนพันธุ์พืชที่ปลูกในแปลงได้ดีกว่าจะมีfitness สัมพัทธ์สูงกว่าและเพิ่มสัดส่วนขึ้นในประชากร ปัจจัยหลักที่กำหนดกระบวนการนี้ได้แก่</p>
+<div class="no-row-height column-margin column-container"></div><p>วิวัฒนาการของประชากรเชื้อถูกขับเคลื่อนด้วยแรงคัดเลือก (selection pressure) จากพืชอาศัย โดยเชื้อจีโนไทป์ที่สามารถขยายพันธุ์บนพันธุ์พืชที่ปลูกในแปลงได้ดีกว่าจะมี fitness สัมพัทธ์สูงกว่าและเพิ่มสัดส่วนขึ้นในประชากร ปัจจัยหลักที่กำหนดกระบวนการนี้ได้แก่</p>
 <ol type="1">
 <li>คุณสมบัติความสามารถในการเข้าทำลาย (virulence) ตามหลัก Gene-for-Gene <span class="citation" data-cites="flor1971">(<a href="references.html#ref-flor1971" role="doc-biblioref">Flor 1971</a>)</span>
 </li>
@@ -668,7 +668,7 @@ Flor, H. H. 1971. <span>“Current Status of the Gene-for-Gene Concept.”</span
 <span class="header-section-number">20.2</span> โครงสร้างโมเดลและการคำนวณทางคณิตศาสตร์</h2>
 <section id="fitness-สมพทธของเชอบนพนธพช-u_ij" class="level3" data-number="20.2.1"><h3 data-number="20.2.1" class="anchored" data-anchor-id="fitness-สมพทธของเชอบนพนธพช-u_ij">
 <span class="header-section-number">20.2.1</span> fitness สัมพัทธ์ของเชื้อบนพันธุ์พืช (<span class="math inline">\(u_{ij}\)</span>)</h3>
-<p>กำหนดให้ <span class="math inline">\(i = 1, \dots, 8\)</span> แทนจีโนไทป์ของเชื้อ และ <span class="math inline">\(j = 1, \dots, m\)</span> แทนพันธุ์พืชอาศัย ค่าfitness สัมพัทธ์ของเชื้อจีโนไทป์ <span class="math inline">\(i\)</span> บนพันธุ์ <span class="math inline">\(j\)</span> (<span class="math inline">\(u_{ij}\)</span>) ขึ้นอยู่กับปฏิสัมพันธ์ 4 ประการ:</p>
+<p>กำหนดให้ <span class="math inline">\(i = 1, \dots, 8\)</span> แทนจีโนไทป์ของเชื้อ และ <span class="math inline">\(j = 1, \dots, m\)</span> แทนพันธุ์พืชอาศัย ค่า fitness สัมพัทธ์ของเชื้อจีโนไทป์ <span class="math inline">\(i\)</span> บนพันธุ์ <span class="math inline">\(j\)</span> (<span class="math inline">\(u_{ij}\)</span>) ขึ้นอยู่กับปฏิสัมพันธ์ 4 ประการ:</p>
 <p><span id="eq-fitness-uij"><span class="math display">\[
 \begin{aligned}
 u_{ij} = a_i &amp;\cdot \left[ \prod_{k \in \{x,y,z\}} (1 - c_k)^{v_{ik}} \cdot (1 - e_{jk})^{1 - v_{ik}} \right] \\
@@ -678,7 +678,7 @@ u_{ij} = a_i &amp;\cdot \left[ \prod_{k \in \{x,y,z\}} (1 - c_k)^{v_{ik}} \cdot 
 <p>โดยที่:</p>
 <ul>
 <li>
-<span class="math inline">\(a_i\)</span> คือaggressiveness พื้นฐานที่ไม่จำเพาะ (aggressiveness) ของเชื้อจีโนไทป์ <span class="math inline">\(i\)</span> (<span class="math inline">\(0 &lt; a_i \le 1\)</span>)</li>
+<span class="math inline">\(a_i\)</span> คือ aggressiveness พื้นฐานที่ไม่จำเพาะ (aggressiveness) ของเชื้อจีโนไทป์ <span class="math inline">\(i\)</span> (<span class="math inline">\(0 &lt; a_i \le 1\)</span>)</li>
 <li>
 <span class="math inline">\(v_{ik} \in \{0, 1\}\)</span> คือสถานะของอัลลีลที่โลคัส <span class="math inline">\(k\)</span> ของเชื้อ (<span class="math inline">\(0 = A\)</span> คือ avirulent, <span class="math inline">\(1 = V\)</span> คือ virulent)</li>
 <li>
@@ -686,7 +686,7 @@ u_{ij} = a_i &amp;\cdot \left[ \prod_{k \in \{x,y,z\}} (1 - c_k)^{v_{ik}} \cdot 
 <li>
 <span class="math inline">\(e_{jk}\)</span> คือประสิทธิภาพของยีนต้านทาน <span class="math inline">\(R_k\)</span> ในพันธุ์พืช <span class="math inline">\(j\)</span> (<span class="math inline">\(0 \le e_{jk} \le 1\)</span>, โดย <span class="math inline">\(1.0\)</span> หมายถึง complete resistance) หากเชื้อเป็น avirulent (<span class="math inline">\(v_{ik} = 0\)</span>) fitness จะถูกลดทอนลงเหลือ <span class="math inline">\((1 - e_{jk})\)</span> แต่ถ้าเชื้อเป็น virulent (<span class="math inline">\(v_{ik} = 1\)</span>) เชื้อจะไม่ได้รับผลกระทบจากยีนต้านทานนี้</li>
 <li>
-<span class="math inline">\(pR_j\)</span> คือระดับ partial resistance ที่ไม่จำเพาะต่อสายพันธุ์ ของพันธุ์ <span class="math inline">\(j\)</span> (<span class="math inline">\(0 \le pR_j &lt; 1\)</span>) ซึ่งลดทอนfitness ของเชื้อทุกจีโนไทป์ลงอย่างเท่าเทียมกัน</li>
+<span class="math inline">\(pR_j\)</span> คือระดับ partial resistance ที่ไม่จำเพาะต่อสายพันธุ์ ของพันธุ์ <span class="math inline">\(j\)</span> (<span class="math inline">\(0 \le pR_j &lt; 1\)</span>) ซึ่งลดทอน fitness ของเชื้อทุกจีโนไทป์ลงอย่างเท่าเทียมกัน</li>
 </ul></section><section id="พลวตประชากรขามฤดปลก" class="level3" data-number="20.2.2"><h3 data-number="20.2.2" class="anchored" data-anchor-id="พลวตประชากรขามฤดปลก">
 <span class="header-section-number">20.2.2</span> พลวัตประชากรข้ามฤดูปลูก</h3>
 <p>กำหนดให้ <span class="math inline">\(f_i\)</span> คือความถี่สัมพัทธ์ของสปอร์เชื้อจีโนไทป์ <span class="math inline">\(i\)</span> ในอากาศเมื่อเริ่มต้นฤดูปลูก (<span class="math inline">\(\sum_{i=1}^8 f_i = 1\)</span>) และ <span class="math inline">\(s_j\)</span> คือสัดส่วนพื้นที่ปลูกของพันธุ์พืช <span class="math inline">\(j\)</span> (<span class="math inline">\(\sum_{j=1}^m s_j = 1\)</span>)</p>
@@ -694,12 +694,12 @@ u_{ij} = a_i &amp;\cdot \left[ \prod_{k \in \{x,y,z\}} (1 - c_k)^{v_{ik}} \cdot 
 <p><span id="eq-fij"><span class="math display">\[
 f_{ij} = \frac{f_i \cdot u_{ij}}{w_j}, \qquad w_j = \sum_{i=1}^8 f_i \cdot u_{ij}
 \tag{20.2}\]</span></span></p>
-<p>เมื่อ <span class="math inline">\(w_j\)</span> คือผลรวมถ่วงน้ำหนักของfitness บนพันธุ์ <span class="math inline">\(j\)</span> ซึ่งทำให้ <span class="math inline">\(\sum_i f_{ij} = 1\)</span></p>
+<p>เมื่อ <span class="math inline">\(w_j\)</span> คือผลรวมถ่วงน้ำหนักของ fitness บนพันธุ์ <span class="math inline">\(j\)</span> ซึ่งทำให้ <span class="math inline">\(\sum_i f_{ij} = 1\)</span></p>
 <p>เมื่อสิ้นสุดฤดูปลูก สปอร์รุ่นใหม่จะถูกปลดปล่อยสู่อากาศตามสัดส่วนพื้นที่ของแต่ละพันธุ์ ความถี่สัมพัทธ์ของจีโนไทป์ <span class="math inline">\(i\)</span> ในประชากรสปอร์สิ้นฤดู (<span class="math inline">\(f_i'\)</span>) จึงเป็น:</p>
 <p><span id="eq-fi-prime"><span class="math display">\[
 f_i' = \frac{f_i \sum_{j=1}^m (u_{ij} \cdot s_j)}{\bar{w}}, \qquad \bar{w} = \sum_{j=1}^m w_j \cdot s_j
 \tag{20.3}\]</span></span></p>
-<p>โดย <span class="math inline">\(\bar{w}\)</span> คือค่าเฉลี่ยfitness ของประชากรเชื้อทั้งระบบ (mean relative fitness of pathogen population) ยิ่งค่า <span class="math inline">\(\bar{w}\)</span> ต่ำ แสดงว่าระบบการใช้พันธุ์ต้านทานสามารถกดการเจริญและขยายพันธุ์ของเชื้อได้ดี</p>
+<p>โดย <span class="math inline">\(\bar{w}\)</span> คือค่าเฉลี่ย fitness ของประชากรเชื้อทั้งระบบ (mean relative fitness of pathogen population) ยิ่งค่า <span class="math inline">\(\bar{w}\)</span> ต่ำ แสดงว่าระบบการใช้พันธุ์ต้านทานสามารถกดการเจริญและขยายพันธุ์ของเชื้อได้ดี</p>
 </section><section id="ความถของอลลลและความไมสมดลของการเชอมโยง-linkage-disequilibrium" class="level3 page-columns page-full" data-number="20.2.3"><h3 data-number="20.2.3" class="anchored" data-anchor-id="ความถของอลลลและความไมสมดลของการเชอมโยง-linkage-disequilibrium">
 <span class="header-section-number">20.2.3</span> ความถี่ของอัลลีลและความไม่สมดุลของการเชื่อมโยง (Linkage Disequilibrium)</h3>
 <p>ความถี่ของอัลลีล virulent แต่ละโลคัสคำนวณจากผลรวมความถี่ของจีโนไทป์ที่มีอัลลีลนั้น เช่น <span class="math inline">\(p(V_x) = \sum_{i: v_{ix}=1} f_i\)</span></p>
@@ -720,7 +720,7 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 \tag{20.5}\]</span></span></p>
 <hr></section></section><section id="sec-r-simulator" class="level2" data-number="20.3"><h2 data-number="20.3" class="anchored" data-anchor-id="sec-r-simulator">
 <span class="header-section-number">20.3</span> การสร้างฟังก์ชันจำลองในภาษา R</h2>
-<p>เราเขียนฟังก์ชัน <code>simulate_gene_deployment()</code> เพื่อคำนวณและเก็บประวัติของความถี่จีโนไทป์ ความถี่อัลลีล ค่าfitness เฉลี่ย และค่าความไม่สมดุลของการเชื่อมโยงตลอด 25 ฤดูปลูก</p>
+<p>เราเขียนฟังก์ชัน <code>simulate_gene_deployment()</code> เพื่อคำนวณและเก็บประวัติของความถี่จีโนไทป์ ความถี่อัลลีล ค่า fitness เฉลี่ย และค่าความไม่สมดุลของการเชื่อมโยงตลอด 25 ฤดูปลูก</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Lookup table for 8 pathogen genotypes</span></span>
 <span><span class="va">geno_lookup</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
@@ -809,7 +809,7 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">history</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>ค่าเริ่มต้นของฟังก์ชันตั้งตามสมมติฐานของต้นฉบับ คือ ต้นทุน fitness ของ virulence แต่ละโลคัส <span class="math inline">\(c_k = 0.25\)</span> และaggressiveness พื้นฐาน <span class="math inline">\(a_i = 0.5\)</span> เท่ากันทุกจีโนไทป์ ส่วนความถี่เริ่มต้น <span class="math inline">\(f_i\)</span> ต้นฉบับใช้ “fi scenario 3” ในไฟล์ Excel ซึ่งเราไม่มี จึงตั้งค่าเองให้เป็นไปตามหลักเดียวกัน คืออัลลีล avirulence พบบ่อยกว่าอัลลีล virulence มาก และจีโนไทป์ยิ่งมี virulence หลายโลคัสยิ่งพบน้อย (<code>initial_fi</code> ในโค้ด) ตัวเลขในบทนี้จึงอาจต่างจากเฉลยของต้นฉบับ แต่แนวโน้มเหมือนกัน เช่น ค่าสูงสุดของ <span class="math inline">\(D_{xy}\)</span> ในการรวมสองยีนเกิดในฤดูที่ 3 ตรงกับต้นฉบับ โมเดลยังสมมติว่าเชื้อขยายพันธุ์แบบไม่อาศัยเพศเท่านั้น การคัดเลือกเป็นแรงทางวิวัฒนาการเพียงอย่างเดียว และสปอร์กระจายตามสัดส่วนพื้นที่ของแต่ละพันธุ์ ถ้าจีโนไทป์ใดหายไปจากประชากร จะไม่สามารถเกิดขึ้นมาใหม่ได้อีก จึงควรมีพื้นที่พันธุ์ที่ไม่มียีนต้านทานหลักอยู่บ้างทุกปี</p>
+<p>ค่าเริ่มต้นของฟังก์ชันตั้งตามสมมติฐานของต้นฉบับ คือ ต้นทุน fitness ของ virulence แต่ละโลคัส <span class="math inline">\(c_k = 0.25\)</span> และ aggressiveness พื้นฐาน <span class="math inline">\(a_i = 0.5\)</span> เท่ากันทุกจีโนไทป์ ส่วนความถี่เริ่มต้น <span class="math inline">\(f_i\)</span> ต้นฉบับใช้ “fi scenario 3” ในไฟล์ Excel ซึ่งเราไม่มี จึงตั้งค่าเองให้เป็นไปตามหลักเดียวกัน คืออัลลีล avirulence พบบ่อยกว่าอัลลีล virulence มาก และจีโนไทป์ยิ่งมี virulence หลายโลคัสยิ่งพบน้อย (<code>initial_fi</code> ในโค้ด) ตัวเลขในบทนี้จึงอาจต่างจากเฉลยของต้นฉบับ แต่แนวโน้มเหมือนกัน เช่น ค่าสูงสุดของ <span class="math inline">\(D_{xy}\)</span> ในการรวมสองยีนเกิดในฤดูที่ 3 ตรงกับต้นฉบับ โมเดลยังสมมติว่าเชื้อขยายพันธุ์แบบไม่อาศัยเพศเท่านั้น การคัดเลือกเป็นแรงทางวิวัฒนาการเพียงอย่างเดียว และสปอร์กระจายตามสัดส่วนพื้นที่ของแต่ละพันธุ์ ถ้าจีโนไทป์ใดหายไปจากประชากร จะไม่สามารถเกิดขึ้นมาใหม่ได้อีก จึงควรมีพื้นที่พันธุ์ที่ไม่มียีนต้านทานหลักอยู่บ้างทุกปี</p>
 <hr></section><section id="sec-strategies-comparison" class="level2 page-columns page-full" data-number="20.4"><h2 data-number="20.4" class="anchored" data-anchor-id="sec-strategies-comparison">
 <span class="header-section-number">20.4</span> การเปรียบเทียบกลยุทธ์การใช้ยีนต้านทาน</h2>
 <section id="สถานการณท-1-การปลกพนธตานทานยนเดยว-single-r-gene-monoculture" class="level3 page-columns page-full" data-number="20.4.1"><h3 data-number="20.4.1" class="anchored" data-anchor-id="สถานการณท-1-การปลกพนธตานทานยนเดยว-single-r-gene-monoculture">
@@ -846,7 +846,7 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 </div>
 </div>
 </div>
-<p>ผลการจำลองใน <a href="#fig-sim-single-gene" class="quarto-xref">รูปที่&nbsp;<span>20.1</span></a> แสดงว่า การใช้ยีนเดี่ยว <span class="math inline">\(R_x\)</span> กดfitness เฉลี่ยของประชากรเชื้อลงได้มากในช่วงแรก จากนั้นสายพันธุ์ <span class="math inline">\(V_x A_y A_z\)</span> ถูกคัดเลือกจนความถี่ของ <span class="math inline">\(V_x\)</span> เป็น 1.00 ในฤดูที่ 25 และfitness เฉลี่ยฟื้นตัวขึ้น แต่ตลอด 25 ฤดูยังไม่เกิน 0.37 ซึ่งต่ำกว่า 0.5 ของกรณีที่ไม่ใช้ยีนต้านทานและไม่มีต้นทุน fitness ยีน <span class="math inline">\(R_x\)</span> จึงเสื่อมประสิทธิภาพ แต่ผลรวมยังกดfitness ของเชื้อได้บ้าง เพราะเชื้อที่มี <span class="math inline">\(V_x\)</span> ต้องจ่ายต้นทุน fitness</p>
+<p>ผลการจำลองใน <a href="#fig-sim-single-gene" class="quarto-xref">รูปที่&nbsp;<span>20.1</span></a> แสดงว่า การใช้ยีนเดี่ยว <span class="math inline">\(R_x\)</span> กด fitness เฉลี่ยของประชากรเชื้อลงได้มากในช่วงแรก จากนั้นสายพันธุ์ <span class="math inline">\(V_x A_y A_z\)</span> ถูกคัดเลือกจนความถี่ของ <span class="math inline">\(V_x\)</span> เป็น 1.00 ในฤดูที่ 25 และ fitness เฉลี่ยฟื้นตัวขึ้น แต่ตลอด 25 ฤดูยังไม่เกิน 0.37 ซึ่งต่ำกว่า 0.5 ของกรณีที่ไม่ใช้ยีนต้านทานและไม่มีต้นทุน fitness ยีน <span class="math inline">\(R_x\)</span> จึงเสื่อมประสิทธิภาพ แต่ผลรวมยังกด fitness ของเชื้อได้บ้าง เพราะเชื้อที่มี <span class="math inline">\(V_x\)</span> ต้องจ่ายต้นทุน fitness</p>
 <hr></section><section id="สถานการณท-2-การหมนเวยนยน-gene-rotation-เทยบกบการรวมยน-gene-pyramiding" class="level3 page-columns page-full" data-number="20.4.2"><h3 data-number="20.4.2" class="anchored" data-anchor-id="สถานการณท-2-การหมนเวยนยน-gene-rotation-เทยบกบการรวมยน-gene-pyramiding">
 <span class="header-section-number">20.4.2</span> สถานการณ์ที่ 2: การหมุนเวียนยีน (Gene Rotation) เทียบกับการรวมยีน (Gene Pyramiding)</h3>
 <p>เปรียบเทียบการหมุนเวียนพันธุ์ 2 พันธุ์สลับปีกัน (<span class="math inline">\(R_x\)</span> ในปีคี่ และ <span class="math inline">\(R_y\)</span> ในปีคู่) กับการปลูกพันธุ์รวมยีน (<span class="math inline">\(R_x R_y\)</span>) ตลอดเวลา โดยทั้งสองแบบมีพื้นที่ปลูก 75% และมีพันธุ์อ่อนแอ 25%</p>
@@ -952,9 +952,9 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 <p><a href="#fig-sim-partial-resistance" class="quarto-xref">รูปที่&nbsp;<span>20.3</span></a> แสดงผลลัพธ์ที่เป็นหัวใจสำคัญของระบาดวิทยาเชิงวิวัฒนาการ:</p>
 <ul>
 <li>เมื่อปลูกพันธุ์รวม 3 ยีนในสัดส่วนสูง (75%) super race <span class="math inline">\(V_x V_y V_z\)</span> ถูกคัดเลือกจนครองประชากร (ความถี่ 1.000 ในฤดูที่ 25) ยีนต้านทานทั้งสามจึงเสื่อมประสิทธิภาพพร้อมกัน</li>
-<li>เมื่อแบ่งพื้นที่ 25% ให้พันธุ์ที่มี partial resistance (และคงพันธุ์อ่อนแอไว้ 25%) ความถี่ของ super race อยู่ระหว่าง 0.012 ถึง 0.020 ตลอด 25 ฤดู ส่วนเชื้อ <span class="math inline">\(A_x A_y A_z\)</span> เพิ่มเป็น 0.983 ของประชากร และfitness เฉลี่ยของประชากรเชื้อไม่เกิน 0.187</li>
+<li>เมื่อแบ่งพื้นที่ 25% ให้พันธุ์ที่มี partial resistance (และคงพันธุ์อ่อนแอไว้ 25%) ความถี่ของ super race อยู่ระหว่าง 0.012 ถึง 0.020 ตลอด 25 ฤดู ส่วนเชื้อ <span class="math inline">\(A_x A_y A_z\)</span> เพิ่มเป็น 0.983 ของประชากร และ fitness เฉลี่ยของประชากรเชื้อไม่เกิน 0.187</li>
 </ul>
-<p>เหตุผลอยู่ที่สัดส่วนพื้นที่ที่ไม่มียีนต้านทานหลัก partial resistance ในโมเดลนี้ลดfitness ของเชื้อทุกจีโนไทป์ในสัดส่วนเท่ากัน จึงไม่ได้คัดเลือกจีโนไทป์ใดโดยตรง แต่เมื่อพันธุ์นี้แทนพื้นที่ของพันธุ์รวมยีน พื้นที่ที่ไม่มียีนต้านทานหลักจะเพิ่มจาก 25% เป็น 50% บนพื้นที่นั้น เชื้อที่ไม่มียีน virulence ได้เปรียบ เพราะไม่ต้องจ่ายต้นทุน fitness แรงคัดเลือกที่เอื้อต่อ virulence บนพันธุ์รวมยีนจึงถูกถ่วงด้วยแรงคัดเลือกในทิศตรงข้าม ขณะเดียวกัน partial resistance ยังลดfitness ของเชื้อทุกจีโนไทป์บนพื้นที่นั้น fitness เฉลี่ยของประชากรเชื้อจึงต่ำ ผลนี้ขึ้นกับค่าต้นทุน fitness ที่สมมติ (<span class="math inline">\(c_k = 0.25\)</span>) อย่างมาก (ดูแบบฝึกหัดข้อ 1)</p>
+<p>เหตุผลอยู่ที่สัดส่วนพื้นที่ที่ไม่มียีนต้านทานหลัก partial resistance ในโมเดลนี้ลด fitness ของเชื้อทุกจีโนไทป์ในสัดส่วนเท่ากัน จึงไม่ได้คัดเลือกจีโนไทป์ใดโดยตรง แต่เมื่อพันธุ์นี้แทนพื้นที่ของพันธุ์รวมยีน พื้นที่ที่ไม่มียีนต้านทานหลักจะเพิ่มจาก 25% เป็น 50% บนพื้นที่นั้น เชื้อที่ไม่มียีน virulence ได้เปรียบ เพราะไม่ต้องจ่ายต้นทุน fitness แรงคัดเลือกที่เอื้อต่อ virulence บนพันธุ์รวมยีนจึงถูกถ่วงด้วยแรงคัดเลือกในทิศตรงข้าม ขณะเดียวกัน partial resistance ยังลด fitness ของเชื้อทุกจีโนไทป์บนพื้นที่นั้น fitness เฉลี่ยของประชากรเชื้อจึงต่ำ ผลนี้ขึ้นกับค่าต้นทุน fitness ที่สมมติ (<span class="math inline">\(c_k = 0.25\)</span>) อย่างมาก (ดูแบบฝึกหัดข้อ 1)</p>
 <hr></section></section><section id="sec-rice-applications" class="level2" data-number="20.5"><h2 data-number="20.5" class="anchored" data-anchor-id="sec-rice-applications">
 <span class="header-section-number">20.5</span> สรุปบทเรียนสำหรับนักวิจัยโรคข้าว</h2>
 <p>ในบริบทของการจัดการโรคข้าว เช่น โรคไหม้ (<em>P. oryzae</em>) และโรคขอบใบแห้ง (<em>X. oryzae</em> pv. <em>oryzae</em>):</p>
@@ -970,7 +970,7 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 <li>
 <strong>ผลของต้นทุน fitness (Fitness Cost):</strong> ในการจำลองของ <a href="#sec-strategies-comparison" class="quarto-xref"><span>Section 20.4</span></a> เรากำหนด <span class="math inline">\(c_k = 0.25\)</span> จงทดลองปรับค่าต้นทุน fitness เป็น <span class="math inline">\(c_k = 0.05\)</span> และ <span class="math inline">\(c_k = 0.40\)</span> ภายใต้สถานการณ์รวม 3 ยีน (<span class="math inline">\(R_x R_y R_z\)</span>) สังเกตความเร็วในการกำเนิดของ super race (<span class="math inline">\(V_x V_y V_z\)</span>) และอธิบายความสัมพันธ์ระหว่าง fitness penalty กับความยั่งยืนของยีนต้านทาน</li>
 <li>
-<strong>Linkage disequilibrium ในระบบ 3 โลคัส:</strong> จำลองการหมุนเวียน 3 ยีนสลับกันทุกปี (ตาม exercise 7 ของต้นฉบับ) เทียบกับการรวม 3 ยีน (exercise 8) แล้วพล็อต <span class="math inline">\(D_{xyz}\)</span> เพราะเหตุใด <span class="math inline">\(D_{xyz}\)</span> ของการหมุนเวียนจึงอยู่ใกล้ศูนย์ ขณะที่การรวมยีนทำให้ <span class="math inline">\(D_{xyz}\)</span> สูงมาก (คำใบ้: เมื่อfitness ของยีน virulence แต่ละโลคัสคูณกันอิสระ การคัดเลือกบนพันธุ์ที่มียีนเดียวไม่สร้าง linkage disequilibrium ใหม่ ความถี่เริ่มต้นในบทนี้มี <span class="math inline">\(D_{xy}\)</span> ไม่เป็นศูนย์พอดี ค่าจึงไม่ใช่ศูนย์แท้)</li>
+<strong>Linkage disequilibrium ในระบบ 3 โลคัส:</strong> จำลองการหมุนเวียน 3 ยีนสลับกันทุกปี (ตาม exercise 7 ของต้นฉบับ) เทียบกับการรวม 3 ยีน (exercise 8) แล้วพล็อต <span class="math inline">\(D_{xyz}\)</span> เพราะเหตุใด <span class="math inline">\(D_{xyz}\)</span> ของการหมุนเวียนจึงอยู่ใกล้ศูนย์ ขณะที่การรวมยีนทำให้ <span class="math inline">\(D_{xyz}\)</span> สูงมาก (คำใบ้: เมื่อ fitness ของยีน virulence แต่ละโลคัสคูณกันอิสระ การคัดเลือกบนพันธุ์ที่มียีนเดียวไม่สร้าง linkage disequilibrium ใหม่ ความถี่เริ่มต้นในบทนี้มี <span class="math inline">\(D_{xy}\)</span> ไม่เป็นศูนย์พอดี ค่าจึงไม่ใช่ศูนย์แท้)</li>
 <li>
 <strong>การออกแบบพื้นที่ปลูกข้าวต้านทานโรคไหม้:</strong> หากศูนย์วิจัยข้าวต้องการวางแผนส่งเสริมพันธุ์ข้าวต้านทานโรคไหม้ในพื้นที่ระบาดรุนแรง 100,000 ไร่ โดยมีพันธุ์ข้าว 3 กลุ่ม คือ (A) พันธุ์ต้านทานยีนเดี่ยว <span class="math inline">\(Pita\)</span>, (B) พันธุ์รวมยีน <span class="math inline">\(Pib + Pi9\)</span>, และ (C) พันธุ์พื้นเมืองที่มี field resistance ปานกลางแต่ไม่มี major gene ท่านจะจัดสรรสัดส่วนพื้นที่และระยะเวลาอย่างไรเพื่อให้ควบคุมโรคได้ดีที่สุดโดยไม่ทำให้เชื้อไหม้กลายพันธุ์ทำลายยีน <span class="math inline">\(Pi9\)</span>?</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>

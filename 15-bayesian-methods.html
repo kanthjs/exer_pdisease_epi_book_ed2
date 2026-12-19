@@ -1244,7 +1244,7 @@ ww          -0.006042257  0.3180838 -0.0189958 0.98518464</code></pre>
 <li>
 <strong>ข้อมูลใหม่:</strong> เครื่องมือใดใช้ตรวจการลู่เข้า ค่าสถิติจาก 1,000 รอบและจาก 10,000 รอบ (ตัด 5,000) ต่างกันอย่างไร credibility interval 95% หลังเพิ่มข้อมูลใหม่ต่างจากเดิมเพียงใด และข้อมูลอีกหนึ่งปีมีคุณค่าแค่ไหนในเชิงชีววิทยา</li>
 <li>
-<strong>overdispersion:</strong> ทำการปรับปรุงด้วยข้อมูลใหม่ (แบบฝึกหัดที่ 5) ซ้ำโดยใช้ likelihood แบบ beta-binomial ส่งต่อ prior ของ <span class="math inline">\(\rho\)</span> ด้วย beta distribution ที่มีค่าเฉลี่ยและความแปรปรวนเท่ากับ posterior ของ <span class="math inline">\(\rho\)</span> ผลต่างจากแบบ binomial อย่างไร</li>
+<strong>overdispersion:</strong> ปรับปรุงด้วยข้อมูลใหม่ (แบบฝึกหัดที่ 5) ซ้ำโดยใช้ likelihood แบบ beta-binomial ส่งต่อ prior ของ <span class="math inline">\(\rho\)</span> ด้วย beta distribution ที่มีค่าเฉลี่ยและความแปรปรวนเท่ากับ posterior ของ <span class="math inline">\(\rho\)</span> ผลต่างจากแบบ binomial อย่างไร</li>
 <li>
 <strong>(ขั้นสูง) random effect:</strong> โมเดลอีกแบบสำหรับ overdispersion คือใส่ random effect ระดับสวน <span class="math inline">\(\text{logit}(p_i) = \ldots + u_i\)</span>, <span class="math inline">\(u_i \sim N(0, \sigma_u^2)\)</span> ถ้ามี <code>brms</code> ฟิตด้วย <code>brm(onfit | trials(N) ~ CDD + rain + ww + (1 | orchard), family = binomial)</code> (ต้องสร้างคอลัมน์ <code>orchard</code> ก่อน) แล้วเทียบกับผลของ beta-binomial</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
