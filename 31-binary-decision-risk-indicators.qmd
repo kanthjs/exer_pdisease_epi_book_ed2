@@ -293,6 +293,7 @@ pairwise_auc |>
 ```{r}
 #| label: fig-roc-curves
 #| fig-cap: "ROC curves of three binary grape downy mildew risk indicators computed from hypothetical counts. Each indicator has a single operating point (symbol); the dashed line is the no-information line (AUC = 0.5)."
+#| fig-alt: "Line chart of sensitivity against 1 minus specificity for three indicators. The UCSC model is nearest the upper-left corner, with sensitivity about 0.91 at a false positive proportion of about 0.17 (AUC 0.871). The EPI model is at about 0.68 and 0.27 (AUC 0.708), and the 3-10 rule at about 0.82 and 0.47 (AUC 0.676). All three lie above the diagonal."
 #| fig-width: 6
 #| fig-height: 5
 roc_points <- auc_df |>

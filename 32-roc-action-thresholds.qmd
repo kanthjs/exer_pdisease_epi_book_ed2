@@ -114,6 +114,7 @@ pt_table |>
 ```{r}
 #| label: fig-roc-fhb
 #| fig-cap: "ROC curve of the logistic risk model for simulated severe epidemics. The triangle marks the threshold that maximizes Youden's index; the dashed line is the no-information line."
+#| fig-alt: "Step-shaped ROC curve of sensitivity against 1 minus specificity, lying above the diagonal over the whole range. The marked threshold has sensitivity of about 0.63 and a false positive proportion of about 0.27, which indicates moderate discrimination."
 #| fig-width: 5.5
 #| fig-height: 5
 roc_df |>
@@ -200,6 +201,7 @@ scenarios |>
 ```{r}
 #| label: fig-cost-optimization
 #| fig-cap: "Expected disease management cost per hectare as a function of the threshold probability $p_T$ for two cost ratios (simulated data). Triangles mark the minimum; horizontal grey lines mark the cost of treating every field for each cost ratio."
+#| fig-alt: "Line chart of expected cost per hectare against threshold probability from 0 to 1. For a cost ratio of 0.25 the minimum, about 14 dollars, is at the lowest threshold and equals the cost of treating every field. For a cost ratio of 0.50 the minimum, about 24 dollars, is at a threshold near 0.33, below the treat-all cost of about 27. Both curves rise to about 45 dollars at high thresholds."
 #| fig-width: 8
 #| fig-height: 4.5
 cost_df <- scenarios |> select(Scenario, curve) |> unnest(curve)
@@ -222,6 +224,7 @@ ggplot(cost_df, aes(pT, Expected_cost, linetype = Scenario)) +
 ```{r}
 #| label: fig-value-of-predictor
 #| fig-cap: "Minimum expected cost per hectare of using the predictor compared with the cheaper of treating every field and never treating, across cost ratios with $C_{FN}$ fixed at \\$100 (simulated data)."
+#| fig-alt: "Line chart of expected cost per hectare against cost ratio from 0.05 to 10 on a log scale. The two lines coincide up to a ratio of about 0.3. Beyond that the predictor is cheaper, with the largest saving, about 16 dollars, near a ratio of 0.8. The gap then narrows to about 1.5 dollars above a ratio of 5."
 #| fig-width: 7
 #| fig-height: 4.5
 value_df <- tibble(CR = exp(seq(log(0.05), log(10), length.out = 200))) |>

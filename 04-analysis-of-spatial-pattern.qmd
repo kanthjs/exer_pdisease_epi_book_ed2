@@ -52,6 +52,7 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 ```{r}
 #| label: fig-point-patterns
 #| fig-cap: "Point maps of random (left) and aggregated (right) disease patterns"
+#| fig-alt: "Two point maps with x and y coordinates. In the random map the points are spread over the whole field with no obvious groups. In the aggregated map the points form several dense clusters separated by large empty areas."
 #| fig-width: 9
 #| fig-height: 4.5
 #| message: false
@@ -155,6 +156,7 @@ tibble(
 
 ```{r}
 #| label: join-count-demo
+#| fig-alt: "Lattice map of a 10 by 10 field with black cells for diseased plants. The diseased cells form two solid blocks: rows and columns 1 to 4 in one corner, and rows and columns 7 to 9 near the opposite corner. All other cells are healthy."
 # 10 x 10 rice plot with a disease patch in one corner
 field_grid <- matrix(0, nrow = 10, ncol = 10)
 field_grid[1:4, 1:4] <- 1
@@ -273,6 +275,7 @@ q_agg    <- count_quadrats(pts_agg)
 ```{r}
 #| label: fig-sim-quadrats
 #| fig-cap: "Simulated diseased plants (points) with 10 m × 10 m quadrats (grid lines) for a random pattern (left) and an aggregated pattern around 15 foci (right). Hypothetical data."
+#| fig-alt: "Two point maps of a field about 70 m by 50 m with 10 m grid lines. In the random panel the points are spread over all grid squares. In the aggregated panel the points are concentrated in a few foci, the largest near x = 28 m and y = 20 m, and many grid squares are empty."
 #| fig-width: 9
 #| fig-height: 3.8
 bind_rows(pts_random |> mutate(Pattern = "Random"),
@@ -320,6 +323,7 @@ fit_cnt_agg$llr
 ```{r}
 #| label: fig-sim-fit-two
 #| fig-cap: "Observed frequencies of counts per quadrat in the simulated aggregated field compared with frequencies expected from the Poisson and negative binomial distributions. Hypothetical data."
+#| fig-alt: "Grouped bar chart of frequency against number of diseased plants per quadrat, 0 to 28. Observed counts have 12 empty quadrats and a few quadrats with very high counts, up to 28. The negative binomial (labeled aggregated) follows the peak at zero and the long tail; the Poisson (labeled random) expects almost no empty quadrats and a peak near 5."
 #| fig-width: 7
 #| fig-height: 4
 #| warning: false
@@ -369,6 +373,7 @@ rbind(by_hand, by_epiphy)
 ```{r}
 #| label: fig-quadrat-size
 #| fig-cap: "Index of dispersion ($I_D$) of the simulated aggregated and random fields counted with square quadrats of different sizes. The dashed line marks $I_D$ = 1 (random). Hypothetical data."
+#| fig-alt: "Line chart of the index of dispersion against quadrat side length (2.5, 5, 10 and 25 m). For the aggregated field the index increases with quadrat size from about 2.3 to about 18.7. For the random field it stays near 1 up to 10 m and is about 2.7 at 25 m."
 #| fig-width: 7
 #| fig-height: 4
 quadrat_D <- function(pts, size) {

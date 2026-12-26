@@ -213,6 +213,7 @@ simulate_gene_deployment <- function(
 ```{r}
 #| label: fig-sim-single-gene
 #| fig-cap: "Mean fitness of the pathogen population and frequencies of virulence alleles under single R-gene deployment (75% $R_x$ cultivar, 25% susceptible cultivar), simulated with assumed initial genotype frequencies."
+#| fig-alt: "Line chart of four quantities against season (1 to 25). The frequency of virulence allele Vx rises from about 0.5 to nearly 1 by season 6. Mean fitness rises from about 0.17 to about 0.37 and levels off. The frequencies of Vy and Vz follow the same line, falling from about 0.2 to near zero."
 #| fig-width: 8
 #| fig-height: 4.5
 areas_ex4 <- matrix(0, nrow = 25, ncol = 6)
@@ -247,6 +248,7 @@ res_ex4 |>
 ```{r}
 #| label: fig-sim-rotation-vs-pyramid
 #| fig-cap: "Mean fitness of the pathogen population and linkage disequilibrium between virulence alleles $V_x$ and $V_y$ ($D_{xy}$) under two-gene rotation and two-gene pyramiding over 25 seasons, simulated with assumed initial genotype frequencies."
+#| fig-alt: "Two line charts against season (1 to 25). Linkage disequilibrium rises to about 0.19 at season 3 under pyramiding and then falls to zero by about season 11, while under rotation it stays slightly below zero. Mean fitness rises to the same level, about 0.28, under both strategies, smoothly under pyramiding and in a saw-tooth pattern under rotation."
 #| fig-width: 9
 #| fig-height: 4.5
 # Gene rotation (C2 in odd years, C3 in even years)
@@ -299,6 +301,7 @@ bind_rows(res_rot, res_pyr) |>
 ```{r}
 #| label: fig-sim-partial-resistance
 #| fig-cap: "Frequencies of the triple-virulent super race (VxVyVz) and the triple-avirulent genotype (AxAyAz), and mean fitness of the pathogen population, when a three-gene pyramid occupies 75% of the area or 50% of the area plus 25% of a cultivar with 50% partial resistance; 25% susceptible cultivar in both scenarios. Simulated with assumed initial genotype frequencies."
+#| fig-alt: "Three line charts against season (1 to 25). With the pyramid on 75% of the area the super race rises to a frequency of nearly 1 by about season 15, the triple-avirulent genotype disappears, and mean fitness reaches about 0.21. With the pyramid on 50% plus partial resistance on 25% the super race stays near zero, the triple-avirulent genotype rises to nearly 1, and mean fitness levels off lower, at about 0.19."
 #| fig-width: 9
 #| fig-height: 4.5
 cult_3pyr <- tibble(

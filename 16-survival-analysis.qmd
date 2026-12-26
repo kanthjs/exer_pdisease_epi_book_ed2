@@ -111,12 +111,13 @@ print(km_spot, rmean = max(assess))
 ```{r}
 #| label: fig-km-spotgrp
 #| fig-cap: "Kaplan-Meier estimates of the probability that a cherry leaf remains on the tree, for leaves with at most 25 and more than 25 leaf spots before abscission. Crosses mark censored leaves. Hypothetical data."
+#| fig-alt: "Step chart of the proportion of leaves retained against days after 30 June (0 to 63). Both groups start at 1 and fall to about 0.12. The curve for leaves with more than 25 spots lies above the curve for leaves with at most 25 spots for most of the season, for example about 0.75 against 0.59 at day 37, so leaves with more spots appear to stay on longer."
 #| fig-width: 7
 #| fig-height: 4
 km_df <- function(fit) {
   s <- summary(fit, censored = TRUE)
   tibble(time = s$time, surv = s$surv, n.censor = s$n.censor,
-         group = str_remove(as.character(s$strata), ".*=")) |>
+         group = str_remove(as.character(s$strata), "^[^=]*=")) |>
     group_by(group) |>
     group_modify(\(d, k) bind_rows(tibble(time = 0, surv = 1, n.censor = 0), d)) |>
     ungroup()
@@ -232,6 +233,7 @@ cox.zph(cox)
 ```{r}
 #| label: fig-future-bias
 #| fig-cap: "Maximum number of spots before abscission against time to abscission for each leaf (hypothetical data). Leaves that stay longer on the tree have more time to accumulate spots, so grouping leaves by their final spot count mixes cause and effect."
+#| fig-alt: "Scatter chart of maximum number of spots (0 to 80) against days to abscission, with a dashed line at about 25 spots. Leaves that fell before day 20 all have fewer than 20 spots. From day 28 onward the spot counts are spread widely, from a few to nearly 80. Censored leaves lie at the end of the period, at about day 63."
 #| fig-width: 6.5
 #| fig-height: 4
 ggplot(cherry, aes(mnt_def, mxdis, shape = factor(status, labels = c("Censored", "Abscised")))) +

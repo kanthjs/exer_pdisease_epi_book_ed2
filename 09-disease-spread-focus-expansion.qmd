@@ -76,6 +76,7 @@ kernel แบบ exponential มีระยะเฉลี่ย $\mu$ แล�
 #| label: fig-kernels
 #| warning: false
 #| fig-cap: "Exponential (mean 1) and Cauchy (median 0.69, the same median) dispersal kernels on natural (left) and log-log (right) scales. The Cauchy kernel has a much heavier tail."
+#| fig-alt: "Two line charts comparing the kernels. On natural scales over distances 0 to 5 the two curves look similar and both fall toward zero. On log-log scales they are close up to a distance of about 3; beyond that the exponential curve drops almost vertically near 20, while the Cauchy curve declines as a straight line out to 1,000."
 #| fig-width: 8
 #| fig-height: 3.5
 kern <- tibble(x = 10^seq(-2, 3, length.out = 400)) |>
@@ -233,6 +234,7 @@ exp_run <- simulate_spread(
 ```{r}
 #| label: fig-exp-pattern
 #| fig-cap: "Population expanding from a single infection at the origin with exponential dispersal (mean 1), latent period 2 and infectious period 5, after 100 time steps. Left: whole population; right: close-up of the front. Filled points: alive (latent or infectious); open points: dead."
+#| fig-alt: "Two point maps. The whole population forms one compact, roughly round patch about 50 to 60 units across, with dead individuals filling the interior and living ones mostly near the edge. The close-up of the front, x from 15 to 27, shows mostly dead points on the left and living points toward the right."
 #| fig-width: 8
 #| fig-height: 4.2
 pts <- exp_run$pts |> mutate(State = if_else(alive, "Alive", "Dead"))
@@ -263,6 +265,7 @@ if (requireNamespace("patchwork", quietly = TRUE)) {
 ```{r}
 #| label: fig-exp-quantiles
 #| fig-cap: "Radius containing 75%, 95% and 99% of the living population against time for the simulation in the previous figure. Straight lines indicate a travelling wave of constant speed."
+#| fig-alt: "Line chart of radius from the origin against time step (0 to 100). All three quantile lines rise roughly linearly and stay close together, reaching about 28 (75%), 35 (95%) and 37 (99%) at step 100. The 95% and 99% lines rise in small steps."
 #| fig-width: 7
 #| fig-height: 3.8
 exp_run$history |>
@@ -298,6 +301,7 @@ speed_mu <- expand_grid(mu = c(1, 2, 4, 8), rep = 1:3) |>
 ```{r}
 #| label: fig-speed-mu
 #| fig-cap: "Wave speed (slope of the 95% quantile radius against time) against the mean dispersal distance of an exponential kernel; latent period 2, infectious period 5; three replicate simulations per distance."
+#| fig-alt: "Scatter chart with a fitted straight line of wave speed against mean dispersal distance (1, 2, 4 and 8). Speed increases linearly from about 0.35 at distance 1 to about 3.9 at distance 8, and the three replicates at each distance are close together."
 #| fig-width: 6
 #| fig-height: 3.8
 ggplot(speed_mu, aes(mu, speed)) +
@@ -410,6 +414,7 @@ dual_run <- simulate_spread(
 ```{r}
 #| label: fig-dual
 #| fig-cap: "Spread with a dual exponential kernel (99% of propagules with mean distance 1, 1% with mean distance 100). Left: all infected plants at the end of the run; right: radius quantiles of the living population against time. Hypothetical parameters."
+#| fig-alt: "A point map and a line chart. The map shows a dense center surrounded by many scattered secondary foci out to more than 500 units. The line chart shows the 75%, 95% and 99% radius quantiles staying near zero for about 20 time steps and then rising in large jumps and spreading apart, to about 300, 550 and 820."
 #| fig-width: 8.5
 #| fig-height: 4
 pD1 <- ggplot(dual_run$pts, aes(x, y)) + geom_point(size = 0.15) + coord_fixed()
@@ -446,6 +451,7 @@ cauchy_runs <- map(1:3, \(i) {
 #| label: fig-cauchy
 #| warning: false
 #| fig-cap: "Spread with a Cauchy kernel (median 0.69) from three replicate simulations. Left: infected plants in replicate 1 within 200 units of the origin; right: 95% quantile radius of the living population against time (log scale) for each replicate, compared with the exponential kernel of the same median."
+#| fig-alt: "A point map and a line chart. The map shows a large dense center with many separate foci of different sizes around it. The line chart, with radius on a log scale over 80 time steps, shows the three Cauchy replicates increasing in sudden jumps to between about 800 and 5,000 and differing strongly from each other, while the exponential kernel rises smoothly to about 25."
 #| fig-width: 8.5
 #| fig-height: 4
 pC1 <- cauchy_runs[[1]]$pts |>
@@ -495,6 +501,7 @@ $$ {#eq-conditional-incidence}
 ```{r}
 #| label: fig-conditional-incidence
 #| fig-cap: "Conditional incidence (proportion of occupied sub-squares within occupied squares) against square size for patterns generated with exponential, dual exponential and Cauchy kernels. Square sizes halve from 1024 to 2 units."
+#| fig-alt: "Line chart of conditional incidence against square size from 4 to 1,024 on a log scale. The exponential kernel is high, about 0.8 to 0.9, up to size 32 and then drops sharply to the minimum of 0.25 from size 128. The Cauchy kernel declines slowly from about 0.56 to 0.40. The dual exponential kernel stays between about 0.6 and 0.7 up to size 512 and rises to about 0.94 at 1,024."
 #| fig-width: 7
 #| fig-height: 4
 cond_incidence <- function(pts, sizes = 2^(10:1)) {

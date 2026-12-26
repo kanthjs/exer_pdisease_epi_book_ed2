@@ -174,6 +174,7 @@ $$
 ```{r}
 #| label: fig-sim-curves
 #| fig-cap: "Disease progress y(t) (left) and absolute rate dy/dt (right) of the four models with y0 = 0.01 over 0 to 50 days"
+#| fig-alt: "Two line charts against time from 0 to 50 days, each with four curves. Left, disease intensity: monomolecular rises fastest from the start, Gompertz and logistic are S-shaped with logistic later, and exponential stays low and then climbs steeply to 1 near day 46. Right, absolute rate: monomolecular starts at its maximum and falls, Gompertz peaks near day 13, logistic peaks near day 26, and exponential keeps increasing until disease reaches 1."
 #| fig-width: 9
 #| fig-height: 7
 #| message: false
@@ -254,6 +255,7 @@ $$ {#eq-logi-K}
 ```{r}
 #| label: fig-logi-K
 #| fig-cap: "Two logistic curves reaching about 30% disease at t = 14: the standard model (K = 1, r = 0.22) and a model with K = 0.30. Hypothetical parameters."
+#| fig-alt: "Line chart of disease proportion against time from 0 to 14, starting at 0.02. The solid curve for K = 0.30 rises early and is already flattening below 0.3 by the end. The dashed curve for K = 1 stays lower for most of the period but is still accelerating when the two curves cross near time 13.5."
 #| fig-width: 7
 #| fig-height: 4
 logi_K <- function(t, y0, r, K = 1) K / (1 + ((K - y0) / y0) * exp(-r * t))
@@ -319,6 +321,7 @@ if (inherits(fit_K_pm, "try-error")) {
 ```{r}
 #| label: fig-logi-rt
 #| fig-cap: "Logistic disease progress with a constant rate (r = 0.20) and with the rate reduced to 0.05 between days 20 and 30, e.g., a dry spell or a fungicide application. Hypothetical parameters; Euler integration with a time step of 0.1 day."
+#| fig-alt: "Line chart of disease proportion against time from 0 to 60 days, with days 20 to 30 shaded. Both curves are identical until day 20, at about 0.21. During the shaded period the constant-rate curve climbs to about 0.66 while the reduced-rate curve reaches only about 0.30. Afterward the reduced-rate curve rises steeply again and both approach 1, so the epidemic is delayed, not stopped."
 #| fig-width: 7
 #| fig-height: 4
 euler_logistic <- function(r_fun, y0 = 0.005, t_max = 60, dt = 0.1) {
@@ -399,6 +402,7 @@ df_demo
 ```{r}
 #| label: fig-pm-raw
 #| fig-cap: "Powdery mildew severity over time in the demonstration plot"
+#| fig-alt: "Line chart with points showing disease severity (%) at ten assessments from day 0 to day 63. Severity rises from about 1% to about 43%, slowly up to day 35 (18%) and with a jump to about 30% at day 42."
 #| fig-width: 6
 #| fig-height: 4
 ggplot(df_demo, aes(x = time, y = sev)) +
@@ -423,6 +427,7 @@ fit_all_lin
 ```{r}
 #| label: fig-fit-lin-plot
 #| fig-cap: "Straight-line fits on the transformed scales of the four models"
+#| fig-alt: "Four panels of disease proportion against time from 0 to 63 days, each with the same ten observed points and one model curve back-transformed to the original scale. The Gompertz and monomolecular curves stay close to the points. The logistic curve overshoots the last points, and the exponential curve overshoots most, reaching about 0.68 when the observed value is about 0.43."
 #| fig-width: 8
 #| fig-height: 6
 plot_fit(fit_all_lin)
@@ -449,6 +454,7 @@ fit_all_nlin
 ```{r}
 #| label: fig-fit-nlin-plot
 #| fig-cap: "Nonlinear model fits on the original scale (0-1)"
+#| fig-alt: "Four panels of disease proportion against time from 0 to 63 days, each with the same ten observed points. The exponential, Gompertz and logistic panels show fitted curves near the points, with Gompertz closest. The monomolecular panel shows points only, because that model did not converge."
 #| fig-width: 8
 #| fig-height: 6
 #| warning: false

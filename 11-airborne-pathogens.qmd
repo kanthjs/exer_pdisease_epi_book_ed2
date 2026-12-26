@@ -16,6 +16,7 @@
 ```{mermaid}
 %%| label: fig-airborne-setup
 %%| fig-cap: "Layout of the exercise: a fan provides wind, rust-infected plants act as the spore source, and all spore samplers are placed side by side 3-5 m downwind at the same height."
+%%| fig-alt: "Flow diagram from left to right. Air flows from a fan to rust-infected plants, the spore source, and then 3 to 5 m downwind to a group of four spore samplers placed side by side: coated slides (horizontal, vertical and at 45 degrees), a Rotorod, a Burkard 7-day recording sampler and a Burkard multi-vial cyclone sampler."
 flowchart LR
   F["Fan (wind source)"] -->|air flow| P["Rust-infected plants (spore source)"]
   P -->|"3-5 m downwind"| S
@@ -252,6 +253,7 @@ bind_rows(
 ```{r}
 #| label: fig-counts-needed
 #| fig-cap: "Coefficient of variation of a single Poisson count against the number of spores counted. Dashed lines mark CV = 20% (25 spores) and 10% (100 spores)."
+#| fig-alt: "Line chart of the coefficient of variation (%) against number of spores counted, from 5 to 400. The curve falls steeply from about 45% at 5 spores to 20% at 25 and 10% at 100, and then flattens to 5% at 400."
 #| fig-width: 6
 #| fig-height: 3.5
 tibble(X = 5:400) |>

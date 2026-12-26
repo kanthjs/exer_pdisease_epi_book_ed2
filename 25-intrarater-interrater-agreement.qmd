@@ -135,6 +135,7 @@ knitr::kable(intrarater_tbl, digits = 3)
 ```{r}
 #| label: fig-intrarater-reg
 #| fig-cap: "Repeated ($T_2$) against first ($T_1$) severity ratings for two hypothetical raters, using simulated data. Solid lines are least-squares fits; dashed lines are the 1:1 line of perfect repeatability."
+#| fig-alt: "Two scatter charts of the second rating against the first, from 0 to about 75%. For Rater 1 the points lie almost exactly on the 1:1 line. For Rater 2 the points are more scattered and the fitted line lies below the 1:1 line, so the second ratings tend to be lower than the first."
 #| fig-width: 9
 #| fig-height: 4.5
 plot_retest <- function(x, y, title) {
@@ -201,6 +202,7 @@ ba <- function(name) filter(ba_tbl, Comparison == name)
 ```{r}
 #| label: fig-bland-altman
 #| fig-cap: "Bland-Altman plots of the difference between time 2 and time 1 against their mean for Rater 1 (A) and Rater 2 (B), using simulated data. Solid lines show the mean difference; dashed lines mark the 95% limits of agreement."
+#| fig-alt: "Two scatter charts of rating difference against mean rating (0 to about 75%). Rater 1 has a mean difference near 0 and narrow limits of agreement of about -3 to 3 percentage points. Rater 2 has a mean difference of about -5 and wide limits of about -19 to 8, with two points outside the limits."
 #| fig-width: 9
 #| fig-height: 4.5
 bland_altman_plot(rater_df$r1_t1, rater_df$r1_t2, "A. Rater 1", ba_ylim) +
@@ -222,6 +224,7 @@ inter_ba <- ba_stats(rater_df$r1_t1, rater_df$r2_t1, "Rater 1 vs Rater 2")
 ```{r}
 #| label: fig-interrater
 #| fig-cap: "First ratings of Rater 2 against those of Rater 1 for the same leaves, using simulated data. The solid line is the least-squares fit; the dashed line is the 1:1 line of perfect agreement."
+#| fig-alt: "Scatter chart of Rater 2 severity against Rater 1 severity, from 0 to about 75%. Most points and the fitted line lie above the 1:1 line, so Rater 2 usually gives higher ratings than Rater 1, by roughly 5 to 10 percentage points on average."
 #| fig-width: 6
 #| fig-height: 5
 plot_retest(rater_df$r1_t1, rater_df$r2_t1, NULL) +

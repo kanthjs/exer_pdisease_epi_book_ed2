@@ -88,6 +88,7 @@ dl <- function(sys, new) filter(delays, system == sys, y0_new == new)
 ```{r}
 #| label: fig-sanitation-comparison
 #| fig-cap: "Logistic disease progress curves showing the effect of sanitation (reducing the initial incidence $y_0$) in a slow epidemic over 12 months (A) and a fast epidemic over 3 months (B)."
+#| fig-alt: "Two line charts of disease incidence against time for several initial incidences. A, slow epidemic: the curves are nearly parallel and at 12 months a lower initial incidence still gives much less disease, about 0.19 for 0.05 compared with 0.75 for 0.4. B, fast epidemic: the curves are S-shaped, and lowering initial incidence mainly delays them, with incidence at 3 months of about 0.29, 0.80 and 0.95 for initial values of 0.001, 0.01 and 0.05."
 #| fig-width: 9
 #| fig-height: 4.5
 plot_logistic <- function(df) {
@@ -161,6 +162,7 @@ y_at <- function(sc, tt) vector_df |> filter(str_starts(scenario, sc), abs(time 
 ```{r}
 #| label: fig-vector-plot
 #| fig-cap: "Vector activity (A) and the resulting monomolecular disease progress curves (B) over a 6-month season when inoculum comes only from outside the field. All three vector scenarios have the same mean activity over the season; $y_0$ = 0."
+#| fig-alt: "Two line charts against time (0 to 6 months) for constant, decreasing and increasing vector activity. A: activity is constant at 1, falls linearly from 2 to 0, or rises linearly from 0 to 2. B: disease rises fastest when vectors are abundant early and slowest, with an initial lag, when they increase through the season, but all three curves reach almost the same incidence, near 1, at 6 months."
 #| fig-width: 9
 #| fig-height: 4.5
 p_rate <- ggplot(vector_df, aes(time, rM, linetype = scenario)) +
@@ -211,6 +213,7 @@ y_fast_6 <- suscept_df |> filter(str_starts(scenario, "Fast"), abs(time - 6) < 1
 ```{r}
 #| label: fig-mature-resistance
 #| fig-cap: "Monomolecular disease progress curves over a 6-month season with constant vector numbers and host susceptibility that is constant or declines with plant age (linearly, exponentially, or rapidly exponentially); $y_0$ = 0."
+#| fig-alt: "Line chart of disease incidence against time (0 to 6 months) for four susceptibility patterns. Linear and slow exponential decline start faster than constant susceptibility, and all three approach 1. With fast exponential decline incidence levels off at about 0.63, marked by a dotted line, after about 2 months."
 #| fig-width: 8
 #| fig-height: 4.5
 ggplot(suscept_df, aes(time, y, linetype = scenario)) +

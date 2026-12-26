@@ -130,6 +130,7 @@ sp_models |> mutate(P = fmt_p(P)) |> knitr::kable(digits = 3)
 ```{r}
 #| label: fig-sp-models
 #| fig-cap: "Nut weight against scab severity at each of seven assessment dates (simulated data). Lines are least-squares fits; all panels share the same axes."
+#| fig-alt: "Seven scatter charts of nut weight (about 10 to 13 g) against scab severity, one per assessment date from 14 June to 4 October. In the first three dates severity is below about 5% and the points form a nearly vertical band with no useful relationship. From August onward severity covers a wider range, up to about 87% in October, and nut weight clearly decreases with severity, with a flatter slope at later dates."
 #| fig-width: 9
 #| fig-height: 5
 pecan_df |>
@@ -253,6 +254,7 @@ mod_audpc <- lm(W ~ audpc, data = pecan_df)
 ```{r}
 #| label: fig-audpc-yield
 #| fig-cap: "Nut weight against area under the disease progress curve (AUDPC) for 50 simulated pecan nuts. The line is the least-squares fit with its 95% confidence band."
+#| fig-alt: "Scatter chart with a fitted line of nut weight against AUDPC from about 100 to 3,100 percent-days. Nut weight decreases from about 12.6 g at the lowest AUDPC to about 10 g at the highest, with moderate scatter of about 1 g around the line."
 #| fig-width: 6.5
 #| fig-height: 4.5
 ggplot(pecan_df, aes(audpc, W)) +

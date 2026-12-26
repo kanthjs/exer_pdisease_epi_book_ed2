@@ -124,6 +124,7 @@ summary(fit_quasi)$coefficients
 ```{r}
 #| label: fig-vague-prior
 #| fig-cap: "A noninformative prior, normal with mean 0 and precision 0.0001 (variance 10,000), and a very informative prior, normal with mean 1 and precision 1,000 (variance 0.001)."
+#| fig-alt: "Line chart of prior density on a square-root scale against parameter value from -3 to 3. The informative prior is a tall narrow spike at 1, with a peak near 12.6. The noninformative prior is a flat line close to zero over the whole range."
 #| fig-width: 7
 #| fig-height: 3.5
 tibble(x = seq(-3, 3, length.out = 1000)) |>
@@ -214,6 +215,7 @@ attr(run1, "acceptance")
 ```{r}
 #| label: fig-trace-1000
 #| fig-cap: "Trace plots (left) and posterior densities (right) of the four logistic regression coefficients from 1,000 Metropolis iterations with no burn-in, starting from (1, 0, 1, 1)."
+#| fig-alt: "Trace plots and density curves for four coefficients. In each trace the chain moves far from its final level during about the first 250 iterations and then fluctuates around a stable value. The density curves have one main peak region but long irregular tails produced by the early iterations."
 #| fig-width: 8.5
 #| fig-height: 6
 trace_density <- function(m, burn = 0) {
@@ -249,6 +251,7 @@ coda::effectiveSize(coda::mcmc(post2))
 ```{r}
 #| label: fig-trace-10000
 #| fig-cap: "Trace plots and posterior densities of the four coefficients from 10,000 Metropolis iterations after discarding the first 5,000 as burn-in."
+#| fig-alt: "Trace plots and density curves for four coefficients over iterations 5,000 to 10,000. All four traces fluctuate around a constant level with no trend. The density curves are roughly bell-shaped, centered near -2.2, 0.1, -0.4 and 0 for alpha0 to alpha3, without the long tails caused by starting values."
 #| fig-width: 8.5
 #| fig-height: 6
 trace_density(run2, burn = 5000)
@@ -323,6 +326,7 @@ round(coda::effectiveSize(coda::mcmc(post_bb)))
 ```{r}
 #| label: fig-binom-vs-bb
 #| fig-cap: "Posterior means and 95% credibility intervals of the regression coefficients under the binomial and beta-binomial likelihoods."
+#| fig-alt: "Interval plot of four coefficients on the logit scale with a dashed line at zero. The beta-binomial intervals are much wider than the binomial intervals for every coefficient. For alpha2 the binomial interval lies entirely below zero, whereas the beta-binomial interval, about -2.4 to 0.6, includes zero."
 #| fig-width: 7
 #| fig-height: 3.5
 bind_rows(

@@ -172,6 +172,7 @@ sim_psr_sum |> rename(`Yield (kg/ha)` = YIELD_kgha) |> knitr::kable(digits = 1)
 ```{r}
 #| label: fig-psr-dynamics
 #| fig-cap: "Canopy photosynthesis (A) and accumulated grain (B) over time under three photosynthesis reduction coefficients (PSR) in the illustrative simulator."
+#| fig-alt: "Two line charts against day (0 to 100) for three values of PSR. A: canopy photosynthesis is identical until about day 45, peaks near 20 around days 60 to 65, and then declines fastest for the highest PSR. B: grain accumulates from day 60 and reaches about 5,450, 4,950 and 4,200 kg per hectare for PSR of 0.5, 1 and 2."
 #| fig-width: 9
 #| fig-height: 4.5
 p_c <- ggplot(sim_psr, aes(day, carbo, linetype = PSR)) +
@@ -221,6 +222,7 @@ epi_summary |> rename(`Yield (kg/ha)` = YIELD_kgha, `Yield loss (%)` = Loss_pct)
 ```{r}
 #| label: fig-epi-curves
 #| fig-cap: "Diseased leaf area index (A) and healthy leaf area index (B) under baseline, delayed-onset (sanitation), and reduced-rate (partial resistance) scenarios in the illustrative simulator."
+#| fig-alt: "Two line charts against day (0 to 100) for three scenarios. A: diseased leaf area rises to about 1.4 in the baseline, about 0.3 with sanitation and below 0.1 with partial resistance. B: healthy leaf area is the same in all scenarios until about day 60, peaks near 4.6, and then falls most in the baseline, to about 1.5, compared with about 2.5 to 2.8 in the other two."
 #| fig-width: 9
 #| fig-height: 4.5
 sim_epi_ts <- bind_rows(
@@ -264,6 +266,7 @@ near_best <- spray_scan |> filter(YIELD_kgha >= 0.99 * best_spray$YIELD_kgha) |>
 ```{r}
 #| label: fig-fungicide-timing
 #| fig-cap: "Grain yield after a single protective fungicide spray applied on different days, in the illustrative simulator with disease onset on day 35, 85% initial efficacy, and a 10-day half-life. The dashed line is the unsprayed yield and the dotted line is the disease-free yield."
+#| fig-alt: "Line chart of grain yield against day of spraying from 30 to 75. Yield rises from about 5,700 kg per hectare at day 30 to a maximum of about 5,840 at day 36, marked by a triangle, and then declines slowly to about 5,690 at day 75. All spray dates give yields above the unsprayed level of about 5,270 and below the disease-free level of about 6,100."
 #| fig-width: 7
 #| fig-height: 4.5
 ggplot(spray_scan, aes(spray_day, YIELD_kgha)) +

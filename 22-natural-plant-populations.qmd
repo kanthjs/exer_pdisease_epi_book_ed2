@@ -144,6 +144,7 @@ res_base <- analyze_matrix(A_baseline)
 ```{r}
 #| label: fig-demography-summary
 #| fig-cap: "Stable stage distribution (A) and reproductive value relative to seedlings (B) of *Arisaema triphyllum* computed from the transition matrix of the original exercise. Dark bars are diseased stages."
+#| fig-alt: "Two bar charts by stage: 1H, 2H, 2D, 3H, 3D, 4H, 4D and dormant. A: healthy stages 1H, 2H and 3H make up most of the stable population, about 28, 24 and 20%, while each diseased stage is below 8%. B: reproductive value is highest for healthy stage 4H, about 16, and diseased plants have lower values than healthy plants in the same size class, for example about 6.5 for 4D."
 #| fig-width: 9
 #| fig-height: 4
 demo_df <- tibble(
@@ -243,6 +244,7 @@ scenarios |>
 ```{r}
 #| label: fig-transmission-response
 #| fig-cap: 'Finite rate of population increase (A) and percentage of diseased plants at the stable stage distribution (B) of *Arisaema triphyllum* as functions of the change in disease transmission rate. The dashed line in A marks $\lambda$ = 1.'
+#| fig-alt: "Two line charts against change in transmission rate from -30 to +30%. A: lambda declines linearly from about 1.069 to about 1.026 but stays above 1. B: the percentage of diseased plants increases linearly from about 10 to about 19%."
 #| fig-width: 9
 #| fig-height: 4
 p_lam <- ggplot(scenarios, aes(change_pct, lambda)) +
@@ -265,6 +267,7 @@ p_lam + p_dis
 ```{r}
 #| label: fig-stage-scenarios
 #| fig-cap: "Stable stage distributions of *Arisaema triphyllum* under five disease transmission scenarios defined in this chapter."
+#| fig-alt: "Grouped bar chart of proportion at stable stage by plant stage, with five bars for transmission changes from -30 to +30%. As transmission increases, the proportions of healthy stages 1H to 4H decrease slightly and those of diseased stages 2D, 3D and 4D increase, for example 3D from about 5 to about 10%. The dormant stage hardly changes."
 #| fig-width: 8
 #| fig-height: 4
 scenarios |>

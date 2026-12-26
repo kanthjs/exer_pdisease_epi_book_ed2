@@ -64,6 +64,7 @@ head(PowderyMildew)
 ```{r}
 #| label: fig-pm-all-curves
 #| fig-cap: "Powdery mildew progress curves by irrigation system, moisture level and block"
+#| fig-alt: "Grid of line charts of disease severity (%) against time (0 to 63 days), with five irrigation systems in columns and two moisture levels in rows, one line per block. Drip at high moisture and furrow at moderate moisture reach about 45%; MS reaches about 35 to 40%; MS above canopy and overhead stay below about 20%. Lines for the blocks within each panel are close together. Drip has no moderate-moisture panel data and furrow has no high-moisture data."
 #| fig-width: 8
 #| fig-height: 5
 ggplot(PowderyMildew, aes(x = time, y = sev, color = irrigation_type, group = interaction(irrigation_type, moisture, block))) +
@@ -86,6 +87,7 @@ ggplot(PowderyMildew, aes(x = time, y = sev, color = irrigation_type, group = in
 ```{r}
 #| label: fig-pm-mean-curves
 #| fig-cap: "Mean disease severity (± standard deviation) over time for each treatment"
+#| fig-alt: "Line chart of mean disease severity (%) against time (0 to 63 days) for eight treatments, with error bars. Three groups separate after day 35: drip and furrow end highest at about 43 to 45%, MS is intermediate at about 35 to 40%, and MS above canopy and overhead end lowest at about 12 to 17%. Within MS and MS above canopy, moderate moisture ends higher than high moisture."
 #| fig-width: 7
 #| fig-height: 4.5
 pm_summary <- PowderyMildew |> 
@@ -176,6 +178,7 @@ pm_indices
 ```{r}
 #| label: fig-pm-audpc-box
 #| fig-cap: "AUDPC by irrigation system and moisture level"
+#| fig-alt: "Box plot with individual points of AUDPC by irrigation type, separated by moisture level. Drip and furrow are highest at about 13 to 14, MS is intermediate at about 8 to 9 (high moisture) and 10.5 to 11.7 (moderate moisture), and MS above canopy and overhead are lowest at about 3.5 to 5."
 #| fig-width: 6
 #| fig-height: 4
 ggplot(pm_indices, aes(x = irrigation_type, y = audpc, fill = moisture)) +
@@ -234,6 +237,7 @@ res_all <- bind_rows(
 ```{r}
 #| label: fig-residuals
 #| fig-cap: "Residuals (observed minus predicted, original scale) against time for five models fitted to one powdery mildew epidemic (Drip, high moisture, block 1). A good model leaves residuals scattered randomly around zero."
+#| fig-alt: "Five panels of residuals against time (0 to 63 days), with a dashed line at zero, for the linear, exponential, monomolecular, logistic and Gompertz models. Exponential residuals are positive up to day 42 and then drop to about -0.24. Logistic residuals show a weaker version of the same pattern, ending near -0.10. Linear and monomolecular residuals form a U shape, and Gompertz residuals stay closest to zero, within about 0.05."
 #| fig-width: 9
 #| fig-height: 3.5
 ggplot(res_all, aes(time, residual)) +
@@ -317,6 +321,7 @@ multi_fit$Parameters |>
 ```{r}
 #| label: fig-multi-fit-curves
 #| fig-cap: "Logistic model curves fitted to each treatment"
+#| fig-alt: "Grid of scatter plots of disease severity (%) against time (0 to 63 days) with a fitted logistic curve in each panel, five irrigation systems in columns and two moisture levels in rows. The curves reach about 48% for drip and furrow, about 37 to 45% for MS, and about 15% or less for MS above canopy and overhead. Points lie close to the curves in most panels, with some points above the curve in the middle of the epidemic."
 #| fig-width: 8
 #| fig-height: 5
 pars_logi <- multi_fit$Parameters |> 

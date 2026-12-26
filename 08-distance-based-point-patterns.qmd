@@ -89,6 +89,7 @@ sapply(patterns, npoints)
 ```{r}
 #| label: fig-pp-maps
 #| fig-cap: "Four simulated spatial point patterns of diseased plants in a 100 x 100 m field. Hypothetical data."
+#| fig-alt: "Four point maps of a 100 m by 100 m field. Random: points spread irregularly over the field. Clustered: points in a few tight groups with large empty areas. Regular: points spread evenly with similar spacing. Inhibition plus clustering: points gathered in large loose groups, but no two points are very close to each other."
 #| fig-width: 8
 #| fig-height: 8
 imap(patterns, \(X, nm) tibble(x = X$x, y = X$y, Pattern = nm)) |>
@@ -173,6 +174,7 @@ $$ {#eq-envelope-p}
 ```{r}
 #| label: fig-G-F-envelope
 #| fig-cap: "Nearest neighbor distance distributions G(w) (event-to-event) and F(x) (point-to-event) of the clustered pattern (solid) with envelopes from 99 CSR simulations (shaded) and the theoretical CSR curve (dashed). Hypothetical data."
+#| fig-alt: "Two line charts of cumulative probability against distance (0 to 17 m). In the point-to-event panel (F) the observed curve lies far below the envelope, reaching only about 0.67 at 17 m. In the event-to-event panel (G) the observed curve lies above the envelope and exceeds 0.8 by about 2 m. Both departures indicate clustering."
 #| fig-width: 8
 #| fig-height: 3.8
 set.seed(81)
@@ -213,6 +215,7 @@ $$ {#eq-L}
 ```{r}
 #| label: fig-L-envelopes
 #| fig-cap: '$L(r) = \sqrt{K(r)/\pi} - r$ of four simulated patterns (solid line) with pointwise envelopes from 99 CSR simulations (shaded). Values above the envelope indicate aggregation and values below indicate regularity up to distance r. Hypothetical data.'
+#| fig-alt: "Four line charts of L(r) against distance r from 0 to 25 m. Random: the line stays inside the envelope around zero. Clustered: the line rises far above the envelope, peaking near 12 at about 8 m. Regular: the line falls to about -5 at 5 m and stays at or below the envelope up to about 12 m. Inhibition plus clustering: the line falls to about -3 at 3 m and then rises above the envelope from about 5 m, peaking near 3 at 13 m."
 #| fig-width: 8
 #| fig-height: 6.5
 set.seed(82)
@@ -264,6 +267,7 @@ $$ {#eq-pcf}
 ```{r}
 #| label: fig-pcf-mixed
 #| fig-cap: "Pair correlation function g(r) of the inhibition + clustering pattern with pointwise envelopes from 99 CSR simulations. The dashed line g(r) = 1 is the expectation under CSR. Hypothetical data."
+#| fig-alt: "Line chart of g(r) against distance from 0 to 25 m. The line is zero up to about 2 m, below the envelope, which shows inhibition. It then rises to about 2.2 at 4 m and stays above the envelope to about 13 m, which shows clustering, before returning to values near 1."
 #| fig-width: 7
 #| fig-height: 3.8
 set.seed(83)
@@ -328,6 +332,7 @@ bivar <- list(
 ```{r}
 #| label: fig-bivariate-maps
 #| fig-cap: "Plants diseased at time 1 (filled circles) and newly diseased plants at time 2 (open triangles) in two simulated datasets: new infections 4-7 m from existing ones (A) and new infections independent of existing ones (B). Hypothetical data."
+#| fig-alt: "Two point maps of a 100 m by 100 m field. In panel A the open triangles are close to and around the groups of filled circles. In panel B the filled circles are in the same places but the open triangles are scattered over the whole field."
 #| fig-width: 8
 #| fig-height: 4.3
 imap(bivar, \(X, nm) as_tibble(as.data.frame(X)) |> mutate(Dataset = nm)) |>
@@ -346,6 +351,7 @@ imap(bivar, \(X, nm) as_tibble(as.data.frame(X)) |> mutate(Dataset = nm)) |>
 ```{r}
 #| label: fig-pcfcross
 #| fig-cap: "Bivariate pair correlation function $g_{12}(r)$ between plants diseased at time 1 and newly diseased plants at time 2, with envelopes from 99 simulations in which time-1 plants are fixed and time-2 plants are relocated at random. Hypothetical data."
+#| fig-alt: "Two line charts of the bivariate pair correlation function against distance from 0 to 25 m. In panel A (dependent) the line is well above the envelope from about 1 to 9 m, with a peak of about 4 near 4.5 m, and then returns to 1. In panel B (independent) the line stays within the envelope near 1 at almost all distances."
 #| fig-width: 8
 #| fig-height: 3.8
 # Null model: time-1 plants fixed, new plants relocated at random (returns 99 patterns)

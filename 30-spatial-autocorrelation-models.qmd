@@ -97,6 +97,7 @@ r_pop_S <- cor(log_pop, S_disease)
 ```{r}
 #| label: fig-fireblight-map
 #| fig-cap: "Simulated log-transformed fire blight incidence (A) and log-transformed human population (B) in 793 hypothetical municipalities. Darker points indicate higher values."
+#| fig-alt: "Two point maps of municipalities by easting (500 to 830 km) and northing (75 to 295 km), shaded by value. In both maps nearby municipalities have similar shades. Incidence is highest in the northeast and lowest around easting 600 and northing 175 km; the population map has a different pattern of dark and light areas."
 #| fig-width: 9
 #| fig-height: 3.5
 map_plot <- function(var, title) {

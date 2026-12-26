@@ -126,6 +126,7 @@ n_units_needed <- function(p, n, a, b, C) a * (p * (1 - p))^b / (C * p)^2
 ```{r}
 #| label: fig-seq-est-example
 #| fig-cap: "Sequential estimation: (A) stop line for C = 0.1, n = 15, b = 1.2 and a = 0.2865 ($A_x$ = 2.5) with the cumulative number of diseased elements from the example data (points); (B) incidence that would be estimated if sampling stopped on the line at each N."
+#| fig-alt: "Two line charts against number of sampling units on a log scale from 1 to 1,000. A: the stop line rises to a maximum of about 240 diseased elements near 110 units and then declines; the data points start below the line and cross it at about unit 7. B: the incidence at stopping falls from about 0.94 to near 0, and is about 0.75 at the dotted line at unit 7."
 #| fig-width: 7
 #| fig-height: 6.5
 pars <- list(n = 15, b = 1.2, a = a_from_Ax(2.5, 1.2, 15), C = 0.1)
@@ -224,6 +225,7 @@ oc_asn <- function(p_grid, p0, p1, alpha, beta, n, Ax, b, nsim = 200,
 ```{r}
 #| label: fig-sprt-example
 #| fig-cap: "SPRT stop lines (beta-binomial formulas) for n = 10, $p_0$ = 0.05, $p_1$ = 0.15 ($p_t$ = 0.10), type I and II error rates of 0.10, $A_x$ = 2.5 and b = 1.2, with the cumulative number of diseased elements from the example data. Sampling stops when the points leave the band between the lines."
+#| fig-alt: "Line chart of cumulative diseased elements against sampling unit (0 to 40) with two parallel rising stop lines. Above the upper line the decision is to accept H1, below the lower line to accept H0, and between them sampling continues. The data points start inside the band and meet the lower line at about unit 15."
 #| fig-width: 6.5
 #| fig-height: 4.5
 ex_lines <- sprt_lines(0.05, 0.15, 0.10, 0.10, n = 10, a = a_from_Ax(2.5, 1.2, 10), b = 1.2)
@@ -250,6 +252,7 @@ tibble(N = 0:40) |>
 ```{r}
 #| label: fig-oc-asn-example
 #| fig-cap: "Operating characteristic (A) and average sample number (B) curves from 200 simulated sampling bouts per incidence level, for SPRT plans with n = 15, $A_x$ = 2.5, b = 1.2, $p_0$ = 0.08 and $p_1$ = 0.12, and type I and II error rates of 0.05 (plan 1) or 0.10 (plan 2). Data simulated from the beta-binomial distribution."
+#| fig-alt: "Two line charts against disease incidence from 0.01 to 0.20 for two plans. A: both operating characteristic curves fall from 1 to 0 and pass about 0.55 at incidence 0.10; the curve for error rates of 0.05 is slightly steeper. B: average sample number peaks near incidence 0.10, at about 68 for error rates of 0.05 and about 48 for 0.10."
 #| fig-width: 7
 #| fig-height: 6
 #| cache: true
@@ -363,6 +366,7 @@ ex7 <- bind_rows(
 ```{r}
 #| label: fig-ex3
 #| fig-cap: "OC and ASN curves for SPRT plans with thresholds $p_t$ = 0.05-0.20 ($p_1$ - $p_0$ = 0.04, n = 10, $A_x$ = 2.5, b = 1.2, error rates 0.05)."
+#| fig-alt: "Two line charts against disease incidence from 0.01 to 0.30 for four thresholds. A: the operating characteristic curves have similar shapes and shift right as the threshold increases, each passing about 0.5 at its own threshold. B: average sample number peaks at the threshold, and the peak increases from about 56 at threshold 0.05 to about 94 at threshold 0.20."
 #| fig-width: 7
 #| fig-height: 6
 plot_oc_asn(ex3, "Series")
@@ -375,6 +379,7 @@ plot_oc_asn(ex3, "Series")
 ```{r}
 #| label: fig-ex4
 #| fig-cap: "OC and ASN curves for SPRT plans with $p_t$ = 0.10 and different $p_0$ and $p_1$ (n = 15, $A_x$ = 1.1, b = 1, error rates 0.05)."
+#| fig-alt: "Two line charts against disease incidence from 0.01 to 0.20 for four pairs of p0 and p1 centered on 0.10. A: all operating characteristic curves cross near 0.5 at incidence 0.10, and the curve is steepest for the closest pair, 0.09 and 0.11. B: the closest pair needs by far the most samples, about 85 at the peak, compared with about 45 for 0.08 and 0.12 and fewer than 10 for the two widest pairs."
 #| fig-width: 7
 #| fig-height: 6
 plot_oc_asn(ex4, "Series", pt = 0.10)
@@ -385,6 +390,7 @@ plot_oc_asn(ex4, "Series", pt = 0.10)
 ```{r}
 #| label: fig-ex5
 #| fig-cap: "OC and ASN curves for SPRT plans with type I and II error rates of 0.05-0.50 ($p_0$ = 0.08, $p_1$ = 0.12, n = 15, $A_x$ = 1.1, b = 1)."
+#| fig-alt: "Two line charts against disease incidence from 0.01 to 0.20 for four error rates. A: the operating characteristic curve is steepest for error rates of 0.05 and becomes flatter as the error rates increase to 0.50. B: average sample number peaks at incidence 0.10, at about 43, 25 and 10 for error rates of 0.05, 0.10 and 0.25, and is constant at about 5 for 0.50."
 #| fig-width: 7
 #| fig-height: 6
 plot_oc_asn(ex5, "Series", pt = 0.10)
@@ -395,6 +401,7 @@ plot_oc_asn(ex5, "Series", pt = 0.10)
 ```{r}
 #| label: fig-ex6
 #| fig-cap: "OC and ASN curves when disease is random (binomial data and stop lines) and aggregated with $A_x$ = 1.5, 2.5 and 5 (beta-binomial data and stop lines); $p_0$ = 0.08, $p_1$ = 0.12, n = 15, b = 1, error rates 0.05."
+#| fig-alt: "Two line charts against disease incidence from 0.01 to 0.20 for four levels of aggregation. A: the four operating characteristic curves are almost identical. B: average sample number peaks at incidence 0.10 and increases with aggregation, from about 40 for random disease to about 53, 67 and 89 for increasing values of the aggregation parameter."
 #| fig-width: 7
 #| fig-height: 6
 plot_oc_asn(ex6, "Series", pt = 0.10)
@@ -407,6 +414,7 @@ plot_oc_asn(ex6, "Series", pt = 0.10)
 ```{r}
 #| label: fig-ex7
 #| fig-cap: "OC and ASN curves when SPRT stop lines match or mismatch the distribution of the data ($A_x$ = 2.5, b = 1.4, n = 15, $p_0$ = 0.05, $p_1$ = 0.15, error rates 0.05)."
+#| fig-alt: "Two line charts against disease incidence from 0.01 to 0.20 for four combinations of stop lines and data. A: the operating characteristic curve is flattest when binomial lines are used with aggregated data, so wrong decisions are most frequent. B: that combination also uses the fewest samples, about 6, whereas beta-binomial lines used with random data need the most, about 43 at the peak. The matching combinations peak at about 10 and 19."
 #| fig-width: 7
 #| fig-height: 6
 plot_oc_asn(ex7, "Series", pt = 0.10)

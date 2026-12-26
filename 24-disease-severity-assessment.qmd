@@ -107,6 +107,7 @@ head(assessment_data, 6) |> knitr::kable(digits = 1)
 ```{r}
 #| label: fig-error-plots
 #| fig-cap: "Error of severity estimates (estimated minus actual) against actual severity for a hypothetical rater before training (A) and after training (B), using simulated data. Curves are loess smooths."
+#| fig-alt: "Two scatter charts of error in percentage points against actual severity (0 to about 60%), with a dashed line at zero. Before training nearly all errors are positive, mostly between about 5 and 25 points, and largest at high severity. After training the errors lie between about -4 and 5 points and the smooth curve stays close to zero."
 #| fig-width: 9
 #| fig-height: 4
 err_lim <- range(c(assessment_data$error_pre, assessment_data$error_post)) + c(-2, 2)
@@ -175,6 +176,7 @@ knitr::kable(reg_summary, digits = 3)
 ```{r}
 #| label: fig-regression-comparison
 #| fig-cap: "Estimated against actual severity for a hypothetical rater before (circles, solid line) and after (triangles, dashed line) training, using simulated data. The dotted line is the 1:1 line of perfect accuracy."
+#| fig-alt: "Scatter chart of estimated against actual severity (0 to about 60%). Before training the points and their fitted line lie well above the 1:1 line, and the gap widens as severity increases. After training the points and fitted line almost coincide with the 1:1 line."
 #| fig-width: 6.5
 #| fig-height: 5.5
 assessment_data |>

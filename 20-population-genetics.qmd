@@ -126,6 +126,7 @@ ci_all
 ```{r}
 #| label: fig-rarefaction
 #| fig-cap: "Rarefaction curves: expected number of multilocus genotypes in random subsamples of increasing size from each population (mean of 200 subsamples). Hypothetical data."
+#| fig-alt: "Line chart of expected number of genotypes against number of isolates sampled. The two curves overlap up to about 15 isolates and then separate, with population 1 higher. At 85 isolates the expected numbers are about 42 for population 1 and 39 for population 2, and neither curve has levelled off."
 #| fig-width: 6.5
 #| fig-height: 3.8
 set.seed(2003)
@@ -206,6 +207,7 @@ UPGMA (`hclust(..., method = "average")`) รวมประชากรย่�
 ```{r}
 #| label: fig-upgma
 #| fig-cap: "UPGMA dendrogram of 18 subpopulations based on Nei's genetic distance from dominant AFLP markers (clone-corrected data). Node labels are bootstrap support (%) from 1,000 resamples of loci. Hypothetical data."
+#| fig-alt: "Dendrogram with a genetic distance axis from 0 to about 0.09. The 18 subpopulations separate into two main groups, ten subpopulations numbered 1.1 to 1.10 and eight numbered 2.1 to 2.8, joined at a distance of about 0.09 with 100% bootstrap support for both groups. Within each group the branches join at distances below 0.04 and most nodes have support below 70%."
 #| fig-width: 7
 #| fig-height: 5.5
 #| cache: true
@@ -406,6 +408,7 @@ tibble(K = 2:5, `Average silhouette width` = sil) |> knitr::kable(digits = 3)
 ```{r}
 #| label: fig-cluster-membership
 #| fig-cap: "Proportion of isolates in each population (state and year) assigned to each of the two clusters found by k-means clustering of principal components of the microsatellite haplotypes. Hypothetical data."
+#| fig-alt: "Stacked bar charts of the proportion of isolates in clusters 1 and 2 for 11 populations grouped by state. California populations are mostly cluster 1, with at most about 15% in cluster 2. Oregon and Washington populations are about half cluster 2 in 2004 and between about 64 and 100% cluster 2 in later years."
 #| fig-width: 8
 #| fig-height: 3.8
 ssr |>

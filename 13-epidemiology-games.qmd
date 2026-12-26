@@ -187,6 +187,7 @@ field_2 <- rbind(c(19, 19), c(20, 20), c(6, 6), c(7, 7)) # two pairs, NE and SW
 ```{r}
 #| label: fig-game-grids
 #| fig-cap: "Game grids (25 x 25 plants) with the four initially infected plants (black) for field 1 (aggregated in the centre) and field 2 (two pairs towards the north-east and south-west corners). Print these for hand play."
+#| fig-alt: "Two 25 by 25 grids with easting and northing axes. In field 1 the four black cells form one 2 by 2 block at the center, at eastings 12 to 13 and northings 12 to 13. In field 2 there are two diagonal pairs, one near easting 6 to 7 and northing 6 to 7 and the other near easting 19 to 20 and northing 19 to 20."
 #| fig-width: 8
 #| fig-height: 4.3
 grid_df <- function(start, label) {
@@ -225,6 +226,7 @@ games <- bind_rows(
 ```{r}
 #| label: fig-game-maps
 #| fig-cap: "Time step at which each plant became infected in one play of each field. Darker cells were infected earlier."
+#| fig-alt: "Two heat maps of the 25 by 25 grid with the time step of infection printed in each cell, from 0 to 12. Infection spreads outward in square rings from the starting plants, one center in field 1 and two in field 2. Separate smaller dark patches away from the starting plants show secondary foci started by long-range jumps. The corners are infected last."
 #| fig-width: 8
 #| fig-height: 4.3
 map_df <- function(m, label) {
@@ -244,6 +246,7 @@ bind_rows(map_df(g1$map, "Field 1"), map_df(g2$map, "Field 2")) |>
 ```{r}
 #| label: fig-game-curves
 #| fig-cap: "Results of one play of each field: cumulative infected plants, plants newly infected per time step and successful long-range jumps per time step."
+#| fig-alt: "Three scatter charts against time step (0 to 12) for the two fields. Cumulative infected plants follow an S-shape to 625 in both fields, earlier in field 2. Newly infected plants peak at about 133 at step 5 in field 2 and at about 100 at steps 6 to 8 in field 1. Successful jumps per step range from 0 to 3."
 #| fig-width: 8.5
 #| fig-height: 3.5
 games |>
@@ -287,6 +290,7 @@ many <- bind_rows(
 ```{r}
 #| label: fig-many-games
 #| fig-cap: "Cumulative infected plants in 200 plays of each field (grey lines) with the median (black line). Each play uses different random jump positions."
+#| fig-alt: "Two line charts of cumulative infected plants against time step. In both fields the individual plays form a narrow band around an S-shaped median that reaches 625 plants. Variation among plays is greatest in the middle and late part of the epidemic, and the median rises earlier in field 2."
 #| fig-width: 8
 #| fig-height: 3.8
 ggplot(many, aes(time, cumulative)) +
@@ -332,6 +336,7 @@ summary(logi_fit)$coefficients
 ```{r}
 #| label: fig-fit-game
 #| fig-cap: "Disease incidence in one play of field 1 (points) with the fitted logistic curve (line) and the residuals."
+#| fig-alt: "Two charts against time step (0 to 12). Left: incidence points follow the S-shaped logistic curve closely from near 0 to 1. Right: residuals lie between about -0.03 and 0.03 but are not random, with runs of positive values early and late and negative values at steps 6 to 8."
 #| fig-width: 8
 #| fig-height: 3.5
 inc <- inc |> mutate(fitted = fitted(logi_fit), residual = y - fitted)
@@ -410,6 +415,7 @@ hlir_runs <- bind_rows(
 ```{r}
 #| label: fig-hlir-game
 #| fig-cap: "Numbers of healthy (H), latent (L), infectious (I) and removed (R) plants over time in three H-L-I-R versions of the game started from field 1, differing in the durations (time steps) of the latent and infectious states."
+#| fig-alt: "Three line charts of number of plants against time step for latent and infectious periods of 1 and 1, 1 and 3, and 3 and 1. In every panel healthy plants fall from about 610 to 0 while removed plants rise to 625, and latent and infectious plants alternate in saw-tooth waves. The epidemic ends at about step 25 to 27 when the latent period is 1 and at about step 49 when it is 3."
 #| fig-width: 8.5
 #| fig-height: 3.8
 hlir_runs |>
@@ -478,6 +484,7 @@ mix <- expand_grid(p_resistant = c(0, 0.25, 0.5, 0.75), run = 1:20) |>
 ```{r}
 #| label: fig-mixture
 #| fig-cap: "Disease incidence among susceptible plants over time in random mixtures with 0, 25, 50 and 75% resistant plants (field 1 start; median of 20 plays per mixture)."
+#| fig-alt: "Line chart of incidence among susceptible plants against time step (1 to 100). With 0 and 25% resistant plants incidence reaches 1 by about step 12. With 50% it rises more slowly to about 0.97 by step 20 and then almost levels off. With 75% it stops at about 0.11 after a few steps."
 #| fig-width: 7
 #| fig-height: 3.8
 mix |>

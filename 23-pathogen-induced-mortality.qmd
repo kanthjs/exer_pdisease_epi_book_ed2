@@ -139,6 +139,7 @@ crash_year <- res_crash |> filter(N < 0.01) |> slice_head(n = 1) |> pull(time)
 ```{r}
 #| label: fig-baseline-dynamics
 #| fig-cap: "Population dynamics of the *Tragopogon pratensis* - *Puccinia hysterium* model without pathogen-induced mortality. A: default parameters of procedure 1 (stable equilibrium); B: as A but p = 1 (recurrent outbreaks, years 100-200 shown); C: high-range pathogen and host parameters (population crash)."
+#| fig-alt: "Three line charts of abundance of susceptible (S), infectious (I) and seed-producing (R) plants against time in years. A: after early fluctuations all three settle to constant values by about year 10, about 43 for S, 14 for I and 7 for R. B: regular cycles repeat about every 11 to 12 years, with S rising to about 53 and falling almost to zero. C: S peaks near 175 and I near 145 within the first 4 years, and then all drop to zero."
 #| fig-width: 9
 #| fig-height: 7
 (plot_sir(res_base, "A. Default parameters") /
@@ -202,6 +203,7 @@ mortality_grid |>
 ```{r}
 #| label: fig-mortality
 #| fig-cap: 'Equilibrium numbers of infectious (I) and seed-producing (R) plants in the default model as functions of pathogen-induced mortality $\beta$ applied within seasons, between seasons, or both.'
+#| fig-alt: "Two line charts of equilibrium abundance against pathogen-induced mortality (0, 0.3 and 0.6). Infectious plants decrease from about 14 to about 10 when mortality acts within seasons, to about 4 between seasons, and to zero when both apply. Seed-producing plants increase from about 7 to about 15 with either type alone, the two lines overlapping, and to about 27 with both."
 #| fig-width: 8
 #| fig-height: 4
 mortality_grid |>
@@ -236,6 +238,7 @@ tr_of <- function(cv, m) filter(tradeoff_df, c == cv, str_starts(model, m))
 ```{r}
 #| label: fig-tradeoff
 #| fig-cap: "Equilibrium numbers of infectious plants (I) and total host population (N) in the default model across infection probabilities c, without and with an inverse trade-off between transmission and between-season pathogen-induced mortality (beta = 1 - c)."
+#| fig-alt: "Two line charts of equilibrium abundance against infection probability (0.1 to 0.8). Infectious plants rise quickly to about 14 and level off without the trade-off; with the trade-off they are zero up to 0.2 and then rise to about 11 at 0.8. Total plants decrease with infection probability in both cases; they are higher with the trade-off up to 0.3 and slightly lower at 0.5 and above."
 #| fig-width: 8
 #| fig-height: 4
 tradeoff_df |>

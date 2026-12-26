@@ -116,6 +116,7 @@ simulate_years <- function(p, n_years, h0 = 0.01, s0 = 0.01) {
 ```{r}
 #| label: fig-within-season
 #| fig-cap: "Pathogen density h within one 150-day season for three initial relative rates $r_h$, without (b = 0) and with (b = 0.15 per day) a hyperparasite. Initial densities h(0) = s(0) = 0.001. Top: natural scale; bottom: logit scale."
+#| fig-alt: "Four line charts of pathogen density against day of season (0 to 150), without the hyperparasite in the left column and with it in the right column. Without it, density rises and levels off, near 1.0, 0.65 and 0.04 for rates 0.2, 0.1 and 0.05. With it, the fastest pathogen peaks near day 65 and then collapses to almost zero, the intermediate one peaks near day 125 and starts to decline, and the slowest is almost unchanged."
 #| fig-width: 8
 #| fig-height: 6.5
 within <- expand_grid(rh = c(0.05, 0.1, 0.2), b = c(0, 0.15)) |>
@@ -193,6 +194,7 @@ years <- scenarios |>
 ```{r}
 #| label: fig-across-years
 #| fig-cap: 'End-of-season pathogen density over 100 years (left) and the corresponding phase plane of pathogen against $\log_{10}$ hyperparasite density (right), with lines joining successive years. The phase plane of scenario C is omitted because the hyperparasite goes extinct. $r_h$ = 0.1 per day, T = 150 days; the first 100 simulated years are discarded.'
+#| fig-alt: "Line charts of end-of-season pathogen density over 100 years for three scenarios, with phase-plane plots for two. Scenario A fluctuates irregularly between about 0.01 and 0.19, and its phase plane traces a curved band of points. Scenario B is constant at about 0.52, a single point in the phase plane. Scenario C is constant at about 0.45."
 #| fig-width: 9
 #| fig-height: 7.5
 p_ts <- ggplot(years, aes(year, h)) +
@@ -246,6 +248,7 @@ s_mid <- simulate_years(list(rh = 0.1, b = 0.05, a = mid_a, T = 150), n_years = 
 ```{r}
 #| label: fig-divergence
 #| fig-cap: "Two simulations of scenario A ($r_h$ = 0.1, b = 0.15, a = 0.02) whose initial pathogen densities differ by one part in a million. Solid line: h(0) = 0.01; dashed line: h(0) = 0.01 x (1 + $10^{-6}$)."
+#| fig-alt: "Line chart of end-of-season pathogen density against year (1 to 60) for two simulations. The two lines are indistinguishable for about the first 38 years, through peaks as high as 0.5, and then separate visibly from about year 40 onward."
 #| fig-width: 8
 #| fig-height: 3.5
 pA <- list(rh = 0.1, b = 0.15, a = 0.02, T = 150)
@@ -329,6 +332,7 @@ bif <- tibble(b = seq(0.02, 0.20, by = 0.0025)) |>
 ```{r}
 #| label: fig-bifurcation
 #| fig-cap: "Bifurcation diagram of end-of-season pathogen density against the hyperparasite attack rate b ($r_h$ = 0.1 per day, a = 0.02, T = 150 days). Each column shows years 201-300 of one simulation."
+#| fig-alt: "Scatter chart of end-of-season pathogen density against hyperparasite attack rate from 0.02 to 0.20 per day. Density is near 0.97 up to a rate of about 0.04, then falls along a single branch to about 0.14 near 0.09. There it splits into two branches, which split again near 0.13 to 0.15. Beyond about 0.16 the points scatter over a wide range from near 0 to above 0.6."
 #| fig-width: 8
 #| fig-height: 4.5
 ggplot(bif, aes(b, h)) +
@@ -362,6 +366,7 @@ b_chaos <- bif_states |> filter(n_states > 50) |> slice_min(b) |> pull(b)
 ```{r}
 #| label: fig-return-map
 #| fig-cap: "Return maps of end-of-season pathogen density (h in year k + 1 against h in year k) for scenario A: the first 12 years, 500 years, and the same 500 values in a randomly shuffled order."
+#| fig-alt: "Three scatter charts of pathogen density in one year against density in the previous year, both from 0 to about 0.19. With 12 years the pattern is unclear. With 500 years the points fall on a thin folded curve that rises steeply to about 0.19 and then declines. With the same values shuffled the points scatter over the whole plot, so the curve comes from the order of the years."
 #| fig-width: 9
 #| fig-height: 3.6
 long_A <- simulate_years(pA, n_years = 600) |>

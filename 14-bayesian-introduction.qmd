@@ -176,6 +176,7 @@ map(checkpoints, \(k) {
 ```{r}
 #| label: fig-trace-one
 #| fig-cap: "Trace plots of the first 5,000 Gibbs sampling iterations for the intercept (alpha), apparent infection rate (app_inf) and precision (tau), starting from alpha = 0, app_inf = 0, tau = 1."
+#| fig-alt: "Three trace plots over 5,000 iterations. Alpha and the apparent infection rate move away from their starting values in roughly the first 700 iterations and then wander slowly around about -45 and 0.2, as mirror images of each other. Tau fluctuates rapidly, mostly between 0 and 5, with occasional higher spikes."
 #| fig-width: 8
 #| fig-height: 5.5
 chain1 |>
@@ -215,6 +216,7 @@ round(ess)
 ```{r}
 #| label: fig-acf
 #| fig-cap: "Autocorrelation of the Gibbs samples (iterations 2,001-5,000) for the three parameters at lags 0-30."
+#| fig-alt: "Three autocorrelation plots for lags 0 to 30. For alpha and the apparent infection rate the autocorrelation decreases only slowly, from 1 to about 0.88 at lag 30. For tau it drops at once to about 0.3 at lag 1 and then stays between about 0.1 and 0.2."
 #| fig-width: 8
 #| fig-height: 3.2
 ggplot(acf_tbl, aes(lag, acf)) +
@@ -270,6 +272,7 @@ chains <- bind_rows(
 ```{r}
 #| label: fig-two-chains
 #| fig-cap: "Trace plots of two Gibbs sampling chains started from (alpha, app_inf, tau) = (0, 0, 1) and (100, 10, 2), first 1,000 iterations. The second chain starts far outside the plotted range of app_inf and alpha and moves towards the first."
+#| fig-alt: "Three trace plots of two chains over 1,000 iterations. For alpha, chain 1 stays near zero on this scale while chain 2 starts near -2,300 and rises toward it. For the apparent infection rate, chain 2 starts near 10 and declines to about 1, still above chain 1. For tau, chain 1 fluctuates between 0 and about 6 while chain 2 stays near zero. The chains have not converged after 1,000 iterations."
 #| fig-width: 8
 #| fig-height: 5.5
 chains |>
@@ -447,6 +450,7 @@ priors |>
 ```{r}
 #| label: fig-priors
 #| fig-cap: "Posterior densities of the apparent infection rate under different priors and data sizes. The vertical dashed line is the least-squares estimate from the six original points."
+#| fig-alt: "Five overlaid density curves of the apparent infection rate. With six points, the vague prior and the weak prior centered at 0.3 give almost the same curve, centered near 0.21. The strong prior centered at 0.45 moves the six-point posterior to about 0.37 and makes it wide. With eleven points the curves are narrower and the same strong prior moves the center only to about 0.24."
 #| fig-width: 8
 #| fig-height: 4.5
 ols6 <- coef(lm(ldisease ~ julian_day, data = blight))[2]

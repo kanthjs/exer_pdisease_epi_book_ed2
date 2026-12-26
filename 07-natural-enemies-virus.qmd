@@ -45,6 +45,7 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 ```{mermaid}
 %%| label: fig-model1-diagram
 %%| fig-cap: "Compartments and flows of the plant-aphid-virus model (Model 1A). Solid arrows: births and transitions; dashed arrows: virus acquisition and inoculation."
+%%| fig-alt: "Flow diagram with four compartments. Healthy plants (Z) receive births and move to infected plants (Zi) by inoculation. Healthy aphids (X) receive births and move to viruliferous aphids (Xi) by acquisition. Dashed arrows run from infected plants to healthy aphids and from viruliferous aphids to healthy plants, showing the source of the virus. Every compartment loses individuals by death."
 flowchart LR
   B1(( )) -->|"births (lambda_Z)"| Z
   B2(( )) -->|"births (h, lambda_X)"| X
@@ -233,6 +234,7 @@ sims <- bind_rows(
 ```{r}
 #| label: fig-vector-sims
 #| fig-cap: 'Aphids, parasitoids, proportion of viruliferous aphids and plant disease incidence over 120 days in Model 1A (no parasitoid), Model 1B (parasitoid) and Model 2 (alarm response and cry for help). Aphid and parasitoid numbers on a $\log_{10}(1 + x)$ scale. Hypothetical parameters except those in the original exercise.'
+#| fig-alt: "Four line charts over 120 days for three models. Aphids increase and stay high without parasitoids, fall to zero by about day 15 with parasitoids, and in Model 2 fall by about day 30 and then recover from about day 60. Parasitoids peak in the first 10 days and then decline to near zero. The proportion of viruliferous aphids reaches about 0.9 in Models 1A and 1B and about 0.78 in Model 2. Disease incidence is nearly the same in all three models, rising to about 0.95 by day 20."
 #| fig-width: 8.5
 #| fig-height: 6
 sims |>
@@ -304,6 +306,7 @@ s2 <- vec_sum[3, ]
 ```{r}
 #| label: fig-transmission-form
 #| fig-cap: "Disease incidence in Models 1A, 1B and 2 with frequency-dependent inoculation (as printed in the original exercise) and density-dependent inoculation. Hypothetical parameters except those in the original exercise."
+#| fig-alt: "Two line charts of disease incidence against day (0 to 120) starting at 0.2. With frequency-dependent inoculation, all three models rise to about 0.95 within 20 days. With density-dependent inoculation, only the model without parasitoids rises, to about 0.95; the two models with parasitoids decline steadily to near zero."
 #| fig-width: 8
 #| fig-height: 3.8
 sims_dd <- bind_rows(

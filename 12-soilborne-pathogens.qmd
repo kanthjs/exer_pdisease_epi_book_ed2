@@ -198,6 +198,7 @@ sclerotia |>
 ```{r}
 #| label: fig-detection-volume
 #| fig-cap: "Probability of finding at least one sclerotium in a sample of soil against the volume assayed, for three true inoculum densities, assuming a random (Poisson) distribution of sclerotia. The dashed line marks 95% detection probability."
+#| fig-alt: "Line chart of detection probability against soil volume assayed from 0 to 1,000 cubic centimeters. The 95% level is reached at about 100 cubic centimeters for 3 sclerotia per 100 cubic centimeters, about 300 for 1, and about 1,000 for 0.3. The lower the density, the larger the volume needed."
 #| fig-width: 7
 #| fig-height: 3.8
 expand_grid(V = seq(0, 10, by = 0.05), lambda = c(0.3, 1, 3)) |>
@@ -262,6 +263,7 @@ c(intercept = unname(coef(std_fit)[1]), slope = unname(slope),
 ```{r}
 #| label: fig-standard-curve
 #| fig-cap: 'qPCR standard curve: Ct against $\log_{10}$ DNA amount for a 10-fold dilution series (three replicates per dilution) with the fitted line. Open triangles: unknown samples placed on the curve at their mean Ct. Hypothetical data.'
+#| fig-alt: "Scatter chart with a straight fitted line of Ct against log10 DNA amount from -3 to 1. Ct decreases linearly from about 32 at -3 to about 18 at 1, and replicates at each dilution lie close together. Three unknown samples lie within the range of the standards."
 #| fig-width: 6.5
 #| fig-height: 4
 unknowns <- tribble(

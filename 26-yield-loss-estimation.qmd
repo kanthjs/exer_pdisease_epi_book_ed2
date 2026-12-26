@@ -110,12 +110,13 @@ sim_summary <- sims |>
 
 ```{r}
 #| label: fig-attenuation-sims
-#| fig-cap: "Slopes estimated from 1,000 simulated experiments with 20 plots each, in which yield declined by 0.1 units per 1% disease (vertical dashed line) and disease was measured with a coefficient of variation of 50%. A: ordinary least squares; B: corrected with the reliability ratio. Experiments with a non-positive reliability ratio are omitted from B."
+#| fig-cap: "Slopes estimated from 1,000 simulated experiments with 20 plots each, in which yield declined by 0.1 units per 1% disease (vertical dashed line) and disease was measured with a coefficient of variation of 50%. A: ordinary least squares; B: corrected with the reliability ratio. Experiments with a non-positive reliability ratio are omitted from B, and 41 corrected slopes steeper than -0.6 are not shown."
+#| fig-alt: "Two histograms of estimated slope with a dashed line at the true slope of -0.1. A: ordinary least squares slopes form a narrow peak near -0.05, almost all closer to zero than the true slope. B: corrected slopes are centered near the true slope, with a median of about -0.12, but spread much more widely, with a long tail toward steeper slopes down to -0.6."
 #| fig-width: 9
 #| fig-height: 4
 plot_sims <- function(df, var, title) {
   ggplot(df, aes({{ var }})) +
-    geom_histogram(bins = 40, fill = "grey70", colour = "black", linewidth = 0.2) +
+    geom_histogram(breaks = seq(-0.6, 0.02, by = 0.01), fill = "grey70", colour = "black", linewidth = 0.2) +
     geom_vline(xintercept = b_true, linetype = "dashed") +
     coord_cartesian(xlim = c(-0.6, 0.02)) +
     labs(x = "Estimated slope", y = "Number of experiments", title = title)
@@ -182,6 +183,7 @@ b_rnd_corr <- b_rnd / lambda_rnd
 ```{r}
 #| label: fig-layout
 #| fig-cap: "Yield against measured disease severity in the two simulated experiments of the original exercise (arbitrary units). Point labels are plot numbers; lines are simple least-squares fits."
+#| fig-alt: "Two scatter charts of yield against measured disease severity (0 to about 8), with plot numbers from 1 to 20 as point labels. In the systematic layout low plot numbers have low severity and low yield and the fitted line slopes upward, the wrong direction for a disease effect. In the randomized layout plot numbers are mixed along the severity axis and the fitted line slopes downward."
 #| fig-width: 9
 #| fig-height: 4
 ggplot(layout_df, aes(disease, yield)) +
@@ -263,6 +265,7 @@ audpc_missing <- septoria |> filter(is.na(audpc_table)) |> pull(audpc)
 ```{r}
 #| label: fig-septoria
 #| fig-cap: "Wheat yield against Septoria tritici blotch severity on 30 June (A), on 14 July (B), and against AUDPC (C) in 1986 (circles) and 1987 (triangles); data from Table 26.2 of the original exercise. Lines are least-squares fits for each year."
+#| fig-alt: "Three scatter charts of yield (about 5.5 to 9) against disease measures, with one fitted line per year. For severity on 30 June and on 14 July the 1987 points cover a narrow range of low severity, and the 1987 lines are steeper than those for 1986. Against AUDPC the two years lie closer to a common declining trend. Yield decreases with disease in every panel."
 #| fig-width: 9
 #| fig-height: 3.6
 plot_sep <- function(xvar, xlab, title) {

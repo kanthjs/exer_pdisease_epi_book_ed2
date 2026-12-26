@@ -114,6 +114,7 @@ p_gof_agg <- distr_fit$gof$aggregated$p.value
 ```{r}
 #| label: fig-distr-plot
 #| fig-cap: "Observed frequencies versus frequencies expected under the binomial and beta-binomial distributions"
+#| fig-alt: "Grouped bar chart of frequency against number of diseased plants per sampling unit, 0 to 4. Observed frequencies are 23, 22, 6, 2 and 1. The beta-binomial (labeled aggregated) and binomial (labeled random) frequencies are both close to the observed values, and the beta-binomial is slightly higher at 0, 3 and 4 diseased plants."
 #| fig-width: 7
 #| fig-height: 4.5
 #| warning: false
@@ -170,6 +171,7 @@ bpl_fit
 ```{r}
 #| label: fig-bpl-plot
 #| fig-cap: 'Binary power law: linear relationship between $\ln(V)$ and $\ln(V_{\text{bin}})$ across epidemic years'
+#| fig-alt: "Scatter chart of log observed variance against log binomial variance with four points and a solid fitted line. The fitted line lies above the dashed line of equal variances and is steeper than it, so observed variance exceeds the binomial variance and the difference grows as variance increases."
 #| fig-width: 6
 #| fig-height: 4.5
 plot(bpl_fit)
@@ -202,6 +204,7 @@ p_b1  <- 2 * pt(abs(t_b1), df = n_pts - 2, lower.tail = FALSE)
 ```{r}
 #| label: fig-nb-k
 #| fig-cap: "Probability of observing x lesions per leaf for a Poisson distribution and for negative binomial distributions with the same mean (μ = 4) and decreasing k (more aggregation)."
+#| fig-alt: "Four bar charts of probability against lesions per leaf (0 to 20). The Poisson panel is a mound centered near 3 to 4 lesions. As k decreases from 5 to 1 to 0.3, the probability of zero lesions rises from about 0.05 to 0.20 to 0.45 and the right tail becomes longer."
 #| fig-width: 7
 #| fig-height: 4
 nb_k <- expand_grid(x = 0:20, k = c(Inf, 5, 1, 0.3)) |>
@@ -277,9 +280,15 @@ taylor_fit$param[1:2, ]
 ```{r}
 #| label: fig-taylor
 #| fig-cap: "Taylor's power law for the arthropods data: log variance against log mean of counts, one point per sampling date."
+#| fig-alt: "Scatter chart of log observed variance against log mean count with six points and a solid fitted line rising from left to right. All points lie well above the dashed reference line on which the variance equals the mean, which indicates aggregation on every sampling date."
 #| fig-width: 6
 #| fig-height: 4.5
-plot(taylor_fit)
+# plot() in epiphy labels the x-axis "binomial variance" even for count data
+ggplot() +
+  geom_point(data = log(taylor_fit$coord_obs), aes(x, y)) +
+  geom_line(data = log(taylor_fit$coord_the), aes(x, y)) +
+  geom_line(data = log(taylor_fit$coord_the), aes(x, x), linetype = "dashed") +
+  labs(x = "log(mean count)", y = "log(observed variance)")
 ```
 
 ```{r}
@@ -336,6 +345,7 @@ $$
 ```{r}
 #| label: fig-sample-size-curve
 #| fig-cap: "Required number of sampling units (N) for random (rho = 0) and aggregated (rho = 0.10 and 0.25) disease at precision D = 10% (n = 10)"
+#| fig-alt: "Line chart of required number of quadrats against mean disease incidence from 0.02 to 0.5, with one curve for each of three aggregation levels. All curves fall steeply as incidence increases to about 0.1 and then flatten. At every incidence the required number is highest for rho = 0.25 and lowest for rho = 0; at incidence 0.1 it is about 1,100, 650 and 350 for rho = 0.25, 0.10 and 0."
 #| fig-width: 7
 #| fig-height: 4.5
 p_seq <- seq(0.02, 0.50, by = 0.01)
