@@ -1,0 +1,55 @@
+# รุ่นของ R และแพ็กเกจ {#sec-r-versions}
+
+<!--
+ตารางในบทนี้อ่านรุ่นจากเครื่องที่ render โดยอัตโนมัติ ไม่ต้องแก้ตัวเลขเอง
+หลัง render ทั้งเล่มและตรวจผลแล้ว ให้รัน Rscript R/update-lockfile.R เพื่อให้ renv.lock ตรงกับตาราง
+-->
+
+```{r}
+#| label: r-versions-setup
+#| include: false
+source(here::here("R", "book-packages.R"))
+pkgs <- book_packages(here::here())
+quarto_version <- system2(file.path(Sys.getenv("QUARTO_BIN_PATH"), "quarto"), "--version", stdout = TRUE)[1]
+```
+
+ผลการวิเคราะห์ในเล่มนี้ได้จาก R `r getRversion()` และ Quarto `r quarto_version` กับแพ็กเกจตามรุ่นใน @tbl-r-versions ถ้าใช้รุ่นอื่น ตัวเลขหรือหน้าตาของกราฟอาจต่างไปบ้าง และฟังก์ชันบางตัวอาจเปลี่ยนชื่อหรืออาร์กิวเมนต์ หากรันโค้ดแล้วได้ผลไม่ตรงกับในเล่ม ให้เทียบรุ่นแพ็กเกจในเครื่องกับตารางนี้ก่อน
+
+```{r}
+#| label: tbl-r-versions
+#| tbl-cap: "R packages used directly in the chapters, with the version used to produce this edition."
+#| echo: false
+source_of <- function(pkg) {
+  d <- packageDescription(pkg)
+  if (identical(d$RemoteType, "github")) {
+    sprintf("GitHub: %s/%s (%s)", d$RemoteUsername, d$RemoteRepo, substr(d$RemoteSha, 1, 7))
+  } else {
+    "CRAN"
+  }
+}
+chapter_list <- function(x) {
+  if (length(x) > 12) return("Most chapters")
+  paste(x, collapse = ", ")
+}
+data.frame(
+  Package = pkgs$package,
+  Version = vapply(pkgs$package, \(p) packageDescription(p)$Version, ""),
+  Source = vapply(pkgs$package, source_of, ""),
+  Chapters = vapply(pkgs$chapter, chapter_list, "")
+) |>
+  knitr::kable(row.names = FALSE)
+```
+
+## ติดตั้งแพ็กเกจให้ตรงรุ่น {#sec-r-restore .unnumbered}
+
+รุ่นของแพ็กเกจทั้งหมด รวมถึงแพ็กเกจที่ถูกเรียกใช้ต่ออีกทอด บันทึกไว้ในไฟล์ `renv.lock` ใน [repository ของเล่มนี้](https://github.com/kanthjs/exer_pdisease_epi_book_ed2) ผู้อ่านที่ต้องการผลตรงกับในเล่มมากที่สุดให้ดาวน์โหลด repository เปิด R ในโฟลเดอร์นั้น แล้วรันคำสั่งต่อไปนี้
+
+```{r}
+#| label: renv-restore
+#| eval: false
+install.packages("renv")
+renv::activate()   # separate library for this project only
+renv::restore()    # install the versions listed in renv.lock
+```
+
+`renv` ติดตั้งแพ็กเกจไว้ในไลบรารีเฉพาะของโฟลเดอร์นี้ จึงไม่กระทบแพ็กเกจที่ใช้กับงานอื่นในเครื่อง ครั้งแรกอาจใช้เวลานานเพราะต้องดาวน์โหลดแพ็กเกจจำนวนมาก และถ้าแพ็กเกจรุ่นนั้นไม่มีไฟล์สำเร็จรูปบน CRAN แล้ว R จะสร้างจากซอร์สโค้ด ซึ่งบน Windows ต้องติดตั้ง Rtools ก่อน
