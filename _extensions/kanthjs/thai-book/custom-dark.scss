@@ -2,3 +2,19 @@
 $body-bg: #1b1f1c;
 $body-color: #e6e6e1;
 $link-color: #8cc79a;
+$margin-text-color: #b4bab3;
+$border-color: #3d453f;
+$sidebar-bg: #212622;
+$sidebar-fg: #c9cec7;
+$sidebar-hl: #8cc79a;
+$code-block-bg: #262c28;
+$code-bg: #262c28;
+$code-color: #d3b3f0;
+$pre-color: #e6e6e1;
+
+/*-- scss:rules --*/
+:root { color-scheme: dark; }
+p code:not(.sourceCode), li code:not(.sourceCode), td code:not(.sourceCode) { color: $code-color; }
+.cell-output pre, .cell-output pre code { color: $pre-color; }
+.nav-page a, .quarto-page-breadcrumbs a, .quarto-page-breadcrumbs span, .nav-page .chapter-number, .nav-page .chapter-title, .nav-page .nav-page-text { color: $margin-text-color; }
+#quarto-announcement a { color: inherit; }

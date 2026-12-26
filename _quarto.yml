@@ -6,7 +6,20 @@ book:
   title: "Exercise in Plant Disease Epidemiology"
   subtitle: "แบบฝึกหัดระบาดวิทยาโรคพืช (ฉบับพิมพ์ครั้งที่ 2)"
   author: "กันต์ธณวิชญ์ ใจสงฆ์"
-  cover-image: figures/cover.png   # ปกหนังสือ (ใช้เป็นภาพแชร์ลิงก์บนเว็บ)
+  # ปกฉบับเต็มคือ figures/cover.png เว็บใช้ฉบับย่อ cover-web.jpg ซึ่งวางไว้เองใน index.qmd
+  # (ไม่ตั้ง cover-image เพราะ Quarto จะวางปกบนสุดเบียดกล่องฉบับร่าง)
+  favicon: figures/favicon.png
+  site-url: https://kanthjs.github.io/exer_pdisease_epi_book_ed2/
+  # คำอธิบายใส่เฉพาะข้อมูลแชร์ลิงก์ ถ้าตั้ง book: description จะขึ้นซ้ำกับย่อหน้าแรกของหน้าแรก
+  open-graph:
+    locale: th_TH
+    image: figures/cover-web.jpg
+    image-alt: "Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem"
+    description: "ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน"
+  twitter-card:
+    image: figures/cover-web.jpg
+    image-alt: "Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem"
+    description: "ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน"
   date: today
   date-format: "D MMMM YYYY"
   repo-url: https://github.com/kanthjs/exer_pdisease_epi_book_ed2

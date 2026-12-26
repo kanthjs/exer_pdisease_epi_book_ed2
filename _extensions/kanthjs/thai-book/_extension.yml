@@ -42,6 +42,48 @@ contributes:
         light: [cosmo, custom.scss]
         dark:  [cosmo, custom.scss, custom-dark.scss]
       mainfont: "Google Sans"
+      # ภาษาไทยเฉพาะเว็บ (ใน PDF lang จะไปเรียก babel ภาษาไทย ยังไม่ได้ทดสอบ)
+      # Quarto ไม่มีไฟล์ _language-th.yml จึงกำหนดป้ายเอง
+      lang: th
+      language:
+        title-block-author-single: "ผู้เขียน"
+        title-block-author-plural: "ผู้เขียน"
+        title-block-published: "เผยแพร่"
+        title-block-modified: "แก้ไขล่าสุด"
+        section-title-appendices: "ภาคผนวก"
+        section-title-footnotes: "เชิงอรรถ"
+        section-title-references: "เอกสารอ้างอิง"
+        crossref-ch-prefix: "บทที่"
+        crossref-sec-prefix: "หัวข้อ"
+        crossref-eq-prefix: "สมการ"
+        crossref-apx-prefix: "ภาคผนวก"
+        callout-tip-title: "เคล็ดลับ"
+        callout-note-title: "หมายเหตุ"
+        callout-warning-title: "คำเตือน"
+        callout-important-title: "สำคัญ"
+        callout-caution-title: "ข้อควรระวัง"
+        code-summary: "โค้ด"
+        copy-button-tooltip: "คัดลอก"
+        copy-button-tooltip-success: "คัดลอกแล้ว"
+        repo-action-links-edit: "แก้ไขหน้านี้"
+        repo-action-links-source: "ดูต้นฉบับ"
+        repo-action-links-issue: "แจ้งข้อผิดพลาด"
+        back-to-top: "กลับขึ้นบน"
+        skip-to-content: "ข้ามไปเนื้อหาหลัก"
+        search-label: "ค้นหา"
+        search-no-results-text: "ไม่พบผลลัพธ์"
+        search-matching-documents-text: "หน้าที่พบ"
+        search-hide-matches-text: "ซ่อนผลลัพธ์เพิ่มเติม"
+        search-more-match-text: "ผลลัพธ์เพิ่มเติมในหน้านี้"
+        search-more-matches-text: "ผลลัพธ์เพิ่มเติมในหน้านี้"
+        search-clear-button-title: "ล้าง"
+        search-detached-cancel-button-title: "ยกเลิก"
+        search-submit-button-title: "ค้นหา"
+        toggle-section: "เปิด/ปิดหัวข้อย่อย"
+        toggle-sidebar: "เปิด/ปิดสารบัญ"
+        toggle-dark-mode: "สลับโหมดมืด"
+        toggle-reader-mode: "สลับโหมดอ่าน"
+        toggle-navigation: "เปิด/ปิดเมนู"
       toc-location: right
       toc-title: "ในบทนี้"
       code-link: true
