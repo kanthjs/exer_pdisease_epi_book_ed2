@@ -827,7 +827,7 @@ V(U) &amp;= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
 </div>
 </div>
 <p>ผลการทดสอบแสดงว่า แถวพืชที่สุ่มขึ้นมีค่า <span class="math inline">\(Z = 1.14\)</span> (<span class="math inline">\(p = 0.13\)</span>) ส่วนแถวที่จัดให้เกาะกลุ่มมีค่า <span class="math inline">\(Z = -4.42\)</span> (<span class="math inline">\(p = 4.9\times 10^{-6}\)</span>) ฟังก์ชันสรุปผลไว้ใน <code>result</code> ว่า “randomness” และ “aggregation or clustering” ตามลำดับ (ข้อมูลสมมติ ตัวเลขจะเปลี่ยนถ้าเปลี่ยน <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code>)</p>
-<hr></section></section><section id="sec-join-count" class="level2" data-number="4.4"><h2 data-number="4.4" class="anchored" data-anchor-id="sec-join-count">
+<hr></section></section><section id="sec-join-count" class="level2 page-columns page-full" data-number="4.4"><h2 data-number="4.4" class="anchored" data-anchor-id="sec-join-count">
 <span class="header-section-number">4.4</span> การวิเคราะห์ข้อมูลตารางกริด (Lattice Data) ด้วย Join Count</h2>
 <p>เมื่อแปลงพืชถูกสำรวจเป็นตารางกริด 2 มิติ (แถวและคอลัมน์) เราสามารถทดสอบความสัมพันธ์ระหว่างต้นข้างเคียงด้วยวิธี <strong>Join Count Statistics</strong></p>
 <p>ความสัมพันธ์ของพืชติดกันแบ่งเป็น 3 ชนิด:</p>
@@ -840,22 +840,29 @@ V(U) &amp;= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
 <strong>Black-White (BW joins):</strong> ต้นเป็นโรคอยู่ติดกับต้นปกติ</li>
 </ul>
 <p>หากโรคมีการเกาะกลุ่ม เราจะพบจำนวน <strong>BB joins สูงกว่าที่คาดหมาย</strong> (<span class="math inline">\(Z_{BB} &gt; 1.64\)</span> เมื่อ <span class="math inline">\(Z_{BB}\)</span> คือจำนวน BB joins ที่สังเกตได้ลบค่าคาดหมาย แล้วหารด้วยส่วนเบี่ยงเบนมาตรฐาน ภายใต้สมมติฐานว่าโรคเกิดแบบสุ่ม) และจำนวน BW joins ต่ำกว่าที่คาดหมาย</p>
-<p>ฟังก์ชัน <code><a href="https://emdelponte.github.io/r4pde/reference/join_count.html">join_count()</a></code> ของ <code>r4pde</code> ใช้ชื่อตามสถานะต้นพืช คือ <strong>DD</strong> (diseased–diseased) ตรงกับ BB และ <strong>HD</strong> (healthy–diseased) ตรงกับ BW และรายงานเฉพาะสองชนิดนี้</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 10 x 10 rice plot with a disease patch in one corner</span></span>
+<p>ฟังก์ชัน <code><a href="https://emdelponte.github.io/r4pde/reference/join_count.html">join_count()</a></code> ของ <code>r4pde</code> ใช้ชื่อตามสถานะต้นพืช คือ <strong>DD</strong> (diseased–diseased) ตรงกับ BB และ <strong>HD</strong> (healthy–diseased) ตรงกับ BW และรายงานเฉพาะสองชนิดนี้ ตัวอย่างต่อไปนี้ใช้แปลงสมมติใน <a href="#fig-join-count-demo" class="quarto-xref">รูปที่&nbsp;<span>4.2</span></a></p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># hypothetical 10 x 10 rice plot with two disease patches</span></span>
 <span><span class="va">field_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">0</span>, nrow <span class="op">=</span> <span class="fl">10</span>, ncol <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">field_grid</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
 <span><span class="va">field_grid</span><span class="op">[</span><span class="fl">7</span><span class="op">:</span><span class="fl">9</span>, <span class="fl">7</span><span class="op">:</span><span class="fl">9</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
 <span></span>
 <span><span class="co"># show the plot map</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html">image</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="va">field_grid</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"black"</span><span class="op">)</span>, </span>
-<span>      xlab <span class="op">=</span> <span class="st">"Column"</span>, ylab <span class="op">=</span> <span class="st">"Row"</span>, main <span class="op">=</span> <span class="st">"Rice Field Lattice Map"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><img src="04-analysis-of-spatial-pattern_files/figure-html/join-count-demo-1.png" class="img-fluid figure-img" alt="Lattice map of a 10 by 10 field with black cells for diseased plants. The diseased cells form two solid blocks: rows and columns 1 to 4 in one corner, and rows and columns 7 to 9 near the opposite corner. All other cells are healthy." width="672"></p>
-</figure>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>pty <span class="op">=</span> <span class="st">"s"</span>, family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html">image</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">field_grid</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"black"</span><span class="op">)</span>,</span>
+<span>      xlab <span class="op">=</span> <span class="st">"Column"</span>, ylab <span class="op">=</span> <span class="st">"Row"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-join-count-demo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Lattice map of a 10 by 10 field with black cells for diseased plants. The diseased cells form two solid blocks: rows and columns 1 to 4 in one corner, and rows and columns 7 to 9 near the opposite corner. All other cells are healthy.">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-join-count-demo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-analysis-of-spatial-pattern_files/figure-html/fig-join-count-demo-1.png" class="img-fluid figure-img" alt="Lattice map of a 10 by 10 field with black cells for diseased plants. The diseased cells form two solid blocks: rows and columns 1 to 4 in one corner, and rows and columns 7 to 9 near the opposite corner. All other cells are healthy." width="432">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-join-count-demo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+รูปที่&nbsp;4.2: Lattice map of a hypothetical 10 x 10 rice plot with two patches of diseased plants (black) used in the join count test.
+</figcaption></figure>
 </div>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># join count test with r4pde</span></span>
 <span><span class="va">jc_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://emdelponte.github.io/r4pde/reference/join_count.html">join_count</a></span><span class="op">(</span><span class="va">field_grid</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -1000,7 +1007,7 @@ X-squared = 26.943, df = 23, p-value = 0.2584</code></pre>
 </div>
 <section id="จำลองแปลงและนบใน-quadrat" class="level3 page-columns page-full" data-number="4.6.1"><h3 data-number="4.6.1" class="anchored" data-anchor-id="จำลองแปลงและนบใน-quadrat">
 <span class="header-section-number">4.6.1</span> จำลองแปลงและนับใน quadrat</h3>
-<p>ต้นฉบับของบทนี้ให้นักศึกษาโปรยเมล็ดข้าวลงบนกระดาษกริด เพื่อสร้าง spatial pattern ด้วยมือแล้วนับจำนวนเมล็ดในแต่ละช่อง ใน R เราจำลองแบบเดียวกันได้ ตัวอย่างข้างล่างวางต้นเป็นโรค 200 จุดในแปลงขนาด 70 × 50 เมตร สองแบบ แบบแรกวางสุ่มอิสระ แบบที่สองวางเป็นกลุ่มรอบจุดศูนย์กลาง 15 จุด (คล้ายการแพร่ระยะใกล้จาก focus) แล้วนับจำนวนจุดใน quadrat ขนาด 10 × 10 เมตร ซึ่งได้ 35 quadrat (<a href="#fig-sim-quadrats" class="quarto-xref">รูปที่&nbsp;<span>4.2</span></a>)</p>
+<p>ต้นฉบับของบทนี้ให้นักศึกษาโปรยเมล็ดข้าวลงบนกระดาษกริด เพื่อสร้าง spatial pattern ด้วยมือแล้วนับจำนวนเมล็ดในแต่ละช่อง ใน R เราจำลองแบบเดียวกันได้ ตัวอย่างข้างล่างวางต้นเป็นโรค 200 จุดในแปลงขนาด 70 × 50 เมตร สองแบบ แบบแรกวางสุ่มอิสระ แบบที่สองวางเป็นกลุ่มรอบจุดศูนย์กลาง 15 จุด (คล้ายการแพร่ระยะใกล้จาก focus) แล้วนับจำนวนจุดใน quadrat ขนาด 10 × 10 เมตร ซึ่งได้ 35 quadrat (<a href="#fig-sim-quadrats" class="quarto-xref">รูปที่&nbsp;<span>4.3</span></a>)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">field_w</span> <span class="op">&lt;-</span> <span class="fl">70</span>; <span class="va">field_h</span> <span class="op">&lt;-</span> <span class="fl">50</span>; <span class="va">n_pts</span> <span class="op">&lt;-</span> <span class="fl">200</span></span>
@@ -1047,7 +1054,7 @@ X-squared = 26.943, df = 23, p-value = 0.2584</code></pre>
 <img src="04-analysis-of-spatial-pattern_files/figure-html/fig-sim-quadrats-1.png" class="img-fluid figure-img" alt="Two point maps of a field about 70 m by 50 m with 10 m grid lines. In the random panel the points are spread over all grid squares. In the aggregated panel the points are concentrated in a few foci, the largest near x = 28 m and y = 20 m, and many grid squares are empty." width="864">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-sim-quadrats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;4.2: Simulated diseased plants (points) with 10 m × 10 m quadrats (grid lines) for a random pattern (left) and an aggregated pattern around 15 foci (right). Hypothetical data.
+รูปที่&nbsp;4.3: Simulated diseased plants (points) with 10 m × 10 m quadrats (grid lines) for a random pattern (left) and an aggregated pattern around 15 foci (right). Hypothetical data.
 </figcaption></figure>
 </div>
 </div>
@@ -1109,7 +1116,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <img src="04-analysis-of-spatial-pattern_files/figure-html/fig-sim-fit-two-1.png" class="img-fluid figure-img" alt="Grouped bar chart of frequency against number of diseased plants per quadrat, 0 to 28. Observed counts have 12 empty quadrats and a few quadrats with very high counts, up to 28. The negative binomial (labeled aggregated) follows the peak at zero and the long tail; the Poisson (labeled random) expects almost no empty quadrats and a peak near 5." width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-sim-fit-two-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;4.3: Observed frequencies of counts per quadrat in the simulated aggregated field compared with frequencies expected from the Poisson and negative binomial distributions. Hypothetical data.
+รูปที่&nbsp;4.4: Observed frequencies of counts per quadrat in the simulated aggregated field compared with frequencies expected from the Poisson and negative binomial distributions. Hypothetical data.
 </figcaption></figure>
 </div>
 </div>
@@ -1166,7 +1173,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 <img src="04-analysis-of-spatial-pattern_files/figure-html/fig-quadrat-size-1.png" class="img-fluid figure-img" alt="Line chart of the index of dispersion against quadrat side length (2.5, 5, 10 and 25 m). For the aggregated field the index increases with quadrat size from about 2.3 to about 18.7. For the random field it stays near 1 up to 10 m and is about 2.7 at 25 m." width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-quadrat-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-รูปที่&nbsp;4.4: Index of dispersion (<span class="math inline">\(I_D\)</span>) of the simulated aggregated and random fields counted with square quadrats of different sizes. The dashed line marks <span class="math inline">\(I_D\)</span> = 1 (random). Hypothetical data.
+รูปที่&nbsp;4.5: Index of dispersion (<span class="math inline">\(I_D\)</span>) of the simulated aggregated and random fields counted with square quadrats of different sizes. The dashed line marks <span class="math inline">\(I_D\)</span> = 1 (random). Hypothetical data.
 </figcaption></figure>
 </div>
 </div>
@@ -1206,7 +1213,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 <li>
 <strong>จำลองแปลงเอง:</strong> เปลี่ยนจำนวน focus ใน chunk <code>sim-quadrat-data</code> จาก 15 เป็น 5 และ 50 (คงจำนวนต้นเป็นโรค 200 ต้น) ค่า <span class="math inline">\(I_D\)</span> และ <span class="math inline">\(k\)</span> เปลี่ยนไปอย่างไร และผลนี้สอดคล้องกับชีววิทยาของการแพร่ระบาดจาก focus อย่างไร</li>
 <li>
-<strong>ขนาด quadrat:</strong> จาก <a href="#fig-quadrat-size" class="quarto-xref">รูปที่&nbsp;<span>4.4</span></a> อธิบายว่าทำไมแปลงเกาะกลุ่มจึงได้ค่า <span class="math inline">\(I_D\)</span> ต่างกันตามขนาด quadrat และทำไมแปลงสุ่มได้ค่าใกล้ 1 ที่ quadrat ขนาด 2.5–10 เมตร แต่เบี่ยงไปที่ 25 เมตร (แนะ: ที่ 25 เมตรมี quadrat เพียง 6 หน่วย)</li>
+<strong>ขนาด quadrat:</strong> จาก <a href="#fig-quadrat-size" class="quarto-xref">รูปที่&nbsp;<span>4.5</span></a> อธิบายว่าทำไมแปลงเกาะกลุ่มจึงได้ค่า <span class="math inline">\(I_D\)</span> ต่างกันตามขนาด quadrat และทำไมแปลงสุ่มได้ค่าใกล้ 1 ที่ quadrat ขนาด 2.5–10 เมตร แต่เบี่ยงไปที่ 25 เมตร (แนะ: ที่ 25 เมตรมี quadrat เพียง 6 หน่วย)</li>
 </ol>
 
 
