@@ -782,9 +782,9 @@ ww          -0.006042257  0.3180838 -0.0189958 0.98518464</code></pre>
 <span>       <span class="op">)</span> <span class="op">+</span></span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-vague-prior" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-vague-prior" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Line chart of prior density on a square-root scale against parameter value from -3 to 3. The informative prior is a tall narrow spike at 1, with a peak near 12.6. The noninformative prior is a flat line close to zero over the whole range.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-vague-prior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="15-bayesian-methods_files/figure-html/fig-vague-prior-1.png" class="img-fluid figure-img" width="672">
+<img src="15-bayesian-methods_files/figure-html/fig-vague-prior-1.png" class="img-fluid figure-img" alt="Line chart of prior density on a square-root scale against parameter value from -3 to 3. The informative prior is a tall narrow spike at 1, with a peak near 12.6. The noninformative prior is a flat line close to zero over the whole range." width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-vague-prior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;15.1: A noninformative prior, normal with mean 0 and precision 0.0001 (variance 10,000), and a very informative prior, normal with mean 1 and precision 1,000 (variance 0.001).
@@ -869,9 +869,9 @@ ww          -0.006042257  0.3180838 -0.0189958 0.98518464</code></pre>
 <span><span class="op">}</span></span>
 <span><span class="fu">trace_density</span><span class="op">(</span><span class="va">run1</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-trace-1000" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-trace-1000" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Trace plots and density curves for four coefficients. In each trace the chain moves far from its final level during about the first 250 iterations and then fluctuates around a stable value. The density curves have one main peak region but long irregular tails produced by the early iterations.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-trace-1000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="15-bayesian-methods_files/figure-html/fig-trace-1000-1.png" class="img-fluid figure-img" width="816">
+<img src="15-bayesian-methods_files/figure-html/fig-trace-1000-1.png" class="img-fluid figure-img" alt="Trace plots and density curves for four coefficients. In each trace the chain moves far from its final level during about the first 250 iterations and then fluctuates around a stable value. The density curves have one main peak region but long irregular tails produced by the early iterations." width="816">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-trace-1000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;15.2: Trace plots (left) and posterior densities (right) of the four logistic regression coefficients from 1,000 Metropolis iterations with no burn-in, starting from (1, 0, 1, 1).
@@ -895,9 +895,9 @@ ww          -0.006042257  0.3180838 -0.0189958 0.98518464</code></pre>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">trace_density</span><span class="op">(</span><span class="va">run2</span>, burn <span class="op">=</span> <span class="fl">5000</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-trace-10000" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-trace-10000" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Trace plots and density curves for four coefficients over iterations 5,000 to 10,000. All four traces fluctuate around a constant level with no trend. The density curves are roughly bell-shaped, centered near -2.2, 0.1, -0.4 and 0 for alpha0 to alpha3, without the long tails caused by starting values.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-trace-10000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="15-bayesian-methods_files/figure-html/fig-trace-10000-1.png" class="img-fluid figure-img" width="816">
+<img src="15-bayesian-methods_files/figure-html/fig-trace-10000-1.png" class="img-fluid figure-img" alt="Trace plots and density curves for four coefficients over iterations 5,000 to 10,000. All four traces fluctuate around a constant level with no trend. The density curves are roughly bell-shaped, centered near -2.2, 0.1, -0.4 and 0 for alpha0 to alpha3, without the long tails caused by starting values." width="816">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-trace-10000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;15.3: Trace plots and posterior densities of the four coefficients from 10,000 Metropolis iterations after discarding the first 5,000 as burn-in.
@@ -1055,9 +1055,9 @@ ww          -0.006042257  0.3180838 -0.0189958 0.98518464</code></pre>
 <span>        <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_shape_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">16</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>        <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Coefficient (logit scale)"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, shape <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-binom-vs-bb" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-binom-vs-bb" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Interval plot of four coefficients on the logit scale with a dashed line at zero. The beta-binomial intervals are much wider than the binomial intervals for every coefficient. For alpha2 the binomial interval lies entirely below zero, whereas the beta-binomial interval, about -2.4 to 0.6, includes zero.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-binom-vs-bb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="15-bayesian-methods_files/figure-html/fig-binom-vs-bb-1.png" class="img-fluid figure-img" width="672">
+<img src="15-bayesian-methods_files/figure-html/fig-binom-vs-bb-1.png" class="img-fluid figure-img" alt="Interval plot of four coefficients on the logit scale with a dashed line at zero. The beta-binomial intervals are much wider than the binomial intervals for every coefficient. For alpha2 the binomial interval lies entirely below zero, whereas the beta-binomial interval, about -2.4 to 0.6, includes zero." width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-binom-vs-bb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;15.4: Posterior means and 95% credibility intervals of the regression coefficients under the binomial and beta-binomial likelihoods.

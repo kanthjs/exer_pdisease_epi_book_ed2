@@ -676,7 +676,7 @@ window.Quarto = {
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-model1-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
 
-<pre class="mermaid mermaid-js" data-label="fig-model1-diagram">flowchart LR
+<pre class="mermaid mermaid-js" data-fig-alt="Flow diagram with four compartments. Healthy plants (Z) receive births and move to infected plants (Zi) by inoculation. Healthy aphids (X) receive births and move to viruliferous aphids (Xi) by acquisition. Dashed arrows run from infected plants to healthy aphids and from viruliferous aphids to healthy plants, showing the source of the virus. Every compartment loses individuals by death." data-label="fig-model1-diagram">flowchart LR
   B1(( )) --&gt;|"births (lambda_Z)"| Z
   B2(( )) --&gt;|"births (h, lambda_X)"| X
   Z["Z: healthy plants"] --&gt;|"inoculation (psi)"| Zi["Zi: infected plants"]
@@ -1006,9 +1006,9 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Day"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-vector-sims" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-vector-sims" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Four line charts over 120 days for three models. Aphids increase and stay high without parasitoids, fall to zero by about day 15 with parasitoids, and in Model 2 fall by about day 30 and then recover from about day 60. Parasitoids peak in the first 10 days and then decline to near zero. The proportion of viruliferous aphids reaches about 0.9 in Models 1A and 1B and about 0.78 in Model 2. Disease incidence is nearly the same in all three models, rising to about 0.95 by day 20.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-vector-sims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="07-natural-enemies-virus_files/figure-html/fig-vector-sims-1.png" class="img-fluid figure-img" width="816">
+<img src="07-natural-enemies-virus_files/figure-html/fig-vector-sims-1.png" class="img-fluid figure-img" alt="Four line charts over 120 days for three models. Aphids increase and stay high without parasitoids, fall to zero by about day 15 with parasitoids, and in Model 2 fall by about day 30 and then recover from about day 60. Parasitoids peak in the first 10 days and then decline to near zero. The proportion of viruliferous aphids reaches about 0.9 in Models 1A and 1B and about 0.78 in Model 2. Disease incidence is nearly the same in all three models, rising to about 0.95 by day 20." width="816">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-vector-sims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;7.2: Aphids, parasitoids, proportion of viruliferous aphids and plant disease incidence over 120 days in Model 1A (no parasitoid), Model 1B (parasitoid) and Model 2 (alarm response and cry for help). Aphid and parasitoid numbers on a <span class="math inline">\(\log_{10}(1 + x)\)</span> scale. Hypothetical parameters except those in the original exercise.
@@ -1046,9 +1046,9 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Day"</span>, y <span class="op">=</span> <span class="st">"Disease incidence"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-transmission-form" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-transmission-form" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Two line charts of disease incidence against day (0 to 120) starting at 0.2. With frequency-dependent inoculation, all three models rise to about 0.95 within 20 days. With density-dependent inoculation, only the model without parasitoids rises, to about 0.95; the two models with parasitoids decline steadily to near zero.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-transmission-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="07-natural-enemies-virus_files/figure-html/fig-transmission-form-1.png" class="img-fluid figure-img" width="768">
+<img src="07-natural-enemies-virus_files/figure-html/fig-transmission-form-1.png" class="img-fluid figure-img" alt="Two line charts of disease incidence against day (0 to 120) starting at 0.2. With frequency-dependent inoculation, all three models rise to about 0.95 within 20 days. With density-dependent inoculation, only the model without parasitoids rises, to about 0.95; the two models with parasitoids decline steadily to near zero." width="768">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-transmission-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;7.3: Disease incidence in Models 1A, 1B and 2 with frequency-dependent inoculation (as printed in the original exercise) and density-dependent inoculation. Hypothetical parameters except those in the original exercise.

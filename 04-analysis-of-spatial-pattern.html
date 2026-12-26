@@ -752,9 +752,9 @@ window.Quarto = {
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">gridExtra</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/gridExtra/man/arrangeGrob.html">grid.arrange</a></span><span class="op">(</span><span class="va">p_rand</span>, <span class="va">p_agg</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-point-patterns" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-point-patterns" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Two point maps with x and y coordinates. In the random map the points are spread over the whole field with no obvious groups. In the aggregated map the points form several dense clusters separated by large empty areas.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-point-patterns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="04-analysis-of-spatial-pattern_files/figure-html/fig-point-patterns-1.png" class="img-fluid figure-img" width="864">
+<img src="04-analysis-of-spatial-pattern_files/figure-html/fig-point-patterns-1.png" class="img-fluid figure-img" alt="Two point maps with x and y coordinates. In the random map the points are spread over the whole field with no obvious groups. In the aggregated map the points form several dense clusters separated by large empty areas." width="864">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-point-patterns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;4.1: Point maps of random (left) and aggregated (right) disease patterns
@@ -852,7 +852,7 @@ V(U) &amp;= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
 <span>      xlab <span class="op">=</span> <span class="st">"Column"</span>, ylab <span class="op">=</span> <span class="st">"Row"</span>, main <span class="op">=</span> <span class="st">"Rice Field Lattice Map"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="04-analysis-of-spatial-pattern_files/figure-html/join-count-demo-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure"><p><img src="04-analysis-of-spatial-pattern_files/figure-html/join-count-demo-1.png" class="img-fluid figure-img" alt="Lattice map of a 10 by 10 field with black cells for diseased plants. The diseased cells form two solid blocks: rows and columns 1 to 4 in one corner, and rows and columns 7 to 9 near the opposite corner. All other cells are healthy." width="672"></p>
 </figure>
 </div>
 </div>
@@ -1042,9 +1042,9 @@ X-squared = 26.943, df = 23, p-value = 0.2584</code></pre>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"x (m)"</span>, y <span class="op">=</span> <span class="st">"y (m)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-sim-quadrats" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-sim-quadrats" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Two point maps of a field about 70 m by 50 m with 10 m grid lines. In the random panel the points are spread over all grid squares. In the aggregated panel the points are concentrated in a few foci, the largest near x = 28 m and y = 20 m, and many grid squares are empty.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sim-quadrats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="04-analysis-of-spatial-pattern_files/figure-html/fig-sim-quadrats-1.png" class="img-fluid figure-img" width="864">
+<img src="04-analysis-of-spatial-pattern_files/figure-html/fig-sim-quadrats-1.png" class="img-fluid figure-img" alt="Two point maps of a field about 70 m by 50 m with 10 m grid lines. In the random panel the points are spread over all grid squares. In the aggregated panel the points are concentrated in a few foci, the largest near x = 28 m and y = 20 m, and many grid squares are empty." width="864">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-sim-quadrats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;4.2: Simulated diseased plants (points) with 10 m × 10 m quadrats (grid lines) for a random pattern (left) and an aggregated pattern around 15 foci (right). Hypothetical data.
@@ -1104,9 +1104,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit_cnt_agg</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-sim-fit-two" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-sim-fit-two" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Grouped bar chart of frequency against number of diseased plants per quadrat, 0 to 28. Observed counts have 12 empty quadrats and a few quadrats with very high counts, up to 28. The negative binomial (labeled aggregated) follows the peak at zero and the long tail; the Poisson (labeled random) expects almost no empty quadrats and a peak near 5.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sim-fit-two-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="04-analysis-of-spatial-pattern_files/figure-html/fig-sim-fit-two-1.png" class="img-fluid figure-img" width="672">
+<img src="04-analysis-of-spatial-pattern_files/figure-html/fig-sim-fit-two-1.png" class="img-fluid figure-img" alt="Grouped bar chart of frequency against number of diseased plants per quadrat, 0 to 28. Observed counts have 12 empty quadrats and a few quadrats with very high counts, up to 28. The negative binomial (labeled aggregated) follows the peak at zero and the long tail; the Poisson (labeled random) expects almost no empty quadrats and a peak near 5." width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-sim-fit-two-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;4.3: Observed frequencies of counts per quadrat in the simulated aggregated field compared with frequencies expected from the Poisson and negative binomial distributions. Hypothetical data.
@@ -1161,9 +1161,9 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Quadrat side length (m)"</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="st">"Index of dispersion ("</span> <span class="op">*</span> <span class="va">I</span><span class="op">[</span><span class="va">D</span><span class="op">]</span> <span class="op">*</span> <span class="st">")"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-quadrat-size" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<div id="fig-quadrat-size" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Line chart of the index of dispersion against quadrat side length (2.5, 5, 10 and 25 m). For the aggregated field the index increases with quadrat size from about 2.3 to about 18.7. For the random field it stays near 1 up to 10 m and is about 2.7 at 25 m.">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-quadrat-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="04-analysis-of-spatial-pattern_files/figure-html/fig-quadrat-size-1.png" class="img-fluid figure-img" width="672">
+<img src="04-analysis-of-spatial-pattern_files/figure-html/fig-quadrat-size-1.png" class="img-fluid figure-img" alt="Line chart of the index of dispersion against quadrat side length (2.5, 5, 10 and 25 m). For the aggregated field the index increases with quadrat size from about 2.3 to about 18.7. For the random field it stays near 1 up to 10 m and is about 2.7 at 25 m." width="672">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-quadrat-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 รูปที่&nbsp;4.4: Index of dispersion (<span class="math inline">\(I_D\)</span>) of the simulated aggregated and random fields counted with square quadrats of different sizes. The dashed line marks <span class="math inline">\(I_D\)</span> = 1 (random). Hypothetical data.
