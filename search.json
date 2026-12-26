@@ -3262,5 +3262,16 @@
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Glossary</span>"
     ]
+  },
+  {
+    "objectID": "appendix-r-versions.html",
+    "href": "appendix-r-versions.html",
+    "title": "ภาคผนวก B — รุ่นของ R และแพ็กเกจ",
+    "section": "",
+    "text": "ติดตั้งแพ็กเกจให้ตรงรุ่น\nผลการวิเคราะห์ในเล่มนี้ได้จาก R 4.6.2 และ Quarto 1.11.9 กับแพ็กเกจตามรุ่นใน ตารางที่ B.1 ถ้าใช้รุ่นอื่น ตัวเลขหรือหน้าตาของกราฟอาจต่างไปบ้าง และฟังก์ชันบางตัวอาจเปลี่ยนชื่อหรืออาร์กิวเมนต์ หากรันโค้ดแล้วได้ผลไม่ตรงกับในเล่ม ให้เทียบรุ่นแพ็กเกจในเครื่องกับตารางนี้ก่อน\nรุ่นของแพ็กเกจทั้งหมด รวมถึงแพ็กเกจที่ถูกเรียกใช้ต่ออีกทอด บันทึกไว้ในไฟล์ renv.lock ใน repository ของเล่มนี้ ผู้อ่านที่ต้องการผลตรงกับในเล่มมากที่สุดให้ดาวน์โหลด repository เปิด R ในโฟลเดอร์นั้น แล้วรันคำสั่งต่อไปนี้\ninstall.packages(\"renv\")\nrenv::activate()   # separate library for this project only\nrenv::restore()    # install the versions listed in renv.lock\nrenv ติดตั้งแพ็กเกจไว้ในไลบรารีเฉพาะของโฟลเดอร์นี้ จึงไม่กระทบแพ็กเกจที่ใช้กับงานอื่นในเครื่อง ครั้งแรกอาจใช้เวลานานเพราะต้องดาวน์โหลดแพ็กเกจจำนวนมาก และถ้าแพ็กเกจรุ่นนั้นไม่มีไฟล์สำเร็จรูปบน CRAN แล้ว R จะสร้างจากซอร์สโค้ด ซึ่งบน Windows ต้องติดตั้ง Rtools ก่อน",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>รุ่นของ R และแพ็กเกจ</span>"
+    ]
   }
 ]
