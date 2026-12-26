@@ -152,20 +152,27 @@ tibble(
 
 หากโรคมีการเกาะกลุ่ม เราจะพบจำนวน **BB joins สูงกว่าที่คาดหมาย** ($Z_{BB} > 1.64$ เมื่อ $Z_{BB}$ คือจำนวน BB joins ที่สังเกตได้ลบค่าคาดหมาย แล้วหารด้วยส่วนเบี่ยงเบนมาตรฐาน ภายใต้สมมติฐานว่าโรคเกิดแบบสุ่ม) และจำนวน BW joins ต่ำกว่าที่คาดหมาย
 
-ฟังก์ชัน `join_count()` ของ `r4pde` ใช้ชื่อตามสถานะต้นพืช คือ **DD** (diseased–diseased) ตรงกับ BB และ **HD** (healthy–diseased) ตรงกับ BW และรายงานเฉพาะสองชนิดนี้
+ฟังก์ชัน `join_count()` ของ `r4pde` ใช้ชื่อตามสถานะต้นพืช คือ **DD** (diseased–diseased) ตรงกับ BB และ **HD** (healthy–diseased) ตรงกับ BW และรายงานเฉพาะสองชนิดนี้ ตัวอย่างต่อไปนี้ใช้แปลงสมมติใน @fig-join-count-demo
 
 ```{r}
-#| label: join-count-demo
+#| label: fig-join-count-demo
+#| fig-cap: "Lattice map of a hypothetical 10 x 10 rice plot with two patches of diseased plants (black) used in the join count test."
 #| fig-alt: "Lattice map of a 10 by 10 field with black cells for diseased plants. The diseased cells form two solid blocks: rows and columns 1 to 4 in one corner, and rows and columns 7 to 9 near the opposite corner. All other cells are healthy."
-# 10 x 10 rice plot with a disease patch in one corner
+#| fig-width: 4.5
+#| fig-height: 4.5
+# hypothetical 10 x 10 rice plot with two disease patches
 field_grid <- matrix(0, nrow = 10, ncol = 10)
 field_grid[1:4, 1:4] <- 1
 field_grid[7:9, 7:9] <- 1
 
 # show the plot map
-image(1:10, 1:10, field_grid, col = c("white", "black"), 
-      xlab = "Column", ylab = "Row", main = "Rice Field Lattice Map")
+par(pty = "s", family = "Google Sans")
+image(1:10, 1:10, t(field_grid), col = c("white", "black"),
+      xlab = "Column", ylab = "Row")
+```
 
+```{r}
+#| label: join-count-test
 # join count test with r4pde
 jc_res <- join_count(field_grid)
 jc_res

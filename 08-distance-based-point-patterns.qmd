@@ -99,6 +99,7 @@ imap(patterns, \(X, nm) tibble(x = X$x, y = X$y, Pattern = nm)) |>
   geom_point(size = 0.8) +
   coord_fixed(expand = FALSE, xlim = c(0, 100), ylim = c(0, 100)) +
   facet_wrap(~Pattern) +
+  theme(panel.spacing.x = unit(1.5, "lines")) +
   labs(x = "x (m)", y = "y (m)")
 ```
 
@@ -343,7 +344,7 @@ imap(bivar, \(X, nm) as_tibble(as.data.frame(X)) |> mutate(Dataset = nm)) |>
   coord_fixed(expand = FALSE, xlim = c(0, 100), ylim = c(0, 100)) +
   facet_wrap(~Dataset) +
   labs(x = "x (m)", y = "y (m)", shape = NULL) +
-  theme(legend.position = "bottom")
+  theme(legend.position = "bottom", panel.spacing.x = unit(1.5, "lines"))
 ```
 
 ใน `spatstat` คำนวณ $g_{12}(r)$ ด้วย `pcfcross()` และกำหนดสมมติฐานว่างเองผ่านอาร์กิวเมนต์ `simulate` ฟังก์ชัน `null_fix1()` ด้านล่างตรึงต้นเป็นโรค ณ เวลาที่ 1 แล้วสุ่มตำแหน่งต้นเป็นโรคใหม่จำนวนเท่าเดิมทั่วแปลง 99 ครั้ง แล้วส่งรายการรูปแบบจำลองให้ `envelope()`

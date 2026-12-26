@@ -463,10 +463,13 @@ q_all <- bind_rows(
   imap(cauchy_runs, \(s, i) s$history |> mutate(Run = paste("Cauchy", i))),
   exp_run$history |> filter(time <= 80) |> mutate(Run = "Exponential")
 )
-pC2 <- ggplot(q_all, aes(time, q95, linetype = Run)) +
+pC2 <- ggplot(q_all, aes(time, q95, linetype = Run, shape = Run)) +
   geom_line() +
+  geom_point(data = filter(q_all, time %% 10 == 0), size = 2) +
+  scale_shape_manual(values = c(16, 2, 0, 4)) +
   scale_y_log10() +
-  labs(x = "Time step", y = "95% quantile radius (log scale)", linetype = NULL)
+  labs(x = "Time step", y = "95% quantile radius (log scale)", linetype = NULL, shape = NULL) +
+  theme(legend.key.width = unit(2.5, "lines"))
 if (requireNamespace("patchwork", quietly = TRUE)) {
   patchwork::wrap_plots(pC1, pC2)
 } else {

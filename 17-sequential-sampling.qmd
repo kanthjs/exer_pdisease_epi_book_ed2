@@ -263,11 +263,16 @@ plans <- bind_rows(
   oc_asn(p_grid, 0.08, 0.12, 0.10, 0.10, n = 15, Ax = 2.5, b = 1.2) |> mutate(Plan = "Plan 2: errors 0.10")
 )
 plot_oc_asn <- function(d, group, pt = NULL) {
-  pA <- ggplot(d, aes(p, OC, linetype = .data[[group]])) + geom_line() +
+  # separate the plans by point shape as well as line type
+  layers <- list(geom_line(aes(linetype = .data[[group]])),
+                 geom_point(aes(shape = .data[[group]]), size = 1.8),
+                 scale_shape_manual(values = c(16, 2, 0, 4)),
+                 theme(legend.key.width = unit(2.5, "lines")))
+  pA <- ggplot(d, aes(p, OC)) + layers +
     {if (!is.null(pt)) geom_vline(xintercept = pt, colour = "grey60", linetype = "dotted")} +
-    labs(x = NULL, y = "Operating characteristic", tag = "A", linetype = NULL)
-  pB <- ggplot(d, aes(p, ASN, linetype = .data[[group]])) + geom_line() +
-    labs(x = "Disease incidence (p)", y = "Average sample number", tag = "B", linetype = NULL)
+    labs(x = NULL, y = "Operating characteristic", tag = "A", linetype = NULL, shape = NULL)
+  pB <- ggplot(d, aes(p, ASN)) + layers +
+    labs(x = "Disease incidence (p)", y = "Average sample number", tag = "B", linetype = NULL, shape = NULL)
   patchwork::wrap_plots(pA, pB, ncol = 1, guides = "collect")
 }
 plot_oc_asn(plans, "Plan", pt = 0.10)

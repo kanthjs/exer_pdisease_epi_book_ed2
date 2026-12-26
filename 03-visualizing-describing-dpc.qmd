@@ -184,6 +184,7 @@ pm_indices
 ggplot(pm_indices, aes(x = irrigation_type, y = audpc, fill = moisture)) +
   geom_boxplot(alpha = 0.8, outlier.shape = NA) +
   geom_point(position = position_jitterdodge(jitter.width = 0.1), size = 2) +
+  scale_x_discrete(labels = scales::label_wrap(9)) +
   labs(
     x = "Irrigation type",
     y = "AUDPC (proportion x days)",
