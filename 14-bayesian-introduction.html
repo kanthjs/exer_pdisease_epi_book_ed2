@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./15-bayesian-methods.html" rel="next">
 <link href="./13-epidemiology-games.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="14&nbsp; Introduction to Bayesian Methods – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="14&nbsp; Introduction to Bayesian Methods – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14-bayesian-introduction.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Introduction to Bayesian Methods</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -616,7 +630,7 @@ window.Quarto = {
   <li><a href="#sec-bayes-ex4" id="toc-sec-bayes-ex4" class="nav-link" data-scroll-target="#sec-bayes-ex4"><span class="header-section-number">14.6</span> แบบฝึกหัดที่ 4: เทียบกับการวิเคราะห์แบบ frequentist</a></li>
   <li><a href="#sec-ch14-exercises" id="toc-sec-ch14-exercises" class="nav-link" data-scroll-target="#sec-ch14-exercises"><span class="header-section-number">14.7</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/14-bayesian-introduction.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/14-bayesian-introduction.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -647,25 +661,25 @@ window.Quarto = {
 <li>เปรียบเทียบผลของ prior ต่าง ๆ และของขนาดข้อมูลต่อ posterior</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="14.1"><h2 data-number="14.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">14.1</span> บทนำ</h2>
-<p>วิธี Bayesian ตั้งอยู่บนปรัชญาที่ต่างจากวิธีสถิติที่เราส่วนใหญ่เรียนมา ซึ่งเรียกว่าวิธี <strong>frequentist</strong> ในมุมมองแบบ Bayesian ปริมาณที่สนใจ (พารามิเตอร์) ไม่ได้คงที่ แต่มีการแจกแจงเสมอ ไม่มีค่า “จริง” ค่าเดียวที่เราพยายามหา มีแต่ชุดของค่าที่เป็นไปได้ซึ่งสรุปด้วยการแจกแจง <span class="citation" data-cites="bolstad2007 mila2011bayesian">(<a href="references.html#ref-bolstad2007" role="doc-biblioref">Bolstad 2007</a>; <a href="references.html#ref-mila2011bayesian" role="doc-biblioref">Mila and Ngugi 2011</a>)</span> เช่น ในการทดลองเทียบพันธุ์ต้านทานหลายพันธุ์ ผลผลิตของแต่ละพันธุ์ถูกมองเป็นการแจกแจง ขณะที่มุมมองแบบ frequentist มองว่าผลผลิตที่สังเกตได้มาจากค่าเฉลี่ยรวม (คงที่) ผลของยีนต้านทาน (คงที่) ผลของบล็อก (คงที่) และความคลาดเคลื่อนที่มีความแปรปรวนค่าหนึ่ง (คงที่) และค่าเฉลี่ยศูนย์ (คงที่)</p>
+<p>วิธี Bayesian ตั้งอยู่บนปรัชญาที่ต่างจากวิธีสถิติที่เราส่วนใหญ่เรียนมา ซึ่งเรียกว่าวิธี <strong>frequentist</strong> ในมุมมองแบบ Bayesian ปริมาณที่สนใจ (พารามิเตอร์) ไม่ได้คงที่ แต่มีการแจกแจงเสมอ ไม่มีค่า “จริง” ค่าเดียวที่เราพยายามหา มีแต่ชุดของค่าที่เป็นไปได้ซึ่งสรุปด้วยการแจกแจง <span class="citation" data-cites="bolstad2007 mila2011bayesian">(<a href="references.html#ref-bolstad2007" role="doc-biblioref">Bolstad 2007</a>; <a href="references.html#ref-mila2011bayesian" role="doc-biblioref">Mila และ Ngugi 2011</a>)</span> เช่น ในการทดลองเทียบพันธุ์ต้านทานหลายพันธุ์ ผลผลิตของแต่ละพันธุ์ถูกมองเป็นการแจกแจง ขณะที่มุมมองแบบ frequentist มองว่าผลผลิตที่สังเกตได้มาจากค่าเฉลี่ยรวม (คงที่) ผลของยีนต้านทาน (คงที่) ผลของบล็อก (คงที่) และความคลาดเคลื่อนที่มีความแปรปรวนค่าหนึ่ง (คงที่) และค่าเฉลี่ยศูนย์ (คงที่)</p>
 <div class="no-row-height column-margin column-container"><div id="ref-sutton2001" class="csl-entry" role="listitem">
-Sutton, A. J., and K. R. Abrams. 2001. <span>“<span>Bayesian</span> Methods in Meta-Analysis and Evidence Synthesis.”</span> <em>Statistical Methods in Medical Research</em> 10 (4): 277–303. <a href="https://doi.org/10.1191/096228001678227794">https://doi.org/10.1191/096228001678227794</a>.
-</div></div><p>การวิเคราะห์แบบ Bayesian ยังไม่ได้มองข้อมูลจากการทดลองแยกเดี่ยว แต่รวมเข้ากับสิ่งที่รู้มาก่อน ข้อนี้เคยเป็นประเด็นถกเถียงรุนแรง เพราะไม่ชัดเสมอว่าข้อมูลที่รู้มาก่อนคืออะไรและรู้ดีแค่ไหน <span class="citation" data-cites="sutton2001">(<a href="references.html#ref-sutton2001" role="doc-biblioref">Sutton and Abrams 2001</a>)</span> ข้อมูลที่รู้มาก่อนเรียกว่า <strong>prior distribution</strong> เมื่อรวมกับข้อมูลจะได้ <strong>posterior distribution</strong> ตามทฤษฎีบทของ Bayes</p>
+Sutton, A. J., และ K. R. Abrams. 2001. <span>“<span>Bayesian</span> Methods in Meta-Analysis and Evidence Synthesis”</span>. <em>Statistical Methods in Medical Research</em> 10 (4): 277–303. <a href="https://doi.org/10.1191/096228001678227794">https://doi.org/10.1191/096228001678227794</a>.
+</div></div><p>การวิเคราะห์แบบ Bayesian ยังไม่ได้มองข้อมูลจากการทดลองแยกเดี่ยว แต่รวมเข้ากับสิ่งที่รู้มาก่อน ข้อนี้เคยเป็นประเด็นถกเถียงรุนแรง เพราะไม่ชัดเสมอว่าข้อมูลที่รู้มาก่อนคืออะไรและรู้ดีแค่ไหน <span class="citation" data-cites="sutton2001">(<a href="references.html#ref-sutton2001" role="doc-biblioref">Sutton และ Abrams 2001</a>)</span> ข้อมูลที่รู้มาก่อนเรียกว่า <strong>prior distribution</strong> เมื่อรวมกับข้อมูลจะได้ <strong>posterior distribution</strong> ตามทฤษฎีบทของ Bayes</p>
 <p><span id="eq-bayes"><span class="math display">\[
 p(\theta \mid y) = \frac{p(y \mid \theta)\,p(\theta)}{p(y)} \;\propto\; p(y \mid \theta)\,p(\theta)
 \tag{14.1}\]</span></span></p>
 <p>เมื่อ <span class="math inline">\(\theta\)</span> คือพารามิเตอร์ <span class="math inline">\(y\)</span> คือข้อมูล <span class="math inline">\(p(\theta)\)</span> คือ prior <span class="math inline">\(p(y \mid \theta)\)</span> คือ likelihood และ <span class="math inline">\(p(\theta \mid y)\)</span> คือ posterior</p>
-<p>ผลของการทดลองจึงตีความต่างกัน การวิเคราะห์แบบ frequentist ให้ค่าประมาณแบบจุดและตัววัดความไม่แน่นอน เช่น confidence interval ส่วนการวิเคราะห์แบบ Bayesian ให้ posterior distribution ของพารามิเตอร์ ซึ่งมักสรุปด้วย <strong>credibility interval</strong> (ช่วงความน่าเชื่อ) การตีความสองช่วงนี้ต่างกันโดยสิ้นเชิง <span class="citation" data-cites="gelman1995 mila2011bayesian">(<a href="references.html#ref-gelman1995" role="doc-biblioref">Gelman et al. 1995</a>; <a href="references.html#ref-mila2011bayesian" role="doc-biblioref">Mila and Ngugi 2011</a>)</span> credibility interval 95% ที่เป็น 0.15–0.45 แปลว่าพื้นที่ใต้ posterior 95% อยู่ในช่วงนี้ ซึ่งบางครั้งเรียกว่า “Bayesian confidence interval” แต่ไม่ควรสับสนกับ confidence interval แบบ frequentist</p>
+<p>ผลของการทดลองจึงตีความต่างกัน การวิเคราะห์แบบ frequentist ให้ค่าประมาณแบบจุดและตัววัดความไม่แน่นอน เช่น confidence interval ส่วนการวิเคราะห์แบบ Bayesian ให้ posterior distribution ของพารามิเตอร์ ซึ่งมักสรุปด้วย <strong>credibility interval</strong> (ช่วงความน่าเชื่อ) การตีความสองช่วงนี้ต่างกันโดยสิ้นเชิง <span class="citation" data-cites="gelman1995 mila2011bayesian">(<a href="references.html#ref-gelman1995" role="doc-biblioref">Gelman และคณะ 1995</a>; <a href="references.html#ref-mila2011bayesian" role="doc-biblioref">Mila และ Ngugi 2011</a>)</span> credibility interval 95% ที่เป็น 0.15–0.45 แปลว่าพื้นที่ใต้ posterior 95% อยู่ในช่วงนี้ ซึ่งบางครั้งเรียกว่า “Bayesian confidence interval” แต่ไม่ควรสับสนกับ confidence interval แบบ frequentist</p>
 <div class="no-row-height column-margin column-container"></div><p>ปัญหาง่าย ๆ บางอย่าง เช่น ผลของ sensitivity และ specificity ของตัวทำนาย คำนวณแบบ Bayesian ได้ด้วยมือ แต่ปัญหาที่ซับซ้อนกว่าต้องใช้วิธีเชิงตัวเลข ปัญหาเหล่านี้เขียนได้เป็นชุดของตัวแปรสุ่มกับความน่าจะเป็นแบบมีเงื่อนไขระหว่างกัน (Bayesian network) เมื่อกำหนดเครือข่ายนี้แล้ว จะประมาณการแจกแจงร่วมของพารามิเตอร์ด้วย MCMC ซึ่งมักใช้ Metropolis–Hastings algorithm หรือกรณีเฉพาะอย่างหนึ่งคือ <strong>Gibbs sampling</strong></p>
 <p>Gibbs sampling เป็นกระบวนการวนซ้ำ ใช้ค่าปัจจุบันของพารามิเตอร์สุ่มค่าถัดไปของพารามิเตอร์ทีละตัวจากการแจกแจงแบบมีเงื่อนไข ทำซ้ำหลายพันครั้ง แล้วใช้ชุดค่าที่ได้บรรยายการแจกแจงของพารามิเตอร์ วิธีนี้ต้องมีค่าเริ่มต้น ซึ่งมีผลต่อค่าช่วงแรก จึงมักตัดค่าช่วงแรกทิ้ง เรียกว่า <strong>burn-in</strong> การจำลองจากค่าเริ่มต้นชุดเดียวเรียกว่า chain เดียว ถ้าจำลองหลาย chain จากค่าเริ่มต้นต่างกัน จะคำนวณค่าสถิติช่วยตัดสินการลู่เข้าได้</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="sec-bayes-model" class="level2 page-columns page-full" data-number="14.2"><h2 data-number="14.2" class="anchored" data-anchor-id="sec-bayes-model">
 <span class="header-section-number">14.2</span> ข้อมูลและโมเดล</h2>
-<p>ข้อมูลเป็น severity (ความรุนแรงของโรค) ของโรคใบไหม้ (late blight, <em>Phytophthora infestans</em>) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) <span class="citation" data-cites="vanderplank1963">(<a href="references.html#ref-vanderplank1963" role="doc-biblioref">Vanderplank 1963</a>)</span></p>
+<p>ข้อมูลเป็น severity (ความรุนแรงของโรค) ของโรคใบไหม้ (late blight, <em>Phytophthora infestans</em>) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>หัวข้อ 2.5</span></a>) <span class="citation" data-cites="vanderplank1963">(<a href="references.html#ref-vanderplank1963" role="doc-biblioref">Vanderplank 1963</a>)</span></p>
 <div class="no-row-height column-margin column-container"><div id="ref-vanderplank1963" class="csl-entry" role="listitem">
 Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academic Press.
 </div></div><div class="cell">
@@ -678,7 +692,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span>  <span class="va">blight</span>,</span>
 <span>  digits <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Julian day"</span>, <span class="st">"Severity (%)"</span>, <span class="st">"logit(severity)"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-blight-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-blight-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;14.1: Disease severity (percent) on six assessment dates (Julian day) and its logit transformation.
@@ -796,7 +810,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span>    <span class="va">out</span><span class="op">[</span><span class="va">k</span>, <span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">alpha</span>, <span class="va">beta</span>, <span class="va">tau</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>iter <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html">row_number</a></span><span class="op">(</span><span class="op">)</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section></section><section id="sec-bayes-ex1" class="level2 page-columns page-full" data-number="14.3"><h2 data-number="14.3" class="anchored" data-anchor-id="sec-bayes-ex1">
 <span class="header-section-number">14.3</span> แบบฝึกหัดที่ 1: เส้นทางของ chain และการลู่เข้า</h2>
@@ -821,7 +835,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span>    <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span></span>
 <span>        digits <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>        col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Iterations"</span>, <span class="st">"Mean alpha"</span>, <span class="st">"Mean app_inf"</span>, <span class="st">"Mean tau"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>    <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-one-chain" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-one-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;14.2: Posterior means of the parameters after increasing numbers of MCMC iterations (single chain).
@@ -933,7 +947,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">iter</span>, <span class="va">value</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">name</span>, ncol <span class="op">=</span> <span class="fl">1</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Iteration"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Iteration"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-trace-one" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-trace-one-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -964,7 +978,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span>  <span class="st">"app_inf"</span>,</span>
 <span>  <span class="st">"tau"</span></span>
 <span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">ess</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">ess</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  alpha app_inf     tau 
       6       6     114 </code></pre>
@@ -975,7 +989,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">lag</span>, yend <span class="op">=</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">parameter</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Lag"</span>, y <span class="op">=</span> <span class="st">"Autocorrelation"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Lag"</span>, y <span class="op">=</span> <span class="st">"Autocorrelation"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-acf" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-acf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1002,7 +1016,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span>  <span class="va">chain_c</span>,</span>
 <span>  <span class="va">iter</span> <span class="op">&gt;</span> <span class="fl">2000</span></span>
 <span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"alpha"</span>, <span class="st">"app_inf"</span>, <span class="st">"tau"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span>original <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">ess</span><span class="op">)</span>, centred <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">ess_c</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span>original <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">ess</span><span class="op">)</span>, centred <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">ess_c</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         alpha app_inf  tau
 original     6       6  114
@@ -1025,7 +1039,7 @@ centred   2790    2798 1580</code></pre>
 <span>    init <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">100</span>, beta <span class="op">=</span> <span class="fl">10</span>, tau <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>chain <span class="op">=</span> <span class="st">"Chain 2"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">chains</span> <span class="op">|&gt;</span></span>
@@ -1035,7 +1049,7 @@ centred   2790    2798 1580</code></pre>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">iter</span>, <span class="va">value</span>, linetype <span class="op">=</span> <span class="va">chain</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">name</span>, ncol <span class="op">=</span> <span class="fl">1</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Iteration"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Iteration"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-two-chains" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-two-chains-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1047,7 +1061,7 @@ centred   2790    2798 1580</code></pre>
 </div>
 </div>
 </div>
-<p><strong>Gelman–Rubin statistic</strong> (<span class="math inline">\(\hat{R}\)</span>) เทียบความแปรปรวนระหว่าง chain กับความแปรปรวนภายใน chain <span class="citation" data-cites="gelman1992">(<a href="references.html#ref-gelman1992" role="doc-biblioref">Gelman and Rubin 1992</a>)</span> ถ้า chain ทั้งหมดลู่เข้าสู่การแจกแจงเดียวกัน ความแปรปรวนสองแบบควรใกล้กัน และ <span class="math inline">\(\hat{R}\)</span> ใกล้ 1 ค่าที่ต่ำกว่าราว 1.1 (เกณฑ์ที่เข้มกว่าใช้ 1.01) ถือว่าลู่เข้าแล้ว OpenBUGS แสดงค่านี้เป็นกราฟ “bgr diag” ใน R คำนวณด้วย <code><a href="https://rdrr.io/pkg/coda/man/gelman.diag.html">coda::gelman.diag()</a></code> และดูการเปลี่ยนตามจำนวนรอบด้วย <code><a href="https://rdrr.io/pkg/coda/man/gelman.plot.html">coda::gelman.plot()</a></code></p>
+<p><strong>Gelman–Rubin statistic</strong> (<span class="math inline">\(\hat{R}\)</span>) เทียบความแปรปรวนระหว่าง chain กับความแปรปรวนภายใน chain <span class="citation" data-cites="gelman1992">(<a href="references.html#ref-gelman1992" role="doc-biblioref">Gelman และ Rubin 1992</a>)</span> ถ้า chain ทั้งหมดลู่เข้าสู่การแจกแจงเดียวกัน ความแปรปรวนสองแบบควรใกล้กัน และ <span class="math inline">\(\hat{R}\)</span> ใกล้ 1 ค่าที่ต่ำกว่าราว 1.1 (เกณฑ์ที่เข้มกว่าใช้ 1.01) ถือว่าลู่เข้าแล้ว OpenBUGS แสดงค่านี้เป็นกราฟ “bgr diag” ใน R คำนวณด้วย <code><a href="https://rdrr.io/pkg/coda/man/gelman.diag.html">coda::gelman.diag()</a></code> และดูการเปลี่ยนตามจำนวนรอบด้วย <code><a href="https://rdrr.io/pkg/coda/man/gelman.plot.html">coda::gelman.plot()</a></code></p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">to_mcmc_list</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">d</span>, <span class="va">from</span> <span class="op">=</span> <span class="fl">1</span>, <span class="va">to</span> <span class="op">=</span> <span class="cn">Inf</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">d</span> <span class="op">|&gt;</span></span>
@@ -1069,7 +1083,7 @@ centred   2790    2798 1580</code></pre>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>iterations <span class="op">=</span> <span class="va">n</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">rhat_by_n</span>, digits <span class="op">=</span> <span class="fl">3</span>, caption <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">rhat_by_n</span>, digits <span class="op">=</span> <span class="fl">3</span>, caption <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-gelman-rubin" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gelman-rubin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;14.3: Gelman-Rubin potential scale reduction factor against the number of iterations.
@@ -1141,7 +1155,7 @@ centred   2790    2798 1580</code></pre>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>iterations <span class="op">=</span> <span class="va">n</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">rhat_c</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">rhat_c</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-gelman-rubin-centred" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gelman-rubin-centred-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;14.4: Gelman-Rubin potential scale reduction factor against the number of iterations after centring the predictor.
@@ -1217,7 +1231,7 @@ centred   2790    2798 1580</code></pre>
 <span>    <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-after-burnin" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-after-burnin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;14.5: Posterior summaries of the apparent infection rate after a burn-in of 2,000 iterations, using increasing numbers of retained iterations (single chain).
@@ -1331,7 +1345,7 @@ centred   2790    2798 1580</code></pre>
 <span>    <span class="st">"11 points, prior N(0.45, prec 400)"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Scenario <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">Scenario</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Scenario <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">Scenario</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">priors</span> <span class="op">|&gt;</span></span>
@@ -1343,7 +1357,7 @@ centred   2790    2798 1580</code></pre>
 <span>    median <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">app_inf</span><span class="op">)</span>,</span>
 <span>    `97.5%` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">app_inf</span>, <span class="fl">0.975</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-priors" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-priors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;14.6: Posterior mean, standard deviation, median and 95% credibility interval of the apparent infection rate (per day) under different priors and data sizes (burn-in 2,000, 5,000 retained iterations).
@@ -1425,7 +1439,7 @@ centred   2790    2798 1580</code></pre>
 <span>    y <span class="op">=</span> <span class="st">"Posterior density"</span>,</span>
 <span>    linetype <span class="op">=</span> <span class="cn">NULL</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guides.html">guides</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guide_legend.html">guide_legend</a></span><span class="op">(</span>ncol <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guides.html">guides</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guide_legend.html">guide_legend</a></span><span class="op">(</span>ncol <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-priors" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-priors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1471,7 +1485,7 @@ centred   2790    2798 1580</code></pre>
 <span>      <span class="st">"95% lower"</span>,</span>
 <span>      <span class="st">"95% upper"</span></span>
 <span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-frequentist" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-frequentist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;14.7: Frequentist and Bayesian (flat prior) estimates of the apparent infection rate.
@@ -1516,7 +1530,7 @@ centred   2790    2798 1580</code></pre>
 </div>
 <p>ค่าประมาณแบบจุดของสองวิธีเกือบเท่ากัน เพราะ prior แทบไม่มีข้อมูล posterior จึงถูกกำหนดโดย likelihood ซึ่งเป็นสิ่งเดียวกับที่ least squares ใช้ (ภายใต้ความคลาดเคลื่อนแบบ normal) ช่วงทั้งสองก็แทบเท่ากัน แต่ posterior SD (0.037) กว้างกว่า standard error (0.026) ราว <span class="math inline">\(\sqrt{2}\)</span> เท่า เหตุผลคือภายใต้ flat prior posterior ของความชันมีรูปใกล้ t-distribution ที่ degrees of freedom <span class="math inline">\(\nu = n - 2 = 4\)</span> ซึ่งมี scale เท่ากับ standard error แต่หางหนา ส่วนเบี่ยงเบนมาตรฐานของ t-distribution คือ scale คูณ <span class="math inline">\(\sqrt{\nu/(\nu - 2)} = \sqrt{2}\)</span> ส่วน confidence interval แบบ frequentist ก็ใช้ t-distribution ที่ 4 degrees of freedom เช่นกัน ช่วงทั้งสองจึงตรงกัน ข้อนี้เตือนว่าเมื่อข้อมูลน้อย posterior SD กับ standard error เทียบกันตรง ๆ ไม่ได้ ให้เทียบช่วงแทน</p>
 <p>ตัวเลขใกล้กัน แต่ความหมายต่างกัน confidence interval 95% แปลว่า ถ้าทดลองซ้ำหลายครั้งภายใต้สภาพเดิมทุกประการ แล้วสร้างช่วงด้วยวิธีเดียวกัน ช่วง 95% ของทั้งหมดจะครอบค่า apparent infection rate จริง ส่วน credibility interval 95% แปลว่า มีโอกาส 95% ที่ apparent infection rate อยู่ในช่วงนี้ เมื่อพิจารณาจากข้อมูลและ prior ข้อความแบบหลังคือสิ่งที่คนส่วนใหญ่อยากพูดถึงช่วงความเชื่อมั่น แต่ใช้ได้กับ credibility interval เท่านั้น</p>
-<p>ข้อสังเกตอีกข้อคือ ข้อมูลชุดนี้มีจุดที่ระดับโรคสูงมาก (96.9% และ 99.1%) ซึ่งบนสเกล logit ไวต่อความคลาดเคลื่อนเล็กน้อยของการประเมิน การสมมติว่าความคลาดเคลื่อนบนสเกล logit มีความแปรปรวนเท่ากันทุกจุดจึงอาจไม่เป็นจริง ข้อนี้เป็นปัญหาของโมเดล ไม่ใช่ของวิธี Bayesian หรือ frequentist และเป็นเหตุผลหนึ่งที่ <a href="03-visualizing-describing-dpc.html" class="quarto-xref"><span>Chapter 3</span></a> แนะนำให้ฟิตโมเดลไม่เชิงเส้นบนสเกลเดิม</p>
+<p>ข้อสังเกตอีกข้อคือ ข้อมูลชุดนี้มีจุดที่ระดับโรคสูงมาก (96.9% และ 99.1%) ซึ่งบนสเกล logit ไวต่อความคลาดเคลื่อนเล็กน้อยของการประเมิน การสมมติว่าความคลาดเคลื่อนบนสเกล logit มีความแปรปรวนเท่ากันทุกจุดจึงอาจไม่เป็นจริง ข้อนี้เป็นปัญหาของโมเดล ไม่ใช่ของวิธี Bayesian หรือ frequentist และเป็นเหตุผลหนึ่งที่ <a href="03-visualizing-describing-dpc.html" class="quarto-xref"><span>บทที่ 3</span></a> แนะนำให้ฟิตโมเดลไม่เชิงเส้นบนสเกลเดิม</p>
 <hr></section><section id="sec-ch14-exercises" class="level2" data-number="14.7"><h2 data-number="14.7" class="anchored" data-anchor-id="sec-ch14-exercises">
 <span class="header-section-number">14.7</span> แบบฝึกหัดท้ายบท</h2>
 <p><strong>แบบฝึกหัดที่ 1</strong></p>
@@ -1549,17 +1563,17 @@ centred   2790    2798 1580</code></pre>
 </li>
 <li><p><strong>(ขั้นสูง)</strong> ถ้ามี <code>brms</code> ฟิตโมเดลเดียวกันด้วย <code>brm(ldisease ~ julian_day, data = blight, prior = prior(normal(0.3, 0.25), class = "b"))</code> แล้วเทียบ posterior กับ Gibbs sampler ของเรา สังเกตว่า <code>brms</code> กำหนด prior ด้วยส่วนเบี่ยงเบนมาตรฐาน ไม่ใช่ precision</p></li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="bolstad2007">Bolstad (<a href="references.html#ref-bolstad2007" role="doc-biblioref">2007</a>)</span> เป็นตำราเบื้องต้นของสถิติแบบ Bayesian ที่อ่านง่าย <span class="citation" data-cites="gelman1995">Gelman et al. (<a href="references.html#ref-gelman1995" role="doc-biblioref">1995</a>)</span> เป็นตำราหลักที่ละเอียดกว่า <span class="citation" data-cites="gelman1992">Gelman and Rubin (<a href="references.html#ref-gelman1992" role="doc-biblioref">1992</a>)</span> อธิบายการวินิจฉัยการลู่เข้าด้วยหลาย chain ส่วน <span class="citation" data-cites="mila2011bayesian">Mila and Ngugi (<a href="references.html#ref-mila2011bayesian" role="doc-biblioref">2011</a>)</span> แสดงการใช้วิธี Bayesian ใน meta-analysis ของงานโรคพืช ซึ่งต่อยอดในบทถัดไป</p>
+<p><span class="citation" data-cites="bolstad2007">Bolstad (<a href="references.html#ref-bolstad2007" role="doc-biblioref">2007</a>)</span> เป็นตำราเบื้องต้นของสถิติแบบ Bayesian ที่อ่านง่าย <span class="citation" data-cites="gelman1995">Gelman และคณะ (<a href="references.html#ref-gelman1995" role="doc-biblioref">1995</a>)</span> เป็นตำราหลักที่ละเอียดกว่า <span class="citation" data-cites="gelman1992">Gelman และ Rubin (<a href="references.html#ref-gelman1992" role="doc-biblioref">1992</a>)</span> อธิบายการวินิจฉัยการลู่เข้าด้วยหลาย chain ส่วน <span class="citation" data-cites="mila2011bayesian">Mila และ Ngugi (<a href="references.html#ref-mila2011bayesian" role="doc-biblioref">2011</a>)</span> แสดงการใช้วิธี Bayesian ใน meta-analysis ของงานโรคพืช ซึ่งต่อยอดในบทถัดไป</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-bolstad2007" class="csl-entry" role="listitem">
-Bolstad, William M. 2007. <em>Introduction to Bayesian Statistics</em>. 2nd ed. John Wiley &amp; Sons.
+Bolstad, William M. 2007. <em>Introduction to Bayesian Statistics</em>. 2 พิมพ์ครั้งที่. John Wiley &amp; Sons.
 </div><div id="ref-gelman1995" class="csl-entry" role="listitem">
-Gelman, Andrew, John B. Carlin, Hal S. Stern, and Donald B. Rubin. 1995. <em>Bayesian Data Analysis</em>. Chapman &amp; Hall.
+Gelman, Andrew, John B. Carlin, Hal S. Stern, และ Donald B. Rubin. 1995. <em>Bayesian Data Analysis</em>. Chapman &amp; Hall.
 </div><div id="ref-gelman1992" class="csl-entry" role="listitem">
-Gelman, Andrew, and Donald B. Rubin. 1992. <span>“Inference from Iterative Simulation Using Multiple Sequences.”</span> <em>Statistical Science</em> 7 (4): 457–72. <a href="https://doi.org/10.1214/ss/1177011136">https://doi.org/10.1214/ss/1177011136</a>.
+Gelman, Andrew, และ Donald B. Rubin. 1992. <span>“Inference from Iterative Simulation Using Multiple Sequences”</span>. <em>Statistical Science</em> 7 (4): 457–72. <a href="https://doi.org/10.1214/ss/1177011136">https://doi.org/10.1214/ss/1177011136</a>.
 </div><div id="ref-mila2011bayesian" class="csl-entry" role="listitem">
-Mila, A. L., and H. K. Ngugi. 2011. <span>“A <span>Bayesian</span> Approach to Meta-Analysis of Plant Pathology Studies.”</span> <em>Phytopathology</em> 101 (1): 42–51. <a href="https://doi.org/10.1094/PHYTO-03-10-0070">https://doi.org/10.1094/PHYTO-03-10-0070</a>.
+Mila, A. L., และ H. K. Ngugi. 2011. <span>“A <span>Bayesian</span> Approach to Meta-Analysis of Plant Pathology Studies”</span>. <em>Phytopathology</em> 101 (1): 42–51. <a href="https://doi.org/10.1094/PHYTO-03-10-0070">https://doi.org/10.1094/PHYTO-03-10-0070</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1571,7 +1585,7 @@ Mila, A. L., and H. K. Ngugi. 2011. <span>“A <span>Bayesian</span> Approach to
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1604,7 +1618,7 @@ Mila, A. L., and H. K. Ngugi. 2011. <span>“A <span>Bayesian</span> Approach to
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1634,12 +1648,12 @@ Mila, A. L., and H. K. Ngugi. 2011. <span>“A <span>Bayesian</span> Approach to
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1682,7 +1696,7 @@ Mila, A. L., and H. K. Ngugi. 2011. <span>“A <span>Bayesian</span> Approach to
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -2101,7 +2115,7 @@ Mila, A. L., and H. K. Ngugi. 2011. <span>“A <span>Bayesian</span> Approach to
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/14-bayesian-introduction.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/14-bayesian-introduction.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

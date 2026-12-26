@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./24-disease-severity-assessment.html" rel="next">
 <link href="./22-natural-plant-populations.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="22&nbsp; Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="22&nbsp; Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./23-pathogen-induced-mortality.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -614,7 +628,7 @@ window.Quarto = {
   <li><a href="#sec-outbreak-mortality" id="toc-sec-outbreak-mortality" class="nav-link" data-scroll-target="#sec-outbreak-mortality"><span class="header-section-number">22.5</span> การตายจากเชื้อในระบบที่ระบาดเป็นรอบ</a></li>
   <li><a href="#sec-ch23-exercises" id="toc-sec-ch23-exercises" class="nav-link" data-scroll-target="#sec-ch23-exercises"><span class="header-section-number">22.6</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/23-pathogen-induced-mortality.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/23-pathogen-induced-mortality.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -646,22 +660,22 @@ window.Quarto = {
 <li>วิเคราะห์ผลของการแลกเปลี่ยน (trade-off) ระหว่างความสามารถในการแพร่เชื้อกับการทำให้พืชตาย</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="22.1"><h2 data-number="22.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">22.1</span> บทนำ</h2>
-<p>ผลของเชื้อสาเหตุโรคต่อพืชมักแสดงออกเป็นการลดชีวมวล การลดการเจริญเติบโต หรือการเพิ่มอัตราการตาย ตัวอย่างที่ศึกษาละเอียดคือราสนิม <em>Puccinia lagenophorae</em> บนวัชพืช groundsel (<em>Senecio vulgaris</em>) ซึ่งยับยั้งการขยายของใบ ลดการสังเคราะห์แสงและน้ำหนักแห้ง ทำให้พืชเปราะบางต่ออากาศหนาวในฤดูหนาว และทำให้ต้นที่เป็นโรคแก่เร็วกว่าปกติ (senescence) ในฤดูร้อน <span class="citation" data-cites="paul1986 paul1987">(<a href="references.html#ref-paul1986" role="doc-biblioref">Paul and Ayres 1986</a>, <a href="references.html#ref-paul1987" role="doc-biblioref">1987</a>)</span> เชื้อยังเพิ่มการคายน้ำได้เมื่อแผลทำให้คิวทิเคิลของใบและลำต้นฉีกขาด ในวรรณกรรมระบาดวิทยาของสัตว์และมนุษย์ การตายที่เกิดจากเชื้อบางครั้งเรียกว่า “virulence” แต่บทนี้เลี่ยงคำนั้น เพราะในโรคพืช virulence มีความหมายต่างออกไป</p>
+<p>ผลของเชื้อสาเหตุโรคต่อพืชมักแสดงออกเป็นการลดชีวมวล การลดการเจริญเติบโต หรือการเพิ่มอัตราการตาย ตัวอย่างที่ศึกษาละเอียดคือราสนิม <em>Puccinia lagenophorae</em> บนวัชพืช groundsel (<em>Senecio vulgaris</em>) ซึ่งยับยั้งการขยายของใบ ลดการสังเคราะห์แสงและน้ำหนักแห้ง ทำให้พืชเปราะบางต่ออากาศหนาวในฤดูหนาว และทำให้ต้นที่เป็นโรคแก่เร็วกว่าปกติ (senescence) ในฤดูร้อน <span class="citation" data-cites="paul1986 paul1987">(<a href="references.html#ref-paul1986" role="doc-biblioref">Paul และ Ayres 1986</a>, <a href="references.html#ref-paul1987" role="doc-biblioref">1987</a>)</span> เชื้อยังเพิ่มการคายน้ำได้เมื่อแผลทำให้คิวทิเคิลของใบและลำต้นฉีกขาด ในวรรณกรรมระบาดวิทยาของสัตว์และมนุษย์ การตายที่เกิดจากเชื้อบางครั้งเรียกว่า “virulence” แต่บทนี้เลี่ยงคำนั้น เพราะในโรคพืช virulence มีความหมายต่างออกไป</p>
 <div class="no-row-height column-margin column-container"><div id="ref-paul1986" class="csl-entry" role="listitem">
-Paul, N. D., and P. G. Ayres. 1986. <span>“The Effects of Infection by Rust (<em>Puccinia <span class="nocase">lagenophorae</span></em> <span>Cooke</span>) on the Growth of Groundsel (<em>Senecio <span class="nocase">vulgaris</span></em> <span>L.</span>) Cultivated Under a Range of Nutrient Concentrations.”</span> <em>Annals of Botany</em> 58: 321–31. <a href="https://doi.org/10.1093/oxfordjournals.aob.a087210">https://doi.org/10.1093/oxfordjournals.aob.a087210</a>.
-</div></div><p>การทดลองทุ่งหญ้า Park Grass ที่ Rothamsted Research ประเทศอังกฤษ เริ่มตั้งแต่ ค.ศ. 1856 และใช้ติดตามการเปลี่ยนแปลงของประชากรและชุมชนพืชมายาวนาน <span class="citation" data-cites="silvertown2006">(<a href="references.html#ref-silvertown2006" role="doc-biblioref">Silvertown et al. 2006</a>)</span> ประชากรพืชสองปี <em>Tragopogon pratensis</em> ในแปลงทดลองนี้มีรูปแบบการระบาด (outbreak pattern) คือเพิ่มขึ้นอย่างรวดเร็วแล้วลดลง และมีผู้ตั้งสมมติฐานว่าสาเหตุคือราสนิมแบบระบบ <em>Puccinia hysterium</em> การสังเกตที่ยังไม่ได้ตีพิมพ์ของ G. Edwards ตลอด 11 ปีพบว่าขนาดประชากรพืชตามหลัง incidence ของโรคราว 2 ปี <span class="citation" data-cites="salama2015">(<a href="references.html#ref-salama2015" role="doc-biblioref">Salama and Jeger 2015</a>)</span></p>
-<p><em>P. hysterium</em> เป็นราสนิมที่ครบวงจรบนพืชชนิดเดียว (autoecious) และไม่มีระยะยูรีดีนิโอสปอร์ (demicyclic) เชื่อว่าถ่ายทอดผ่านเทลิโอสปอร์ โดยเบสิดิโอสปอร์เข้าทำลายต้นปีแรก จากนั้นเชื้อเจริญแบบทั่วต้นอยู่ในส่วนลำต้นใต้ดิน และสร้างเอเชียม (aecium) กับเอซิโอสปอร์บนต้นปีที่สองเมื่อต้นงอกขึ้นมาใหม่ เชื้อนี้ทำให้พืชเป็นหมันบางส่วน (partially sterilizing) <span class="citation" data-cites="salama2010 salama2012">(<a href="references.html#ref-salama2010" role="doc-biblioref">Salama et al. 2010</a>, <a href="references.html#ref-salama2012" role="doc-biblioref">2012</a>)</span></p>
+Paul, N. D., และ P. G. Ayres. 1986. <span>“The Effects of Infection by Rust (<em>Puccinia <span>lagenophorae</span></em> <span>Cooke</span>) on the Growth of Groundsel (<em>Senecio <span>vulgaris</span></em> <span>L.</span>) Cultivated Under a Range of Nutrient Concentrations”</span>. <em>Annals of Botany</em> 58: 321–31. <a href="https://doi.org/10.1093/oxfordjournals.aob.a087210">https://doi.org/10.1093/oxfordjournals.aob.a087210</a>.
+</div></div><p>การทดลองทุ่งหญ้า Park Grass ที่ Rothamsted Research ประเทศอังกฤษ เริ่มตั้งแต่ ค.ศ. 1856 และใช้ติดตามการเปลี่ยนแปลงของประชากรและชุมชนพืชมายาวนาน <span class="citation" data-cites="silvertown2006">(<a href="references.html#ref-silvertown2006" role="doc-biblioref">Silvertown และคณะ 2006</a>)</span> ประชากรพืชสองปี <em>Tragopogon pratensis</em> ในแปลงทดลองนี้มีรูปแบบการระบาด (outbreak pattern) คือเพิ่มขึ้นอย่างรวดเร็วแล้วลดลง และมีผู้ตั้งสมมติฐานว่าสาเหตุคือราสนิมแบบระบบ <em>Puccinia hysterium</em> การสังเกตที่ยังไม่ได้ตีพิมพ์ของ G. Edwards ตลอด 11 ปีพบว่าขนาดประชากรพืชตามหลัง incidence ของโรคราว 2 ปี <span class="citation" data-cites="salama2015">(<a href="references.html#ref-salama2015" role="doc-biblioref">Salama และ Jeger 2015</a>)</span></p>
+<p><em>P. hysterium</em> เป็นราสนิมที่ครบวงจรบนพืชชนิดเดียว (autoecious) และไม่มีระยะยูรีดีนิโอสปอร์ (demicyclic) เชื่อว่าถ่ายทอดผ่านเทลิโอสปอร์ โดยเบสิดิโอสปอร์เข้าทำลายต้นปีแรก จากนั้นเชื้อเจริญแบบทั่วต้นอยู่ในส่วนลำต้นใต้ดิน และสร้างเอเชียม (aecium) กับเอซิโอสปอร์บนต้นปีที่สองเมื่อต้นงอกขึ้นมาใหม่ เชื้อนี้ทำให้พืชเป็นหมันบางส่วน (partially sterilizing) <span class="citation" data-cites="salama2010 salama2012">(<a href="references.html#ref-salama2010" role="doc-biblioref">Salama และคณะ 2010</a>, <a href="references.html#ref-salama2012" role="doc-biblioref">2012</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com">patchwork</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-baseline-model" class="level2 page-columns page-full" data-number="22.2"><h2 data-number="22.2" class="anchored" data-anchor-id="sec-baseline-model">
 <span class="header-section-number">22.2</span> โมเดลที่ไม่มีการตายจากเชื้อ</h2>
 <section id="สมมตฐานและสมการ" class="level3 page-columns page-full" data-number="22.2.1"><h3 data-number="22.2.1" class="anchored" data-anchor-id="สมมตฐานและสมการ">
 <span class="header-section-number">22.2.1</span> สมมติฐานและสมการ</h3>
-<p>โมเดลนี้มาจาก <span class="citation" data-cites="salama2012"><span class="nocase">Salama et al.</span> (<a href="references.html#ref-salama2012" role="doc-biblioref">2012</a>)</span> และตั้งอยู่บนสมมติฐานหลักดังนี้ ระบบปิดไม่มีการอพยพเข้าออก พืชมีชีพจักรสองปี ปีแรกเป็นต้นที่ยังไม่ออกดอก ข้ามฤดูหนาวใต้ดิน แล้วงอกใหม่ ติดเมล็ด และตายในปีที่สอง ไม่มีคลังเมล็ดในดิน (seed bank) และพืชแบ่งตามสถานะโรคเป็น</p>
+<p>โมเดลนี้มาจาก <span class="citation" data-cites="salama2012"><span class="nocase">Salama และคณะ</span> (<a href="references.html#ref-salama2012" role="doc-biblioref">2012</a>)</span> และตั้งอยู่บนสมมติฐานหลักดังนี้ ระบบปิดไม่มีการอพยพเข้าออก พืชมีชีพจักรสองปี ปีแรกเป็นต้นที่ยังไม่ออกดอก ข้ามฤดูหนาวใต้ดิน แล้วงอกใหม่ ติดเมล็ด และตายในปีที่สอง ไม่มีคลังเมล็ดในดิน (seed bank) และพืชแบ่งตามสถานะโรคเป็น</p>
 <div class="no-row-height column-margin column-container"></div><ul>
 <li>
 <span class="math inline">\(S_t\)</span>: ต้นปีแรกที่ปกติและอ่อนแอต่อการติดเชื้อ</li>
@@ -681,7 +695,7 @@ I_{t+1} = (1 - d)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} \right]
 R_{t+1} = (1 - b)(1 - d) \, S_t \left\{ 1 - p \left[ 1 - e^{-c (1 - b) I_t} \right] \right\}
 \tag{22.3}\]</span></span></p>
 <p>สังเกตว่า <span class="math inline">\(S_{t+1}\)</span> ขึ้นกับ <span class="math inline">\(R_t\)</span> แต่ <span class="math inline">\(I_{t+1}\)</span> และ <span class="math inline">\(R_{t+1}\)</span> ขึ้นกับ <span class="math inline">\(S_t\)</span> ประชากรจึงประกอบด้วยสองรุ่นที่สลับกันปีเว้นปี ซึ่งเป็นลักษณะของพืชสองปี</p>
-<p>ฟังก์ชันด้านล่างรวมการตายจากเชื้อทั้งสองแบบไว้แล้ว (<span class="math inline">\(\beta_w\)</span> ภายในฤดู และ <span class="math inline">\(\beta_b\)</span> ระหว่างฤดู ซึ่งอธิบายใน <a href="#sec-within-season-mortality" class="quarto-xref"><span>Section 22.3</span></a> และ <a href="#sec-between-season-mortality" class="quarto-xref"><span>Section 22.4</span></a>) เมื่อ <span class="math inline">\(\beta_w = \beta_b = 0\)</span> จะได้ <a href="#eq-st" class="quarto-xref">สมการ&nbsp;<span>22.1</span></a> ถึง <a href="#eq-rt" class="quarto-xref">สมการ&nbsp;<span>22.3</span></a> ค่าเริ่มต้นของพารามิเตอร์เป็นค่าเดียวกับ procedure 1 ของต้นฉบับ</p>
+<p>ฟังก์ชันด้านล่างรวมการตายจากเชื้อทั้งสองแบบไว้แล้ว (<span class="math inline">\(\beta_w\)</span> ภายในฤดู และ <span class="math inline">\(\beta_b\)</span> ระหว่างฤดู ซึ่งอธิบายใน <a href="#sec-within-season-mortality" class="quarto-xref"><span>หัวข้อ 22.3</span></a> และ <a href="#sec-between-season-mortality" class="quarto-xref"><span>หัวข้อ 22.4</span></a>) เมื่อ <span class="math inline">\(\beta_w = \beta_b = 0\)</span> จะได้ <a href="#eq-st" class="quarto-xref">สมการ&nbsp;<span>22.1</span></a> ถึง <a href="#eq-rt" class="quarto-xref">สมการ&nbsp;<span>22.3</span></a> ค่าเริ่มต้นของพารามิเตอร์เป็นค่าเดียวกับ procedure 1 ของต้นฉบับ</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">simulate_rust_system</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span></span>
 <span>  <span class="va">tmax</span> <span class="op">=</span> <span class="fl">50</span>,</span>
@@ -713,7 +727,7 @@ R_{t+1} = (1 - b)(1 - d) \, S_t \left\{ 1 - p \left[ 1 - e^{-c (1 - b) I_t} \rig
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">Abundance</span>, linetype <span class="op">=</span> <span class="va">Class</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (years)"</span>, y <span class="op">=</span> <span class="st">"Abundance"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="va">title</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="สมดล-การระบาดเปนรอบ-และการลมสลาย" class="level3 page-columns page-full" data-number="22.2.2"><h3 data-number="22.2.2" class="anchored" data-anchor-id="สมดล-การระบาดเปนรอบ-และการลมสลาย">
 <span class="header-section-number">22.2.2</span> สมดุล การระบาดเป็นรอบ และการล่มสลาย</h3>
@@ -748,13 +762,13 @@ R_{t+1} = (1 - b)(1 - d) \, S_t \left\{ 1 - p \left[ 1 - e^{-c (1 - b) I_t} \rig
 <span>  <span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">best_lag</span> <span class="op">&lt;-</span> <span class="va">lag_cor</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_min</a></span><span class="op">(</span><span class="va">r</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">crash_year</span> <span class="op">&lt;-</span> <span class="va">res_crash</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">N</span> <span class="op">&lt;</span> <span class="fl">0.01</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html">pull</a></span><span class="op">(</span><span class="va">time</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">crash_year</span> <span class="op">&lt;-</span> <span class="va">res_crash</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">N</span> <span class="op">&lt;</span> <span class="fl">0.01</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html">pull</a></span><span class="op">(</span><span class="va">time</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="op">(</span><span class="fu">plot_sir</span><span class="op">(</span><span class="va">res_base</span>, <span class="st">"A. Default parameters"</span><span class="op">)</span> <span class="op">/</span></span>
 <span>  <span class="fu">plot_sir</span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">res_outbreak</span>, <span class="va">time</span> <span class="op">&gt;=</span> <span class="fl">100</span>, <span class="va">time</span> <span class="op">&lt;=</span> <span class="fl">200</span><span class="op">)</span>, <span class="st">"B. p = 1"</span><span class="op">)</span> <span class="op">/</span></span>
 <span>  <span class="fu">plot_sir</span><span class="op">(</span><span class="va">res_crash</span>, <span class="st">"C. c = 0.8, p = 1, a = 60, b = d = 0.1, lambda = 0.2"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://patchwork.data-imaginist.com/reference/plot_layout.html">plot_layout</a></span><span class="op">(</span>guides <span class="op">=</span> <span class="st">"collect"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://patchwork.data-imaginist.com/reference/plot_layout.html">plot_layout</a></span><span class="op">(</span>guides <span class="op">=</span> <span class="st">"collect"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-baseline-dynamics" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-baseline-dynamics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -771,14 +785,14 @@ R_{t+1} = (1 - b)(1 - d) \, S_t \left\{ 1 - p \left[ 1 - e^{-c (1 - b) I_t} \rig
 <p>เมื่อทั้งเชื้อและพืชอยู่ในระดับสูง (<a href="#fig-baseline-dynamics" class="quarto-xref">รูปที่&nbsp;<span>22.1</span></a> C) ประชากรพืชขยายตัวเร็วในสองสามปีแรก เชื้อจึงระบาดรุนแรงจนเกือบไม่มีต้นที่ติดเมล็ด และประชากรทั้งหมดล่มสลายภายในปีที่ 6 ผลนี้ชี้ว่าการที่พืชเติบโตดีไม่ได้ช่วยให้ประชากรอยู่รอดเสมอไป ถ้าเชื้อใช้ความหนาแน่นของพืชที่สูงขึ้นแพร่ระบาดได้เร็วกว่า</p>
 </section></section><section id="sec-within-season-mortality" class="level2 page-columns page-full" data-number="22.3"><h2 data-number="22.3" class="anchored" data-anchor-id="sec-within-season-mortality">
 <span class="header-section-number">22.3</span> การตายจากเชื้อภายในฤดู</h2>
-<p>ต้นที่ติดเชื้ออาจตายมากกว่าต้นปกติระหว่างฤดูเจริญเติบโต เช่น เพราะลำเลียงอาหารได้น้อยลงจนแข่งขันกับต้นปกติไม่ได้ ใน <em>S. vulgaris</em> ที่เป็นโรคราสนิม ต้นกล้าที่ติดเชื้อไม่ได้ตายเพิ่มขึ้น แต่ต้นที่โตเต็มที่ตายมากขึ้นและเติบโตช้าลง <span class="citation" data-cites="paul1987">(<a href="references.html#ref-paul1987" role="doc-biblioref">Paul and Ayres 1987</a>)</span> จึงสมมติให้การตายเพิ่ม <span class="math inline">\(\beta_w\)</span> เกิดกับต้นแพร่เชื้อในปีที่สองภายในฤดู ต้นเหล่านี้ตายไปบางส่วนก่อนแพร่เชื้อได้เต็มที่ ความน่าจะเป็นของการติดเชื้อใน <a href="#eq-it" class="quarto-xref">สมการ&nbsp;<span>22.2</span></a> และ <a href="#eq-rt" class="quarto-xref">สมการ&nbsp;<span>22.3</span></a> จึงเปลี่ยนเป็น</p>
+<p>ต้นที่ติดเชื้ออาจตายมากกว่าต้นปกติระหว่างฤดูเจริญเติบโต เช่น เพราะลำเลียงอาหารได้น้อยลงจนแข่งขันกับต้นปกติไม่ได้ ใน <em>S. vulgaris</em> ที่เป็นโรคราสนิม ต้นกล้าที่ติดเชื้อไม่ได้ตายเพิ่มขึ้น แต่ต้นที่โตเต็มที่ตายมากขึ้นและเติบโตช้าลง <span class="citation" data-cites="paul1987">(<a href="references.html#ref-paul1987" role="doc-biblioref">Paul และ Ayres 1987</a>)</span> จึงสมมติให้การตายเพิ่ม <span class="math inline">\(\beta_w\)</span> เกิดกับต้นแพร่เชื้อในปีที่สองภายในฤดู ต้นเหล่านี้ตายไปบางส่วนก่อนแพร่เชื้อได้เต็มที่ ความน่าจะเป็นของการติดเชื้อใน <a href="#eq-it" class="quarto-xref">สมการ&nbsp;<span>22.2</span></a> และ <a href="#eq-rt" class="quarto-xref">สมการ&nbsp;<span>22.3</span></a> จึงเปลี่ยนเป็น</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-inf-term-beta"><span class="math display">\[
 1 - e^{-c (1 - b)(1 - \beta_w) I_t}
 \tag{22.4}\]</span></span></p>
 <p><span class="math inline">\(\beta_w\)</span> จึงอยู่ภายในเลขชี้กำลัง</p>
 </section><section id="sec-between-season-mortality" class="level2 page-columns page-full" data-number="22.4"><h2 data-number="22.4" class="anchored" data-anchor-id="sec-between-season-mortality">
 <span class="header-section-number">22.4</span> การตายจากเชื้อระหว่างฤดู</h2>
-<p><span class="citation" data-cites="frantzen1999">Frantzen and Müller-Schärer (<a href="references.html#ref-frantzen1999" role="doc-biblioref">1999</a>)</span> พบว่า <em>S. vulgaris</em> ที่ติดเชื้อราสนิมปลายฤดูรอดชีวิตข้ามฤดูหนาวได้น้อยลง ทั้งที่ภายในฤดูอาจไม่ตายเพิ่ม ต้นฉบับจึงสมมติว่าต้นที่ติดเชื้อตายเพิ่มขึ้นระหว่างฤดูด้วยสัดส่วน <span class="math inline">\(\beta_b\)</span> ซึ่งอยู่นอกเลขชี้กำลัง</p>
+<p><span class="citation" data-cites="frantzen1999">Frantzen และ Müller-Schärer (<a href="references.html#ref-frantzen1999" role="doc-biblioref">1999</a>)</span> พบว่า <em>S. vulgaris</em> ที่ติดเชื้อราสนิมปลายฤดูรอดชีวิตข้ามฤดูหนาวได้น้อยลง ทั้งที่ภายในฤดูอาจไม่ตายเพิ่ม ต้นฉบับจึงสมมติว่าต้นที่ติดเชื้อตายเพิ่มขึ้นระหว่างฤดูด้วยสัดส่วน <span class="math inline">\(\beta_b\)</span> ซึ่งอยู่นอกเลขชี้กำลัง</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-it-betw"><span class="math display">\[
 I_{t+1} = (1 - d)(1 - \beta_b)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} \right]
 \tag{22.5}\]</span></span></p>
@@ -796,13 +810,13 @@ I_{t+1} = (1 - d)(1 - \beta_b)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} 
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>timing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">timing</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Within season"</span>, <span class="st">"Between seasons"</span>, <span class="st">"Both"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">eq_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">bt</span>, <span class="va">tm</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">mortality_grid</span>, <span class="va">beta</span> <span class="op">==</span> <span class="va">bt</span>, <span class="va">timing</span> <span class="op">==</span> <span class="va">tm</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">eq_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">bt</span>, <span class="va">tm</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">mortality_grid</span>, <span class="va">beta</span> <span class="op">==</span> <span class="va">bt</span>, <span class="va">timing</span> <span class="op">==</span> <span class="va">tm</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mortality_grid</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span>Timing <span class="op">=</span> <span class="va">timing</span>, Beta <span class="op">=</span> <span class="va">beta</span>, <span class="va">S</span>, <span class="va">I</span>, <span class="va">R</span>, <span class="va">N</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="va">Timing</span>, <span class="va">Beta</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-mortality" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mortality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;22.1: Equilibrium abundances (after 200 years) of the default model with pathogen-induced mortality <span class="math inline">\(\beta\)</span> applied within seasons, between seasons, or both.
@@ -905,7 +919,7 @@ I_{t+1} = (1 - d)(1 - \beta_b)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} 
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">Class</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Pathogen-induced mortality (beta)"</span>, y <span class="op">=</span> <span class="st">"Equilibrium abundance"</span>,</span>
-<span>       linetype <span class="op">=</span> <span class="cn">NULL</span>, shape <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>       linetype <span class="op">=</span> <span class="cn">NULL</span>, shape <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-mortality" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-mortality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -930,7 +944,7 @@ I_{t+1} = (1 - d)(1 - \beta_b)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} 
 <span>  <span class="op">}</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">res</span>, names_sep <span class="op">=</span> <span class="st">"_"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">tr_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">cv</span>, <span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">tradeoff_df</span>, <span class="va">c</span> <span class="op">==</span> <span class="va">cv</span>, <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_starts.html">str_starts</a></span><span class="op">(</span><span class="va">model</span>, <span class="va">m</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">tr_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">cv</span>, <span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">tradeoff_df</span>, <span class="va">c</span> <span class="op">==</span> <span class="va">cv</span>, <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_starts.html">str_starts</a></span><span class="op">(</span><span class="va">model</span>, <span class="va">m</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tradeoff_df</span> <span class="op">|&gt;</span></span>
@@ -941,7 +955,7 @@ I_{t+1} = (1 - d)(1 - \beta_b)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} 
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">Variable</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Infection probability (c)"</span>, y <span class="op">=</span> <span class="st">"Equilibrium abundance"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span>, shape <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-tradeoff" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-tradeoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -968,12 +982,12 @@ I_{t+1} = (1 - d)(1 - \beta_b)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} 
 <span>    <span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">time</span> <span class="op">&gt;</span> <span class="fl">100</span><span class="op">)</span></span>
 <span>    <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>`Max I` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">I</span><span class="op">)</span>, `Min I` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">I</span><span class="op">)</span>, `Mean N` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">}</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">summary</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">summary</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">outbreak_summary</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>Beta <span class="op">=</span> <span class="va">beta</span>, Timing <span class="op">=</span> <span class="va">timing</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-outbreak-mortality" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-outbreak-mortality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;22.2: Maximum and minimum numbers of infectious plants and mean total host population (years 101-300) in the outbreak scenario (p = 1) with pathogen-induced mortality <span class="math inline">\(\beta\)</span> applied within seasons, between seasons, or both.
@@ -1071,23 +1085,23 @@ I_{t+1} = (1 - d)(1 - \beta_b)(1 - b) \, p \, S_t \left[ 1 - e^{-c (1 - b) I_t} 
 <li>
 <strong>เปรียบเทียบกับโรคไวรัสของข้าว:</strong> โรคเขียวเตี้ย (rice grassy stunt) และโรคใบหงิก (rice ragged stunt) มีเพลี้ยกระโดดสีน้ำตาลเป็นพาหะ ถ้าต้นข้าวที่ติดเชื้อในระยะกล้าแคระแกร็นและให้ผลผลิตน้อยมาก แต่ต้นที่ติดเชื้อช้าในระยะตั้งท้องยังให้ผลผลิตได้บางส่วน ความแตกต่างนี้เทียบได้กับการตายจากเชื้อภายในฤดูหรือระหว่างฤดูในบทนี้อย่างไร และระบบนาข้าวแตกต่างจากพืชสองปีในธรรมชาติในประเด็นใดบ้าง</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="salama2015">Salama and Jeger (<a href="references.html#ref-salama2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="salama2012"><span class="nocase">Salama et al.</span> (<a href="references.html#ref-salama2012" role="doc-biblioref">2012</a>)</span> นำเสนอโมเดลฉบับเต็มของระบบ <em>T. pratensis</em> กับ <em>P. hysterium</em> <span class="citation" data-cites="salama2010">Salama et al. (<a href="references.html#ref-salama2010" role="doc-biblioref">2010</a>)</span> รายงานผลของเชื้อต่อการสืบพันธุ์ของพืช <span class="citation" data-cites="silvertown2006">Silvertown et al. (<a href="references.html#ref-silvertown2006" role="doc-biblioref">2006</a>)</span> ทบทวนประวัติและการค้นพบสำคัญทางนิเวศวิทยาตลอด 150 ปีของ Park Grass <span class="citation" data-cites="kermack1927">Kermack and McKendrick (<a href="references.html#ref-kermack1927" role="doc-biblioref">1927</a>)</span> เป็นบทความรากฐานของโมเดลแบบช่องในระบาดวิทยา <span class="citation" data-cites="paul1987">Paul and Ayres (<a href="references.html#ref-paul1987" role="doc-biblioref">1987</a>)</span> ศึกษาผลของราสนิมต่อการรอดชีวิตและการสืบพันธุ์ของ groundsel ในแปลง และ <span class="citation" data-cites="frantzen1999">Frantzen and Müller-Schärer (<a href="references.html#ref-frantzen1999" role="doc-biblioref">1999</a>)</span> ศึกษาการข้ามฤดูหนาวของราสนิมในพืชอาศัย</p>
+<p><span class="citation" data-cites="salama2015">Salama และ Jeger (<a href="references.html#ref-salama2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="salama2012"><span class="nocase">Salama และคณะ</span> (<a href="references.html#ref-salama2012" role="doc-biblioref">2012</a>)</span> นำเสนอโมเดลฉบับเต็มของระบบ <em>T. pratensis</em> กับ <em>P. hysterium</em> <span class="citation" data-cites="salama2010">Salama และคณะ (<a href="references.html#ref-salama2010" role="doc-biblioref">2010</a>)</span> รายงานผลของเชื้อต่อการสืบพันธุ์ของพืช <span class="citation" data-cites="silvertown2006">Silvertown และคณะ (<a href="references.html#ref-silvertown2006" role="doc-biblioref">2006</a>)</span> ทบทวนประวัติและการค้นพบสำคัญทางนิเวศวิทยาตลอด 150 ปีของ Park Grass <span class="citation" data-cites="kermack1927">Kermack และ McKendrick (<a href="references.html#ref-kermack1927" role="doc-biblioref">1927</a>)</span> เป็นบทความรากฐานของโมเดลแบบช่องในระบาดวิทยา <span class="citation" data-cites="paul1987">Paul และ Ayres (<a href="references.html#ref-paul1987" role="doc-biblioref">1987</a>)</span> ศึกษาผลของราสนิมต่อการรอดชีวิตและการสืบพันธุ์ของ groundsel ในแปลง และ <span class="citation" data-cites="frantzen1999">Frantzen และ Müller-Schärer (<a href="references.html#ref-frantzen1999" role="doc-biblioref">1999</a>)</span> ศึกษาการข้ามฤดูหนาวของราสนิมในพืชอาศัย</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-salama2015" class="csl-entry" role="listitem">
-Salama, Nabeil K. G., and Michael J. Jeger. 2015. <span>“Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems.”</span> In <em>Exercises in Plant Disease Epidemiology</em>, 2nd ed., edited by K. L. Stevenson and M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.023">https://doi.org/10.1094/9780890544426.023</a>.
+Salama, Nabeil K. G., และ Michael J. Jeger. 2015. <span>“Pathogen-Induced Mortality and Its Role in Natural Plant–Rust Systems”</span>. ใน <em>Exercises in Plant Disease Epidemiology</em>, 2nd พิมพ์ครั้งที่, เรียบเรียงโดย K. L. Stevenson และ M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.023">https://doi.org/10.1094/9780890544426.023</a>.
 </div><div id="ref-salama2012" class="csl-entry" role="listitem">
-<span class="nocase">Salama, Nabeil K. G., Frank van den Bosch, Garry R. Edwards, Matthew S. Heard, and Michael J. Jeger</span>. 2012. <span>“Population Dynamics of a Non-Cultivated Biennial Plant <em>Tragopogon <span class="nocase">pratensis</span></em> <span>L.</span> Infected by the Autoecious Demicyclic Rust Fungus <em>Puccinia <span class="nocase">hysterium</span></em> <span>(Str.) Röhl.</span>”</span> <em>Fungal Ecology</em> 5: 530–42. <a href="https://doi.org/10.1016/j.funeco.2011.12.009">https://doi.org/10.1016/j.funeco.2011.12.009</a>.
+<span class="nocase">Salama, Nabeil K. G., Frank van den Bosch, Garry R. Edwards, Matthew S. Heard, และ Michael J. Jeger</span>. 2012. <span>“Population Dynamics of a Non-Cultivated Biennial Plant <em>Tragopogon <span>pratensis</span></em> <span>L.</span> Infected by the Autoecious Demicyclic Rust Fungus <em>Puccinia <span>hysterium</span></em> <span>(Str.) Röhl.</span>”</span> <em>Fungal Ecology</em> 5: 530–42. <a href="https://doi.org/10.1016/j.funeco.2011.12.009">https://doi.org/10.1016/j.funeco.2011.12.009</a>.
 </div><div id="ref-salama2010" class="csl-entry" role="listitem">
-Salama, Nabeil K. G., Garry R. Edwards, Matthew S. Heard, and Michael J. Jeger. 2010. <span>“The Suppression of Reproduction of <em>Tragopogon <span class="nocase">pratensis</span></em> Infected by the Rust Fungus <em>Puccinia <span class="nocase">hysterium</span></em>.”</span> <em>Fungal Ecology</em> 3: 406–8. <a href="https://doi.org/10.1016/j.funeco.2010.07.001">https://doi.org/10.1016/j.funeco.2010.07.001</a>.
+Salama, Nabeil K. G., Garry R. Edwards, Matthew S. Heard, และ Michael J. Jeger. 2010. <span>“The Suppression of Reproduction of <em>Tragopogon <span>pratensis</span></em> Infected by the Rust Fungus <em>Puccinia <span>hysterium</span></em>”</span>. <em>Fungal Ecology</em> 3: 406–8. <a href="https://doi.org/10.1016/j.funeco.2010.07.001">https://doi.org/10.1016/j.funeco.2010.07.001</a>.
 </div><div id="ref-silvertown2006" class="csl-entry" role="listitem">
-Silvertown, Jonathan, Paul Poulton, Edward Johnston, Garry Edwards, Matthew Heard, and Pamela M. Biss. 2006. <span>“The Park Grass Experiment 1856–2006: Its Contribution to Ecology.”</span> <em>Journal of Ecology</em> 94 (4): 801–14. <a href="https://doi.org/10.1111/j.1365-2745.2006.01145.x">https://doi.org/10.1111/j.1365-2745.2006.01145.x</a>.
+Silvertown, Jonathan, Paul Poulton, Edward Johnston, Garry Edwards, Matthew Heard, และ Pamela M. Biss. 2006. <span>“The Park Grass Experiment 1856–2006: Its Contribution to Ecology”</span>. <em>Journal of Ecology</em> 94 (4): 801–14. <a href="https://doi.org/10.1111/j.1365-2745.2006.01145.x">https://doi.org/10.1111/j.1365-2745.2006.01145.x</a>.
 </div><div id="ref-kermack1927" class="csl-entry" role="listitem">
-Kermack, W. O., and A. G. McKendrick. 1927. <span>“A Contribution to the Mathematical Theory of Epidemics.”</span> <em>Proceedings of the Royal Society of London. Series A</em> 115 (772): 700–721. <a href="https://doi.org/10.1098/rspa.1927.0118">https://doi.org/10.1098/rspa.1927.0118</a>.
+Kermack, W. O., และ A. G. McKendrick. 1927. <span>“A Contribution to the Mathematical Theory of Epidemics”</span>. <em>Proceedings of the Royal Society of London. Series A</em> 115 (772): 700–721. <a href="https://doi.org/10.1098/rspa.1927.0118">https://doi.org/10.1098/rspa.1927.0118</a>.
 </div><div id="ref-paul1987" class="csl-entry" role="listitem">
-Paul, N. D., and P. G. Ayres. 1987. <span>“Survival, Growth and Reproduction of Groundsel (<em>Senecio <span class="nocase">vulgaris</span></em>) Infected by Rust (<em>Puccinia <span class="nocase">lagenophorae</span></em>) in the Field During Summer.”</span> <em>Journal of Ecology</em> 75: 61–71. <a href="https://doi.org/10.2307/2260536">https://doi.org/10.2307/2260536</a>.
+Paul, N. D., และ P. G. Ayres. 1987. <span>“Survival, Growth and Reproduction of Groundsel (<em>Senecio <span>vulgaris</span></em>) Infected by Rust (<em>Puccinia <span>lagenophorae</span></em>) in the Field During Summer”</span>. <em>Journal of Ecology</em> 75: 61–71. <a href="https://doi.org/10.2307/2260536">https://doi.org/10.2307/2260536</a>.
 </div><div id="ref-frantzen1999" class="csl-entry" role="listitem">
-Frantzen, J., and H. Müller-Schärer. 1999. <span>“Wintering of the Biotrophic Fungus <em>Puccinia <span class="nocase">lagenophorae</span></em> Within the Annual Plant <em>Senecio <span class="nocase">vulgaris</span></em>: Implications for Biological Weed Control.”</span> <em>Plant Pathology</em> 48: 483–90. <a href="https://doi.org/10.1046/j.1365-3059.1999.00364.x">https://doi.org/10.1046/j.1365-3059.1999.00364.x</a>.
+Frantzen, J., และ H. Müller-Schärer. 1999. <span>“Wintering of the Biotrophic Fungus <em>Puccinia <span>lagenophorae</span></em> Within the Annual Plant <em>Senecio <span>vulgaris</span></em>: Implications for Biological Weed Control”</span>. <em>Plant Pathology</em> 48: 483–90. <a href="https://doi.org/10.1046/j.1365-3059.1999.00364.x">https://doi.org/10.1046/j.1365-3059.1999.00364.x</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1099,7 +1113,7 @@ Frantzen, J., and H. Müller-Schärer. 1999. <span>“Wintering of the Biotrophi
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1132,7 +1146,7 @@ Frantzen, J., and H. Müller-Schärer. 1999. <span>“Wintering of the Biotrophi
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1162,12 +1176,12 @@ Frantzen, J., and H. Müller-Schärer. 1999. <span>“Wintering of the Biotrophi
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1210,7 +1224,7 @@ Frantzen, J., and H. Müller-Schärer. 1999. <span>“Wintering of the Biotrophi
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1629,7 +1643,7 @@ Frantzen, J., and H. Müller-Schärer. 1999. <span>“Wintering of the Biotrophi
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/23-pathogen-induced-mortality.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/23-pathogen-induced-mortality.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

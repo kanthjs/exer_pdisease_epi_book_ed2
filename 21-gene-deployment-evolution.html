@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./22-natural-plant-populations.html" rel="next">
 <link href="./20-population-genetics.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="20&nbsp; Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="20&nbsp; Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./21-gene-deployment-evolution.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Host Resistance Gene Deployment and Selection-Driven Evolution of Pathogen Populations</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -617,7 +631,7 @@ window.Quarto = {
   <li><a href="#sec-rice-applications" id="toc-sec-rice-applications" class="nav-link" data-scroll-target="#sec-rice-applications"><span class="header-section-number">20.5</span> สรุปบทเรียนสำหรับนักวิจัยโรคข้าว</a></li>
   <li><a href="#sec-ch21-exercises" id="toc-sec-ch21-exercises" class="nav-link" data-scroll-target="#sec-ch21-exercises"><span class="header-section-number">20.6</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/21-gene-deployment-evolution.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/21-gene-deployment-evolution.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -647,7 +661,7 @@ window.Quarto = {
 <li>ประเมินต้นทุน fitness ของการกลายพันธุ์เป็นสายพันธุ์เข้าทำลายได้ (fitness cost of virulence) ต่อความยั่งยืนของการใช้ยีนต้านทานโรคพืช</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="20.1"><h2 data-number="20.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">20.1</span> บทนำ</h2>
-<p>การใช้พันธุ์พืชต้านทานโรคเป็นหัวใจสำคัญของการจัดการโรคพืชที่เป็นมิตรต่อสิ่งแวดล้อมและคุ้มค่าทางเศรษฐกิจ แต่ประสิทธิภาพของพันธุ์ต้านทานมักถูกบั่นทอนลงด้วยวิวัฒนาการของประชากรเชื้อสาเหตุโรคที่สามารถปรับตัวเอาชนะยีนต้านทาน (<span class="math inline">\(R\)</span> genes) ได้ ปรากฏการณ์ “วัฏจักรรุ่งเรืองและล่มสลาย” (boom-and-bust cycle) นี้พบเห็นได้บ่อยในประวัติศาสตร์การปลูกพืช เช่น การพังทลายของยีนต้านทานโรคไหม้ข้าว (<em>Pyricularia oryzae</em>) และโรคขอบใบแห้ง (<em>Xanthomonas oryzae</em> pv. <em>oryzae</em>) หลังปล่อยพันธุ์ปลูกเป็นการค้าเพียงไม่กี่ปี <span class="citation" data-cites="leach2001">(<a href="references.html#ref-leach2001" role="doc-biblioref">Leach et al. 2001</a>)</span></p>
+<p>การใช้พันธุ์พืชต้านทานโรคเป็นหัวใจสำคัญของการจัดการโรคพืชที่เป็นมิตรต่อสิ่งแวดล้อมและคุ้มค่าทางเศรษฐกิจ แต่ประสิทธิภาพของพันธุ์ต้านทานมักถูกบั่นทอนลงด้วยวิวัฒนาการของประชากรเชื้อสาเหตุโรคที่สามารถปรับตัวเอาชนะยีนต้านทาน (<span class="math inline">\(R\)</span> genes) ได้ ปรากฏการณ์ “วัฏจักรรุ่งเรืองและล่มสลาย” (boom-and-bust cycle) นี้พบเห็นได้บ่อยในประวัติศาสตร์การปลูกพืช เช่น การพังทลายของยีนต้านทานโรคไหม้ข้าว (<em>Pyricularia oryzae</em>) และโรคขอบใบแห้ง (<em>Xanthomonas oryzae</em> pv. <em>oryzae</em>) หลังปล่อยพันธุ์ปลูกเป็นการค้าเพียงไม่กี่ปี <span class="citation" data-cites="leach2001">(<a href="references.html#ref-leach2001" role="doc-biblioref">Leach และคณะ 2001</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p>วิวัฒนาการของประชากรเชื้อถูกขับเคลื่อนด้วยแรงคัดเลือก (selection pressure) จากพืชอาศัย โดยเชื้อจีโนไทป์ที่สามารถขยายพันธุ์บนพันธุ์พืชที่ปลูกในแปลงได้ดีกว่าจะมี fitness สัมพัทธ์สูงกว่าและเพิ่มสัดส่วนขึ้นในประชากร ปัจจัยหลักที่กำหนดกระบวนการนี้ได้แก่</p>
 <ol type="1">
 <li>คุณสมบัติความสามารถในการเข้าทำลาย (virulence) ตามหลัก Gene-for-Gene <span class="citation" data-cites="flor1971">(<a href="references.html#ref-flor1971" role="doc-biblioref">Flor 1971</a>)</span>
@@ -657,12 +671,12 @@ window.Quarto = {
 <li>รูปแบบการกระจายพันธุ์พืชในเชิงพื้นที่และเวลา (spatial and temporal deployment) เช่น การปลูกพันธุ์เดี่ยว (monoculture), การหมุนเวียนยีน (gene rotation), การรวมยีน (gene pyramiding) หรือการปลูกพันธุ์ผสม (cultivar mixtures)</li>
 </ol>
 <div class="no-row-height column-margin column-container"><div id="ref-flor1971" class="csl-entry" role="listitem">
-Flor, H. H. 1971. <span>“Current Status of the Gene-for-Gene Concept.”</span> <em>Annual Review of Phytopathology</em> 9: 275–96. <a href="https://doi.org/10.1146/annurev.py.09.090171.001423">https://doi.org/10.1146/annurev.py.09.090171.001423</a>.
-</div></div><p>โมเดลในบทนี้ดัดแปลงมาจากโมเดลพันธุศาสตร์ประชากรของ <span class="citation" data-cites="hovmoller1993">Hovmøller et al. (<a href="references.html#ref-hovmoller1993" role="doc-biblioref">1993</a>)</span> โดยพิจารณาระบบ 3 โลคัสของเชื้อที่มีระยะแฮพลอยด์ (<span class="math inline">\(x, y, z\)</span>) แต่ละโลคัสมี 2 อัลลีล คือ อัลลีลไม่เข้าทำลาย (<span class="math inline">\(A\)</span> = avirulent) และอัลลีลเข้าทำลาย (<span class="math inline">\(V\)</span> = virulent) ซึ่งมีปฏิกิริยาจำเพาะกับยีนต้านทานหลัก 3 ยีนในพืชอาศัย (<span class="math inline">\(R_x, R_y, R_z\)</span>) ระบบ 3 โลคัสนี้ทำให้เกิดจีโนไทป์ของเชื้อได้ <span class="math inline">\(2^3 = 8\)</span> จีโนไทป์ ตั้งแต่ <span class="math inline">\(A_x A_y A_z\)</span> (triple avirulent) ไปจนถึง <span class="math inline">\(V_x V_y V_z\)</span> (triple-virulent super race)</p>
+Flor, H. H. 1971. <span>“Current Status of the Gene-for-Gene Concept”</span>. <em>Annual Review of Phytopathology</em> 9: 275–96. <a href="https://doi.org/10.1146/annurev.py.09.090171.001423">https://doi.org/10.1146/annurev.py.09.090171.001423</a>.
+</div></div><p>โมเดลในบทนี้ดัดแปลงมาจากโมเดลพันธุศาสตร์ประชากรของ <span class="citation" data-cites="hovmoller1993">Hovmøller และคณะ (<a href="references.html#ref-hovmoller1993" role="doc-biblioref">1993</a>)</span> โดยพิจารณาระบบ 3 โลคัสของเชื้อที่มีระยะแฮพลอยด์ (<span class="math inline">\(x, y, z\)</span>) แต่ละโลคัสมี 2 อัลลีล คือ อัลลีลไม่เข้าทำลาย (<span class="math inline">\(A\)</span> = avirulent) และอัลลีลเข้าทำลาย (<span class="math inline">\(V\)</span> = virulent) ซึ่งมีปฏิกิริยาจำเพาะกับยีนต้านทานหลัก 3 ยีนในพืชอาศัย (<span class="math inline">\(R_x, R_y, R_z\)</span>) ระบบ 3 โลคัสนี้ทำให้เกิดจีโนไทป์ของเชื้อได้ <span class="math inline">\(2^3 = 8\)</span> จีโนไทป์ ตั้งแต่ <span class="math inline">\(A_x A_y A_z\)</span> (triple avirulent) ไปจนถึง <span class="math inline">\(V_x V_y V_z\)</span> (triple-virulent super race)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="sec-model-structure" class="level2 page-columns page-full" data-number="20.2"><h2 data-number="20.2" class="anchored" data-anchor-id="sec-model-structure">
 <span class="header-section-number">20.2</span> โครงสร้างโมเดลและการคำนวณทางคณิตศาสตร์</h2>
@@ -703,15 +717,15 @@ f_i' = \frac{f_i \sum_{j=1}^m (u_{ij} \cdot s_j)}{\bar{w}}, \qquad \bar{w} = \su
 </section><section id="ความถของอลลลและความไมสมดลของการเชอมโยง-linkage-disequilibrium" class="level3 page-columns page-full" data-number="20.2.3"><h3 data-number="20.2.3" class="anchored" data-anchor-id="ความถของอลลลและความไมสมดลของการเชอมโยง-linkage-disequilibrium">
 <span class="header-section-number">20.2.3</span> ความถี่ของอัลลีลและความไม่สมดุลของการเชื่อมโยง (Linkage Disequilibrium)</h3>
 <p>ความถี่ของอัลลีล virulent แต่ละโลคัสคำนวณจากผลรวมความถี่ของจีโนไทป์ที่มีอัลลีลนั้น เช่น <span class="math inline">\(p(V_x) = \sum_{i: v_{ix}=1} f_i\)</span></p>
-<p>ความไม่สมดุลของการเชื่อมโยงระหว่างคู่โลคัส (<span class="math inline">\(D_{xy}\)</span>) สะท้อนถึงแรงคัดเลือกร่วม (gametic disequilibrium) (<a href="20-population-genetics.html#sec-linkage-disequilibrium" class="quarto-xref"><span>Section 19.5</span></a>) ว่าอัลลีล virulent สองโลคัสถูกคัดเลือกให้อยู่ร่วมกันมากกว่าการสุ่มอิสระหรือไม่ <span class="citation" data-cites="ostergard1991">(<a href="references.html#ref-ostergard1991" role="doc-biblioref">Østergård and Hovmøller 1991</a>)</span>:</p>
+<p>ความไม่สมดุลของการเชื่อมโยงระหว่างคู่โลคัส (<span class="math inline">\(D_{xy}\)</span>) สะท้อนถึงแรงคัดเลือกร่วม (gametic disequilibrium) (<a href="20-population-genetics.html#sec-linkage-disequilibrium" class="quarto-xref"><span>หัวข้อ 19.5</span></a>) ว่าอัลลีล virulent สองโลคัสถูกคัดเลือกให้อยู่ร่วมกันมากกว่าการสุ่มอิสระหรือไม่ <span class="citation" data-cites="ostergard1991">(<a href="references.html#ref-ostergard1991" role="doc-biblioref">Østergård และ Hovmøller 1991</a>)</span>:</p>
 <div class="no-row-height column-margin column-container"><div id="ref-ostergard1991" class="csl-entry" role="listitem">
-Østergård, Hanne, and Mogens S. Hovmøller. 1991. <span>“Gametic Disequilibria Between Virulence Genes in Barley Powdery Mildew Populations in Relation to Selection and Recombination. <span>I</span>. Models.”</span> <em>Plant Pathology</em> 40: 166–77. <a href="https://doi.org/10.1111/j.1365-3059.1991.tb02364.x">https://doi.org/10.1111/j.1365-3059.1991.tb02364.x</a>.
+Østergård, Hanne, และ Mogens S. Hovmøller. 1991. <span>“Gametic Disequilibria Between Virulence Genes in Barley Powdery Mildew Populations in Relation to Selection and Recombination. <span>I</span>. Models”</span>. <em>Plant Pathology</em> 40: 166–77. <a href="https://doi.org/10.1111/j.1365-3059.1991.tb02364.x">https://doi.org/10.1111/j.1365-3059.1991.tb02364.x</a>.
 </div></div><p><span id="eq-ld-pairwise"><span class="math display">\[
 D_{xy} = p(V_x V_y) - p(V_x) p(V_y)
 \tag{20.4}\]</span></span></p>
-<p>สำหรับระบบ 3 โลคัส ความไม่สมดุลของการเชื่อมโยงระดับสาม (<span class="math inline">\(D_{xyz}\)</span>) นิยามตาม <span class="citation" data-cites="robinson1991">Robinson et al. (<a href="references.html#ref-robinson1991" role="doc-biblioref">1991</a>)</span> ดังนี้:</p>
+<p>สำหรับระบบ 3 โลคัส ความไม่สมดุลของการเชื่อมโยงระดับสาม (<span class="math inline">\(D_{xyz}\)</span>) นิยามตาม <span class="citation" data-cites="robinson1991">Robinson และคณะ (<a href="references.html#ref-robinson1991" role="doc-biblioref">1991</a>)</span> ดังนี้:</p>
 <div class="no-row-height column-margin column-container"><div id="ref-robinson1991" class="csl-entry" role="listitem">
-Robinson, W. P., M. A. Asmussen, and G. Thomson. 1991. <span>“Three-Locus Systems Impose Additional Constraints on Pairwise Disequilibria.”</span> <em>Genetics</em> 129: 925–30. <a href="https://doi.org/10.1093/genetics/129.3.925">https://doi.org/10.1093/genetics/129.3.925</a>.
+Robinson, W. P., M. A. Asmussen, และ G. Thomson. 1991. <span>“Three-Locus Systems Impose Additional Constraints on Pairwise Disequilibria”</span>. <em>Genetics</em> 129: 925–30. <a href="https://doi.org/10.1093/genetics/129.3.925">https://doi.org/10.1093/genetics/129.3.925</a>.
 </div></div><p><span id="eq-ld-three"><span class="math display">\[
 \begin{aligned}
 D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
@@ -807,7 +821,7 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 <span>    <span class="va">curr_fi</span> <span class="op">&lt;-</span> <span class="va">fi_prime</span></span>
 <span>  <span class="op">}</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">history</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>ค่าเริ่มต้นของฟังก์ชันตั้งตามสมมติฐานของต้นฉบับ คือ ต้นทุน fitness ของ virulence แต่ละโลคัส <span class="math inline">\(c_k = 0.25\)</span> และ aggressiveness พื้นฐาน <span class="math inline">\(a_i = 0.5\)</span> เท่ากันทุกจีโนไทป์ ส่วนความถี่เริ่มต้น <span class="math inline">\(f_i\)</span> ต้นฉบับใช้ “fi scenario 3” ในไฟล์ Excel ซึ่งเราไม่มี จึงตั้งค่าเองให้เป็นไปตามหลักเดียวกัน คืออัลลีล avirulence พบบ่อยกว่าอัลลีล virulence มาก และจีโนไทป์ยิ่งมี virulence หลายโลคัสยิ่งพบน้อย (<code>initial_fi</code> ในโค้ด) ตัวเลขในบทนี้จึงอาจต่างจากเฉลยของต้นฉบับ แต่แนวโน้มเหมือนกัน เช่น ค่าสูงสุดของ <span class="math inline">\(D_{xy}\)</span> ในการรวมสองยีนเกิดในฤดูที่ 3 ตรงกับต้นฉบับ โมเดลยังสมมติว่าเชื้อขยายพันธุ์แบบไม่อาศัยเพศเท่านั้น การคัดเลือกเป็นแรงทางวิวัฒนาการเพียงอย่างเดียว และสปอร์กระจายตามสัดส่วนพื้นที่ของแต่ละพันธุ์ ถ้าจีโนไทป์ใดหายไปจากประชากร จะไม่สามารถเกิดขึ้นมาใหม่ได้อีก จึงควรมีพื้นที่พันธุ์ที่ไม่มียีนต้านทานหลักอยู่บ้างทุกปี</p>
 <hr></section><section id="sec-strategies-comparison" class="level2 page-columns page-full" data-number="20.4"><h2 data-number="20.4" class="anchored" data-anchor-id="sec-strategies-comparison">
@@ -834,7 +848,7 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">season</span>, <span class="va">value</span>, colour <span class="op">=</span> <span class="va">metric</span>, linetype <span class="op">=</span> <span class="va">metric</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Season"</span>, y <span class="op">=</span> <span class="st">"Value"</span>, colour <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Season"</span>, y <span class="op">=</span> <span class="st">"Value"</span>, colour <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-sim-single-gene" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sim-single-gene-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -884,7 +898,7 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">season</span>, <span class="va">value</span>, colour <span class="op">=</span> <span class="va">strategy</span>, linetype <span class="op">=</span> <span class="va">strategy</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">metric</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Season"</span>, y <span class="op">=</span> <span class="st">"Index Value"</span>, colour <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Season"</span>, y <span class="op">=</span> <span class="st">"Index Value"</span>, colour <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-sim-rotation-vs-pyramid" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sim-rotation-vs-pyramid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -937,7 +951,7 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">season</span>, <span class="va">value</span>, colour <span class="op">=</span> <span class="va">scenario</span>, linetype <span class="op">=</span> <span class="va">scenario</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">metric</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Season"</span>, y <span class="op">=</span> <span class="st">"Proportion / Fitness"</span>, colour <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Season"</span>, y <span class="op">=</span> <span class="st">"Proportion / Fitness"</span>, colour <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-sim-partial-resistance" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sim-partial-resistance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -968,25 +982,25 @@ D_{xyz} &amp;= p(V_x V_y V_z) - p(V_x) D_{yz} - p(V_y) D_{xz} \\
 <span class="header-section-number">20.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
 <li>
-<strong>ผลของต้นทุน fitness (Fitness Cost):</strong> ในการจำลองของ <a href="#sec-strategies-comparison" class="quarto-xref"><span>Section 20.4</span></a> เรากำหนด <span class="math inline">\(c_k = 0.25\)</span> จงทดลองปรับค่าต้นทุน fitness เป็น <span class="math inline">\(c_k = 0.05\)</span> และ <span class="math inline">\(c_k = 0.40\)</span> ภายใต้สถานการณ์รวม 3 ยีน (<span class="math inline">\(R_x R_y R_z\)</span>) สังเกตความเร็วในการกำเนิดของ super race (<span class="math inline">\(V_x V_y V_z\)</span>) และอธิบายความสัมพันธ์ระหว่าง fitness penalty กับความยั่งยืนของยีนต้านทาน</li>
+<strong>ผลของต้นทุน fitness (Fitness Cost):</strong> ในการจำลองของ <a href="#sec-strategies-comparison" class="quarto-xref"><span>หัวข้อ 20.4</span></a> เรากำหนด <span class="math inline">\(c_k = 0.25\)</span> จงทดลองปรับค่าต้นทุน fitness เป็น <span class="math inline">\(c_k = 0.05\)</span> และ <span class="math inline">\(c_k = 0.40\)</span> ภายใต้สถานการณ์รวม 3 ยีน (<span class="math inline">\(R_x R_y R_z\)</span>) สังเกตความเร็วในการกำเนิดของ super race (<span class="math inline">\(V_x V_y V_z\)</span>) และอธิบายความสัมพันธ์ระหว่าง fitness penalty กับความยั่งยืนของยีนต้านทาน</li>
 <li>
 <strong>Linkage disequilibrium ในระบบ 3 โลคัส:</strong> จำลองการหมุนเวียน 3 ยีนสลับกันทุกปี (ตาม exercise 7 ของต้นฉบับ) เทียบกับการรวม 3 ยีน (exercise 8) แล้วพล็อต <span class="math inline">\(D_{xyz}\)</span> เพราะเหตุใด <span class="math inline">\(D_{xyz}\)</span> ของการหมุนเวียนจึงอยู่ใกล้ศูนย์ ขณะที่การรวมยีนทำให้ <span class="math inline">\(D_{xyz}\)</span> สูงมาก (คำใบ้: เมื่อ fitness ของยีน virulence แต่ละโลคัสคูณกันอิสระ การคัดเลือกบนพันธุ์ที่มียีนเดียวไม่สร้าง linkage disequilibrium ใหม่ ความถี่เริ่มต้นในบทนี้มี <span class="math inline">\(D_{xy}\)</span> ไม่เป็นศูนย์พอดี ค่าจึงไม่ใช่ศูนย์แท้)</li>
 <li>
 <strong>การออกแบบพื้นที่ปลูกข้าวต้านทานโรคไหม้:</strong> หากศูนย์วิจัยข้าวต้องการวางแผนส่งเสริมพันธุ์ข้าวต้านทานโรคไหม้ในพื้นที่ระบาดรุนแรง 100,000 ไร่ โดยมีพันธุ์ข้าว 3 กลุ่ม คือ (A) พันธุ์ต้านทานยีนเดี่ยว <span class="math inline">\(Pita\)</span>, (B) พันธุ์รวมยีน <span class="math inline">\(Pib + Pi9\)</span>, และ (C) พันธุ์พื้นเมืองที่มี field resistance ปานกลางแต่ไม่มี major gene ท่านจะจัดสรรสัดส่วนพื้นที่และระยะเวลาอย่างไรเพื่อให้ควบคุมโรคได้ดีที่สุดโดยไม่ทำให้เชื้อไหม้กลายพันธุ์ทำลายยีน <span class="math inline">\(Pi9\)</span>?</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="hovmoller1993">Hovmøller et al. (<a href="references.html#ref-hovmoller1993" role="doc-biblioref">1993</a>)</span> อธิบายโมเดลคณิตศาสตร์พื้นฐานของความถี่อัลลีล virulence ในเชื้อราแป้งบาร์เลย์ <span class="citation" data-cites="leach2001">Leach et al. (<a href="references.html#ref-leach2001" role="doc-biblioref">2001</a>)</span> ทบทวนแนวคิด fitness penalty ของเชื้อโรคพืชในการทำนายความยั่งยืนของยีนต้านทาน <span class="citation" data-cites="sapoukhina2009">Sapoukhina et al. (<a href="references.html#ref-sapoukhina2009" role="doc-biblioref">2009</a>)</span> วิเคราะห์การจัดวางเชิงพื้นที่ของยีนต้านทานต่อการแพร่กระจายของเชื้อ <span class="citation" data-cites="pietravalle2006"><span class="nocase">Pietravalle et al.</span> (<a href="references.html#ref-pietravalle2006" role="doc-biblioref">2006</a>)</span> พัฒนาโมเดลประเมินความสัมพันธ์ระหว่างความทนทานของยีนกับต้นทุนของเชื้อ และ <span class="citation" data-cites="pink2002">Pink (<a href="references.html#ref-pink2002" role="doc-biblioref">2002</a>)</span> นำเสนอยุทธศาสตร์การใช้ยีนต้านทานที่ไม่ทนทานให้เกิดประโยชน์สูงสุดทางการเกษตร</p>
+<p><span class="citation" data-cites="hovmoller1993">Hovmøller และคณะ (<a href="references.html#ref-hovmoller1993" role="doc-biblioref">1993</a>)</span> อธิบายโมเดลคณิตศาสตร์พื้นฐานของความถี่อัลลีล virulence ในเชื้อราแป้งบาร์เลย์ <span class="citation" data-cites="leach2001">Leach และคณะ (<a href="references.html#ref-leach2001" role="doc-biblioref">2001</a>)</span> ทบทวนแนวคิด fitness penalty ของเชื้อโรคพืชในการทำนายความยั่งยืนของยีนต้านทาน <span class="citation" data-cites="sapoukhina2009">Sapoukhina และคณะ (<a href="references.html#ref-sapoukhina2009" role="doc-biblioref">2009</a>)</span> วิเคราะห์การจัดวางเชิงพื้นที่ของยีนต้านทานต่อการแพร่กระจายของเชื้อ <span class="citation" data-cites="pietravalle2006"><span class="nocase">Pietravalle และคณะ</span> (<a href="references.html#ref-pietravalle2006" role="doc-biblioref">2006</a>)</span> พัฒนาโมเดลประเมินความสัมพันธ์ระหว่างความทนทานของยีนกับต้นทุนของเชื้อ และ <span class="citation" data-cites="pink2002">Pink (<a href="references.html#ref-pink2002" role="doc-biblioref">2002</a>)</span> นำเสนอยุทธศาสตร์การใช้ยีนต้านทานที่ไม่ทนทานให้เกิดประโยชน์สูงสุดทางการเกษตร</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-hovmoller1993" class="csl-entry" role="listitem">
-Hovmøller, Mogens S., Lisa Munk, and Hanne Østergård. 1993. <span>“Observed and Predicted Changes in Virulence Gene Frequencies at 11 Loci in a Local Barley Powdery Mildew Population.”</span> <em>Phytopathology</em> 83 (3): 253–60. <a href="https://doi.org/10.1094/Phyto-83-253">https://doi.org/10.1094/Phyto-83-253</a>.
+Hovmøller, Mogens S., Lisa Munk, และ Hanne Østergård. 1993. <span>“Observed and Predicted Changes in Virulence Gene Frequencies at 11 Loci in a Local Barley Powdery Mildew Population”</span>. <em>Phytopathology</em> 83 (3): 253–60. <a href="https://doi.org/10.1094/Phyto-83-253">https://doi.org/10.1094/Phyto-83-253</a>.
 </div><div id="ref-leach2001" class="csl-entry" role="listitem">
-Leach, Jan E., Casiana M. Vera Cruz, Jianfa Bai, and Hei Leung. 2001. <span>“Pathogen Fitness Penalty as a Predictor of Durability of Disease Resistance Genes.”</span> <em>Annual Review of Phytopathology</em> 39: 187–224. <a href="https://doi.org/10.1146/annurev.phyto.39.1.187">https://doi.org/10.1146/annurev.phyto.39.1.187</a>.
+Leach, Jan E., Casiana M. Vera Cruz, Jianfa Bai, และ Hei Leung. 2001. <span>“Pathogen Fitness Penalty as a Predictor of Durability of Disease Resistance Genes”</span>. <em>Annual Review of Phytopathology</em> 39: 187–224. <a href="https://doi.org/10.1146/annurev.phyto.39.1.187">https://doi.org/10.1146/annurev.phyto.39.1.187</a>.
 </div><div id="ref-sapoukhina2009" class="csl-entry" role="listitem">
-Sapoukhina, Natalia, Charles-Eric Durel, and Bruno Le Cam. 2009. <span>“Spatial Deployment of Gene-for-Gene Resistance Governs Evolution and Spread of Pathogen Populations.”</span> <em>Theoretical Ecology</em> 2: 229–38. <a href="https://doi.org/10.1007/s12080-009-0045-5">https://doi.org/10.1007/s12080-009-0045-5</a>.
+Sapoukhina, Natalia, Charles-Eric Durel, และ Bruno Le Cam. 2009. <span>“Spatial Deployment of Gene-for-Gene Resistance Governs Evolution and Spread of Pathogen Populations”</span>. <em>Theoretical Ecology</em> 2: 229–38. <a href="https://doi.org/10.1007/s12080-009-0045-5">https://doi.org/10.1007/s12080-009-0045-5</a>.
 </div><div id="ref-pietravalle2006" class="csl-entry" role="listitem">
-<span class="nocase">Pietravalle, S., S. Lemarié, and F. van den Bosch</span>. 2006. <span>“Durability of Resistance and Cost of Virulence.”</span> <em>European Journal of Plant Pathology</em> 114: 107–16. <a href="https://doi.org/10.1007/s10658-005-3479-7">https://doi.org/10.1007/s10658-005-3479-7</a>.
+<span class="nocase">Pietravalle, S., S. Lemarié, และ F. van den Bosch</span>. 2006. <span>“Durability of Resistance and Cost of Virulence”</span>. <em>European Journal of Plant Pathology</em> 114: 107–16. <a href="https://doi.org/10.1007/s10658-005-3479-7">https://doi.org/10.1007/s10658-005-3479-7</a>.
 </div><div id="ref-pink2002" class="csl-entry" role="listitem">
-Pink, David A. C. 2002. <span>“Strategies Using Genes for Non-Durable Disease Resistance.”</span> <em>Euphytica</em> 124: 227–36. <a href="https://doi.org/10.1023/A:1015638718242">https://doi.org/10.1023/A:1015638718242</a>.
+Pink, David A. C. 2002. <span>“Strategies Using Genes for Non-Durable Disease Resistance”</span>. <em>Euphytica</em> 124: 227–36. <a href="https://doi.org/10.1023/A:1015638718242">https://doi.org/10.1023/A:1015638718242</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -998,7 +1012,7 @@ Pink, David A. C. 2002. <span>“Strategies Using Genes for Non-Durable Disease 
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1031,7 +1045,7 @@ Pink, David A. C. 2002. <span>“Strategies Using Genes for Non-Durable Disease 
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1061,12 +1075,12 @@ Pink, David A. C. 2002. <span>“Strategies Using Genes for Non-Durable Disease 
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1109,7 +1123,7 @@ Pink, David A. C. 2002. <span>“Strategies Using Genes for Non-Durable Disease 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1528,7 +1542,7 @@ Pink, David A. C. 2002. <span>“Strategies Using Genes for Non-Durable Disease 
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/21-gene-deployment-evolution.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/21-gene-deployment-evolution.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

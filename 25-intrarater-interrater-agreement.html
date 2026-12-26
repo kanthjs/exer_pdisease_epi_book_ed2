@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./26-yield-loss-estimation.html" rel="next">
 <link href="./24-disease-severity-assessment.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="24&nbsp; Intrarater and Interrater Agreement in Disease Assessment – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="24&nbsp; Intrarater and Interrater Agreement in Disease Assessment – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./25-intrarater-interrater-agreement.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Intrarater and Interrater Agreement in Disease Assessment</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -603,7 +617,7 @@ window.Quarto = {
   <li><a href="#sec-interrater-analysis" id="toc-sec-interrater-analysis" class="nav-link" data-scroll-target="#sec-interrater-analysis"><span class="header-section-number">24.5</span> Interrater agreement</a></li>
   <li><a href="#sec-ch25-exercises" id="toc-sec-ch25-exercises" class="nav-link" data-scroll-target="#sec-ch25-exercises"><span class="header-section-number">24.6</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/25-intrarater-interrater-agreement.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/25-intrarater-interrater-agreement.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -635,8 +649,8 @@ window.Quarto = {
 <li>อธิบายผลของความไม่สอดคล้องระหว่างผู้ประเมินต่อการทดลองทางโรคพืช</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="24.1"><h2 data-number="24.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">24.1</span> บทนำ</h2>
-<p>ความยาว อุณหภูมิ หรือน้ำหนัก วัดได้ด้วย accuracy และ precision สูง แต่ severity ที่ประเมินด้วยสายตาเป็นการวัดที่เป็นอัตวิสัย (subjective) และมักใช้โดยไม่ได้ตรวจสอบว่าการประเมินนั้นแม่นยำและสม่ำเสมอเพียงใด accuracy คือความใกล้เคียงกับค่าจริง (ดู <a href="24-disease-severity-assessment.html" class="quarto-xref"><span>Chapter 23</span></a>) ส่วน precision ในบทนี้คือความสอดคล้องกันของผลการประเมินหน่วยตัวอย่างชุดเดียวกัน ไม่ว่าจะประเมินโดยคนเดียวต่างเวลากัน หรือโดยหลายคน <span class="citation" data-cites="nutter1993 madden2007">(<a href="references.html#ref-nutter1993" role="doc-biblioref">Nutter et al. 1993</a>; <a href="references.html#ref-madden2007" role="doc-biblioref"><span class="nocase">Madden et al.</span> 2007</a>)</span></p>
-<div class="no-row-height column-margin column-container"></div><p><span class="citation" data-cites="nutter1993">Nutter et al. (<a href="references.html#ref-nutter1993" role="doc-biblioref">1993</a>)</span> นิยาม precision ว่าประกอบด้วยสองส่วนที่มักวัดแยกกัน</p>
+<p>ความยาว อุณหภูมิ หรือน้ำหนัก วัดได้ด้วย accuracy และ precision สูง แต่ severity ที่ประเมินด้วยสายตาเป็นการวัดที่เป็นอัตวิสัย (subjective) และมักใช้โดยไม่ได้ตรวจสอบว่าการประเมินนั้นแม่นยำและสม่ำเสมอเพียงใด accuracy คือความใกล้เคียงกับค่าจริง (ดู <a href="24-disease-severity-assessment.html" class="quarto-xref"><span>บทที่ 23</span></a>) ส่วน precision ในบทนี้คือความสอดคล้องกันของผลการประเมินหน่วยตัวอย่างชุดเดียวกัน ไม่ว่าจะประเมินโดยคนเดียวต่างเวลากัน หรือโดยหลายคน <span class="citation" data-cites="nutter1993 madden2007">(<a href="references.html#ref-nutter1993" role="doc-biblioref">Nutter และคณะ 1993</a>; <a href="references.html#ref-madden2007" role="doc-biblioref"><span class="nocase">Madden และคณะ</span> 2007</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p><span class="citation" data-cites="nutter1993">Nutter และคณะ (<a href="references.html#ref-nutter1993" role="doc-biblioref">1993</a>)</span> นิยาม precision ว่าประกอบด้วยสองส่วนที่มักวัดแยกกัน</p>
 <ol type="1">
 <li>
 <strong>Intrarater agreement (repeatability):</strong> ผู้ประเมินคนเดิมให้ค่าตรงกันเพียงใด เมื่อประเมินตัวอย่างชุดเดิมซ้ำต่างเวลา โดยสลับลำดับตัวอย่างใหม่</li>
@@ -644,12 +658,12 @@ window.Quarto = {
 <strong>Interrater agreement (reproducibility):</strong> ผู้ประเมินต่างคนให้ค่าตรงกันเพียงใด เมื่อประเมินตัวอย่างชุดเดียวกัน</li>
 </ol>
 <p>ถ้าผู้ประเมินให้ค่าไม่สม่ำเสมอ ความคลาดเคลื่อนของการทดลอง (experimental error) จะสูงขึ้นและอำนาจของการทดสอบ (power) จะลดลง ถ้าผู้ประเมินคนหนึ่งให้ค่าสูงกว่าอีกคนอย่างเป็นระบบ และแบ่งงานกันโดยไม่วางแผน ความต่างระหว่างผู้ประเมินจะปนกับความต่างระหว่างกรรมวิธี</p>
-<p><span class="citation" data-cites="shokes1987">Shokes et al. (<a href="references.html#ref-shokes1987" role="doc-biblioref">1987</a>)</span> ใช้การทดสอบซ้ำ (test-retest) ซึ่งเป็นวิธีที่ใช้บ่อยในสังคมศาสตร์ วัด repeatability ของการประเมินโรคใบจุดถั่วลิสงด้วยสัมประสิทธิ์สหสัมพันธ์ (<span class="math inline">\(r\)</span>) แต่ <span class="math inline">\(r\)</span> บอกไม่ได้ว่าการประเมินครั้งที่สองสูงหรือต่ำกว่าครั้งแรกมากเท่าใด <span class="citation" data-cites="nutter1993">Nutter et al. (<a href="references.html#ref-nutter1993" role="doc-biblioref">1993</a>)</span> จึงเสนอให้ใช้การถดถอยเชิงเส้นแทน</p>
+<p><span class="citation" data-cites="shokes1987">Shokes และคณะ (<a href="references.html#ref-shokes1987" role="doc-biblioref">1987</a>)</span> ใช้การทดสอบซ้ำ (test-retest) ซึ่งเป็นวิธีที่ใช้บ่อยในสังคมศาสตร์ วัด repeatability ของการประเมินโรคใบจุดถั่วลิสงด้วยสัมประสิทธิ์สหสัมพันธ์ (<span class="math inline">\(r\)</span>) แต่ <span class="math inline">\(r\)</span> บอกไม่ได้ว่าการประเมินครั้งที่สองสูงหรือต่ำกว่าครั้งแรกมากเท่าใด <span class="citation" data-cites="nutter1993">Nutter และคณะ (<a href="references.html#ref-nutter1993" role="doc-biblioref">1993</a>)</span> จึงเสนอให้ใช้การถดถอยเชิงเส้นแทน</p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com">patchwork</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-retest-simulation" class="level2" data-number="24.2"><h2 data-number="24.2" class="anchored" data-anchor-id="sec-retest-simulation">
 <span class="header-section-number">24.2</span> ข้อมูลจำลองการทดสอบซ้ำ</h2>
@@ -680,10 +694,10 @@ window.Quarto = {
 <span>  true_severity <span class="op">=</span> <span class="va">true_sev</span>,</span>
 <span>  r1_t1 <span class="op">=</span> <span class="va">r1_t1</span>, r1_t2 <span class="op">=</span> <span class="va">r1_t2</span>,</span>
 <span>  r2_t1 <span class="op">=</span> <span class="va">r2_t1</span>, r2_t2 <span class="op">=</span> <span class="va">r2_t2</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">rater_df</span>, <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">rater_df</span>, <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-rater-sample" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rater-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;24.1: First five leaves of the simulated (hypothetical) test-retest severity ratings (%) for two raters.
@@ -777,10 +791,10 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <span><span class="va">intrarater_tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
 <span>  <span class="fu">calc_agreement_stats</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t2</span>, <span class="st">"Rater 1"</span><span class="op">)</span>,</span>
 <span>  <span class="fu">calc_agreement_stats</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t2</span>, <span class="st">"Rater 2"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">intrarater_tbl</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">intrarater_tbl</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-intrarater" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-intrarater-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;24.2: Intrarater repeatability statistics from regressing the repeated rating (<span class="math inline">\(T_2\)</span>) on the first rating (<span class="math inline">\(T_1\)</span>) for two hypothetical raters (simulated data). P_intercept tests <span class="math inline">\(\beta_0\)</span> = 0, P_slope tests <span class="math inline">\(\beta_1\)</span> = 1, and SEE is the standard error of the estimate.
@@ -846,7 +860,7 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu">plot_retest</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t2</span>, <span class="st">"A. Rater 1"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">plot_retest</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t2</span>, <span class="st">"B. Rater 2"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">plot_retest</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t2</span>, <span class="st">"B. Rater 2"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-intrarater-reg" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-intrarater-reg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -862,7 +876,7 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <p>Rater 2 มี random variation สูงกว่ามาก (<span class="math inline">\(R^2 = 0.898\)</span>, <span class="math inline">\(SEE_y = 6.88\)</span> จุดร้อยละ) ความชัน 0.917 ไม่ต่างจาก 1 อย่างมีนัยสำคัญ (<span class="math inline">\(P = 0.13\)</span>) และจุดตัดแกน -1.66 ไม่ต่างจาก 0 อย่างมีนัยสำคัญ (<span class="math inline">\(P = 0.55\)</span>) แม้ในการจำลองเราตั้งให้ครั้งที่สองต่ำกว่าครั้งแรกจริง แต่ด้วยข้อมูล 35 ใบและความคลาดเคลื่อนสุ่มระดับนี้ การทดสอบจุดตัดแกนและความชันแยกกันยังแยก constant variation กับ systematic variation ออกจาก random variation ได้ไม่ชัด ผลนี้แสดงว่าผลการทดสอบที่ “ไม่มีนัยสำคัญ” ไม่ได้แปลว่าไม่มีความเอนเอียง</p>
 </section><section id="sec-bland-altman" class="level2 page-columns page-full" data-number="24.4"><h2 data-number="24.4" class="anchored" data-anchor-id="sec-bland-altman">
 <span class="header-section-number">24.4</span> แผนภาพ Bland–Altman</h2>
-<p><span class="citation" data-cites="bland1986">Bland and Altman (<a href="references.html#ref-bland1986" role="doc-biblioref">1986</a>)</span> ชี้ว่าสหสัมพันธ์อาจสูงได้แม้การวัดสองครั้งให้ค่าต่างกันมาก จึงเสนอให้พล็อตผลต่างของการวัดสองครั้ง (<span class="math inline">\(d = y - x\)</span>) เทียบกับค่าเฉลี่ยของทั้งสองครั้ง (<span class="math inline">\((x + y)/2\)</span>) แล้วคำนวณช่วงจำกัดความสอดคล้อง 95%</p>
+<p><span class="citation" data-cites="bland1986">Bland และ Altman (<a href="references.html#ref-bland1986" role="doc-biblioref">1986</a>)</span> ชี้ว่าสหสัมพันธ์อาจสูงได้แม้การวัดสองครั้งให้ค่าต่างกันมาก จึงเสนอให้พล็อตผลต่างของการวัดสองครั้ง (<span class="math inline">\(d = y - x\)</span>) เทียบกับค่าเฉลี่ยของทั้งสองครั้ง (<span class="math inline">\((x + y)/2\)</span>) แล้วคำนวณช่วงจำกัดความสอดคล้อง 95%</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-bland-altman-loa"><span class="math display">\[
 \text{LoA} = \bar{d} \pm 1.96 \, s_d
 \tag{24.2}\]</span></span></p>
@@ -892,11 +906,11 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <span></span>
 <span><span class="co"># Common y-axis range covering every point and every limit of agreement</span></span>
 <span><span class="va">ba_ylim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t2</span> <span class="op">-</span> <span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t2</span> <span class="op">-</span> <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>,</span>
-<span>                   <span class="va">ba_tbl</span><span class="op">$</span><span class="va">lower</span>, <span class="va">ba_tbl</span><span class="op">$</span><span class="va">upper</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>                   <span class="va">ba_tbl</span><span class="op">$</span><span class="va">lower</span>, <span class="va">ba_tbl</span><span class="op">$</span><span class="va">upper</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">bland_altman_plot</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t2</span>, <span class="st">"A. Rater 1"</span>, <span class="va">ba_ylim</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">bland_altman_plot</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t2</span>, <span class="st">"B. Rater 2"</span>, <span class="va">ba_ylim</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">bland_altman_plot</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t2</span>, <span class="st">"B. Rater 2"</span>, <span class="va">ba_ylim</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-bland-altman" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-bland-altman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -914,11 +928,11 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <p>ต่อไปเราเปรียบเทียบผลการประเมินครั้งแรกของ Rater 1 (<span class="math inline">\(x\)</span>) กับ Rater 2 (<span class="math inline">\(y\)</span>) บนใบชุดเดียวกัน</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">inter</span> <span class="op">&lt;-</span> <span class="fu">calc_agreement_stats</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="st">"Rater 1 vs Rater 2"</span><span class="op">)</span></span>
-<span><span class="va">inter_ba</span> <span class="op">&lt;-</span> <span class="fu">ba_stats</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="st">"Rater 1 vs Rater 2"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">inter_ba</span> <span class="op">&lt;-</span> <span class="fu">ba_stats</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="st">"Rater 1 vs Rater 2"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_retest</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r1_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Rater 1 severity (%)"</span>, y <span class="op">=</span> <span class="st">"Rater 2 severity (%)"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Rater 1 severity (%)"</span>, y <span class="op">=</span> <span class="st">"Rater 2 severity (%)"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-interrater" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-interrater-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -943,19 +957,19 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <li>
 <strong>ขนาดตัวอย่าง:</strong> จำลอง Rater 2 ใหม่โดยใช้ 100 ใบแทน 35 ใบ แล้วทดสอบจุดตัดแกนและความชันซ้ำ ข้อสรุปเรื่อง constant variation และ systematic variation เปลี่ยนไปหรือไม่</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="nutter1993">Nutter et al. (<a href="references.html#ref-nutter1993" role="doc-biblioref">1993</a>)</span> เสนอวิธีมาตรฐานในการประเมิน accuracy, intrarater repeatability และ interrater reliability ของระบบประเมินโรค <span class="citation" data-cites="shokes1987">Shokes et al. (<a href="references.html#ref-shokes1987" role="doc-biblioref">1987</a>)</span> เป็นงานแรก ๆ ที่ใช้การทดสอบซ้ำวัด repeatability ของการประเมินโรคใบจุดถั่วลิสง <span class="citation" data-cites="bland1986">Bland and Altman (<a href="references.html#ref-bland1986" role="doc-biblioref">1986</a>)</span> เป็นบทความคลาสสิกด้านการวัดความสอดคล้องระหว่างวิธีวัดทางคลินิก <span class="citation" data-cites="lin1989">Lin (<a href="references.html#ref-lin1989" role="doc-biblioref">1989</a>)</span> เสนอ concordance correlation coefficient และ <span class="citation" data-cites="madden2007"><span class="nocase">Madden et al.</span> (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 2 สรุปสถิติที่ใช้ประเมินความสอดคล้องของการวัดโรคพืช</p>
+<p><span class="citation" data-cites="nutter1993">Nutter และคณะ (<a href="references.html#ref-nutter1993" role="doc-biblioref">1993</a>)</span> เสนอวิธีมาตรฐานในการประเมิน accuracy, intrarater repeatability และ interrater reliability ของระบบประเมินโรค <span class="citation" data-cites="shokes1987">Shokes และคณะ (<a href="references.html#ref-shokes1987" role="doc-biblioref">1987</a>)</span> เป็นงานแรก ๆ ที่ใช้การทดสอบซ้ำวัด repeatability ของการประเมินโรคใบจุดถั่วลิสง <span class="citation" data-cites="bland1986">Bland และ Altman (<a href="references.html#ref-bland1986" role="doc-biblioref">1986</a>)</span> เป็นบทความคลาสสิกด้านการวัดความสอดคล้องระหว่างวิธีวัดทางคลินิก <span class="citation" data-cites="lin1989">Lin (<a href="references.html#ref-lin1989" role="doc-biblioref">1989</a>)</span> เสนอ concordance correlation coefficient และ <span class="citation" data-cites="madden2007"><span class="nocase">Madden และคณะ</span> (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 2 สรุปสถิติที่ใช้ประเมินความสอดคล้องของการวัดโรคพืช</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-nutter1993" class="csl-entry" role="listitem">
-Nutter, Jr., Forrest W., Mark L. Gleason, J. H. Jenco, and N. C. Christians. 1993. <span>“Assessing the Accuracy, Intra-Rater Repeatability, and Inter-Rater Reliability of Disease Assessment Systems.”</span> <em>Phytopathology</em> 83: 806–12. <a href="https://doi.org/10.1094/Phyto-83-806">https://doi.org/10.1094/Phyto-83-806</a>.
+Nutter, Jr., Forrest W., Mark L. Gleason, J. H. Jenco, และ N. C. Christians. 1993. <span>“Assessing the Accuracy, Intra-Rater Repeatability, and Inter-Rater Reliability of Disease Assessment Systems”</span>. <em>Phytopathology</em> 83: 806–12. <a href="https://doi.org/10.1094/Phyto-83-806">https://doi.org/10.1094/Phyto-83-806</a>.
 </div><div id="ref-shokes1987" class="csl-entry" role="listitem">
-Shokes, F. M., R. D. Berger, D. H. Smith, and J. M. Rasp. 1987. <span>“Reliability of Disease Assessment Procedures: A Case Study with Late Leafspot of Peanut.”</span> <em>Ol<span>é</span>agineux</em> 42: 245–51.
+Shokes, F. M., R. D. Berger, D. H. Smith, และ J. M. Rasp. 1987. <span>“Reliability of Disease Assessment Procedures: A Case Study with Late Leafspot of Peanut”</span>. <em>Ol<span class="nocase">é</span>agineux</em> 42: 245–51.
 </div><div id="ref-bland1986" class="csl-entry" role="listitem">
-Bland, J. Martin, and Douglas G. Altman. 1986. <span>“Statistical Methods for Assessing Agreement Between Two Methods of Clinical Measurement.”</span> <em>The Lancet</em> 327 (8476): 307–10. <a href="https://doi.org/10.1016/S0140-6736(86)90837-8">https://doi.org/10.1016/S0140-6736(86)90837-8</a>.
+Bland, J. Martin, และ Douglas G. Altman. 1986. <span>“Statistical Methods for Assessing Agreement Between Two Methods of Clinical Measurement”</span>. <em>The Lancet</em> 327 (8476): 307–10. <a href="https://doi.org/10.1016/S0140-6736(86)90837-8">https://doi.org/10.1016/S0140-6736(86)90837-8</a>.
 </div><div id="ref-lin1989" class="csl-entry" role="listitem">
-Lin, Lawrence I-Kuei. 1989. <span>“A Concordance Correlation Coefficient to Evaluate Reproducibility.”</span> <em>Biometrics</em> 45 (1): 255–68. <a href="https://doi.org/10.2307/2532051">https://doi.org/10.2307/2532051</a>.
+Lin, Lawrence I-Kuei. 1989. <span>“A Concordance Correlation Coefficient to Evaluate Reproducibility”</span>. <em>Biometrics</em> 45 (1): 255–68. <a href="https://doi.org/10.2307/2532051">https://doi.org/10.2307/2532051</a>.
 </div><div id="ref-madden2007" class="csl-entry" role="listitem">
-<span class="nocase">Madden, Laurence V., Gareth Hughes, and Frank van den Bosch</span>. 2007. <em>The Study of Plant Disease Epidemics</em>. The American Phytopathological Society.
+<span class="nocase">Madden, Laurence V., Gareth Hughes, และ Frank van den Bosch</span>. 2007. <em>The Study of Plant Disease Epidemics</em>. The American Phytopathological Society.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -967,7 +981,7 @@ Lin, Lawrence I-Kuei. 1989. <span>“A Concordance Correlation Coefficient to Ev
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1000,7 +1014,7 @@ Lin, Lawrence I-Kuei. 1989. <span>“A Concordance Correlation Coefficient to Ev
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1030,12 +1044,12 @@ Lin, Lawrence I-Kuei. 1989. <span>“A Concordance Correlation Coefficient to Ev
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1078,7 +1092,7 @@ Lin, Lawrence I-Kuei. 1989. <span>“A Concordance Correlation Coefficient to Ev
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1497,7 +1511,7 @@ Lin, Lawrence I-Kuei. 1989. <span>“A Concordance Correlation Coefficient to Ev
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/25-intrarater-interrater-agreement.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/25-intrarater-interrater-agreement.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./10-small-directed-networks.html" rel="next">
 <link href="./08-distance-based-point-patterns.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="9&nbsp; Simulation of Disease Spread and Focus Expansion – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="9&nbsp; Simulation of Disease Spread and Focus Expansion – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-disease-spread-focus-expansion.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Simulation of Disease Spread and Focus Expansion</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -618,7 +632,7 @@ window.Quarto = {
   <li><a href="#sec-conditional-incidence" id="toc-sec-conditional-incidence" class="nav-link" data-scroll-target="#sec-conditional-incidence"><span class="header-section-number">9.6</span> (ขั้นสูง) การวิเคราะห์รูปแบบด้วย conditional incidence</a></li>
   <li><a href="#sec-ch9-exercises" id="toc-sec-ch9-exercises" class="nav-link" data-scroll-target="#sec-ch9-exercises"><span class="header-section-number">9.7</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/09-disease-spread-focus-expansion.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/09-disease-spread-focus-expansion.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -664,9 +678,9 @@ p(x) = \frac{c}{G_m(x)}
 <p>เมื่อ <span class="math inline">\(G_m(x)\)</span> เป็นผลรวมของพจน์ยกกำลังของ <span class="math inline">\(x\)</span> ที่ยกกำลังสูงสุดเท่ากับ <span class="math inline">\(m\)</span> เช่น <span class="math inline">\((a + bx)^m\)</span> ทั้งสองกรณีปรับค่าคงที่ <span class="math inline">\(c\)</span> ให้ความน่าจะเป็นรวมที่หน่วยขยายพันธุ์ตกที่ใดที่หนึ่งเท่ากับ 1 สมการเหล่านี้ไม่ขึ้นกับทิศทาง ถ้ากำหนดตำแหน่งด้วยระยะและทิศ การสมมติให้ระยะและทิศเป็นอิสระต่อกันก็ช่วยให้เข้าใจได้มากแล้ว</p>
 <p>ฟังก์ชัน exponential แบบง่ายมักฟิตข้อมูลระยะเดินทางของเชื้อที่แพร่ด้วยฝนได้ดี ส่วนเชื้อที่แพร่ด้วยลม ทั้งทางทฤษฎีและข้อมูลจริงฟิตกับรูป power law ได้ดีกว่า รูปที่แท้จริงของ kernel สำหรับการแพร่ด้วยลมคำนวณได้จากหลักฟิสิกส์ <span class="citation" data-cites="ferrandino1993 reynolds2011kernel">(<a href="references.html#ref-ferrandino1993" role="doc-biblioref">Ferrandino 1993</a>; <a href="references.html#ref-reynolds2011kernel" role="doc-biblioref">Reynolds 2011</a>)</span> และถ้าการแพร่เป็น exponential บางช่วงและเป็น power law บางช่วง พฤติกรรมที่ระยะไกลในระยะยาวจะคล้าย power law ความต่างที่สำคัญของสองกลุ่มอยู่ที่ “หาง” ของ kernel หางของ exponential ลดลงเร็วมาก ส่วนหางของ power law ลดลงช้า เราจึงเรียก kernel กลุ่มหลังว่า <strong>fat-tailed</strong></p>
 <div class="no-row-height column-margin column-container"><div id="ref-ferrandino1993" class="csl-entry" role="listitem">
-Ferrandino, F. J. 1993. <span>“Dispersive Epidemic Waves: <span>I</span>. Focus Expansion Within a Linear Planting.”</span> <em>Phytopathology</em> 83: 795–802. <a href="https://doi.org/10.1094/Phyto-83-795">https://doi.org/10.1094/Phyto-83-795</a>.
+Ferrandino, F. J. 1993. <span>“Dispersive Epidemic Waves: <span>I</span>. Focus Expansion within a Linear Planting”</span>. <em>Phytopathology</em> 83: 795–802. <a href="https://doi.org/10.1094/Phyto-83-795">https://doi.org/10.1094/Phyto-83-795</a>.
 </div><div id="ref-reynolds2011kernel" class="csl-entry" role="listitem">
-Reynolds, A. M. 2011. <span>“Exponential and Power-Law Contact Distributions Represent Different Atmospheric Conditions.”</span> <em>Phytopathology</em> 101 (12): 1465–70. <a href="https://doi.org/10.1094/PHYTO-01-11-0001">https://doi.org/10.1094/PHYTO-01-11-0001</a>.
+Reynolds, A. M. 2011. <span>“Exponential and Power-Law Contact Distributions Represent Different Atmospheric Conditions”</span>. <em>Phytopathology</em> 101 (12): 1465–70. <a href="https://doi.org/10.1094/PHYTO-01-11-0001">https://doi.org/10.1094/PHYTO-01-11-0001</a>.
 </div></div></section><section id="วงจรชวตในโมเดล" class="level3" data-number="9.1.2"><h3 data-number="9.1.2" class="anchored" data-anchor-id="วงจรชวตในโมเดล">
 <span class="header-section-number">9.1.2</span> วงจรชีวิตในโมเดล</h3>
 <p>ในโมเดลของบทนี้ เชื้อแต่ละหน่วยมี latent period (ระยะแฝง) <span class="math inline">\(L\)</span> ช่วงเวลา แล้วแพร่เชื้อได้ (infectious period) <span class="math inline">\(I\)</span> ช่วงเวลา (บทนี้ใช้ <span class="math inline">\(L\)</span> และ <span class="math inline">\(I\)</span> แทนความยาวเป็นจำนวนช่วงเวลาของโมเดล ส่วน glossary และสมการทั่วไปใช้ <span class="math inline">\(p\)</span> และ <span class="math inline">\(\iota\)</span>) จากนั้นตายและออกจากประชากร ระหว่างแพร่เชื้อได้ แต่ละหน่วยสร้างการติดเชื้อใหม่เฉลี่ย 1 ครั้งต่อช่วงเวลา (จำนวนจริงสุ่มจาก Poisson distribution ที่ค่าเฉลี่ย 1) ระยะที่หน่วยขยายพันธุ์เดินทางสุ่มจาก kernel ที่เลือก ทิศสุ่มสม่ำเสมอรอบตัว การติดเชื้อใหม่เกิดได้เฉพาะที่ต้นที่ยังไม่เคยติดเชื้อ ซึ่งเล่มนี้แทนด้วยตารางเซลล์ขนาด 1 × 1 หน่วย เซลล์ละหนึ่งต้น หน่วยขยายพันธุ์ที่ตกในเซลล์ที่มีการติดเชื้ออยู่แล้วหรือเคยติดเชื้อจึงสูญเปล่า แนวทางนี้เป็นการประมาณอย่างหยาบ แต่จับสาระสำคัญที่ต้องใช้เพื่อเข้าใจว่า spatial pattern เกิดขึ้นได้อย่างไร</p>
@@ -674,7 +688,7 @@ Reynolds, A. M. 2011. <span>“Exponential and Power-Law Contact Distributions R
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section></section><section id="sec-spread-model" class="level2 page-columns page-full" data-number="9.2"><h2 data-number="9.2" class="anchored" data-anchor-id="sec-spread-model">
 <span class="header-section-number">9.2</span> โมเดลใน R</h2>
@@ -687,11 +701,11 @@ Reynolds, A. M. 2011. <span>“Exponential and Power-Law Contact Distributions R
 \text{Cauchy:} \quad &amp; p(x) = \frac{2}{\pi a}\,\frac{1}{1 + (x/a)^2}
 \end{aligned}
 \tag{9.3}\]</span></span></p>
-<p>kernel แบบ exponential มีระยะเฉลี่ย <span class="math inline">\(\mu\)</span> และค่ามัธยฐาน <span class="math inline">\(\mu \ln 2 \approx 0.69\mu\)</span> kernel แบบ dual exponential <span class="citation" data-cites="zawolek1992">(<a href="references.html#ref-zawolek1992" role="doc-biblioref">Zawolek and Zadoks 1992</a>)</span> แทนสถานการณ์ที่หน่วยขยายพันธุ์ส่วนใหญ่ (สัดส่วน <span class="math inline">\(\theta\)</span>) ตกใกล้ที่ระยะเฉลี่ย <span class="math inline">\(\alpha\)</span> แต่ส่วนน้อย (<span class="math inline">\(1 - \theta\)</span>) ไปไกลที่ระยะเฉลี่ย <span class="math inline">\(\gamma\)</span> และตั้ง focus ใหม่<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> kernel แบบ Cauchy เป็น power law ที่ง่ายมาก (<span class="math inline">\(m = 2\)</span>) สุ่มค่าได้เร็ว และใช้ได้กับการแพร่จริงของสิ่งมีชีวิตหลายชนิด <span class="citation" data-cites="paradis2002 shaw2006landscape">(<a href="references.html#ref-paradis2002" role="doc-biblioref">Paradis et al. 2002</a>; <a href="references.html#ref-shaw2006landscape" role="doc-biblioref">Shaw et al. 2006</a>)</span> <span class="math inline">\(a\)</span> คือระยะมัธยฐาน ส่วนค่าเฉลี่ยของ Cauchy distribution นิยามไม่ได้ เพราะหางหนาจนอินทิเกรตไม่ลู่เข้า</p>
+<p>kernel แบบ exponential มีระยะเฉลี่ย <span class="math inline">\(\mu\)</span> และค่ามัธยฐาน <span class="math inline">\(\mu \ln 2 \approx 0.69\mu\)</span> kernel แบบ dual exponential <span class="citation" data-cites="zawolek1992">(<a href="references.html#ref-zawolek1992" role="doc-biblioref">Zawolek และ Zadoks 1992</a>)</span> แทนสถานการณ์ที่หน่วยขยายพันธุ์ส่วนใหญ่ (สัดส่วน <span class="math inline">\(\theta\)</span>) ตกใกล้ที่ระยะเฉลี่ย <span class="math inline">\(\alpha\)</span> แต่ส่วนน้อย (<span class="math inline">\(1 - \theta\)</span>) ไปไกลที่ระยะเฉลี่ย <span class="math inline">\(\gamma\)</span> และตั้ง focus ใหม่<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> kernel แบบ Cauchy เป็น power law ที่ง่ายมาก (<span class="math inline">\(m = 2\)</span>) สุ่มค่าได้เร็ว และใช้ได้กับการแพร่จริงของสิ่งมีชีวิตหลายชนิด <span class="citation" data-cites="paradis2002 shaw2006landscape">(<a href="references.html#ref-paradis2002" role="doc-biblioref">Paradis และคณะ 2002</a>; <a href="references.html#ref-shaw2006landscape" role="doc-biblioref">Shaw และคณะ 2006</a>)</span> <span class="math inline">\(a\)</span> คือระยะมัธยฐาน ส่วนค่าเฉลี่ยของ Cauchy distribution นิยามไม่ได้ เพราะหางหนาจนอินทิเกรตไม่ลู่เข้า</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;ต้นฉบับเขียนพจน์ของ dual exponential เป็น <span class="math inline">\(\alpha e^{-x/\alpha}\)</span> และ <span class="math inline">\(\gamma e^{-x/\gamma}\)</span> ซึ่งอินทิเกรตแล้วไม่เท่ากับ 1 ที่ถูกคือ <span class="math inline">\((1/\alpha)e^{-x/\alpha}\)</span> และ <span class="math inline">\((1/\gamma)e^{-x/\gamma}\)</span> ตาม <a href="#eq-three-kernels" class="quarto-xref">สมการ&nbsp;<span>9.3</span></a></p></div><div id="ref-paradis2002" class="csl-entry" role="listitem">
-Paradis, Emmanuel, Stephen R. Baillie, and William J. Sutherland. 2002. <span>“Modeling Large-Scale Dispersal Distances.”</span> <em>Ecological Modelling</em> 151 (2–3): 279–92. <a href="https://doi.org/10.1016/S0304-3800(01)00487-2">https://doi.org/10.1016/S0304-3800(01)00487-2</a>.
+Paradis, Emmanuel, Stephen R. Baillie, และ William J. Sutherland. 2002. <span>“Modeling Large-Scale Dispersal Distances”</span>. <em>Ecological Modelling</em> 151 (2–3): 279–92. <a href="https://doi.org/10.1016/S0304-3800(01)00487-2">https://doi.org/10.1016/S0304-3800(01)00487-2</a>.
 </div><div id="ref-shaw2006landscape" class="csl-entry" role="listitem">
-Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Assembling Spatially Explicit Landscape Models of Pollen and Spore Dispersal by Wind for Risk Assessment.”</span> <em>Proceedings of the Royal Society B: Biological Sciences</em> 273 (1594): 1705–13. <a href="https://doi.org/10.1098/rspb.2006.3491">https://doi.org/10.1098/rspb.2006.3491</a>.
+Shaw, M. W., T. D. Harwood, M. J. Wilkinson, และ L. Elliott. 2006. <span>“Assembling Spatially Explicit Landscape Models of Pollen and Spore Dispersal by Wind for Risk Assessment”</span>. <em>Proceedings of the Royal Society B: Biological Sciences</em> 273 (1594): 1705–13. <a href="https://doi.org/10.1098/rspb.2006.3491">https://doi.org/10.1098/rspb.2006.3491</a>.
 </div></div><div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">kern</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">10</span><span class="op">^</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">3</span>, length.out <span class="op">=</span> <span class="fl">400</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
@@ -713,7 +727,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>  <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">p2</span>, guides <span class="op">=</span> <span class="st">"collect"</span><span class="op">)</span></span>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
 <span>  <span class="va">p2</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-kernels" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-kernels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -803,7 +817,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>    history <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">history</span><span class="op">)</span>,</span>
 <span>    pts <span class="op">=</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">geno</span>, alive <span class="op">=</span> <span class="va">age</span> <span class="op">&lt;</span> <span class="va">latent</span> <span class="op">+</span> <span class="va">infectious</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="sec-wave-formation" class="level2 page-columns page-full" data-number="9.3"><h2 data-number="9.3" class="anchored" data-anchor-id="sec-wave-formation">
 <span class="header-section-number">9.3</span> การเกิดคลื่นของการระบาด (wave formation)</h2>
@@ -823,7 +837,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_tail</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="va">short_end</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">short_runs</span><span class="op">)</span></span>
-<span><span class="va">p_extinct</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">short_end</span><span class="op">$</span><span class="va">alive</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">p_extinct</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">short_end</span><span class="op">$</span><span class="va">alive</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>ใน 200 ครั้ง ประชากรสูญพันธุ์ไป 96% ส่วนที่เหลือก็มีขนาดเพียง 53 ต้นติดเชื้อ (ค่ามัธยฐาน) หลังจาก 60 ช่วงเวลา แม้โดยเฉลี่ยแต่ละหน่วยสร้างหน่วยรุ่นลูกได้ 2 หน่วยตลอดชีวิต แต่ลูกจำนวนมากตกในเซลล์ที่มีการติดเชื้ออยู่แล้วเพราะระยะแพร่สั้น จำนวนลูกที่สำเร็จจริงต่อหน่วยจึงใกล้ 1 หรือต่ำกว่า ประกอบกับความผันแปรของ Poisson ทำให้ประชากรเล็ก ๆ สูญพันธุ์ได้ง่าย ผลนี้บอกว่า<strong>ความแออัดเฉพาะที่</strong>จำกัดการระบาดได้ แม้ในทางทฤษฎีโรคควรเพิ่มขึ้น</p>
 </section><section id="infectious-period-ยาวขน-คลนเดนทาง" class="level3 page-columns page-full" data-number="9.3.2"><h3 data-number="9.3.2" class="anchored" data-anchor-id="infectious-period-ยาวขน-คลนเดนทาง">
@@ -837,7 +851,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>  infectious <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>  steps <span class="op">=</span> <span class="fl">100</span>,</span>
 <span>  mu <span class="op">=</span> <span class="fl">1</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pts</span> <span class="op">&lt;-</span> <span class="va">exp_run</span><span class="op">$</span><span class="va">pts</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>State <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">alive</span>, <span class="st">"Alive"</span>, <span class="st">"Dead"</span><span class="op">)</span><span class="op">)</span></span>
@@ -858,7 +872,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>  <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">pA</span>, <span class="va">pB</span>, guides <span class="op">=</span> <span class="st">"collect"</span><span class="op">)</span></span>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
 <span>  <span class="va">pA</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-exp-pattern" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-exp-pattern-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -878,7 +892,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Quantile <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/recode.html">recode</a></span><span class="op">(</span><span class="va">Quantile</span>, q75 <span class="op">=</span> <span class="st">"75%"</span>, q95 <span class="op">=</span> <span class="st">"95%"</span>, q99 <span class="op">=</span> <span class="st">"99%"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">radius</span>, linetype <span class="op">=</span> <span class="va">Quantile</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time step"</span>, y <span class="op">=</span> <span class="st">"Radius from origin"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time step"</span>, y <span class="op">=</span> <span class="st">"Radius from origin"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-exp-quantiles" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-exp-quantiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -906,7 +920,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>        <span class="fu">simulate_spread</span><span class="op">(</span><span class="st">"exponential"</span>, <span class="fl">2</span>, <span class="fl">5</span>, steps <span class="op">=</span> <span class="fl">80</span>, mu <span class="op">=</span> <span class="va">m</span><span class="op">)</span><span class="op">$</span><span class="va">history</span></span>
 <span>      <span class="op">)</span></span>
 <span>    <span class="op">}</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">speed_mu</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">mu</span>, <span class="va">speed</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -921,7 +935,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="st">"Mean dispersal distance "</span> <span class="op">*</span> <span class="va">mu</span><span class="op">)</span>,</span>
 <span>    y <span class="op">=</span> <span class="st">"Wave speed (distance per time step)"</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-speed-mu" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-speed-mu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -988,7 +1002,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>      <span class="st">"r (simulated)"</span>,</span>
 <span>      <span class="st">"Wave speed ($\\mu$ = 2)"</span></span>
 <span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-growth-rate" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-growth-rate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;9.1: Growth rate r of the infected population (Euler-Lotka theory and simulation) and wave speed for different life cycles. Hypothetical simulation.
@@ -1052,7 +1066,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 </figure>
 </div>
 </div>
-<p>ค่า <span class="math inline">\(r\)</span> จากการจำลองใกล้ค่าทางทฤษฎี ซึ่งยืนยันว่าโมเดลทำงานถูกต้อง latent period ยาวทำให้ <span class="math inline">\(r\)</span> ต่ำ infectious period ยาวทำให้ <span class="math inline">\(r\)</span> สูง ความเร็วของคลื่นที่ระยะแพร่คงที่ (<span class="math inline">\(\mu = 2\)</span>) โดยรวมเพิ่มตาม <span class="math inline">\(r\)</span> แต่ไม่ได้ขึ้นกับ <span class="math inline">\(r\)</span> อย่างเดียว วงจรชีวิตแบบ (1, 3) และ (2, 10) มี <span class="math inline">\(r\)</span> ใกล้กันแต่ความเร็วต่างกันชัดเจน เพราะความเร็วของแนวหน้าขึ้นกับว่าลูกแต่ละรุ่นตกห่างจากแม่ไกลแค่ไหน และตกในพื้นที่ที่ยังว่างได้มากเพียงใด ซึ่งขึ้นกับรูปแบบการสร้างลูกตลอดช่วงชีวิตด้วย ทฤษฎีของ travelling wave บอกว่าเมื่อ kernel มีหางลดลงแบบเอกซ์โพเนนเชียลหรือเร็วกว่า ความเร็วของคลื่นเป็นค่าคงที่ที่ขึ้นกับทั้ง <span class="math inline">\(r\)</span> และรูปของ kernel <span class="citation" data-cites="zadoks1994foci">(<a href="references.html#ref-zadoks1994foci" role="doc-biblioref"><span class="nocase">Zadoks and van den Bosch</span> 1994</a>)</span> แบบฝึกหัดข้อ 3 ให้ผู้อ่านหาความสัมพันธ์โดยประมาณเอง</p>
+<p>ค่า <span class="math inline">\(r\)</span> จากการจำลองใกล้ค่าทางทฤษฎี ซึ่งยืนยันว่าโมเดลทำงานถูกต้อง latent period ยาวทำให้ <span class="math inline">\(r\)</span> ต่ำ infectious period ยาวทำให้ <span class="math inline">\(r\)</span> สูง ความเร็วของคลื่นที่ระยะแพร่คงที่ (<span class="math inline">\(\mu = 2\)</span>) โดยรวมเพิ่มตาม <span class="math inline">\(r\)</span> แต่ไม่ได้ขึ้นกับ <span class="math inline">\(r\)</span> อย่างเดียว วงจรชีวิตแบบ (1, 3) และ (2, 10) มี <span class="math inline">\(r\)</span> ใกล้กันแต่ความเร็วต่างกันชัดเจน เพราะความเร็วของแนวหน้าขึ้นกับว่าลูกแต่ละรุ่นตกห่างจากแม่ไกลแค่ไหน และตกในพื้นที่ที่ยังว่างได้มากเพียงใด ซึ่งขึ้นกับรูปแบบการสร้างลูกตลอดช่วงชีวิตด้วย ทฤษฎีของ travelling wave บอกว่าเมื่อ kernel มีหางลดลงแบบเอกซ์โพเนนเชียลหรือเร็วกว่า ความเร็วของคลื่นเป็นค่าคงที่ที่ขึ้นกับทั้ง <span class="math inline">\(r\)</span> และรูปของ kernel <span class="citation" data-cites="zadoks1994foci">(<a href="references.html#ref-zadoks1994foci" role="doc-biblioref"><span class="nocase">Zadoks และ van den Bosch</span> 1994</a>)</span> แบบฝึกหัดข้อ 3 ให้ผู้อ่านหาความสัมพันธ์โดยประมาณเอง</p>
 <div class="no-row-height column-margin column-container"></div><p>ข้อสังเกตเชิงจัดการโรคข้าวคือ ความเร็วที่ focus ของโรคขยายในนามาจากสองส่วนที่จัดการได้ต่างกัน พันธุ์ต้านทานแบบ partial resistance ซึ่งยืด latent period และลดการสร้างสปอร์ ลดความเร็วผ่าน <span class="math inline">\(r\)</span> ส่วนการเว้นระยะปลูกหรือแนวกันลมลดความเร็วผ่าน kernel</p>
 <hr></section></section><section id="sec-dual-exponential" class="level2 page-columns page-full" data-number="9.4"><h2 data-number="9.4" class="anchored" data-anchor-id="sec-dual-exponential">
 <span class="header-section-number">9.4</span> (ขั้นสูง) Dual exponential: focus ทุติยภูมิ</h2>
@@ -1068,7 +1082,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>  theta <span class="op">=</span> <span class="fl">0.99</span>,</span>
 <span>  gamma <span class="op">=</span> <span class="fl">100</span>,</span>
 <span>  max_alive <span class="op">=</span> <span class="fl">3e4</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pD1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">dual_run</span><span class="op">$</span><span class="va">pts</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.15</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_fixed</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -1081,7 +1095,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>  <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">pD1</span>, <span class="va">pD2</span><span class="op">)</span></span>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
 <span>  <span class="va">pD1</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-dual" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-dual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1101,7 +1115,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">906</span><span class="op">)</span></span>
 <span><span class="va">cauchy_runs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu">simulate_spread</span><span class="op">(</span><span class="st">"cauchy"</span>, <span class="fl">2</span>, <span class="fl">5</span>, steps <span class="op">=</span> <span class="fl">80</span>, a <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>, max_alive <span class="op">=</span> <span class="fl">3e4</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pC1</span> <span class="op">&lt;-</span> <span class="va">cauchy_runs</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">pts</span> <span class="op">|&gt;</span></span>
@@ -1121,7 +1135,7 @@ Shaw, M. W., T. D. Harwood, M. J. Wilkinson, and L. Elliott. 2006. <span>“Asse
 <span>  <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">pC1</span>, <span class="va">pC2</span><span class="op">)</span></span>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
 <span>  <span class="va">pC2</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-cauchy" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-cauchy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1161,7 +1175,7 @@ CI(s) = \frac{N(s/2)}{4\,N(s)}
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_log10</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">2</span><span class="op">^</span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">1</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"grey60"</span>, linetype <span class="op">=</span> <span class="st">"dotted"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Square size (log scale)"</span>, y <span class="op">=</span> <span class="st">"Conditional incidence"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Square size (log scale)"</span>, y <span class="op">=</span> <span class="st">"Conditional incidence"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-conditional-incidence" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-conditional-incidence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1185,29 +1199,29 @@ CI(s) = \frac{N(s/2)}{4\,N(s)}
 <li>
 <strong>(ขั้นสูง) ความเร็วกับอัตราการเพิ่ม:</strong> เปลี่ยน latent period และ infectious period โดยคง <span class="math inline">\(\mu = 2\)</span> แล้วทำซ้ำที่ <span class="math inline">\(\mu = 1000\)</span> พล็อต <span class="math inline">\(\ln(\text{ประชากร})\)</span> เทียบกับเวลาของแต่ละกรณี ทำไมจึงเป็นเส้นตรง คำนวณ <span class="math inline">\(r\)</span> แล้วพล็อตความเร็วของคลื่นที่ <span class="math inline">\(\mu = 2\)</span> เทียบกับ <span class="math inline">\(r\)</span> หาความสัมพันธ์โดยประมาณระหว่างระยะแพร่เฉลี่ย อัตราการเพิ่ม และความเร็วของคลื่น (แนะ: ลองพล็อตความเร็ว/<span class="math inline">\(\mu\)</span> เทียบกับ <span class="math inline">\(\sqrt{r}\)</span> และ <span class="math inline">\(r\)</span>)</li>
 <li>
-<strong>(ขั้นสูง) Dual exponential:</strong> ใช้ <span class="math inline">\(\gamma/\alpha\)</span> = 100 และ 1000 และ <span class="math inline">\(\theta\)</span> = 0.9 และ 0.99 จำลองจนประชากรใหญ่ แล้วพล็อต quantile เทียบกับเวลา เกิดอะไรขึ้น ภาพรวมของประชากรดูเป็นอย่างไร มีค่า <span class="math inline">\(\theta\)</span> ที่ทำให้การขยายเร็วที่สุดหรือไม่ <span class="citation" data-cites="zawolek1992">(<a href="references.html#ref-zawolek1992" role="doc-biblioref">Zawolek and Zadoks 1992</a>)</span>
+<strong>(ขั้นสูง) Dual exponential:</strong> ใช้ <span class="math inline">\(\gamma/\alpha\)</span> = 100 และ 1000 และ <span class="math inline">\(\theta\)</span> = 0.9 และ 0.99 จำลองจนประชากรใหญ่ แล้วพล็อต quantile เทียบกับเวลา เกิดอะไรขึ้น ภาพรวมของประชากรดูเป็นอย่างไร มีค่า <span class="math inline">\(\theta\)</span> ที่ทำให้การขยายเร็วที่สุดหรือไม่ <span class="citation" data-cites="zawolek1992">(<a href="references.html#ref-zawolek1992" role="doc-biblioref">Zawolek และ Zadoks 1992</a>)</span>
 </li>
 <li>
 <strong>Cauchy:</strong> จำลองซ้ำ 10 ครั้งด้วยพารามิเตอร์เดียวกัน แล้วเทียบความผันแปรระหว่างรอบของรัศมี 95% ที่ช่วงเวลา 60 กับ kernel แบบ exponential เหตุการณ์ช่วงแรกของการระบาดสำคัญแค่ไหนในแต่ละกรณี</li>
 <li>
-<strong>จีโนไทป์:</strong> โมเดลบันทึกจีโนไทป์ของทุกต้นใน <code>pts$geno</code> พล็อตตำแหน่งของจีโนไทป์ที่พบบ่อยที่สุด 5 จีโนไทป์ สำหรับ exponential และ Cauchy จีโนไทป์ใหม่ที่เกิดในต้นที่อยู่ในพื้นที่ว่างมีโอกาสแพร่กว้างมากกว่าจีโนไทป์ที่เกิดกลาง focus หรือไม่ เพราะอะไร ผลนี้เกี่ยวกับการกระจายของสายพันธุ์ (race) ใหม่ของเชื้อโรคไหม้หรือโรคราสนิมอย่างไร <span class="citation" data-cites="wingen2007">(<a href="references.html#ref-wingen2007" role="doc-biblioref">Wingen et al. 2007</a>)</span>
+<strong>จีโนไทป์:</strong> โมเดลบันทึกจีโนไทป์ของทุกต้นใน <code>pts$geno</code> พล็อตตำแหน่งของจีโนไทป์ที่พบบ่อยที่สุด 5 จีโนไทป์ สำหรับ exponential และ Cauchy จีโนไทป์ใหม่ที่เกิดในต้นที่อยู่ในพื้นที่ว่างมีโอกาสแพร่กว้างมากกว่าจีโนไทป์ที่เกิดกลาง focus หรือไม่ เพราะอะไร ผลนี้เกี่ยวกับการกระจายของสายพันธุ์ (race) ใหม่ของเชื้อโรคไหม้หรือโรคราสนิมอย่างไร <span class="citation" data-cites="wingen2007">(<a href="references.html#ref-wingen2007" role="doc-biblioref">Wingen และคณะ 2007</a>)</span>
 </li>
 <li>
 <strong>(ขั้นสูง) conditional incidence:</strong> คำนวณ <a href="#eq-conditional-incidence" class="quarto-xref">สมการ&nbsp;<span>9.5</span></a> ที่หลายช่วงเวลาของการจำลองเดียวกัน ความสัมพันธ์กับระดับขนาดเปลี่ยนตามการเพิ่มของประชากรหรือไม่ และ kernel แต่ละแบบให้ความสัมพันธ์ต่างกันอย่างไร</li>
 </ol><div class="no-row-height column-margin column-container"><div id="ref-zawolek1992" class="csl-entry" role="listitem">
-Zawolek, M. W., and J. C. Zadoks. 1992. <span>“Studies in Focus Development: An Optimum for the Dual Dispersal of Plant Pathogens.”</span> <em>Phytopathology</em> 82: 1288–97. <a href="https://doi.org/10.1094/Phyto-82-1288">https://doi.org/10.1094/Phyto-82-1288</a>.
+Zawolek, M. W., และ J. C. Zadoks. 1992. <span>“Studies in Focus Development: An Optimum for the Dual Dispersal of Plant Pathogens”</span>. <em>Phytopathology</em> 82: 1288–97. <a href="https://doi.org/10.1094/Phyto-82-1288">https://doi.org/10.1094/Phyto-82-1288</a>.
 </div></div></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="shaw1995simulation">Shaw (<a href="references.html#ref-shaw1995simulation" role="doc-biblioref">1995</a>)</span> แสดงผลของ kernel ที่ไม่ลดลงแบบเอกซ์โพเนนเชียลต่อการขยายของประชากรและ spatial pattern ซึ่งเป็นพื้นฐานของบทนี้ <span class="citation" data-cites="zadoks1994foci"><span class="nocase">Zadoks and van den Bosch</span> (<a href="references.html#ref-zadoks1994foci" role="doc-biblioref">1994</a>)</span> ทบทวนทฤษฎีการขยายของ focus <span class="citation" data-cites="brown2002aerial">Brown and Hovmøller (<a href="references.html#ref-brown2002aerial" role="doc-biblioref">2002</a>)</span> ทบทวนการแพร่ของเชื้อโรคพืชทางอากาศในระดับทวีปและระดับโลก ส่วน <span class="citation" data-cites="wingen2007">Wingen et al. (<a href="references.html#ref-wingen2007" role="doc-biblioref">2007</a>)</span> ศึกษาผลของรูป kernel ต่อโครงสร้างพันธุกรรมของประชากรเชื้อที่สืบพันธุ์แบบไม่อาศัยเพศ</p>
+<p><span class="citation" data-cites="shaw1995simulation">Shaw (<a href="references.html#ref-shaw1995simulation" role="doc-biblioref">1995</a>)</span> แสดงผลของ kernel ที่ไม่ลดลงแบบเอกซ์โพเนนเชียลต่อการขยายของประชากรและ spatial pattern ซึ่งเป็นพื้นฐานของบทนี้ <span class="citation" data-cites="zadoks1994foci"><span class="nocase">Zadoks และ van den Bosch</span> (<a href="references.html#ref-zadoks1994foci" role="doc-biblioref">1994</a>)</span> ทบทวนทฤษฎีการขยายของ focus <span class="citation" data-cites="brown2002aerial">Brown และ Hovmøller (<a href="references.html#ref-brown2002aerial" role="doc-biblioref">2002</a>)</span> ทบทวนการแพร่ของเชื้อโรคพืชทางอากาศในระดับทวีปและระดับโลก ส่วน <span class="citation" data-cites="wingen2007">Wingen และคณะ (<a href="references.html#ref-wingen2007" role="doc-biblioref">2007</a>)</span> ศึกษาผลของรูป kernel ต่อโครงสร้างพันธุกรรมของประชากรเชื้อที่สืบพันธุ์แบบไม่อาศัยเพศ</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-shaw1995simulation" class="csl-entry" role="listitem">
-Shaw, M. W. 1995. <span>“Simulation of Population Expansion and Spatial Pattern When Individual Dispersal Distributions Do Not Decline Exponentially with Distance.”</span> <em>Proceedings of the Royal Society of London. Series B: Biological Sciences</em> 259 (1356): 243–48. <a href="https://doi.org/10.1098/rspb.1995.0036">https://doi.org/10.1098/rspb.1995.0036</a>.
+Shaw, M. W. 1995. <span>“Simulation of Population Expansion and Spatial Pattern When Individual Dispersal Distributions Do Not Decline Exponentially with Distance”</span>. <em>Proceedings of the Royal Society of London. Series B: Biological Sciences</em> 259 (1356): 243–48. <a href="https://doi.org/10.1098/rspb.1995.0036">https://doi.org/10.1098/rspb.1995.0036</a>.
 </div><div id="ref-zadoks1994foci" class="csl-entry" role="listitem">
-<span class="nocase">Zadoks, J. C., and F. van den Bosch</span>. 1994. <span>“On the Spread of Plant Disease: A Theory on Foci.”</span> <em>Annual Review of Phytopathology</em> 32: 503–21. <a href="https://doi.org/10.1146/annurev.py.32.090194.002443">https://doi.org/10.1146/annurev.py.32.090194.002443</a>.
+<span class="nocase">Zadoks, J. C., และ F. van den Bosch</span>. 1994. <span>“On the Spread of Plant Disease: A Theory on Foci”</span>. <em>Annual Review of Phytopathology</em> 32: 503–21. <a href="https://doi.org/10.1146/annurev.py.32.090194.002443">https://doi.org/10.1146/annurev.py.32.090194.002443</a>.
 </div><div id="ref-brown2002aerial" class="csl-entry" role="listitem">
-Brown, James K. M., and Mogens S. Hovmøller. 2002. <span>“Aerial Dispersal of Pathogens on the Global and Continental Scales and Its Impact on Plant Disease.”</span> <em>Science</em> 297 (5581): 537–41. <a href="https://doi.org/10.1126/science.1072678">https://doi.org/10.1126/science.1072678</a>.
+Brown, James K. M., และ Mogens S. Hovmøller. 2002. <span>“Aerial Dispersal of Pathogens on the Global and Continental Scales and Its Impact on Plant Disease”</span>. <em>Science</em> 297 (5581): 537–41. <a href="https://doi.org/10.1126/science.1072678">https://doi.org/10.1126/science.1072678</a>.
 </div><div id="ref-wingen2007" class="csl-entry" role="listitem">
-Wingen, Luzie U., James K. M. Brown, and Michael W. Shaw. 2007. <span>“The Population Genetic Structure of Clonal Organisms Generated by Exponentially Bounded and Fat-Tailed Dispersal.”</span> <em>Genetics</em> 177 (1): 435–48. <a href="https://doi.org/10.1534/genetics.107.077206">https://doi.org/10.1534/genetics.107.077206</a>.
+Wingen, Luzie U., James K. M. Brown, และ Michael W. Shaw. 2007. <span>“The Population Genetic Structure of Clonal Organisms Generated by Exponentially Bounded and Fat-Tailed Dispersal”</span>. <em>Genetics</em> 177 (1): 435–48. <a href="https://doi.org/10.1534/genetics.107.077206">https://doi.org/10.1534/genetics.107.077206</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1219,7 +1233,7 @@ Wingen, Luzie U., James K. M. Brown, and Michael W. Shaw. 2007. <span>“The Pop
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1252,7 +1266,7 @@ Wingen, Luzie U., James K. M. Brown, and Michael W. Shaw. 2007. <span>“The Pop
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1282,12 +1296,12 @@ Wingen, Luzie U., James K. M. Brown, and Michael W. Shaw. 2007. <span>“The Pop
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1330,7 +1344,7 @@ Wingen, Luzie U., James K. M. Brown, and Michael W. Shaw. 2007. <span>“The Pop
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1749,7 +1763,7 @@ Wingen, Luzie U., James K. M. Brown, and Michael W. Shaw. 2007. <span>“The Pop
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/09-disease-spread-focus-expansion.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/09-disease-spread-focus-expansion.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

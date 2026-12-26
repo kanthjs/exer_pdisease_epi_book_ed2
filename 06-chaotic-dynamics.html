@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./07-natural-enemies-virus.html" rel="next">
 <link href="./05-patterns-distributions-and-sampling.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="6&nbsp; Chaotic Dynamics of Pathosystems – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="6&nbsp; Chaotic Dynamics of Pathosystems – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-chaotic-dynamics.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chaotic Dynamics of Pathosystems</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -620,7 +634,7 @@ window.Quarto = {
   <li><a href="#sec-short-series" id="toc-sec-short-series" class="nav-link" data-scroll-target="#sec-short-series"><span class="header-section-number">6.7</span> อนุกรมเวลาสั้นซ่อนโครงสร้างไว้</a></li>
   <li><a href="#sec-ch6-exercises" id="toc-sec-ch6-exercises" class="nav-link" data-scroll-target="#sec-ch6-exercises"><span class="header-section-number">6.8</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/06-chaotic-dynamics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/06-chaotic-dynamics.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -660,7 +674,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/tpetzoldt/deSolve/">deSolve</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="sec-hyperparasite-model" class="level2" data-number="6.2"><h2 data-number="6.2" class="anchored" data-anchor-id="sec-hyperparasite-model">
 <span class="header-section-number">6.2</span> โมเดลเชื้อโรคกับ hyperparasite</h2>
@@ -685,7 +699,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>ทำไมเขียน <span class="math inline">\((1 - t/T)\)</span> ไม่ใช่ <span class="math inline">\((1 - t)\)</span>
+<span class="screen-reader-only">หมายเหตุ</span>ทำไมเขียน <span class="math inline">\((1 - t/T)\)</span> ไม่ใช่ <span class="math inline">\((1 - t)\)</span>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -724,7 +738,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span>    <span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">a</span><span class="op">)</span>          <span class="co"># harvest and off-season survival</span></span>
 <span>  <span class="op">}</span></span>
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">n_years</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">res</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, s <span class="op">=</span> <span class="va">res</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section></section><section id="sec-within-season" class="level2 page-columns page-full" data-number="6.3"><h2 data-number="6.3" class="anchored" data-anchor-id="sec-within-season">
 <span class="header-section-number">6.3</span> พลวัตภายในหนึ่งฤดู</h2>
@@ -750,7 +764,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span>  <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">p_nat</span>, <span class="va">p_logit</span>, ncol <span class="op">=</span> <span class="fl">1</span>, guides <span class="op">=</span> <span class="st">"collect"</span><span class="op">)</span></span>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
 <span>  <span class="va">p_nat</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-within-season" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-within-season-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -762,7 +776,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </div>
 </div>
 </div>
-<p>เมื่อไม่มี hyperparasite การเพิ่ม <span class="math inline">\(r_h\)</span> ทำให้เชื้อขึ้นถึงระดับสูงเร็วขึ้นและสูงขึ้นเมื่อสิ้นฤดู บนสเกล logit เส้นไม่ตรงแม้ไม่มี hyperparasite เพราะ logistic model ให้เส้นตรงบนสเกล logit ก็ต่อเมื่อ relative rate คงที่ (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) แต่โมเดลนี้คูณอัตราด้วย <span class="math inline">\((1 - t/T)\)</span> ความชันบนสเกล logit จึงลดลงเรื่อย ๆ จนเป็นศูนย์เมื่อสิ้นฤดู เส้นจึงโค้งลงและแบนในช่วงท้าย</p>
+<p>เมื่อไม่มี hyperparasite การเพิ่ม <span class="math inline">\(r_h\)</span> ทำให้เชื้อขึ้นถึงระดับสูงเร็วขึ้นและสูงขึ้นเมื่อสิ้นฤดู บนสเกล logit เส้นไม่ตรงแม้ไม่มี hyperparasite เพราะ logistic model ให้เส้นตรงบนสเกล logit ก็ต่อเมื่อ relative rate คงที่ (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>หัวข้อ 2.5</span></a>) แต่โมเดลนี้คูณอัตราด้วย <span class="math inline">\((1 - t/T)\)</span> ความชันบนสเกล logit จึงลดลงเรื่อย ๆ จนเป็นศูนย์เมื่อสิ้นฤดู เส้นจึงโค้งลงและแบนในช่วงท้าย</p>
 <p>เมื่อมี hyperparasite เชื้อขึ้นถึงจุดสูงสุดแล้วลดลง เพราะ hyperparasite เพิ่มตามเชื้อ และเมื่อ <span class="math inline">\(b\,s\)</span> มากกว่าอัตราการเพิ่มของเชื้อ เชื้อก็ลดลง การตั้ง <span class="math inline">\(b = 0\)</span> หรือ <span class="math inline">\(s(0) = 0\)</span> ให้ผลเหมือนกัน เพราะทั้งสองทางทำให้พจน์ <span class="math inline">\(b\,s\)</span> เป็นศูนย์ตลอดฤดู ถ้า <span class="math inline">\(s(0) = 0\)</span> อัตราการเพิ่มของ <span class="math inline">\(s\)</span> คือ <span class="math inline">\(b\,h\,s = 0\)</span> hyperparasite จึงไม่มีทางเกิดขึ้นเอง</p>
 <section id="เวลาและความสงของจดสงสด" class="level3" data-number="6.3.1"><h3 data-number="6.3.1" class="anchored" data-anchor-id="เวลาและความสงของจดสงสด">
 <span class="header-section-number">6.3.1</span> เวลาและความสูงของจุดสูงสุด</h3>
@@ -778,7 +792,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>s0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html">format</a></span><span class="op">(</span><span class="va">s0</span>, scientific <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">peak_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span>,</span>
-<span>               col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"s(0)"</span>, <span class="st">"b (per day)"</span>, <span class="st">"Peak day"</span>, <span class="st">"Peak h"</span>, <span class="st">"End-of-season h"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>               col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"s(0)"</span>, <span class="st">"b (per day)"</span>, <span class="st">"Peak day"</span>, <span class="st">"Peak h"</span>, <span class="st">"End-of-season h"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-peak" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-peak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;6.1: Day and height of the within-season peak of pathogen density for combinations of initial hyperparasite density s(0) and attack rate b (<span class="math inline">\(r_h\)</span> = 0.1 per day, h(0) = 0.001, T = 150 days).
@@ -879,7 +893,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span>    <span class="fu">simulate_years</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="va">r</span>, b <span class="op">=</span> <span class="va">bb</span>, a <span class="op">=</span> <span class="va">aa</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span>, n_years <span class="op">=</span> <span class="fl">200</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&gt;</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="va">year</span> <span class="op">-</span> <span class="fl">100</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="va">year</span> <span class="op">-</span> <span class="fl">100</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p_ts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">years</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">h</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -894,7 +908,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">scenario</span>, ncol <span class="op">=</span> <span class="fl">1</span>, scales <span class="op">=</span> <span class="st">"free_x"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">log</span><span class="op">[</span><span class="fl">10</span><span class="op">]</span><span class="op">~</span><span class="st">"hyperparasite s"</span><span class="op">)</span>, y <span class="op">=</span> <span class="st">"End-of-season pathogen h"</span><span class="op">)</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="va">patchwork_ok</span><span class="op">)</span> <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">p_ts</span>, <span class="va">p_phase</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="kw">else</span> <span class="va">p_ts</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">patchwork_ok</span><span class="op">)</span> <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">p_ts</span>, <span class="va">p_phase</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="kw">else</span> <span class="va">p_ts</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-across-years" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-across-years-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -923,7 +937,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">twin</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">h</span>, linetype <span class="op">=</span> <span class="va">Run</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Year"</span>, y <span class="op">=</span> <span class="st">"End-of-season pathogen h"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-divergence" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-divergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -965,7 +979,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>lambda <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pmap.html">pmap_dbl</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">rh</span>, <span class="va">b</span>, <span class="va">a</span><span class="op">)</span>, \<span class="op">(</span><span class="va">r</span>, <span class="va">bb</span>, <span class="va">aa</span><span class="op">)</span></span>
 <span>    <span class="fu">lyapunov</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="va">r</span>, b <span class="op">=</span> <span class="va">bb</span>, a <span class="op">=</span> <span class="va">aa</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">lyap_tbl</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Scenario"</span>, <span class="st">"$r_h$"</span>, <span class="st">"b"</span>, <span class="st">"a"</span>, <span class="st">"Lyapunov exponent"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Scenario"</span>, <span class="st">"$r_h$"</span>, <span class="st">"b"</span>, <span class="st">"a"</span>, <span class="st">"Lyapunov exponent"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-lyapunov" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lyapunov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;6.2: Lyapunov exponent (per year) of the three scenarios; the three columns r_h, b and a are the model parameters.
@@ -1024,12 +1038,12 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>out <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">b</span>, \<span class="op">(</span><span class="va">bb</span><span class="op">)</span></span>
 <span>    <span class="fu">simulate_years</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="fl">0.1</span>, b <span class="op">=</span> <span class="va">bb</span>, a <span class="op">=</span> <span class="fl">0.02</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span>, n_years <span class="op">=</span> <span class="fl">300</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&gt;</span> <span class="fl">200</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">bif</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">b</span>, <span class="va">h</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.3</span>, alpha <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Hyperparasite attack rate b (per day)"</span>, y <span class="op">=</span> <span class="st">"End-of-season pathogen h"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Hyperparasite attack rate b (per day)"</span>, y <span class="op">=</span> <span class="st">"End-of-season pathogen h"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-bifurcation" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-bifurcation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1065,7 +1079,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">return_map</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">h</span>, <span class="va">h_next</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">Series</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">h</span><span class="op">[</span><span class="va">k</span><span class="op">]</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">h</span><span class="op">[</span><span class="va">k</span> <span class="op">+</span> <span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">h</span><span class="op">[</span><span class="va">k</span><span class="op">]</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">h</span><span class="op">[</span><span class="va">k</span> <span class="op">+</span> <span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-return-map" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-return-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1078,7 +1092,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </div>
 </div>
 <p>เมื่อมีข้อมูล 500 ปี return map ของโมเดลเป็นเส้นโค้งบาง ๆ ที่ชัดเจน ระดับเชื้อปีหน้าจึงถูกกำหนดโดยระดับเชื้อปีนี้เกือบทั้งหมด ส่วนชุดที่สลับลำดับเป็นกลุ่มจุดที่ไม่มีโครงสร้าง แม้ทั้งสองชุดมีค่าเฉลี่ยและความแปรปรวนเท่ากันทุกประการ ส่วนข้อมูล 12 ปีมีเพียง 11 จุด มองไม่ออกว่าเป็นเส้นหรือเป็นกลุ่มก้อน ค่าสถิติพื้นฐานอย่าง autocorrelation ที่ lag 1 (-0.93) ก็บอกได้แค่ว่ามีรอบสลับปีเว้นปี ไม่ได้บอกว่าส่วนที่เหลือเป็นการสุ่มหรือเป็นพลวัตที่กำหนดได้</p>
-<p>ข้อสังเกตอีกข้อคือ แม้ return map จะบอกว่าระบบกำหนดได้ แต่ความไวต่อค่าเริ่มต้นใน <a href="#sec-sensitivity" class="quarto-xref"><span>Section 6.5</span></a> ทำให้การทำนายล่วงหน้าหลายปียังทำไม่ได้ เราทำนายปีหน้าได้ดีถ้ารู้ปีนี้แม่น แต่ accuracy นั้นหายไปเร็วเมื่อทำนายไกลขึ้น การทดสอบที่ใช้ลักษณะนี้แยก chaos ออกจากความคลาดเคลื่อนแบบสุ่มในข้อมูลจริงคือ nonlinear forecasting ซึ่งดูว่า accuracy ของการทำนายลดลงตามระยะทำนายอย่างไร <span class="citation" data-cites="sugihara1990">(<a href="references.html#ref-sugihara1990" role="doc-biblioref">Sugihara et al. 1990</a>)</span></p>
+<p>ข้อสังเกตอีกข้อคือ แม้ return map จะบอกว่าระบบกำหนดได้ แต่ความไวต่อค่าเริ่มต้นใน <a href="#sec-sensitivity" class="quarto-xref"><span>หัวข้อ 6.5</span></a> ทำให้การทำนายล่วงหน้าหลายปียังทำไม่ได้ เราทำนายปีหน้าได้ดีถ้ารู้ปีนี้แม่น แต่ accuracy นั้นหายไปเร็วเมื่อทำนายไกลขึ้น การทดสอบที่ใช้ลักษณะนี้แยก chaos ออกจากความคลาดเคลื่อนแบบสุ่มในข้อมูลจริงคือ nonlinear forecasting ซึ่งดูว่า accuracy ของการทำนายลดลงตามระยะทำนายอย่างไร <span class="citation" data-cites="sugihara1990">(<a href="references.html#ref-sugihara1990" role="doc-biblioref">Sugihara และคณะ 1990</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p>ข้อสรุปของบทนี้มีสองข้อ ข้อแรก พลวัตที่ซับซ้อนเกิดได้จากเหตุผลทางชีววิทยาล้วน ๆ เราจึงควรระวังการอธิบายความแปรปรวนว่าเป็นผลจากสภาพอากาศโดยไม่มีหลักฐานชัดเจน และระวังมากเป็นพิเศษเมื่อวิเคราะห์อนุกรมเวลาสั้น ๆ ซึ่งมักเป็นข้อมูลเดียวที่มี ข้อสอง อนุกรมเวลาสั้นที่เรามีสำหรับเชื้อโรคพืชส่วนใหญ่อาจทำให้เข้าใจพลวัตของประชากรเชื้อได้ไม่ครบเลย การแยก chaos ออกจากความคลาดเคลื่อนแบบสุ่มในข้อมูลจริงต้องใช้วิธีเฉพาะและข้อมูลยาวพอ โมเดลในบทนี้เป็นภาพจำลองอย่างหยาบ (caricature) ของระบบจริง ระบบจริงซับซ้อนกว่ามาก แต่ภาพจำลองนี้แสดงพฤติกรรมที่ต้องคิดถึงเสมอเมื่อศึกษาระบบจริง รายละเอียดของโมเดลและผลต่อการทำนายโรคอยู่ใน <span class="citation" data-cites="shaw1994chaos">Shaw (<a href="references.html#ref-shaw1994chaos" role="doc-biblioref">1994</a>)</span></p>
 <hr></section><section id="sec-ch6-exercises" class="level2" data-number="6.8"><h2 data-number="6.8" class="anchored" data-anchor-id="sec-ch6-exercises">
 <span class="header-section-number">6.8</span> แบบฝึกหัดท้ายบท</h2>
@@ -1115,17 +1129,17 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </ol>
 </li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="shaw1994chaos">Shaw (<a href="references.html#ref-shaw1994chaos" role="doc-biblioref">1994</a>)</span> อธิบายโมเดลในบทนี้และผลต่อการทำนายโรค <span class="citation" data-cites="may1976">May (<a href="references.html#ref-may1976" role="doc-biblioref">1976</a>)</span> เป็นบทความคลาสสิกที่แสดง period doubling และ chaos ในโมเดลประชากรอย่างง่าย <span class="citation" data-cites="allen1990chaos">Allen (<a href="references.html#ref-allen1990chaos" role="doc-biblioref">1990</a>)</span> วิเคราะห์ปัจจัยที่ทำให้ระบบ feedback ของประชากรเกิด chaos และ <span class="citation" data-cites="sugihara1990">Sugihara et al. (<a href="references.html#ref-sugihara1990" role="doc-biblioref">1990</a>)</span> เสนอวิธีแยก chaos ออกจากความคลาดเคลื่อนในอนุกรมเวลาทางนิเวศวิทยา</p>
+<p><span class="citation" data-cites="shaw1994chaos">Shaw (<a href="references.html#ref-shaw1994chaos" role="doc-biblioref">1994</a>)</span> อธิบายโมเดลในบทนี้และผลต่อการทำนายโรค <span class="citation" data-cites="may1976">May (<a href="references.html#ref-may1976" role="doc-biblioref">1976</a>)</span> เป็นบทความคลาสสิกที่แสดง period doubling และ chaos ในโมเดลประชากรอย่างง่าย <span class="citation" data-cites="allen1990chaos">Allen (<a href="references.html#ref-allen1990chaos" role="doc-biblioref">1990</a>)</span> วิเคราะห์ปัจจัยที่ทำให้ระบบ feedback ของประชากรเกิด chaos และ <span class="citation" data-cites="sugihara1990">Sugihara และคณะ (<a href="references.html#ref-sugihara1990" role="doc-biblioref">1990</a>)</span> เสนอวิธีแยก chaos ออกจากความคลาดเคลื่อนในอนุกรมเวลาทางนิเวศวิทยา</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-shaw1994chaos" class="csl-entry" role="listitem">
-Shaw, M. W. 1994. <span>“Seasonally Induced Chaotic Dynamics and Their Implications in Models of Plant Disease.”</span> <em>Plant Pathology</em> 43 (5): 790–801. <a href="https://doi.org/10.1111/j.1365-3059.1994.tb01623.x">https://doi.org/10.1111/j.1365-3059.1994.tb01623.x</a>.
+Shaw, M. W. 1994. <span>“Seasonally Induced Chaotic Dynamics and Their Implications in Models of Plant Disease”</span>. <em>Plant Pathology</em> 43 (5): 790–801. <a href="https://doi.org/10.1111/j.1365-3059.1994.tb01623.x">https://doi.org/10.1111/j.1365-3059.1994.tb01623.x</a>.
 </div><div id="ref-may1976" class="csl-entry" role="listitem">
-May, Robert M. 1976. <span>“Simple Mathematical Models with Very Complicated Dynamics.”</span> <em>Nature</em> 261: 459–67. <a href="https://doi.org/10.1038/261459a0">https://doi.org/10.1038/261459a0</a>.
+May, Robert M. 1976. <span>“Simple Mathematical Models with Very Complicated Dynamics”</span>. <em>Nature</em> 261: 459–67. <a href="https://doi.org/10.1038/261459a0">https://doi.org/10.1038/261459a0</a>.
 </div><div id="ref-allen1990chaos" class="csl-entry" role="listitem">
-Allen, J. C. 1990. <span>“Factors Contributing to Chaos in Population Feedback Systems.”</span> <em>Ecological Modelling</em> 51: 281–98. <a href="https://doi.org/10.1016/0304-3800(90)90072-O">https://doi.org/10.1016/0304-3800(90)90072-O</a>.
+Allen, J. C. 1990. <span>“Factors Contributing to Chaos in Population Feedback Systems”</span>. <em>Ecological Modelling</em> 51: 281–98. <a href="https://doi.org/10.1016/0304-3800(90)90072-O">https://doi.org/10.1016/0304-3800(90)90072-O</a>.
 </div><div id="ref-sugihara1990" class="csl-entry" role="listitem">
-Sugihara, G., B. Grenfell, and R. M. May. 1990. <span>“Distinguishing Error from Chaos in Ecological Time Series.”</span> <em>Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences</em> 330 (1257): 235–51. <a href="https://doi.org/10.1098/rstb.1990.0195">https://doi.org/10.1098/rstb.1990.0195</a>.
+Sugihara, G., B. Grenfell, และ R. M. May. 1990. <span>“Distinguishing Error from Chaos in Ecological Time Series”</span>. <em>Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences</em> 330 (1257): 235–51. <a href="https://doi.org/10.1098/rstb.1990.0195">https://doi.org/10.1098/rstb.1990.0195</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1137,7 +1151,7 @@ Sugihara, G., B. Grenfell, and R. M. May. 1990. <span>“Distinguishing Error fr
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1170,7 +1184,7 @@ Sugihara, G., B. Grenfell, and R. M. May. 1990. <span>“Distinguishing Error fr
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1200,12 +1214,12 @@ Sugihara, G., B. Grenfell, and R. M. May. 1990. <span>“Distinguishing Error fr
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1248,7 +1262,7 @@ Sugihara, G., B. Grenfell, and R. M. May. 1990. <span>“Distinguishing Error fr
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1667,7 +1681,7 @@ Sugihara, G., B. Grenfell, and R. M. May. 1990. <span>“Distinguishing Error fr
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/06-chaotic-dynamics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/06-chaotic-dynamics.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./17-sequential-sampling.html" rel="next">
 <link href="./15-bayesian-methods.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="16&nbsp; Survival Analysis of Time-to-Event Data in Botanical Epidemiology – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="16&nbsp; Survival Analysis of Time-to-Event Data in Botanical Epidemiology – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./16-survival-analysis.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis of Time-to-Event Data in Botanical Epidemiology</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -615,7 +629,7 @@ window.Quarto = {
   <li><a href="#sec-future-covariate" id="toc-sec-future-covariate" class="nav-link" data-scroll-target="#sec-future-covariate"><span class="header-section-number">16.7</span> ตัวแปรที่ใช้ข้อมูลจากอนาคต</a></li>
   <li><a href="#sec-ch16-exercises" id="toc-sec-ch16-exercises" class="nav-link" data-scroll-target="#sec-ch16-exercises"><span class="header-section-number">16.8</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/16-survival-analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/16-survival-analysis.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -647,7 +661,7 @@ window.Quarto = {
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="16.1"><h2 data-number="16.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">16.1</span> บทนำ</h2>
 <p>survival analysis คือการวิเคราะห์ทางสถิติของ <strong>ข้อมูลเวลาจนเกิดเหตุการณ์</strong> (time-to-event data) คำนี้ใช้มากที่สุดในวิทยาศาสตร์การแพทย์ ซึ่งเหตุการณ์ที่สนใจมักเป็นการเสียชีวิต และวิเคราะห์เวลาที่รอดชีวิตหลังเริ่มป่วย หลังวินิจฉัย หรือหลังเริ่มการรักษา วิศวกรรมใช้คำว่า reliability analysis หรือ failure-time analysis ในความหมายเดียวกัน</p>
-<p>ในงานโรคพืช ข้อมูลเวลาจนเกิดเหตุการณ์พบบ่อยมาก เช่น เวลาจนสปอร์งอก เวลาจนใบที่เป็นโรคร่วง เวลาจนไข่ไส้เดือนฝอยตาย <span class="citation" data-cites="scherm2004survival">(<a href="references.html#ref-scherm2004survival" role="doc-biblioref">Scherm and Ojiambo 2004</a>)</span> หรือในข้าว เวลาตั้งแต่ปลูกเชื้อจนแผลโรคไหม้ปรากฏ (incubation period) เป้าหมายของ survival analysis คือหาหรือสร้างโมเดลของปัจจัยที่มีผลต่อเวลาจนเกิดเหตุการณ์ (survival time) เช่น ความเสี่ยงที่จะเกิดเหตุการณ์ภายในเวลาหนึ่ง การเปรียบเทียบการแจกแจงของ survival time ระหว่างกลุ่ม (เช่น แปลงที่พ่นสารต่างชนิด) หรือผลเชิงปริมาณของปัจจัยต่อระยะเวลาที่รอด</p>
+<p>ในงานโรคพืช ข้อมูลเวลาจนเกิดเหตุการณ์พบบ่อยมาก เช่น เวลาจนสปอร์งอก เวลาจนใบที่เป็นโรคร่วง เวลาจนไข่ไส้เดือนฝอยตาย <span class="citation" data-cites="scherm2004survival">(<a href="references.html#ref-scherm2004survival" role="doc-biblioref">Scherm และ Ojiambo 2004</a>)</span> หรือในข้าว เวลาตั้งแต่ปลูกเชื้อจนแผลโรคไหม้ปรากฏ (incubation period) เป้าหมายของ survival analysis คือหาหรือสร้างโมเดลของปัจจัยที่มีผลต่อเวลาจนเกิดเหตุการณ์ (survival time) เช่น ความเสี่ยงที่จะเกิดเหตุการณ์ภายในเวลาหนึ่ง การเปรียบเทียบการแจกแจงของ survival time ระหว่างกลุ่ม (เช่น แปลงที่พ่นสารต่างชนิด) หรือผลเชิงปริมาณของปัจจัยต่อระยะเวลาที่รอด</p>
 <div class="no-row-height column-margin column-container"></div><p>ฟังดูเหมือนใช้ regression ธรรมดาได้ โดยให้ survival time เป็นตัวแปรตามและปัจจัยเป็นตัวแปรอิสระ แต่ข้อมูลแบบนี้มีลักษณะสองข้อที่ทำให้วิธีทั่วไปใช้ไม่ได้ ข้อแรก survival time มักไม่มี normal distribution ข้อสองซึ่งสำคัญกว่า คือข้อมูลมักมี <strong>censored observation</strong> หมายถึงข้อมูลที่ไม่รู้เวลาจนเกิดเหตุการณ์ที่แน่นอน ส่วนใหญ่เพราะเหตุการณ์ยังไม่เกิดเมื่อสิ้นสุดการสังเกต กรณีนี้เรียกว่า <strong>right censoring</strong> เรารู้ว่าหน่วยนั้นรอดอย่างน้อยถึงวันสุดท้ายของการสังเกต แต่ไม่รู้ว่านานกว่านั้นเท่าใด การวิเคราะห์ทั่วไปต้องตัดข้อมูล censored ทิ้ง ซึ่งลดอำนาจการทดสอบและอาจทำให้ผลลำเอียง</p>
 <p>บทนี้ครอบคลุมชนิดข้อมูลที่เหมาะกับ survival analysis การประมาณ survivor function และ hazard function การเปรียบเทียบ survivor function และการสร้างโมเดลด้วย PH และ AFT model หัวข้อขั้นสูง เช่น left censoring, competing risks, mixed model และ Bayesian survival model ไม่อยู่ในบทนี้ ดูได้จาก <span class="citation" data-cites="allison2010">Allison (<a href="references.html#ref-allison2010" role="doc-biblioref">2010</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><section id="การเกบขอมล" class="level3" data-number="16.1.1"><h3 data-number="16.1.1" class="anchored" data-anchor-id="การเกบขอมล">
@@ -657,11 +671,11 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section></section><section id="sec-survivor-hazard" class="level2 page-columns page-full" data-number="16.2"><h2 data-number="16.2" class="anchored" data-anchor-id="sec-survivor-hazard">
 <span class="header-section-number">16.2</span> survivor function และ hazard function</h2>
-<p><strong>survivor function</strong> <span class="math inline">\(S(t)\)</span> คือความน่าจะเป็นที่หน่วยศึกษารอด (ยังไม่เกิดเหตุการณ์) อย่างน้อยถึงเวลา <span class="math inline">\(t\)</span> คือ <span class="math inline">\(S(t) = \Pr(T &gt; t)\)</span> เมื่อ <span class="math inline">\(T\)</span> คือ survival time วิธีประมาณที่นิยมที่สุดคือ <strong>Kaplan–Meier (K–M) estimator</strong> <span class="citation" data-cites="kaplan1958">(<a href="references.html#ref-kaplan1958" role="doc-biblioref">Kaplan and Meier 1958</a>)</span> ซึ่งเป็นค่าประมาณแบบ nonparametric maximum likelihood</p>
+<p><strong>survivor function</strong> <span class="math inline">\(S(t)\)</span> คือความน่าจะเป็นที่หน่วยศึกษารอด (ยังไม่เกิดเหตุการณ์) อย่างน้อยถึงเวลา <span class="math inline">\(t\)</span> คือ <span class="math inline">\(S(t) = \Pr(T &gt; t)\)</span> เมื่อ <span class="math inline">\(T\)</span> คือ survival time วิธีประมาณที่นิยมที่สุดคือ <strong>Kaplan–Meier (K–M) estimator</strong> <span class="citation" data-cites="kaplan1958">(<a href="references.html#ref-kaplan1958" role="doc-biblioref">Kaplan และ Meier 1958</a>)</span> ซึ่งเป็นค่าประมาณแบบ nonparametric maximum likelihood</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-kaplan-meier"><span class="math display">\[
 \hat{S}(t) = \prod_{j:\, t_j \le t} \frac{n_j - d_j}{n_j}
 \tag{16.1}\]</span></span></p>
@@ -697,7 +711,7 @@ h(t) = \lim_{\Delta t \to 0} \frac{\Pr(t \le T &lt; t + \Delta t \mid T \ge t)}{
 <span>         mxdis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">indis</span> <span class="op">+</span> <span class="va">spot_rate</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="va">T_true</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">assess</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">7</span><span class="op">)</span>,</span>
 <span>         spotgrp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">mxdis</span> <span class="op">&lt;=</span> <span class="fl">25</span>, <span class="st">"&lt;= 25 spots"</span>, <span class="st">"&gt; 25 spots"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>         canpygrp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">canopy</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Low"</span>, <span class="st">"High"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">cherry</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">tree</span>, <span class="va">shoot</span>, <span class="va">canopy</span>, <span class="va">indis</span>, <span class="va">mxdis</span>, <span class="va">spotgrp</span>, <span class="va">mnt_def</span>, <span class="va">status</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">cherry</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">tree</span>, <span class="va">shoot</span>, <span class="va">canopy</span>, <span class="va">indis</span>, <span class="va">mxdis</span>, <span class="va">spotgrp</span>, <span class="va">mnt_def</span>, <span class="va">status</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 8
    tree shoot canopy indis mxdis spotgrp     mnt_def status
@@ -710,12 +724,12 @@ h(t) = \lim_{\Delta t \to 0} \frac{\Pr(t \le T &lt; t + \Delta t \mid T \ge t)}{
 6     1     1 High       0     7 &lt;= 25 spots      60      1</code></pre>
 </div>
 </div>
-<p>ตัวแปร <code>spotgrp</code> จัดกลุ่มใบตามจำนวนแผลสูงสุดก่อนร่วง (≤ 25 หรือ &gt; 25 แผลต่อใบ) ตามต้นฉบับ ตัวแปร <code>T_true</code>, <code>k</code> และ <code>spot_rate</code> เป็นค่าที่ใช้สร้างข้อมูลซึ่งในงานจริงไม่มีทางรู้ เราจะไม่ใช้ในการวิเคราะห์ ยกเว้นใน <a href="#sec-future-covariate" class="quarto-xref"><span>Section 16.7</span></a></p>
+<p>ตัวแปร <code>spotgrp</code> จัดกลุ่มใบตามจำนวนแผลสูงสุดก่อนร่วง (≤ 25 หรือ &gt; 25 แผลต่อใบ) ตามต้นฉบับ ตัวแปร <code>T_true</code>, <code>k</code> และ <code>spot_rate</code> เป็นค่าที่ใช้สร้างข้อมูลซึ่งในงานจริงไม่มีทางรู้ เราจะไม่ใช้ในการวิเคราะห์ ยกเว้นใน <a href="#sec-future-covariate" class="quarto-xref"><span>หัวข้อ 16.7</span></a></p>
 <hr></section><section id="sec-km" class="level2 page-columns page-full" data-number="16.4"><h2 data-number="16.4" class="anchored" data-anchor-id="sec-km">
 <span class="header-section-number">16.4</span> ขั้นที่ 1: Kaplan–Meier และการเปรียบเทียบ survivor function</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">km_spot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html">survfit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">mnt_def</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">spotgrp</span>, data <span class="op">=</span> <span class="va">cherry</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">km_spot</span>, rmean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">assess</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">km_spot</span>, rmean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">assess</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call: survfit(formula = Surv(mnt_def, status) ~ spotgrp, data = cherry)
 
@@ -738,7 +752,7 @@ spotgrp=&gt; 25 spots  128    112   46.2     0.943     47      47      47
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">km_spot_df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">surv</span>, linetype <span class="op">=</span> <span class="va">group</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_step</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">km_spot_df</span>, <span class="va">n.censor</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span>, shape <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Days after 30 June"</span>, y <span class="op">=</span> <span class="st">"Proportion of leaves retained"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Days after 30 June"</span>, y <span class="op">=</span> <span class="st">"Proportion of leaves retained"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-km-spotgrp" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-km-spotgrp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -760,7 +774,7 @@ spotgrp=&gt; 25 spots  128    112   46.2     0.943     47      47      47
 <span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>Test <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Log-rank"</span>, <span class="st">"Wilcoxon (Peto-Peto)"</span><span class="op">)</span>,</span>
 <span>       `Chi-square` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">lr</span><span class="op">$</span><span class="va">chisq</span>, <span class="va">wx</span><span class="op">$</span><span class="va">chisq</span><span class="op">)</span>,</span>
 <span>       `P-value` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Chisquare.html">pchisq</a></span><span class="op">(</span><span class="va">lr</span><span class="op">$</span><span class="va">chisq</span>, <span class="fl">1</span>, lower.tail <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Chisquare.html">pchisq</a></span><span class="op">(</span><span class="va">wx</span><span class="op">$</span><span class="va">chisq</span>, <span class="fl">1</span>, lower.tail <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-logrank" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logrank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;16.1: Log-rank and Wilcoxon (Peto-Peto) tests comparing leaf retention between the two spot-count groups (hypothetical data).
@@ -790,7 +804,7 @@ spotgrp=&gt; 25 spots  128    112   46.2     0.943     47      47      47
 </figure>
 </div>
 </div>
-<p>ในข้อมูลสมมตินี้ ใบที่มีแผลมากกว่า 25 แผลกลับ<strong>ร่วงช้ากว่า</strong>เล็กน้อย ทั้งที่ในการสร้างข้อมูล แผลที่เพิ่มเร็วทำให้ใบร่วงเร็วขึ้น ผลที่ขัดกันนี้ไม่ใช่ความบังเอิญ สาเหตุอธิบายใน <a href="#sec-future-covariate" class="quarto-xref"><span>Section 16.7</span></a></p>
+<p>ในข้อมูลสมมตินี้ ใบที่มีแผลมากกว่า 25 แผลกลับ<strong>ร่วงช้ากว่า</strong>เล็กน้อย ทั้งที่ในการสร้างข้อมูล แผลที่เพิ่มเร็วทำให้ใบร่วงเร็วขึ้น ผลที่ขัดกันนี้ไม่ใช่ความบังเอิญ สาเหตุอธิบายใน <a href="#sec-future-covariate" class="quarto-xref"><span>หัวข้อ 16.7</span></a></p>
 <hr></section></section><section id="sec-aft-ph" class="level2 page-columns page-full" data-number="16.5"><h2 data-number="16.5" class="anchored" data-anchor-id="sec-aft-ph">
 <span class="header-section-number">16.5</span> ขั้นที่ 2: AFT และ PH model</h2>
 <p>ถ้า log-rank test เทียบได้กับ ANOVA ของ survival analysis โมเดลที่เทียบได้กับ regression มีสองแบบหลัก ซึ่งสมมติผลของตัวแปรอิสระต่างกัน</p>
@@ -803,11 +817,11 @@ h(t \mid \mathbf{x}) = h_0(t)\, \exp(\beta_1 x_1 + \beta_2 x_2 + \cdots)
 <p><span id="eq-aft"><span class="math display">\[
 \log T = \gamma_0 + \gamma_1 x_1 + \gamma_2 x_2 + \cdots + \sigma W
 \tag{16.4}\]</span></span></p>
-<p>เมื่อ <span class="math inline">\(W\)</span> คือความคลาดเคลื่อนที่ต้องระบุการแจกแจง เช่น extreme value distribution ซึ่งทำให้ <span class="math inline">\(T\)</span> มี Weibull distribution หรือ logistic (ได้ log-logistic) หรือ normal (ได้ lognormal) แต่ละการแจกแจงให้ hazard รูปต่างกัน การเลือกจึงมีผลต่อการตีความ <span class="citation" data-cites="ojiambo2005blueberry">(<a href="references.html#ref-ojiambo2005blueberry" role="doc-biblioref">Ojiambo and Scherm 2005</a>)</span> <span class="math inline">\(\sigma\)</span> คือ scale parameter ของ AFT ซึ่งสำหรับ Weibull สัมพันธ์กับ shape parameter <span class="math inline">\(k = 1/\sigma\)</span></p>
+<p>เมื่อ <span class="math inline">\(W\)</span> คือความคลาดเคลื่อนที่ต้องระบุการแจกแจง เช่น extreme value distribution ซึ่งทำให้ <span class="math inline">\(T\)</span> มี Weibull distribution หรือ logistic (ได้ log-logistic) หรือ normal (ได้ lognormal) แต่ละการแจกแจงให้ hazard รูปต่างกัน การเลือกจึงมีผลต่อการตีความ <span class="citation" data-cites="ojiambo2005blueberry">(<a href="references.html#ref-ojiambo2005blueberry" role="doc-biblioref">Ojiambo และ Scherm 2005</a>)</span> <span class="math inline">\(\sigma\)</span> คือ scale parameter ของ AFT ซึ่งสำหรับ Weibull สัมพันธ์กับ shape parameter <span class="math inline">\(k = 1/\sigma\)</span></p>
 <div class="no-row-height column-margin column-container"></div><p>เพราะ PH ทำงานบน hazard แต่ AFT ทำงานบนเวลา เครื่องหมายของสัมประสิทธิ์จึงมีความหมายตรงข้ามกัน <span class="math inline">\(\gamma &gt; 0\)</span> ใน AFT แปลว่ารอดนานขึ้น ส่วน <span class="math inline">\(\beta &gt; 0\)</span> ใน PH แปลว่า hazard สูงขึ้น คือรอดสั้นลง สำหรับ Weibull ทั้งสองแบบเป็นโมเดลเดียวกัน โดย <span class="math inline">\(\beta = -\gamma/\sigma\)</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">aft</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/survreg.html">survreg</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">mnt_def</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">indis</span> <span class="op">+</span> <span class="va">spotgrp</span>, data <span class="op">=</span> <span class="va">cherry</span>, dist <span class="op">=</span> <span class="st">"weibull"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">aft</span><span class="op">)</span><span class="op">$</span><span class="va">table</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">aft</span><span class="op">)</span><span class="op">$</span><span class="va">table</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                        Value  Std. Error          z             p
 (Intercept)        3.96858296 0.031732257 125.064630  0.000000e+00
@@ -815,7 +829,7 @@ indis             -0.03277352 0.005736514  -5.713142  1.109090e-08
 spotgrp&gt; 25 spots  0.06794816 0.037072889   1.832826  6.682843e-02
 Log(scale)        -1.32276144 0.056881503 -23.254685 1.275452e-119</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Weibull_scale <span class="op">=</span> <span class="va">aft</span><span class="op">$</span><span class="va">scale</span>, Weibull_shape <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">aft</span><span class="op">$</span><span class="va">scale</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Weibull_scale <span class="op">=</span> <span class="va">aft</span><span class="op">$</span><span class="va">scale</span>, Weibull_shape <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">aft</span><span class="op">$</span><span class="va">scale</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Weibull_scale Weibull_shape 
     0.2663986     3.7537729 </code></pre>
@@ -824,7 +838,7 @@ Log(scale)        -1.32276144 0.056881503 -23.254685 1.275452e-119</code></pre>
 <p>ใน AFT model ตัวแปรตามคือ <span class="math inline">\(\log T\)</span> สัมประสิทธิ์ <span class="math inline">\(\gamma\)</span> จึงแปลงเป็นร้อยละการเปลี่ยนของ survival time ได้ด้วย <span class="math inline">\(100(e^{\gamma} - 1)\)</span> <span class="citation" data-cites="allison2010">(<a href="references.html#ref-allison2010" role="doc-biblioref">Allison 2010</a>)</span> แผลเริ่มต้นเพิ่มหนึ่งแผลเปลี่ยนเวลาจนร่วง -3.2% คือร่วงเร็วขึ้น ส่วนใบกลุ่ม &gt; 25 แผลมีเวลาจนร่วงต่างจากกลุ่ม ≤ 25 แผล 7% shape parameter ราว 3.8 (มากกว่า 1) แปลว่า hazard ของการร่วงเพิ่มขึ้นตามเวลา ซึ่งเข้ากับชีววิทยาของใบที่แก่ลงและแผลที่สะสม</p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cox</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">mnt_def</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">indis</span> <span class="op">+</span> <span class="va">spotgrp</span>, data <span class="op">=</span> <span class="va">cherry</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">cox</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">cox</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                        coef exp(coef)   se(coef)         z     Pr(&gt;|z|)
 indis              0.1180897 1.1253451 0.02260434  5.224204 1.749059e-07
@@ -838,14 +852,14 @@ spotgrp&gt; 25 spots -0.2597327 0.7712578 0.13891350 -1.869744 6.151940e-02</cod
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cox_tt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">mnt_def</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">indis</span> <span class="op">+</span> <span class="fu">tt</span><span class="op">(</span><span class="va">indis</span><span class="op">)</span> <span class="op">+</span> <span class="va">spotgrp</span>, data <span class="op">=</span> <span class="va">cherry</span>,</span>
 <span>                tt <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">t</span>, <span class="va">...</span><span class="op">)</span> <span class="va">x</span> <span class="op">*</span> <span class="va">t</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">cox_tt</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">cox_tt</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                          coef exp(coef)    se(coef)          z   Pr(&gt;|z|)
 indis             -0.048321630 0.9528273 0.089765863 -0.5383074 0.59036483
 tt(indis)          0.004641209 1.0046520 0.002366484  1.9612258 0.04985268
 spotgrp&gt; 25 spots -0.288467277 0.7494113 0.139950459 -2.0612099 0.03928302</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/cox.zph.html">cox.zph</a></span><span class="op">(</span><span class="va">cox</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/cox.zph.html">cox.zph</a></span><span class="op">(</span><span class="va">cox</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        chisq df     p
 indis    2.81  1 0.094
@@ -859,7 +873,7 @@ GLOBAL   7.99  2 0.018</code></pre>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>อย่าสร้าง time-dependent covariate ด้วยเวลาที่เกิดเหตุการณ์ของแต่ละหน่วย
+<span class="screen-reader-only">คำเตือน</span>อย่าสร้าง time-dependent covariate ด้วยเวลาที่เกิดเหตุการณ์ของแต่ละหน่วย
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -869,13 +883,13 @@ GLOBAL   7.99  2 0.018</code></pre>
 <p>ถ้าข้อสมมติ proportional hazards ไม่เป็นจริงสำหรับตัวแปรใด มีทางเลือกสามทาง คือ เปลี่ยนไปใช้ AFT model ใส่ time-dependent covariate ของตัวแปรนั้นไว้ในโมเดล หรือ stratify ตามตัวแปรนั้น (<code><a href="https://rdrr.io/pkg/survival/man/strata.html">strata()</a></code> ใน <code><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph()</a></code>) ซึ่งให้แต่ละชั้นมี baseline hazard ของตนเอง <span class="citation" data-cites="allison2010">(<a href="references.html#ref-allison2010" role="doc-biblioref">Allison 2010</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><hr></section><section id="sec-future-covariate" class="level2 page-columns page-full" data-number="16.7"><h2 data-number="16.7" class="anchored" data-anchor-id="sec-future-covariate">
 <span class="header-section-number">16.7</span> ตัวแปรที่ใช้ข้อมูลจากอนาคต</h2>
-<p>ผลใน <a href="#sec-km" class="quarto-xref"><span>Section 16.4</span></a> และ <a href="#sec-aft-ph" class="quarto-xref"><span>Section 16.5</span></a> บอกว่าใบที่มีแผลมากกว่า 25 แผลร่วงช้ากว่าหรือไม่ต่างจากใบที่มีแผลน้อย ทั้งที่ข้อมูลถูกสร้างให้แผลที่เพิ่มเร็วทำให้ใบร่วงเร็วขึ้น สาเหตุคือ <code>spotgrp</code> จัดกลุ่มตาม<strong>จำนวนแผลสูงสุดก่อนร่วง</strong> ซึ่งเป็นข้อมูลที่รู้ได้ก็ต่อเมื่อใบร่วงแล้ว ใบที่อยู่บนต้นนานมีเวลาสะสมแผลมากกว่า จึงมีโอกาสตกในกลุ่ม &gt; 25 แผลมากกว่า ความสัมพันธ์ระหว่างกลุ่มกับเวลาจนร่วงจึงมีส่วนหนึ่งที่เกิดจากวิธีจัดกลุ่มเอง ไม่ใช่จากผลของโรค ในระบาดวิทยาการแพทย์เรียกความลำเอียงแบบนี้ว่า immortal time bias ใบในกลุ่มแผลมาก “ต้องรอด” นานพอที่จะมีแผลมาก</p>
+<p>ผลใน <a href="#sec-km" class="quarto-xref"><span>หัวข้อ 16.4</span></a> และ <a href="#sec-aft-ph" class="quarto-xref"><span>หัวข้อ 16.5</span></a> บอกว่าใบที่มีแผลมากกว่า 25 แผลร่วงช้ากว่าหรือไม่ต่างจากใบที่มีแผลน้อย ทั้งที่ข้อมูลถูกสร้างให้แผลที่เพิ่มเร็วทำให้ใบร่วงเร็วขึ้น สาเหตุคือ <code>spotgrp</code> จัดกลุ่มตาม<strong>จำนวนแผลสูงสุดก่อนร่วง</strong> ซึ่งเป็นข้อมูลที่รู้ได้ก็ต่อเมื่อใบร่วงแล้ว ใบที่อยู่บนต้นนานมีเวลาสะสมแผลมากกว่า จึงมีโอกาสตกในกลุ่ม &gt; 25 แผลมากกว่า ความสัมพันธ์ระหว่างกลุ่มกับเวลาจนร่วงจึงมีส่วนหนึ่งที่เกิดจากวิธีจัดกลุ่มเอง ไม่ใช่จากผลของโรค ในระบาดวิทยาการแพทย์เรียกความลำเอียงแบบนี้ว่า immortal time bias ใบในกลุ่มแผลมาก “ต้องรอด” นานพอที่จะมีแผลมาก</p>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">cherry</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">mnt_def</span>, <span class="va">mxdis</span>, shape <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">status</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Censored"</span>, <span class="st">"Abscised"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.6</span>, height <span class="op">=</span> <span class="fl">0</span>, alpha <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">25.5</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_shape_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">16</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Days to abscission"</span>, y <span class="op">=</span> <span class="st">"Maximum spots before abscission"</span>, shape <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Days to abscission"</span>, y <span class="op">=</span> <span class="st">"Maximum spots before abscission"</span>, shape <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-future-bias" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-future-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -892,7 +906,7 @@ GLOBAL   7.99  2 0.018</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cherry_long</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/survSplit.html">survSplit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">mnt_def</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">.</span>, data <span class="op">=</span> <span class="va">cherry</span>,</span>
 <span>                         cut <span class="op">=</span> <span class="va">assess</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span>, start <span class="op">=</span> <span class="st">"tstart"</span>, end <span class="op">=</span> <span class="st">"tstop"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>spots_now <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">indis</span> <span class="op">+</span> <span class="va">spot_rate</span> <span class="op">*</span> <span class="va">tstart</span> <span class="op">/</span> <span class="fl">7</span><span class="op">)</span><span class="op">)</span>   <span class="co"># spots counted at start of interval</span></span>
-<span><span class="va">cherry_long</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">leaf</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">leaf</span>, <span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">status</span>, <span class="va">spots_now</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">cherry_long</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">leaf</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">leaf</span>, <span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">status</span>, <span class="va">spots_now</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 8 × 5
    leaf tstart tstop status spots_now
@@ -907,7 +921,7 @@ GLOBAL   7.99  2 0.018</code></pre>
 8     1     44    47      1        75</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cox_td</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">spots_now</span>, data <span class="op">=</span> <span class="va">cherry_long</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">cox_td</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">cox_td</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                coef exp(coef)    se(coef)        z     Pr(&gt;|z|)
 spots_now 0.02672452  1.027085 0.005132183 5.207241 1.916686e-07</code></pre>
@@ -939,17 +953,17 @@ spots_now 0.02672452  1.027085 0.005132183 5.207241 1.916686e-07</code></pre>
 <li><p><strong>ข้อสมมติ PH:</strong> ใช้ <code>tt()</code> สร้าง time-dependent covariate ของ <code>mxdis</code> แล้วทดสอบข้อสมมติ proportional hazards ร่วมกับ <code><a href="https://rdrr.io/pkg/survival/man/cox.zph.html">cox.zph()</a></code> ข้อสมมติถูกละเมิดหรือไม่ ถ้าถูกละเมิด จะแนะนำวิธีใด</p></li>
 <li><p><strong>(ขั้นสูง) frailty:</strong> ใบบนกิ่งเดียวกันและต้นเดียวกันไม่เป็นอิสระต่อกัน ใส่ <code>frailty(tree)</code> หรือ <code>cluster(tree)</code> ใน <code><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph()</a></code> แล้วดูว่า standard error เปลี่ยนไปอย่างไร</p></li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="scherm2004survival">Scherm and Ojiambo (<a href="references.html#ref-scherm2004survival" role="doc-biblioref">2004</a>)</span> ทบทวนการใช้ survival analysis ในระบาดวิทยาพืช <span class="citation" data-cites="ojiambo2005blueberry">Ojiambo and Scherm (<a href="references.html#ref-ojiambo2005blueberry" role="doc-biblioref">2005</a>)</span> เป็นตัวอย่างการวิเคราะห์เวลาจนใบบลูเบอร์รี่ร่วงจากโรคใบจุด Septoria รวมถึงการเลือกการแจกแจงของ AFT model <span class="citation" data-cites="allison2010">Allison (<a href="references.html#ref-allison2010" role="doc-biblioref">2010</a>)</span> เป็นคู่มือ survival analysis ที่ละเอียดและอ่านง่าย (ใช้ SAS แต่แนวคิดใช้กับ R ได้ทั้งหมด) และ <span class="citation" data-cites="kaplan1958">Kaplan and Meier (<a href="references.html#ref-kaplan1958" role="doc-biblioref">1958</a>)</span> เป็นบทความต้นแบบของ Kaplan–Meier estimator</p>
+<p><span class="citation" data-cites="scherm2004survival">Scherm และ Ojiambo (<a href="references.html#ref-scherm2004survival" role="doc-biblioref">2004</a>)</span> ทบทวนการใช้ survival analysis ในระบาดวิทยาพืช <span class="citation" data-cites="ojiambo2005blueberry">Ojiambo และ Scherm (<a href="references.html#ref-ojiambo2005blueberry" role="doc-biblioref">2005</a>)</span> เป็นตัวอย่างการวิเคราะห์เวลาจนใบบลูเบอร์รี่ร่วงจากโรคใบจุด Septoria รวมถึงการเลือกการแจกแจงของ AFT model <span class="citation" data-cites="allison2010">Allison (<a href="references.html#ref-allison2010" role="doc-biblioref">2010</a>)</span> เป็นคู่มือ survival analysis ที่ละเอียดและอ่านง่าย (ใช้ SAS แต่แนวคิดใช้กับ R ได้ทั้งหมด) และ <span class="citation" data-cites="kaplan1958">Kaplan และ Meier (<a href="references.html#ref-kaplan1958" role="doc-biblioref">1958</a>)</span> เป็นบทความต้นแบบของ Kaplan–Meier estimator</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-scherm2004survival" class="csl-entry" role="listitem">
-Scherm, H., and P. S. Ojiambo. 2004. <span>“Applications of Survival Analysis in Botanical Epidemiology.”</span> <em>Phytopathology</em> 94 (9): 1022–26. <a href="https://doi.org/10.1094/PHYTO.2004.94.9.1022">https://doi.org/10.1094/PHYTO.2004.94.9.1022</a>.
+Scherm, H., และ P. S. Ojiambo. 2004. <span>“Applications of Survival Analysis in Botanical Epidemiology”</span>. <em>Phytopathology</em> 94 (9): 1022–26. <a href="https://doi.org/10.1094/PHYTO.2004.94.9.1022">https://doi.org/10.1094/PHYTO.2004.94.9.1022</a>.
 </div><div id="ref-ojiambo2005blueberry" class="csl-entry" role="listitem">
-Ojiambo, P. S., and H. Scherm. 2005. <span>“Survival Analysis of Time to Abscission of Blueberry Leaves Affected by <span>Septoria</span> Leaf Spot.”</span> <em>Phytopathology</em> 95 (1): 108–13. <a href="https://doi.org/10.1094/PHYTO-95-0108">https://doi.org/10.1094/PHYTO-95-0108</a>.
+Ojiambo, P. S., และ H. Scherm. 2005. <span>“Survival Analysis of Time to Abscission of Blueberry Leaves Affected by <span>Septoria</span> Leaf Spot”</span>. <em>Phytopathology</em> 95 (1): 108–13. <a href="https://doi.org/10.1094/PHYTO-95-0108">https://doi.org/10.1094/PHYTO-95-0108</a>.
 </div><div id="ref-allison2010" class="csl-entry" role="listitem">
-Allison, Paul D. 2010. <em>Survival Analysis Using <span>SAS</span>: A Practical Guide</em>. 2nd ed. SAS Institute.
+Allison, Paul D. 2010. <em>Survival Analysis Using <span>SAS</span>: A Practical Guide</em>. 2 พิมพ์ครั้งที่. SAS Institute.
 </div><div id="ref-kaplan1958" class="csl-entry" role="listitem">
-Kaplan, E. L., and Paul Meier. 1958. <span>“Nonparametric Estimation from Incomplete Observations.”</span> <em>Journal of the American Statistical Association</em> 53 (282): 457–81. <a href="https://doi.org/10.1080/01621459.1958.10501452">https://doi.org/10.1080/01621459.1958.10501452</a>.
+Kaplan, E. L., และ Paul Meier. 1958. <span>“Nonparametric Estimation from Incomplete Observations”</span>. <em>Journal of the American Statistical Association</em> 53 (282): 457–81. <a href="https://doi.org/10.1080/01621459.1958.10501452">https://doi.org/10.1080/01621459.1958.10501452</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -961,7 +975,7 @@ Kaplan, E. L., and Paul Meier. 1958. <span>“Nonparametric Estimation from Inco
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -994,7 +1008,7 @@ Kaplan, E. L., and Paul Meier. 1958. <span>“Nonparametric Estimation from Inco
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1024,12 +1038,12 @@ Kaplan, E. L., and Paul Meier. 1958. <span>“Nonparametric Estimation from Inco
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1072,7 +1086,7 @@ Kaplan, E. L., and Paul Meier. 1958. <span>“Nonparametric Estimation from Inco
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1491,7 +1505,7 @@ Kaplan, E. L., and Paul Meier. 1958. <span>“Nonparametric Estimation from Inco
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/16-survival-analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/16-survival-analysis.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

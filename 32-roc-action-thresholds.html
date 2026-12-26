@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./33-economics-and-decision-making.html" rel="next">
 <link href="./31-binary-decision-risk-indicators.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="31&nbsp; Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="31&nbsp; Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./32-roc-action-thresholds.html"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -606,7 +620,7 @@ window.Quarto = {
 </li>
   <li><a href="#sec-ch32-exercises" id="toc-sec-ch32-exercises" class="nav-link" data-scroll-target="#sec-ch32-exercises"><span class="header-section-number">31.4</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/32-roc-action-thresholds.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/32-roc-action-thresholds.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -640,12 +654,12 @@ window.Quarto = {
 <li>เปรียบเทียบการใช้ตัวพยากรณ์กับการพ่นทุกครั้ง (treat all) และการไม่พ่นเลย (treat never)</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="31.1"><h2 data-number="31.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">31.1</span> บทนำ</h2>
-<p>ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค (<span class="math inline">\(p\)</span>; 0 ถึง 1) ไม่ใช่คำตอบแบบสองสถานะ (ใช่หรือไม่ใช่) ตัวอย่างคือโมเดลการถดถอยโลจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู <span class="citation" data-cites="dewolf2003">(<a href="references.html#ref-dewolf2003" role="doc-biblioref">De Wolf et al. 2003</a>)</span> ข้อมูลที่ใช้สร้างโมเดลแบบนี้แบ่งเป็น “กรณี” (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ “กรณีควบคุม” (controls) คือกรณีที่ไม่เป็นเช่นนั้น ตาราง <span class="math inline">\(2 \times 2\)</span>, sensitivity, specificity และ ROC curve ที่ใช้ในบทนี้อธิบายไว้แล้วใน <a href="31-binary-decision-risk-indicators.html#sec-confusion-matrix" class="quarto-xref"><span>Section 30.2</span></a> และ <a href="31-binary-decision-risk-indicators.html#sec-roc-analysis" class="quarto-xref"><span>Section 30.5</span></a> สถานะการเกิดโรคจริงของแต่ละแปลงทราบอยู่แล้วและไม่ขึ้นกับเกณฑ์ <span class="math inline">\(p_T\)</span></p>
-<div class="no-row-height column-margin column-container"></div><p>คำถามในทางปฏิบัติคือ ความน่าจะเป็นเท่าใดจึงควรตัดสินใจพ่นสาร เกณฑ์ <span class="math inline">\(p_T = 0.5\)</span> เป็นเพียงทางเลือกหนึ่ง และมักไม่ใช่ทางเลือกที่ดีที่สุด <span class="citation" data-cites="madden2006 gent2015">(<a href="references.html#ref-madden2006" role="doc-biblioref">Madden 2006</a>; <a href="references.html#ref-gent2015" role="doc-biblioref">Gent and Turechek 2015</a>)</span> ผลลบเท็จ (ไม่พ่นแล้วโรคระบาด) มักมีต้นทุนสูงกว่าผลบวกเท็จ (พ่นโดยไม่จำเป็น) ถ้าเป็นเช่นนั้น เราควรเลือก <span class="math inline">\(p_T\)</span> ที่ให้ sensitivity สูงขึ้น โดยยอมให้ specificity ลดลง ซึ่งหมายถึง <span class="math inline">\(p_T\)</span> ที่ต่ำลง</p>
+<p>ระบบพยากรณ์โรคหลายระบบให้ผลเป็นความน่าจะเป็นของการเกิดโรค (<span class="math inline">\(p\)</span>; 0 ถึง 1) ไม่ใช่คำตอบแบบสองสถานะ (ใช่หรือไม่ใช่) ตัวอย่างคือโมเดลการถดถอยโลจิสติกที่พยากรณ์การระบาดรุนแรงของโรค Fusarium head blight (severity เกิน 10%) ในข้าวสาลีจากสภาพอากาศระหว่างฤดู <span class="citation" data-cites="dewolf2003">(<a href="references.html#ref-dewolf2003" role="doc-biblioref">De Wolf และคณะ 2003</a>)</span> ข้อมูลที่ใช้สร้างโมเดลแบบนี้แบ่งเป็น “กรณี” (cases) คือการระบาดรุนแรงหรือโรคเกินระดับที่กำหนด และ “กรณีควบคุม” (controls) คือกรณีที่ไม่เป็นเช่นนั้น ตาราง <span class="math inline">\(2 \times 2\)</span>, sensitivity, specificity และ ROC curve ที่ใช้ในบทนี้อธิบายไว้แล้วใน <a href="31-binary-decision-risk-indicators.html#sec-confusion-matrix" class="quarto-xref"><span>หัวข้อ 30.2</span></a> และ <a href="31-binary-decision-risk-indicators.html#sec-roc-analysis" class="quarto-xref"><span>หัวข้อ 30.5</span></a> สถานะการเกิดโรคจริงของแต่ละแปลงทราบอยู่แล้วและไม่ขึ้นกับเกณฑ์ <span class="math inline">\(p_T\)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>คำถามในทางปฏิบัติคือ ความน่าจะเป็นเท่าใดจึงควรตัดสินใจพ่นสาร เกณฑ์ <span class="math inline">\(p_T = 0.5\)</span> เป็นเพียงทางเลือกหนึ่ง และมักไม่ใช่ทางเลือกที่ดีที่สุด <span class="citation" data-cites="madden2006 gent2015">(<a href="references.html#ref-madden2006" role="doc-biblioref">Madden 2006</a>; <a href="references.html#ref-gent2015" role="doc-biblioref">Gent และ Turechek 2015</a>)</span> ผลลบเท็จ (ไม่พ่นแล้วโรคระบาด) มักมีต้นทุนสูงกว่าผลบวกเท็จ (พ่นโดยไม่จำเป็น) ถ้าเป็นเช่นนั้น เราควรเลือก <span class="math inline">\(p_T\)</span> ที่ให้ sensitivity สูงขึ้น โดยยอมให้ specificity ลดลง ซึ่งหมายถึง <span class="math inline">\(p_T\)</span> ที่ต่ำลง</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-logistic-classification" class="level2 page-columns page-full" data-number="31.2"><h2 data-number="31.2" class="anchored" data-anchor-id="sec-logistic-classification">
 <span class="header-section-number">31.2</span> การถดถอยโลจิสติกและการจำแนกด้วยเกณฑ์ <span class="math inline">\(p_T\)</span>
@@ -670,14 +684,14 @@ window.Quarto = {
 <span><span class="va">fhb_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>field <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">n_fields</span>, <span class="va">rh_hours</span>, <span class="va">true_prob</span>, <span class="va">status</span><span class="op">)</span></span>
 <span><span class="va">mod_fhb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">status</span> <span class="op">~</span> <span class="va">rh_hours</span>, family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">fhb_df</span><span class="op">)</span></span>
 <span><span class="va">fhb_df</span><span class="op">$</span><span class="va">p_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">mod_fhb</span><span class="op">)</span></span>
-<span><span class="va">prevalence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">fhb_df</span><span class="op">$</span><span class="va">status</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">prevalence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">fhb_df</span><span class="op">$</span><span class="va">status</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">mod_fhb</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/rownames.html">rownames_to_column</a></span><span class="op">(</span><span class="st">"Term"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>`Pr(&gt;|z|)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">`Pr(&gt;|z|)`</span> <span class="op">&lt;</span> <span class="fl">0.0001</span>, <span class="st">"&lt; 0.0001"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.4f"</span>, <span class="va">`Pr(&gt;|z|)`</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-logistic" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;31.1: Logistic regression predicting a severe epidemic from hours of high relative humidity (simulated data, 200 fields).
@@ -730,12 +744,12 @@ window.Quarto = {
 <span><span class="va">pt_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.99</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
 <span><span class="va">roc_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html">map_dfr</a></span><span class="op">(</span><span class="va">pt_grid</span>, <span class="va">classify_at</span><span class="op">)</span></span>
 <span><span class="va">best_j</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">roc_df</span>, <span class="va">Youden_J</span>, n <span class="op">=</span> <span class="fl">1</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="va">pt_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">roc_df</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">pT</span>, <span class="fl">2</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.8</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">pt_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">roc_df</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">pT</span>, <span class="fl">2</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.8</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pt_table</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename_with</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_replace.html">str_replace_all</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"_"</span>, <span class="st">" "</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-varying-pt" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-varying-pt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;31.2: Sensitivity, specificity, numbers of false positives (FP) and false negatives (FN), and Youden’s index J at different threshold probabilities (simulated data).
@@ -830,7 +844,7 @@ window.Quarto = {
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_step</a></span><span class="op">(</span>direction <span class="op">=</span> <span class="st">"vh"</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">best_j</span>, shape <span class="op">=</span> <span class="fl">17</span>, size <span class="op">=</span> <span class="fl">3.5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_equal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"1 - Specificity"</span>, y <span class="op">=</span> <span class="st">"Sensitivity"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"1 - Specificity"</span>, y <span class="op">=</span> <span class="st">"Sensitivity"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-roc-fhb" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-roc-fhb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -845,7 +859,7 @@ window.Quarto = {
 <p>จาก <a href="#tbl-varying-pt" class="quarto-xref">ตารางที่&nbsp;<span>31.2</span></a> เมื่อ <span class="math inline">\(p_T\)</span> ต่ำ (0.2) sensitivity สูงถึง 0.956 และพลาดการระบาดเพียง 4 แปลง แต่มีผลบวกเท็จ 96 แปลง เมื่อ <span class="math inline">\(p_T\)</span> สูง (0.7) specificity สูงถึง 0.972 แต่พลาดการระบาดถึง 74 แปลง Youden’s index สูงสุดที่ <span class="math inline">\(p_T = 0.49\)</span> (<span class="math inline">\(J = 0.360\)</span>; สามเหลี่ยมใน <a href="#fig-roc-fhb" class="quarto-xref">รูปที่&nbsp;<span>31.1</span></a>) ซึ่งเป็นเกณฑ์ที่เหมาะสมเมื่อผลบวกเท็จกับผลลบเท็จมีต้นทุนเท่ากัน</p>
 </section><section id="sec-expected-cost" class="level2 page-columns page-full" data-number="31.3"><h2 data-number="31.3" class="anchored" data-anchor-id="sec-expected-cost">
 <span class="header-section-number">31.3</span> ต้นทุนคาดหมาย</h2>
-<p>ต้นทุนเฉลี่ยของการตัดสินใจด้วยตัวพยากรณ์สรุปได้ด้วยต้นทุนสี่ค่า คือ <span class="math inline">\(C_{TP}\)</span> (พยากรณ์บวกและเป็นโรคจริง) <span class="math inline">\(C_{FP}\)</span> (พยากรณ์บวกแต่ไม่เป็นโรค ซึ่งคือพ่นสารโดยไม่จำเป็น) <span class="math inline">\(C_{FN}\)</span> (พยากรณ์ลบแต่เป็นโรค ซึ่งคือผลผลิตที่สูญเสียเพราะไม่ได้พ่น) และ <span class="math inline">\(C_{TN}\)</span> (พยากรณ์ลบและไม่เป็นโรค) ต้นทุนคาดหมายที่เกณฑ์ <span class="math inline">\(p_T\)</span> คือ <span class="citation" data-cites="gent2015">(<a href="references.html#ref-gent2015" role="doc-biblioref">Gent and Turechek 2015</a>)</span></p>
+<p>ต้นทุนเฉลี่ยของการตัดสินใจด้วยตัวพยากรณ์สรุปได้ด้วยต้นทุนสี่ค่า คือ <span class="math inline">\(C_{TP}\)</span> (พยากรณ์บวกและเป็นโรคจริง) <span class="math inline">\(C_{FP}\)</span> (พยากรณ์บวกแต่ไม่เป็นโรค ซึ่งคือพ่นสารโดยไม่จำเป็น) <span class="math inline">\(C_{FN}\)</span> (พยากรณ์ลบแต่เป็นโรค ซึ่งคือผลผลิตที่สูญเสียเพราะไม่ได้พ่น) และ <span class="math inline">\(C_{TN}\)</span> (พยากรณ์ลบและไม่เป็นโรค) ต้นทุนคาดหมายที่เกณฑ์ <span class="math inline">\(p_T\)</span> คือ <span class="citation" data-cites="gent2015">(<a href="references.html#ref-gent2015" role="doc-biblioref">Gent และ Turechek 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-expected-cost-formula"><span class="math display">\[
 \begin{aligned}
 C(p_T) &amp;= \text{Prev} \left[ Se \, C_{TP} + (1 - Se) \, C_{FN} \right] \\
@@ -885,13 +899,13 @@ p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
 <span>    cost_treat_all <span class="op">=</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">prevalence</span><span class="op">)</span> <span class="op">*</span> <span class="va">c_fp</span>,</span>
 <span>    cost_treat_never <span class="op">=</span> <span class="va">prevalence</span> <span class="op">*</span> <span class="va">c_fn</span>,</span>
 <span>    Scenario <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"CR = %.2f (C_FP = %d, C_FN = %d USD/ha)"</span>, <span class="va">c_fp</span> <span class="op">/</span> <span class="va">c_fn</span>, <span class="va">c_fp</span>, <span class="va">c_fn</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">Scenario</span>, <span class="va">pT_opt</span>, <span class="va">pT_theory</span>, <span class="va">cost_opt</span>, <span class="va">cost_treat_all</span>, <span class="va">cost_treat_never</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename_with</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_replace.html">str_replace_all</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"_"</span>, <span class="st">" "</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-cost-opt" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cost-opt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;31.3: Threshold probability minimizing expected cost (<span class="math inline">\(p_{T,opt}\)</span>), its theoretical value CR / (1 + CR), and expected costs per hectare of using the predictor at pT_opt, treating every field, and never treating (simulated data).
@@ -947,7 +961,7 @@ p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">opt_df</span>, shape <span class="op">=</span> <span class="fl">17</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Threshold probability (pT)"</span>, y <span class="op">=</span> <span class="st">"Expected cost ($/ha)"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>, legend.direction <span class="op">=</span> <span class="st">"vertical"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>, legend.direction <span class="op">=</span> <span class="st">"vertical"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-cost-optimization" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-cost-optimization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -978,7 +992,7 @@ p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_log10</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Cost ratio (C_FP / C_FN), log scale"</span>, y <span class="op">=</span> <span class="st">"Expected cost ($/ha)"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-value-of-predictor" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-value-of-predictor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1004,17 +1018,17 @@ p_T^* = \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{CR}{1 + CR}
 <li>
 <strong>ความชันของเส้นโค้ง ROC:</strong> ใช้ <a href="#eq-roc-optimal-slope" class="quarto-xref">สมการ&nbsp;<span>31.4</span></a> คำนวณความชันที่เหมาะสมเมื่อ <span class="math inline">\(CR = 0.50\)</span> แล้วหาจุดบน <a href="#fig-roc-fhb" class="quarto-xref">รูปที่&nbsp;<span>31.1</span></a> ที่ความชันของเส้นโค้งใกล้ค่านั้น จุดนั้นตรงกับ <span class="math inline">\(p_T\)</span> ใน <a href="#tbl-cost-opt" class="quarto-xref">ตารางที่&nbsp;<span>31.3</span></a> หรือไม่</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="gent2015">Gent and Turechek (<a href="references.html#ref-gent2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="madden2006">Madden (<a href="references.html#ref-madden2006" role="doc-biblioref">2006</a>)</span> ทบทวนความก้าวหน้าสำคัญของระบาดวิทยาพืช รวมถึงการใช้ ROC และต้นทุนความผิดพลาดในการตัดสินใจจัดการโรค <span class="citation" data-cites="dewolf2003">De Wolf et al. (<a href="references.html#ref-dewolf2003" role="doc-biblioref">2003</a>)</span> เป็นตัวอย่างคลาสสิกของการใช้ logistic regression พยากรณ์โรค Fusarium head blight และ <span class="citation" data-cites="peirce1884">Peirce (<a href="references.html#ref-peirce1884" role="doc-biblioref">1884</a>)</span> เสนอดัชนีวัดความสำเร็จของการพยากรณ์ ซึ่งเทียบเท่ากับ Youden’s index ในภายหลัง</p>
+<p><span class="citation" data-cites="gent2015">Gent และ Turechek (<a href="references.html#ref-gent2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="madden2006">Madden (<a href="references.html#ref-madden2006" role="doc-biblioref">2006</a>)</span> ทบทวนความก้าวหน้าสำคัญของระบาดวิทยาพืช รวมถึงการใช้ ROC และต้นทุนความผิดพลาดในการตัดสินใจจัดการโรค <span class="citation" data-cites="dewolf2003">De Wolf และคณะ (<a href="references.html#ref-dewolf2003" role="doc-biblioref">2003</a>)</span> เป็นตัวอย่างคลาสสิกของการใช้ logistic regression พยากรณ์โรค Fusarium head blight และ <span class="citation" data-cites="peirce1884">Peirce (<a href="references.html#ref-peirce1884" role="doc-biblioref">1884</a>)</span> เสนอดัชนีวัดความสำเร็จของการพยากรณ์ ซึ่งเทียบเท่ากับ Youden’s index ในภายหลัง</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-gent2015" class="csl-entry" role="listitem">
-Gent, David H., and William W. Turechek. 2015. <span>“Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis.”</span> In <em>Exercises in Plant Disease Epidemiology</em>, 2nd ed., edited by K. L. Stevenson and M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.032">https://doi.org/10.1094/9780890544426.032</a>.
+Gent, David H., และ William W. Turechek. 2015. <span>“Identifying Optimal Action Thresholds for Disease Predictors by Receiver Operating Characteristic Curve Analysis”</span>. ใน <em>Exercises in Plant Disease Epidemiology</em>, 2nd พิมพ์ครั้งที่, เรียบเรียงโดย K. L. Stevenson และ M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.032">https://doi.org/10.1094/9780890544426.032</a>.
 </div><div id="ref-madden2006" class="csl-entry" role="listitem">
-Madden, Laurence V. 2006. <span>“Botanical Epidemiology: Some Key Advances and Its Continuing Role in Disease Management.”</span> <em>European Journal of Plant Pathology</em> 115: 3–23. <a href="https://doi.org/10.1007/s10658-005-1229-5">https://doi.org/10.1007/s10658-005-1229-5</a>.
+Madden, Laurence V. 2006. <span>“Botanical Epidemiology: Some Key Advances and Its Continuing Role in Disease Management”</span>. <em>European Journal of Plant Pathology</em> 115: 3–23. <a href="https://doi.org/10.1007/s10658-005-1229-5">https://doi.org/10.1007/s10658-005-1229-5</a>.
 </div><div id="ref-dewolf2003" class="csl-entry" role="listitem">
-De Wolf, Erick D., Laurence V. Madden, and Patrick E. Lipps. 2003. <span>“Risk Assessment Models for Wheat Fusarium Head Blight Epidemics Based on Within-Season Weather Data.”</span> <em>Phytopathology</em> 93 (4): 428–35. <a href="https://doi.org/10.1094/PHYTO.2003.93.4.428">https://doi.org/10.1094/PHYTO.2003.93.4.428</a>.
+De Wolf, Erick D., Laurence V. Madden, และ Patrick E. Lipps. 2003. <span>“Risk Assessment Models for Wheat Fusarium Head Blight Epidemics Based on Within-Season Weather Data”</span>. <em>Phytopathology</em> 93 (4): 428–35. <a href="https://doi.org/10.1094/PHYTO.2003.93.4.428">https://doi.org/10.1094/PHYTO.2003.93.4.428</a>.
 </div><div id="ref-peirce1884" class="csl-entry" role="listitem">
-Peirce, C. S. 1884. <span>“The Numerical Measure of the Success of Predictions.”</span> <em>Science</em> ns-4: 453–54. <a href="https://doi.org/10.1126/science.ns-4.93.453-a">https://doi.org/10.1126/science.ns-4.93.453-a</a>.
+Peirce, C. S. 1884. <span>“The Numerical Measure of the Success of Predictions”</span>. <em>Science</em> ns-4: 453–54. <a href="https://doi.org/10.1126/science.ns-4.93.453-a">https://doi.org/10.1126/science.ns-4.93.453-a</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1026,7 +1040,7 @@ Peirce, C. S. 1884. <span>“The Numerical Measure of the Success of Predictions
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1059,7 +1073,7 @@ Peirce, C. S. 1884. <span>“The Numerical Measure of the Success of Predictions
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1089,12 +1103,12 @@ Peirce, C. S. 1884. <span>“The Numerical Measure of the Success of Predictions
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1137,7 +1151,7 @@ Peirce, C. S. 1884. <span>“The Numerical Measure of the Success of Predictions
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1556,7 +1570,7 @@ Peirce, C. S. 1884. <span>“The Numerical Measure of the Success of Predictions
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/32-roc-action-thresholds.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/32-roc-action-thresholds.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

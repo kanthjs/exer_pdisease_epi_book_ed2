@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./05-patterns-distributions-and-sampling.html" rel="next">
 <link href="./03-visualizing-describing-dpc.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="4&nbsp; Analysis of Spatial Pattern – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="4&nbsp; Analysis of Spatial Pattern – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-analysis-of-spatial-pattern.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Analysis of Spatial Pattern</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -617,7 +631,7 @@ window.Quarto = {
   </ul>
 </li>
   <li><a href="#sec-ch4-exercises" id="toc-sec-ch4-exercises" class="nav-link" data-scroll-target="#sec-ch4-exercises"><span class="header-section-number">4.7</span> แบบฝึกหัดท้ายบท</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/04-analysis-of-spatial-pattern.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/04-analysis-of-spatial-pattern.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -640,7 +654,7 @@ window.Quarto = {
 <p>แบบฝึกหัดนี้ศึกษาพลวัตของโรคพืชในมิติเชิงพื้นที่ (spatial epidemiology) เพื่อตรวจวัดว่าโรคพืชเกิดขึ้นแบบสุ่ม (random pattern) หรือมีการเกาะกลุ่ม (aggregated / clustered pattern) ต้องติดตั้งแพ็กเกจ <code>tidyverse</code>, <code>epiphy</code> และ <code>r4pde</code> ใน R ก่อนเริ่ม</p>
 </section><section id="บทนำ" class="level2" data-number="4.1"><h2 data-number="4.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">4.1</span> บทนำ</h2>
-<p>นอกเหนือจากการเปลี่ยนแปลงของระดับโรคตามเวลา (<a href="02-models-of-disease-progress.html" class="quarto-xref"><span>Chapter 2</span></a> และ <a href="03-visualizing-describing-dpc.html" class="quarto-xref"><span>Chapter 3</span></a>) มิติเชิงพื้นที่ (spatial pattern) เป็นอีกหนึ่งองค์ประกอบสำคัญที่สะท้อนชีววิทยาและรูปแบบการแพร่ระบาดของเชื้อก่อโรค</p>
+<p>นอกเหนือจากการเปลี่ยนแปลงของระดับโรคตามเวลา (<a href="02-models-of-disease-progress.html" class="quarto-xref"><span>บทที่ 2</span></a> และ <a href="03-visualizing-describing-dpc.html" class="quarto-xref"><span>บทที่ 3</span></a>) มิติเชิงพื้นที่ (spatial pattern) เป็นอีกหนึ่งองค์ประกอบสำคัญที่สะท้อนชีววิทยาและรูปแบบการแพร่ระบาดของเชื้อก่อโรค</p>
 <p>spatial pattern (รูปแบบเชิงพื้นที่) ของพืชที่เป็นโรคในแปลงจำแนกได้เป็น 3 รูปแบบหลัก (<a href="#tbl-spatial-types" class="quarto-xref">ตารางที่&nbsp;<span>4.1</span></a>):</p>
 <ol type="1">
 <li>
@@ -703,13 +717,13 @@ window.Quarto = {
 </div>
 </figure>
 </div>
-<p>ข้อมูลสองชนิดนี้ใช้เกณฑ์ต่างกัน ข้อมูล count (เช่น จำนวนแผลต่อใบ) ไม่มีขีดบน จึงเทียบความแปรปรวน (<span class="math inline">\(\sigma^2\)</span>) กับค่าเฉลี่ย (<span class="math inline">\(\mu\)</span>) ตาม Poisson distribution ส่วนข้อมูล incidence (จำนวนต้นเป็นโรคจาก <span class="math inline">\(n\)</span> ต้น) มีขีดบนเท่ากับ <span class="math inline">\(n\)</span> (<span class="math inline">\(p\)</span> คือความน่าจะเป็นที่ต้นหนึ่งเป็นโรค) จึงต้องเทียบกับความแปรปรวนของ binomial distribution คือ <span class="math inline">\(np(1-p)\)</span> ซึ่งน้อยกว่าค่าเฉลี่ย <span class="math inline">\(np\)</span> เสมอ (<a href="01-key-distributions.html#sec-binomial" class="quarto-xref"><span>Section 1.4</span></a>) การใช้เกณฑ์ <span class="math inline">\(\sigma^2 = \mu\)</span> กับข้อมูล incidence จึงประเมินการเกาะกลุ่มต่ำกว่าความเป็นจริง</p>
+<p>ข้อมูลสองชนิดนี้ใช้เกณฑ์ต่างกัน ข้อมูล count (เช่น จำนวนแผลต่อใบ) ไม่มีขีดบน จึงเทียบความแปรปรวน (<span class="math inline">\(\sigma^2\)</span>) กับค่าเฉลี่ย (<span class="math inline">\(\mu\)</span>) ตาม Poisson distribution ส่วนข้อมูล incidence (จำนวนต้นเป็นโรคจาก <span class="math inline">\(n\)</span> ต้น) มีขีดบนเท่ากับ <span class="math inline">\(n\)</span> (<span class="math inline">\(p\)</span> คือความน่าจะเป็นที่ต้นหนึ่งเป็นโรค) จึงต้องเทียบกับความแปรปรวนของ binomial distribution คือ <span class="math inline">\(np(1-p)\)</span> ซึ่งน้อยกว่าค่าเฉลี่ย <span class="math inline">\(np\)</span> เสมอ (<a href="01-key-distributions.html#sec-binomial" class="quarto-xref"><span>หัวข้อ 1.4</span></a>) การใช้เกณฑ์ <span class="math inline">\(\sigma^2 = \mu\)</span> กับข้อมูล incidence จึงประเมินการเกาะกลุ่มต่ำกว่าความเป็นจริง</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/chgigot/epiphy">epiphy</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://emdelponte.github.io/r4pde/">r4pde</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="ขอมลเชงพนทแบบพกดจด-point-pattern-data" class="level2 page-columns page-full" data-number="4.2"><h2 data-number="4.2" class="anchored" data-anchor-id="ขอมลเชงพนทแบบพกดจด-point-pattern-data">
 <span class="header-section-number">4.2</span> ข้อมูลเชิงพื้นที่แบบพิกัดจุด (Point Pattern Data)</h2>
@@ -736,7 +750,7 @@ window.Quarto = {
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Aggregated Pattern"</span>, x <span class="op">=</span> <span class="st">"X coordinate"</span>, y <span class="op">=</span> <span class="st">"Y coordinate"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">gridExtra</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/gridExtra/man/arrangeGrob.html">grid.arrange</a></span><span class="op">(</span><span class="va">p_rand</span>, <span class="va">p_agg</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/pkg/gridExtra/man/arrangeGrob.html">grid.arrange</a></span><span class="op">(</span><span class="va">p_rand</span>, <span class="va">p_agg</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-point-patterns" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-point-patterns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -751,11 +765,11 @@ window.Quarto = {
 <p>จาก <a href="#fig-point-patterns" class="quarto-xref">รูปที่&nbsp;<span>4.1</span></a> จะเห็นความแตกต่างได้อย่างชัดเจนด้วยตาเปล่า โดยข้อมูลแบบ Aggregated จะเกิดหย่อมการระบาด (clusters / foci) หนาแน่นในบางจุดและเว้นว่างในบริเวณอื่น</p>
 <hr></section><section id="sec-runs-test" class="level2 page-columns page-full" data-number="4.3"><h2 data-number="4.3" class="anchored" data-anchor-id="sec-runs-test">
 <span class="header-section-number">4.3</span> การทดสอบ Ordinary Runs Test</h2>
-<p>สำหรับข้อมูลต้นพืชที่เป็นโรคตามแนวแถว (transect หรือ row) ที่บันทึกค่าเป็นข้อมูลทวิภาค (binary: <span class="math inline">\(0 =\)</span> ปกติ, <span class="math inline">\(1 =\)</span> เป็นโรค) วิธีการทดสอบการเกาะกลุ่มเชิงพื้นที่ที่ง่ายและคลาสสิกที่สุดคือ <strong>Ordinary Runs Test</strong> <span class="citation" data-cites="gibbons1976 madden1982runs">(<a href="references.html#ref-gibbons1976" role="doc-biblioref">Gibbons 1976</a>; <a href="references.html#ref-madden1982runs" role="doc-biblioref"><span class="nocase">Madden et al.</span> 1982</a>)</span></p>
+<p>สำหรับข้อมูลต้นพืชที่เป็นโรคตามแนวแถว (transect หรือ row) ที่บันทึกค่าเป็นข้อมูลทวิภาค (binary: <span class="math inline">\(0 =\)</span> ปกติ, <span class="math inline">\(1 =\)</span> เป็นโรค) วิธีการทดสอบการเกาะกลุ่มเชิงพื้นที่ที่ง่ายและคลาสสิกที่สุดคือ <strong>Ordinary Runs Test</strong> <span class="citation" data-cites="gibbons1976 madden1982runs">(<a href="references.html#ref-gibbons1976" role="doc-biblioref">Gibbons 1976</a>; <a href="references.html#ref-madden1982runs" role="doc-biblioref"><span class="nocase">Madden และคณะ</span> 1982</a>)</span></p>
 <div class="no-row-height column-margin column-container"><div id="ref-gibbons1976" class="csl-entry" role="listitem">
 Gibbons, Jean Dickinson. 1976. <em>Nonparametric Methods for Quantitative Analysis</em>. Holt, Rinehart; Winston.
 </div><div id="ref-madden1982runs" class="csl-entry" role="listitem">
-<span class="nocase">Madden, L. V. et al.</span> 1982. <span>“Evaluation of Tests for Randomness of Infected Plants.”</span> <em>Phytopathology</em> 72: 195–98. <a href="https://doi.org/10.1094/Phyto-72-195">https://doi.org/10.1094/Phyto-72-195</a>.
+<span class="nocase">Madden, L. V. และคณะ</span>. 1982. <span>“Evaluation of Tests for Randomness of Infected Plants”</span>. <em>Phytopathology</em> 72: 195–98. <a href="https://doi.org/10.1094/Phyto-72-195">https://doi.org/10.1094/Phyto-72-195</a>.
 </div></div><section id="หลกการของ-runs-test" class="level3" data-number="4.3.1"><h3 data-number="4.3.1" class="anchored" data-anchor-id="หลกการของ-runs-test">
 <span class="header-section-number">4.3.1</span> หลักการของ Runs Test</h3>
 <p>“Run” คือลำดับของพืชที่มีสถานะเดียวกันติดต่อกัน เช่น: <span class="math display">\[
@@ -803,7 +817,7 @@ V(U) &amp;= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
 <span>  Expected_runs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">res_rand</span><span class="op">$</span><span class="va">EU</span>, <span class="va">res_clust</span><span class="op">$</span><span class="va">EU</span><span class="op">)</span>,</span>
 <span>  Z_score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">res_rand</span><span class="op">$</span><span class="va">Z</span>, <span class="va">res_clust</span><span class="op">$</span><span class="va">Z</span><span class="op">)</span>,</span>
 <span>  P_value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">res_rand</span><span class="op">$</span><span class="va">pvalue</span>, <span class="va">res_clust</span><span class="op">$</span><span class="va">pvalue</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 6
   Pattern             N_plants Observed_runs Expected_runs Z_score    P_value
@@ -835,7 +849,7 @@ V(U) &amp;= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
 <span></span>
 <span><span class="co"># show the plot map</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html">image</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="va">field_grid</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"black"</span><span class="op">)</span>, </span>
-<span>      xlab <span class="op">=</span> <span class="st">"Column"</span>, ylab <span class="op">=</span> <span class="st">"Row"</span>, main <span class="op">=</span> <span class="st">"Rice Field Lattice Map"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>      xlab <span class="op">=</span> <span class="st">"Column"</span>, ylab <span class="op">=</span> <span class="st">"Row"</span>, main <span class="op">=</span> <span class="st">"Rice Field Lattice Map"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="04-analysis-of-spatial-pattern_files/figure-html/join-count-demo-1.png" class="img-fluid figure-img" width="672"></p>
@@ -843,7 +857,7 @@ V(U) &amp;= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
 </div>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># join count test with r4pde</span></span>
-<span><span class="va">jc_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://emdelponte.github.io/r4pde/reference/join_count.html">join_count</a></span><span class="op">(</span><span class="va">field_grid</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">jc_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://emdelponte.github.io/r4pde/reference/join_count.html">join_count</a></span><span class="op">(</span><span class="va">field_grid</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Join Count Analysis of Spatial Patterns of Plant Diseases:
 ----------------------------------------------------------
@@ -862,7 +876,7 @@ V(U) &amp;= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
    - Pattern: aggregated
 ----------------------------------------------------------</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">jc_res</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">jc_res</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>$observed
 $observed$HD
@@ -919,9 +933,9 @@ $pattern$DD
 </ul>
 สูตรนี้ใช้กับข้อมูล count สำหรับข้อมูล incidence (<span class="math inline">\(n\)</span> ต้นต่อ quadrat, <span class="math inline">\(\hat{p}\)</span> คือสัดส่วนต้นเป็นโรคเฉลี่ย) ใช้ <span class="math inline">\(I_D = s^2 / [n\hat{p}(1-\hat{p})]\)</span> ซึ่งเทียบกับความแปรปรวนของ binomial distribution ตาม <a href="#tbl-spatial-types" class="quarto-xref">ตารางที่&nbsp;<span>4.1</span></a> และเป็นแบบที่ใช้ในตัวอย่างข้างล่าง (<code>flavor = "incidence"</code>)</li>
 <li>
-<strong>Lloyd’s index of patchiness (<span class="math inline">\(I_P\)</span>):</strong> อัตราส่วนระหว่าง mean crowding (จำนวนเฉลี่ยของต้นเป็นโรคอื่นที่อยู่ใน quadrat เดียวกันที่อยู่ร่วมกับต้นเป็นโรคแต่ละต้น) กับค่าเฉลี่ย <span class="math inline">\(I_P = 1\)</span> คือรูปแบบสุ่ม <span class="math inline">\(I_P &gt; 1\)</span> คือเกาะกลุ่ม (สูตรอยู่ใน <a href="#sec-lloyd-morisita" class="quarto-xref"><span>Section 4.6.3</span></a>)</li>
+<strong>Lloyd’s index of patchiness (<span class="math inline">\(I_P\)</span>):</strong> อัตราส่วนระหว่าง mean crowding (จำนวนเฉลี่ยของต้นเป็นโรคอื่นที่อยู่ใน quadrat เดียวกันที่อยู่ร่วมกับต้นเป็นโรคแต่ละต้น) กับค่าเฉลี่ย <span class="math inline">\(I_P = 1\)</span> คือรูปแบบสุ่ม <span class="math inline">\(I_P &gt; 1\)</span> คือเกาะกลุ่ม (สูตรอยู่ใน <a href="#sec-lloyd-morisita" class="quarto-xref"><span>หัวข้อ 4.6.3</span></a>)</li>
 <li>
-<strong>Morisita’s index (<span class="math inline">\(I_\delta\)</span>):</strong> ความน่าจะเป็นที่ต้นเป็นโรค 2 ต้นซึ่งสุ่มเลือกมาจะอยู่ใน quadrat เดียวกัน เทียบกับความน่าจะเป็นภายใต้รูปแบบสุ่ม <span class="math inline">\(I_\delta = 1\)</span> คือสุ่ม <span class="math inline">\(I_\delta &gt; 1\)</span> คือเกาะกลุ่ม (สูตรอยู่ใน <a href="#sec-lloyd-morisita" class="quarto-xref"><span>Section 4.6.3</span></a>)</li>
+<strong>Morisita’s index (<span class="math inline">\(I_\delta\)</span>):</strong> ความน่าจะเป็นที่ต้นเป็นโรค 2 ต้นซึ่งสุ่มเลือกมาจะอยู่ใน quadrat เดียวกัน เทียบกับความน่าจะเป็นภายใต้รูปแบบสุ่ม <span class="math inline">\(I_\delta = 1\)</span> คือสุ่ม <span class="math inline">\(I_\delta &gt; 1\)</span> คือเกาะกลุ่ม (สูตรอยู่ใน <a href="#sec-lloyd-morisita" class="quarto-xref"><span>หัวข้อ 4.6.3</span></a>)</li>
 </ol>
 <p>เราจะสาธิตกับชุดข้อมูล <code>citrus_ctv</code> (Citrus Tristeza Virus) ใน <code>epiphy</code> ซึ่งบันทึกตำแหน่งต้นส้มที่เป็นโรค โดยจัดกลุ่มแปลงย่อย (quadrats) ขนาด <span class="math inline">\(3 \times 3\)</span> ต้น (<span class="math inline">\(n = 9\)</span> ต้นต่อแปลงย่อย):</p>
 <div class="cell">
@@ -943,7 +957,7 @@ $pattern$DD
 <span></span>
 <span><span class="co"># Fisher's index of dispersion for incidence</span></span>
 <span><span class="va">agg_fisher</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">ctv_quadrats</span><span class="op">$</span><span class="va">diseased</span>, method <span class="op">=</span> <span class="st">"fisher"</span>, flavor <span class="op">=</span> <span class="st">"incidence"</span>, n <span class="op">=</span> <span class="va">ctv_quadrats</span><span class="op">$</span><span class="va">total</span><span class="op">)</span></span>
-<span><span class="va">agg_fisher</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">agg_fisher</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fisher's index of dispersion:
 (Version for incidence data)
@@ -952,7 +966,7 @@ $pattern$DD
 </div>
 <p>ค่า 1.171 มากกว่า 1 แต่จะต่างจาก 1 อย่างมีนัยสำคัญหรือไม่ต้องทดสอบ ภายใต้สมมติฐานว่าโรคเกิดแบบสุ่ม ค่า <span class="math inline">\((N_q - 1)\,I_D\)</span> มี chi-square distribution ที่ degrees of freedom เท่ากับ <span class="math inline">\(N_q - 1\)</span> เมื่อ <span class="math inline">\(N_q\)</span> คือจำนวน quadrat ใน <code>epiphy</code> ใช้ <code>chisq.test()</code> กับผลของ <code><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index()</a></code> ได้โดยตรง</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">chisq.test</span><span class="op">(</span><span class="va">agg_fisher</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">chisq.test</span><span class="op">(</span><span class="va">agg_fisher</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Chi-squared test for (N - 1)*index following a chi-squared distribution
@@ -965,19 +979,19 @@ X-squared = 26.943, df = 23, p-value = 0.2584</code></pre>
 <p>ได้ <span class="math inline">\(p = 0.26\)</span> จึงไม่มีหลักฐานว่าต้นส้มที่เป็นโรคในปี 1991 เกาะกลุ่มที่ระดับ quadrat ขนาด <span class="math inline">\(3 \times 3\)</span> ต้น ค่า <span class="math inline">\(I_D\)</span> ที่มากกว่า 1 เล็กน้อยอยู่ในช่วงที่เกิดได้โดยบังเอิญภายใต้รูปแบบสุ่ม ตัวอย่างนี้ย้ำว่าต้องทดสอบนัยสำคัญทุกครั้ง ไม่ควรสรุปจากค่าดัชนีที่ได้อย่างเดียว</p>
 <hr></section><section id="sec-count-data" class="level2 page-columns page-full" data-number="4.6"><h2 data-number="4.6" class="anchored" data-anchor-id="sec-count-data">
 <span class="header-section-number">4.6</span> ข้อมูล count: Poisson เทียบกับ negative binomial</h2>
-<p>หัวข้อก่อนหน้าใช้ข้อมูล incidence (จำนวนต้นเป็นโรคจาก <span class="math inline">\(n\)</span> ต้น) แต่ข้อมูลโรคพืชจำนวนมากเป็น count ที่ไม่มีขีดบนต่อหน่วยตัวอย่าง เช่น จำนวนแผลต่อใบ จำนวนต้นเป็นโรคต่อพื้นที่หนึ่งตารางเมตรเมื่อต้นขึ้นหนาแน่น หรือจำนวนสปอร์ที่ดักได้ ข้อมูลกลุ่มนี้ใช้ Poisson distribution เป็นโมเดลของรูปแบบสุ่ม (<a href="01-key-distributions.html#sec-poisson" class="quarto-xref"><span>Section 1.3</span></a>) และใช้ <strong>negative binomial distribution</strong> เป็นโมเดลของรูปแบบเกาะกลุ่ม</p>
+<p>หัวข้อก่อนหน้าใช้ข้อมูล incidence (จำนวนต้นเป็นโรคจาก <span class="math inline">\(n\)</span> ต้น) แต่ข้อมูลโรคพืชจำนวนมากเป็น count ที่ไม่มีขีดบนต่อหน่วยตัวอย่าง เช่น จำนวนแผลต่อใบ จำนวนต้นเป็นโรคต่อพื้นที่หนึ่งตารางเมตรเมื่อต้นขึ้นหนาแน่น หรือจำนวนสปอร์ที่ดักได้ ข้อมูลกลุ่มนี้ใช้ Poisson distribution เป็นโมเดลของรูปแบบสุ่ม (<a href="01-key-distributions.html#sec-poisson" class="quarto-xref"><span>หัวข้อ 1.3</span></a>) และใช้ <strong>negative binomial distribution</strong> เป็นโมเดลของรูปแบบเกาะกลุ่ม</p>
 <p>negative binomial มีพารามิเตอร์สองตัว คือค่าเฉลี่ย <span class="math inline">\(\mu\)</span> และ <span class="math inline">\(k\)</span> ซึ่งวัดระดับการเกาะกลุ่ม ความแปรปรวนคือ</p>
 <p><span id="eq-nb-var"><span class="math display">\[
 \sigma^2 = \mu + \frac{\mu^2}{k}
 \tag{4.2}\]</span></span></p>
-<p><span class="math inline">\(k\)</span> ยิ่งเล็ก ความแปรปรวนยิ่งสูงกว่าค่าเฉลี่ย คือเกาะกลุ่มมาก เมื่อ <span class="math inline">\(k \to \infty\)</span> พจน์ <span class="math inline">\(\mu^2/k\)</span> เข้าใกล้ศูนย์ ทำให้ negative binomial ลู่เข้าหา Poisson รายละเอียดของ <span class="math inline">\(k\)</span> อยู่ใน <a href="05-patterns-distributions-and-sampling.html" class="quarto-xref"><span>Chapter 5</span></a></p>
+<p><span class="math inline">\(k\)</span> ยิ่งเล็ก ความแปรปรวนยิ่งสูงกว่าค่าเฉลี่ย คือเกาะกลุ่มมาก เมื่อ <span class="math inline">\(k \to \infty\)</span> พจน์ <span class="math inline">\(\mu^2/k\)</span> เข้าใกล้ศูนย์ ทำให้ negative binomial ลู่เข้าหา Poisson รายละเอียดของ <span class="math inline">\(k\)</span> อยู่ใน <a href="05-patterns-distributions-and-sampling.html" class="quarto-xref"><span>บทที่ 5</span></a></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>ใช้ Poisson และ negative binomial กับข้อมูล incidence ไม่ได้
+<span class="screen-reader-only">คำเตือน</span>ใช้ Poisson และ negative binomial กับข้อมูล incidence ไม่ได้
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1013,7 +1027,7 @@ X-squared = 26.943, df = 23, p-value = 0.2584</code></pre>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">qx</span>, y <span class="op">=</span> <span class="va">qy</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="va">q_random</span> <span class="op">&lt;-</span> <span class="fu">count_quadrats</span><span class="op">(</span><span class="va">pts_random</span><span class="op">)</span></span>
-<span><span class="va">q_agg</span>    <span class="op">&lt;-</span> <span class="fu">count_quadrats</span><span class="op">(</span><span class="va">pts_agg</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">q_agg</span>    <span class="op">&lt;-</span> <span class="fu">count_quadrats</span><span class="op">(</span><span class="va">pts_agg</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">pts_random</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Pattern <span class="op">=</span> <span class="st">"Random"</span><span class="op">)</span>,</span>
@@ -1026,7 +1040,7 @@ X-squared = 26.943, df = 23, p-value = 0.2584</code></pre>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">Pattern</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_fixed</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"x (m)"</span>, y <span class="op">=</span> <span class="st">"y (m)"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-sim-quadrats" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sim-quadrats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1050,7 +1064,7 @@ X-squared = 26.943, df = 23, p-value = 0.2584</code></pre>
 <span>  D        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">cnt_random</span><span class="op">)</span><span class="op">$</span><span class="va">index</span>, <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">cnt_agg</span><span class="op">)</span><span class="op">$</span><span class="va">index</span><span class="op">)</span>,</span>
 <span>  p_value  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu">chisq.test</span><span class="op">(</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">cnt_random</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">p.value</span>,</span>
 <span>               <span class="fu">chisq.test</span><span class="op">(</span><span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">cnt_agg</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">p.value</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
   Pattern     mean variance      D  p_value
@@ -1061,10 +1075,10 @@ X-squared = 26.943, df = 23, p-value = 0.2584</code></pre>
 </div>
 </section><section id="ฟต-poisson-และ-negative-binomial" class="level3 page-columns page-full" data-number="4.6.2"><h3 data-number="4.6.2" class="anchored" data-anchor-id="ฟต-poisson-และ-negative-binomial">
 <span class="header-section-number">4.6.2</span> ฟิต Poisson และ negative binomial</h3>
-<p>วิธีที่สองคือเทียบความถี่ของ count ที่สังเกตได้กับความถี่ที่คาดหมายจากสองการแจกแจง ฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr()</a></code> ที่ใช้กับ incidence ใน <a href="05-patterns-distributions-and-sampling.html" class="quarto-xref"><span>Chapter 5</span></a> ใช้กับข้อมูล count ได้เช่นกัน โดยจะฟิต Poisson (random) และ negative binomial (aggregated)</p>
+<p>วิธีที่สองคือเทียบความถี่ของ count ที่สังเกตได้กับความถี่ที่คาดหมายจากสองการแจกแจง ฟังก์ชัน <code><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr()</a></code> ที่ใช้กับ incidence ใน <a href="05-patterns-distributions-and-sampling.html" class="quarto-xref"><span>บทที่ 5</span></a> ใช้กับข้อมูล count ได้เช่นกัน โดยจะฟิต Poisson (random) และ negative binomial (aggregated)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cnt_agg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr</a></span><span class="op">(</span><span class="va">cnt_agg</span><span class="op">)</span></span>
-<span><span class="va">fit_cnt_agg</span><span class="op">$</span><span class="va">param</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">fit_cnt_agg</span><span class="op">$</span><span class="va">param</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>$random
        Estimate  Std.Err  Z value       Pr(&gt;z)
@@ -1076,7 +1090,7 @@ k    0.42376481 0.12215017 3.469212 0.0005219876
 mu   5.71428573 1.53779945 3.715885 0.0002024938
 prob 0.06903899 0.02534581 2.723881 0.0064519692</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cnt_agg</span><span class="op">$</span><span class="va">llr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_cnt_agg</span><span class="op">$</span><span class="va">llr</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Likelihood ratio test
 
@@ -1088,7 +1102,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit_cnt_agg</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit_cnt_agg</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-sim-fit-two" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sim-fit-two-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1123,7 +1137,7 @@ I_\delta = N_q \, \frac{\sum_{j} x_j (x_j - 1)}{T (T - 1)}
 <span><span class="op">)</span></span>
 <span><span class="va">by_epiphy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"fisher"</span>, <span class="st">"lloyd"</span>, <span class="st">"morisita"</span><span class="op">)</span>,</span>
 <span>                    \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://chgigot.github.io/epiphy/reference/agg_index.html">agg_index</a></span><span class="op">(</span><span class="va">cnt_agg</span>, method <span class="op">=</span> <span class="va">m</span><span class="op">)</span><span class="op">$</span><span class="va">index</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">by_hand</span>, <span class="va">by_epiphy</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">by_hand</span>, <span class="va">by_epiphy</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            fisher    lloyd morisita
 by_hand   10.69118 2.695956 2.655779
@@ -1145,7 +1159,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">size</span>, <span class="va">D</span>, linetype <span class="op">=</span> <span class="va">Pattern</span>, shape <span class="op">=</span> <span class="va">Pattern</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">1</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, colour <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Quadrat side length (m)"</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="st">"Index of dispersion ("</span> <span class="op">*</span> <span class="va">I</span><span class="op">[</span><span class="va">D</span><span class="op">]</span> <span class="op">*</span> <span class="st">")"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Quadrat side length (m)"</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="st">"Index of dispersion ("</span> <span class="op">*</span> <span class="va">I</span><span class="op">[</span><span class="va">D</span><span class="op">]</span> <span class="op">*</span> <span class="st">")"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-quadrat-size" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-quadrat-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1164,7 +1178,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 <li>
 <strong>การคำนวณ Ordinary Runs ด้วยมือ:</strong> มีข้อมูลการตรวจโรคใบจุดสีน้ำตาลของข้าวตามแนวคันนา 20 กอ ดังนี้: <span class="math display">\[1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0\]</span>
 <ul>
-<li>จงนับจำนวนต้นทั้งหมด (<span class="math inline">\(N\)</span>), ต้นเป็นโรค (<span class="math inline">\(m\)</span>) และจำนวน run ที่สังเกตได้ (<span class="math inline">\(U\)</span>) ตามสัญลักษณ์ใน <a href="#sec-runs-test" class="quarto-xref"><span>Section 4.3</span></a>
+<li>จงนับจำนวนต้นทั้งหมด (<span class="math inline">\(N\)</span>), ต้นเป็นโรค (<span class="math inline">\(m\)</span>) และจำนวน run ที่สังเกตได้ (<span class="math inline">\(U\)</span>) ตามสัญลักษณ์ใน <a href="#sec-runs-test" class="quarto-xref"><span>หัวข้อ 4.3</span></a>
 </li>
 <li>คำนวณค่าคาดหมาย <span class="math inline">\(E(U)\)</span> และความแปรปรวน <span class="math inline">\(V(U)\)</span>
 </li>
@@ -1182,9 +1196,9 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 <li>
 <strong>การประยุกต์ใช้ Join Count:</strong> อธิบายว่าเหตุใดการวิเคราะห์ Join count จึงมีประโยชน์ในการประเมินประสิทธิภาพของการเว้นระยะห่างระหว่างกอข้าว หรือการปลูกพืชแซม (intercropping) ต่อการแพร่ระบาดของโรค</li>
 <li>
-<strong>เปรียบเทียบดัชนีการเกาะกลุ่ม:</strong> คำนวณ <span class="math inline">\(I_D\)</span>, <span class="math inline">\(I_P\)</span> และ <span class="math inline">\(I_\delta\)</span> ของแปลงจำลอง <code>pts_agg</code> ที่ quadrat ขนาด 5, 10 และ 25 เมตร (ใช้ <code>count_quadrats()</code> ใน <a href="#sec-count-data" class="quarto-xref"><span>Section 4.6</span></a>) ดัชนีใดเปลี่ยนตามขนาด quadrat มากที่สุด และถ้าต้องเปรียบเทียบการเกาะกลุ่มระหว่างแปลงที่สำรวจด้วยหน่วยต่างขนาดกัน จะทำอย่างไร</li>
+<strong>เปรียบเทียบดัชนีการเกาะกลุ่ม:</strong> คำนวณ <span class="math inline">\(I_D\)</span>, <span class="math inline">\(I_P\)</span> และ <span class="math inline">\(I_\delta\)</span> ของแปลงจำลอง <code>pts_agg</code> ที่ quadrat ขนาด 5, 10 และ 25 เมตร (ใช้ <code>count_quadrats()</code> ใน <a href="#sec-count-data" class="quarto-xref"><span>หัวข้อ 4.6</span></a>) ดัชนีใดเปลี่ยนตามขนาด quadrat มากที่สุด และถ้าต้องเปรียบเทียบการเกาะกลุ่มระหว่างแปลงที่สำรวจด้วยหน่วยต่างขนาดกัน จะทำอย่างไร</li>
 <li>
-<strong>Index of dispersion ด้วยมือ:</strong> ใช้ข้อมูล <code>q_agg</code> ใน <a href="#sec-count-data" class="quarto-xref"><span>Section 4.6</span></a> คำนวณ <span class="math inline">\(I_D = s^2/\bar{x}\)</span> และค่า <span class="math inline">\((N_q - 1)I_D\)</span> ด้วยมือ (ใช้ R ช่วยคำนวณ <span class="math inline">\(\bar{x}\)</span> และ <span class="math inline">\(s^2\)</span> ได้) แล้วหาค่า p จาก <code><a href="https://rdrr.io/r/stats/Chisquare.html">pchisq()</a></code> เทียบกับผลของ <code>chisq.test()</code>
+<strong>Index of dispersion ด้วยมือ:</strong> ใช้ข้อมูล <code>q_agg</code> ใน <a href="#sec-count-data" class="quarto-xref"><span>หัวข้อ 4.6</span></a> คำนวณ <span class="math inline">\(I_D = s^2/\bar{x}\)</span> และค่า <span class="math inline">\((N_q - 1)I_D\)</span> ด้วยมือ (ใช้ R ช่วยคำนวณ <span class="math inline">\(\bar{x}\)</span> และ <span class="math inline">\(s^2\)</span> ได้) แล้วหาค่า p จาก <code><a href="https://rdrr.io/r/stats/Chisquare.html">pchisq()</a></code> เทียบกับผลของ <code>chisq.test()</code>
 </li>
 <li>
 <strong>Poisson หรือ negative binomial:</strong> ใช้ <code><a href="https://chgigot.github.io/epiphy/reference/fit_two_distr.html">fit_two_distr()</a></code> กับ <code>cnt_random</code> และอธิบายผล likelihood ratio test กับค่า <span class="math inline">\(k\)</span> ที่ได้ เทียบกับ <code>cnt_agg</code>
@@ -1207,7 +1221,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1240,7 +1254,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1270,12 +1284,12 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1318,7 +1332,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1737,7 +1751,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/04-analysis-of-spatial-pattern.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/04-analysis-of-spatial-pattern.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

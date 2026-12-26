@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./11-airborne-pathogens.html" rel="next">
 <link href="./09-disease-spread-focus-expansion.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="10&nbsp; Generation and Comparative Topological Analysis of Small-Size Directed Networks – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="10&nbsp; Generation and Comparative Topological Analysis of Small-Size Directed Networks – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-small-directed-networks.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generation and Comparative Topological Analysis of Small-Size Directed Networks</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -621,7 +635,7 @@ window.Quarto = {
   <li><a href="#sec-sisc" id="toc-sec-sisc" class="nav-link" data-scroll-target="#sec-sisc"><span class="header-section-number">10.7</span> โรคแพร่บนเครือข่าย: โมเดล SISc</a></li>
   <li><a href="#sec-ch10-exercises" id="toc-sec-ch10-exercises" class="nav-link" data-scroll-target="#sec-ch10-exercises"><span class="header-section-number">10.8</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/10-small-directed-networks.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/10-small-directed-networks.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -654,11 +668,11 @@ window.Quarto = {
 <span class="header-section-number">10.1</span> บทนำ</h2>
 <section id="เครอขายกบระบาดวทยาพช" class="level3 page-columns page-full" data-number="10.1.1"><h3 data-number="10.1.1" class="anchored" data-anchor-id="เครอขายกบระบาดวทยาพช">
 <span class="header-section-number">10.1.1</span> เครือข่ายกับระบาดวิทยาพืช</h3>
-<p>ลองมองต้นไม้รอบตัว ทั้งไม้ประดับและพืชปลูก มีโอกาสสูงที่พืชต้นนั้นไม่ได้งอกอยู่ที่เดิมมาตั้งแต่แรก เมล็ด ต้นกล้า และต้นพืชถูกขนย้ายไปไกลเป็นปกติ ลองนึกภาพพืชทั้งหมดที่กำลังเดินทางอยู่ในขณะนี้พร้อมเชื้อโรคที่ติดไปด้วย ทุกต้นเดินทางจากต้นทางไปปลายทาง ซึ่งรวมกันเป็นเครือข่าย <strong>เครือข่าย</strong> (network) คือชุดของ <strong>node</strong> ที่เชื่อมกันด้วย <strong>link</strong> <span class="citation" data-cites="watts1999">(<a href="references.html#ref-watts1999" role="doc-biblioref">Watts 1999</a>)</span> เครือข่ายใช้เป็นโมเดลในระบาดวิทยาพืชได้ทั้งในฐานะแนวคิดนามธรรม เป็นโครงสร้างทางกายภาพ และเป็นโครงสร้างที่พืชและเชื้อโรคเคลื่อนย้ายผ่านไปตามพื้นที่และเวลา <span class="citation" data-cites="jeger2007networks moslonka2011networks">(<a href="references.html#ref-jeger2007networks" role="doc-biblioref">Jeger et al. 2007</a>; <a href="references.html#ref-moslonka2011networks" role="doc-biblioref">Moslonka-Lefebvre et al. 2011</a>)</span> ตัวอย่างในบริบทไทยคือเครือข่ายการแลกเปลี่ยนเมล็ดพันธุ์ข้าวระหว่างเกษตรกร ศูนย์ข้าวชุมชน และศูนย์เมล็ดพันธุ์ ซึ่งพาเชื้อที่ติดมากับเมล็ดได้</p>
+<p>ลองมองต้นไม้รอบตัว ทั้งไม้ประดับและพืชปลูก มีโอกาสสูงที่พืชต้นนั้นไม่ได้งอกอยู่ที่เดิมมาตั้งแต่แรก เมล็ด ต้นกล้า และต้นพืชถูกขนย้ายไปไกลเป็นปกติ ลองนึกภาพพืชทั้งหมดที่กำลังเดินทางอยู่ในขณะนี้พร้อมเชื้อโรคที่ติดไปด้วย ทุกต้นเดินทางจากต้นทางไปปลายทาง ซึ่งรวมกันเป็นเครือข่าย <strong>เครือข่าย</strong> (network) คือชุดของ <strong>node</strong> ที่เชื่อมกันด้วย <strong>link</strong> <span class="citation" data-cites="watts1999">(<a href="references.html#ref-watts1999" role="doc-biblioref">Watts 1999</a>)</span> เครือข่ายใช้เป็นโมเดลในระบาดวิทยาพืชได้ทั้งในฐานะแนวคิดนามธรรม เป็นโครงสร้างทางกายภาพ และเป็นโครงสร้างที่พืชและเชื้อโรคเคลื่อนย้ายผ่านไปตามพื้นที่และเวลา <span class="citation" data-cites="jeger2007networks moslonka2011networks">(<a href="references.html#ref-jeger2007networks" role="doc-biblioref">Jeger และคณะ 2007</a>; <a href="references.html#ref-moslonka2011networks" role="doc-biblioref">Moslonka-Lefebvre และคณะ 2011</a>)</span> ตัวอย่างในบริบทไทยคือเครือข่ายการแลกเปลี่ยนเมล็ดพันธุ์ข้าวระหว่างเกษตรกร ศูนย์ข้าวชุมชน และศูนย์เมล็ดพันธุ์ ซึ่งพาเชื้อที่ติดมากับเมล็ดได้</p>
 <div class="no-row-height column-margin column-container"></div></section><section id="directed-network" class="level3 page-columns page-full" data-number="10.1.2"><h3 data-number="10.1.2" class="anchored" data-anchor-id="directed-network">
 <span class="header-section-number">10.1.2</span> Directed network</h3>
 <p>ทางคณิตศาสตร์ เครือข่ายของ <span class="math inline">\(N\)</span> node เขียนเป็น adjacency matrix <span class="math inline">\(\mathbf{A}\)</span> ขนาด <span class="math inline">\(N \times N\)</span> โดย <span class="math inline">\(A(i,j) = 1\)</span> ถ้ามี link จาก node <span class="math inline">\(i\)</span> ไป node <span class="math inline">\(j\)</span> และ <span class="math inline">\(A(i,j) = 0\)</span> ถ้าไม่มี (<span class="math inline">\(i \ne j\)</span>) บทนี้ไม่ยอมให้มี self-loop เส้นทแยงมุมของ <span class="math inline">\(\mathbf{A}\)</span> จึงเป็น 0 ทั้งหมด node <span class="math inline">\(j\)</span> ที่ <span class="math inline">\(A(i,j) \ne 0\)</span> หรือ <span class="math inline">\(A(j,i) \ne 0\)</span> เรียกว่าเพื่อนบ้าน (neighbor) ของ <span class="math inline">\(i\)</span> เพื่อนบ้านในเครือข่าย (topological neighbor) ไม่จำเป็นต้องอยู่ใกล้กันทางภูมิศาสตร์</p>
-<p>บทนี้สนใจกรณีทั่วไปที่ <span class="math inline">\(A(i,j)\)</span> ไม่จำเป็นต้องเท่ากับ <span class="math inline">\(A(j,i)\)</span> ลองนึกถึงเครือข่ายการค้าเมล็ดพันธุ์ เกษตรกรที่ซื้อเมล็ดจากผู้ค้ารายหนึ่งอาจไม่ได้ขายเมล็ดกลับให้ผู้ค้ารายนั้น เครือข่ายแบบนี้จึงมีทิศทาง เรียกว่า <strong>directed network</strong> หรือ <strong>digraph</strong> link จาก <span class="math inline">\(i\)</span> ไป <span class="math inline">\(j\)</span> เรียกว่า arrow หรือ directed link เขียนเป็น <span class="math inline">\((i,j)\)</span> แม้ digraph จะใกล้ความจริงของระบบชีวภาพหลายระบบ แต่ถูกใช้สร้างโมเดลการระบาดน้อยกว่าเครือข่ายไม่มีทิศ เพราะวิเคราะห์ทางคณิตศาสตร์ได้ยากกว่า เครือข่ายการค้าพืชสวนมักไม่สมมาตร โอกาสที่เรือนเพาะชำส่งต้นไม้ไปร้านค้าปลีกต่างจากโอกาสที่ร้านค้าปลีกส่งกลับมาก <span class="citation" data-cites="moslonka2009threshold">(<a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">Moslonka-Lefebvre et al. 2009</a>)</span></p>
+<p>บทนี้สนใจกรณีทั่วไปที่ <span class="math inline">\(A(i,j)\)</span> ไม่จำเป็นต้องเท่ากับ <span class="math inline">\(A(j,i)\)</span> ลองนึกถึงเครือข่ายการค้าเมล็ดพันธุ์ เกษตรกรที่ซื้อเมล็ดจากผู้ค้ารายหนึ่งอาจไม่ได้ขายเมล็ดกลับให้ผู้ค้ารายนั้น เครือข่ายแบบนี้จึงมีทิศทาง เรียกว่า <strong>directed network</strong> หรือ <strong>digraph</strong> link จาก <span class="math inline">\(i\)</span> ไป <span class="math inline">\(j\)</span> เรียกว่า arrow หรือ directed link เขียนเป็น <span class="math inline">\((i,j)\)</span> แม้ digraph จะใกล้ความจริงของระบบชีวภาพหลายระบบ แต่ถูกใช้สร้างโมเดลการระบาดน้อยกว่าเครือข่ายไม่มีทิศ เพราะวิเคราะห์ทางคณิตศาสตร์ได้ยากกว่า เครือข่ายการค้าพืชสวนมักไม่สมมาตร โอกาสที่เรือนเพาะชำส่งต้นไม้ไปร้านค้าปลีกต่างจากโอกาสที่ร้านค้าปลีกส่งกลับมาก <span class="citation" data-cites="moslonka2009threshold">(<a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">Moslonka-Lefebvre และคณะ 2009</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div></section><section id="โครงสรางเครอขายสแบบ" class="level3" data-number="10.1.3"><h3 data-number="10.1.3" class="anchored" data-anchor-id="โครงสรางเครอขายสแบบ">
 <span class="header-section-number">10.1.3</span> โครงสร้างเครือข่ายสี่แบบ</h3>
 <p>การจัดเรียงเลข 0 และ 1 ใน <span class="math inline">\(\mathbf{A}\)</span> หรือ topology ของเครือข่าย แบ่งได้เป็นสี่แบบหลัก (<a href="#fig-network-types" class="quarto-xref">รูปที่&nbsp;<span>10.1</span></a>)</p>
@@ -673,12 +687,12 @@ window.Quarto = {
 <strong>Scale-free network</strong> node ใหม่เชื่อมกับ node ที่มีการเชื่อมต่อมากอยู่แล้วด้วยความน่าจะเป็นสูงกว่า เกิด node ที่เชื่อมต่อมากเป็นพิเศษ (hub) จำนวนน้อย เช่น สวนพฤกษศาสตร์ไม่กี่แห่งที่แลกเมล็ดกับที่อื่นจำนวนมาก ขณะที่ส่วนใหญ่แลกกับไม่กี่แห่ง</li>
 </ol></section><section id="เครอขายขนาดเลก" class="level3 page-columns page-full" data-number="10.1.4"><h3 data-number="10.1.4" class="anchored" data-anchor-id="เครอขายขนาดเลก">
 <span class="header-section-number">10.1.4</span> เครือข่ายขนาดเล็ก</h3>
-<p>งานด้านระบาดวิทยาเครือข่ายส่วนใหญ่ศึกษาเครือข่ายขนาดใหญ่ (หลายพัน node ขึ้นไป) แต่เครือข่ายที่เกี่ยวกับระบาดวิทยาพืชหลายกรณีมีขนาดจำกัด (ไม่เกินหลักร้อย node) เครือข่ายขนาดเล็กจำลองด้วยคอมพิวเตอร์ได้ง่าย แต่ใช้ทฤษฎีบทเชิงเส้นกำกับ (asymptotic) ที่พัฒนาสำหรับเครือข่ายขนาดใหญ่ได้น้อย และไวต่อค่าเริ่มต้นกับผลแบบสุ่มมากกว่า เช่น การมีส่วนที่ไม่เชื่อมกับส่วนอื่น (disconnected component) <span class="citation" data-cites="pautasso2008threshold moslonka2009threshold">(<a href="references.html#ref-pautasso2008threshold" role="doc-biblioref">Pautasso and Jeger 2008</a>; <a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">Moslonka-Lefebvre et al. 2009</a>)</span></p>
+<p>งานด้านระบาดวิทยาเครือข่ายส่วนใหญ่ศึกษาเครือข่ายขนาดใหญ่ (หลายพัน node ขึ้นไป) แต่เครือข่ายที่เกี่ยวกับระบาดวิทยาพืชหลายกรณีมีขนาดจำกัด (ไม่เกินหลักร้อย node) เครือข่ายขนาดเล็กจำลองด้วยคอมพิวเตอร์ได้ง่าย แต่ใช้ทฤษฎีบทเชิงเส้นกำกับ (asymptotic) ที่พัฒนาสำหรับเครือข่ายขนาดใหญ่ได้น้อย และไวต่อค่าเริ่มต้นกับผลแบบสุ่มมากกว่า เช่น การมีส่วนที่ไม่เชื่อมกับส่วนอื่น (disconnected component) <span class="citation" data-cites="pautasso2008threshold moslonka2009threshold">(<a href="references.html#ref-pautasso2008threshold" role="doc-biblioref">Pautasso และ Jeger 2008</a>; <a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">Moslonka-Lefebvre และคณะ 2009</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r.igraph.org/">igraph</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section></section><section id="sec-topology" class="level2 page-columns page-full" data-number="10.2"><h2 data-number="10.2" class="anchored" data-anchor-id="sec-topology">
 <span class="header-section-number">10.2</span> สมบัติเชิง topology ของ digraph</h2>
@@ -709,7 +723,7 @@ C_i = \frac{\left[(\mathbf{A} + \mathbf{A}^\top)^3\right]_{ii}}{2\left[k_{tot,i}
 <span>  <span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">D</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="cn">Inf</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">D</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/is.finite.html">is.finite</a></span><span class="op">(</span><span class="va">D</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="sec-network-generation" class="level2 page-columns page-full" data-number="10.3"><h2 data-number="10.3" class="anchored" data-anchor-id="sec-network-generation">
 <span class="header-section-number">10.3</span> การสร้างเครือข่าย</h2>
@@ -756,7 +770,7 @@ C_i = \frac{\left[(\mathbf{A} + \mathbf{A}^\top)^3\right]_{ii}}{2\left[k_{tot,i}
 <span>    <span class="va">A</span><span class="op">[</span><span class="va">i</span>, <span class="va">j</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1L</span></span>
 <span>  <span class="op">}</span></span>
 <span>  <span class="va">A</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="random-digraph" class="level3" data-number="10.3.2"><h3 data-number="10.3.2" class="anchored" data-anchor-id="random-digraph">
 <span class="header-section-number">10.3.2</span> Random digraph</h3>
@@ -766,14 +780,14 @@ C_i = \frac{\left[(\mathbf{A} + \mathbf{A}^\top)^3\right]_{ii}}{2\left[k_{tot,i}
 <span>  <span class="va">A</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">0L</span>, <span class="va">N</span>, <span class="va">N</span><span class="op">)</span></span>
 <span>  <span class="va">A</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/row.html">row</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span> <span class="op">!=</span> <span class="fu"><a href="https://rdrr.io/r/base/col.html">col</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">)</span>, <span class="va">M</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1L</span></span>
 <span>  <span class="va">A</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="small-world-digraph" class="level3 page-columns page-full" data-number="10.3.3"><h3 data-number="10.3.3" class="anchored" data-anchor-id="small-world-digraph">
 <span class="header-section-number">10.3.3</span> Small-world digraph</h3>
 <p>small-world network อยู่ระหว่าง local กับ random สร้างได้ด้วย beta model ของ Watts <span class="citation" data-cites="watts1999">(<a href="references.html#ref-watts1999" role="doc-biblioref">Watts 1999</a>)</span> ที่ขยายให้ใช้กับ digraph เริ่มจาก local digraph ที่มี <span class="math inline">\(N\)</span> node และ <span class="math inline">\(M\)</span> arrow แล้วโยง arrow ใหม่ด้วยความน่าจะเป็น <span class="math inline">\(b\)</span> จำนวน arrow รวมยังเป็น <span class="math inline">\(M\)</span> เท่าเดิม ขั้นตอนมีสามขั้น ขั้นแรก สำหรับแต่ละ arrow <span class="math inline">\((i,j)\)</span> สุ่มเลขจาก uniform distribution ถ้าน้อยกว่า <span class="math inline">\(b\)</span> ให้ลบ arrow นั้น ขั้นที่สอง ให้ <span class="math inline">\(alt(i)\)</span> คือจำนวน arrow ของ node <span class="math inline">\(i\)</span> ที่ถูกลบ สุ่ม node ปลายทางใหม่ <span class="math inline">\(alt(i)\)</span> node โดยไม่ซ้ำ และไม่รวม <span class="math inline">\(i\)</span> เองกับ node ที่ <span class="math inline">\(i\)</span> ยังมี arrow ไปหาอยู่ ขั้นที่สาม สร้าง arrow จาก <span class="math inline">\(i\)</span> ไปยัง node ที่สุ่มได้</p>
 <div class="no-row-height column-margin column-container"><div id="ref-watts1999" class="csl-entry" role="listitem">
 Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order and Randomness</em>. Princeton University Press.
-</div></div><p>เมื่อ <span class="math inline">\(b = 0\)</span> จะได้ local digraph เดิม เมื่อ <span class="math inline">\(b = 1\)</span> จะได้เครือข่ายที่ใกล้ random network ระหว่างนั้นได้ small-world network ซึ่งมี clustering สูงเหมือน local network แต่ shortest path length ต่ำเหมือน random network <span class="citation" data-cites="watts1998">(<a href="references.html#ref-watts1998" role="doc-biblioref">Watts and Strogatz 1998</a>)</span></p>
+</div></div><p>เมื่อ <span class="math inline">\(b = 0\)</span> จะได้ local digraph เดิม เมื่อ <span class="math inline">\(b = 1\)</span> จะได้เครือข่ายที่ใกล้ random network ระหว่างนั้นได้ small-world network ซึ่งมี clustering สูงเหมือน local network แต่ shortest path length ต่ำเหมือน random network <span class="citation" data-cites="watts1998">(<a href="references.html#ref-watts1998" role="doc-biblioref">Watts และ Strogatz 1998</a>)</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">small_world</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">N</span>, <span class="va">M</span>, <span class="va">p</span>, <span class="va">b</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">A</span> <span class="op">&lt;-</span> <span class="fu">geo_local</span><span class="op">(</span><span class="va">N</span>, <span class="va">M</span>, <span class="va">p</span><span class="op">)</span></span>
@@ -789,16 +803,16 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <span>    <span class="va">A</span><span class="op">[</span><span class="va">i</span>, <span class="va">new_j</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1L</span></span>
 <span>  <span class="op">}</span></span>
 <span>  <span class="va">A</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="scale-free-digraph" class="level3 page-columns page-full" data-number="10.3.4"><h3 data-number="10.3.4" class="anchored" data-anchor-id="scale-free-digraph">
 <span class="header-section-number">10.3.4</span> Scale-free digraph</h3>
-<p>scale-free digraph สร้างด้วยอัลกอริทึมที่ได้แนวคิดจาก <span class="citation" data-cites="barabasi1999">Barabási and Albert (<a href="references.html#ref-barabasi1999" role="doc-biblioref">1999</a>)</span> แนวคิดหลักคือเริ่มจากเครือข่ายเล็ก ๆ ที่เรียกว่า seed แล้วขยายทีละขั้น node ที่มีอยู่ถูกเลือกด้วยความน่าจะเป็นแปรตาม degree ของ node นั้น (preferential attachment) เช่น เลือก node <span class="math inline">\(i\)</span> ตาม total-degree ด้วยความน่าจะเป็น <span class="math inline">\(k_{tot,i} / \sum_j k_{tot,j}\)</span> ต้นฉบับมีกฎห้าข้อที่ควบคุมด้วยพารามิเตอร์ <span class="math inline">\(a, b, c, d, e\)</span> บทนี้ใช้สองข้อตามตัวอย่างใน <a href="#fig-network-types" class="quarto-xref">รูปที่&nbsp;<span>10.1</span></a> คือ</p>
+<p>scale-free digraph สร้างด้วยอัลกอริทึมที่ได้แนวคิดจาก <span class="citation" data-cites="barabasi1999">Barabási และ Albert (<a href="references.html#ref-barabasi1999" role="doc-biblioref">1999</a>)</span> แนวคิดหลักคือเริ่มจากเครือข่ายเล็ก ๆ ที่เรียกว่า seed แล้วขยายทีละขั้น node ที่มีอยู่ถูกเลือกด้วยความน่าจะเป็นแปรตาม degree ของ node นั้น (preferential attachment) เช่น เลือก node <span class="math inline">\(i\)</span> ตาม total-degree ด้วยความน่าจะเป็น <span class="math inline">\(k_{tot,i} / \sum_j k_{tot,j}\)</span> ต้นฉบับมีกฎห้าข้อที่ควบคุมด้วยพารามิเตอร์ <span class="math inline">\(a, b, c, d, e\)</span> บทนี้ใช้สองข้อตามตัวอย่างใน <a href="#fig-network-types" class="quarto-xref">รูปที่&nbsp;<span>10.1</span></a> คือ</p>
 <div class="no-row-height column-margin column-container"></div><ul>
 <li>กฎ <span class="math inline">\(c\)</span>: เพิ่ม node ใหม่ <span class="math inline">\(i\)</span> หนึ่ง node พร้อม arrow หนึ่ง arrow ไปหรือมาจาก node เดิม <span class="math inline">\(j\)</span> ที่เลือกตาม total-degree ทิศของ arrow สุ่มด้วยโอกาสเท่ากัน ทำซ้ำ <span class="math inline">\(c\)</span> ครั้งต่อขั้น</li>
 <li>กฎ <span class="math inline">\(e\)</span>: เพิ่ม arrow หนึ่ง arrow (ไม่เพิ่ม node) จาก node เดิม <span class="math inline">\(i\)</span> ไป node เดิม <span class="math inline">\(j\)</span> (<span class="math inline">\(i \ne j\)</span>) ที่เลือกตาม total-degree ทั้งคู่ ทำซ้ำ <span class="math inline">\(e\)</span> ครั้งต่อขั้น</li>
 </ul>
-<p>seed มี 4 node และ 8 arrow บทนี้ตั้ง <span class="math inline">\(c = 3\)</span> แล้วเลือก <span class="math inline">\(e\)</span> ให้จำนวน arrow สุดท้ายใกล้ <span class="math inline">\(M\)</span> แล้วปรับให้เท่ากับ <span class="math inline">\(M\)</span> พอดี เพราะทั้งสองกฎเลือก node ตาม total-degree node ที่มี in-degree สูงจึงมักมี out-degree สูงด้วย เครือข่ายที่ได้เป็น <strong>two-way scale-free</strong> ซึ่ง in-degree กับ out-degree ของ node มีสหสัมพันธ์เชิงบวก การแยกประเภทนี้สำคัญทางชีววิทยา เพราะ epidemic threshold ของ scale-free network ต่ำกว่าเครือข่ายแบบอื่น (ความเสี่ยงที่โรคจะระบาดสูงกว่า) ก็ต่อเมื่อ in-degree กับ out-degree มีสหสัมพันธ์เชิงบวกเท่านั้น <span class="citation" data-cites="moslonka2009threshold">(<a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">Moslonka-Lefebvre et al. 2009</a>)</span></p>
+<p>seed มี 4 node และ 8 arrow บทนี้ตั้ง <span class="math inline">\(c = 3\)</span> แล้วเลือก <span class="math inline">\(e\)</span> ให้จำนวน arrow สุดท้ายใกล้ <span class="math inline">\(M\)</span> แล้วปรับให้เท่ากับ <span class="math inline">\(M\)</span> พอดี เพราะทั้งสองกฎเลือก node ตาม total-degree node ที่มี in-degree สูงจึงมักมี out-degree สูงด้วย เครือข่ายที่ได้เป็น <strong>two-way scale-free</strong> ซึ่ง in-degree กับ out-degree ของ node มีสหสัมพันธ์เชิงบวก การแยกประเภทนี้สำคัญทางชีววิทยา เพราะ epidemic threshold ของ scale-free network ต่ำกว่าเครือข่ายแบบอื่น (ความเสี่ยงที่โรคจะระบาดสูงกว่า) ก็ต่อเมื่อ in-degree กับ out-degree มีสหสัมพันธ์เชิงบวกเท่านั้น <span class="citation" data-cites="moslonka2009threshold">(<a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">Moslonka-Lefebvre และคณะ 2009</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scale_free</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">N</span>, <span class="va">M</span>, <span class="va">c_new</span> <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">n0</span> <span class="op">&lt;-</span> <span class="fl">4</span></span>
@@ -845,7 +859,7 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <span>    <span class="va">A</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">A</span> <span class="op">==</span> <span class="fl">1L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span> <span class="op">-</span> <span class="va">M</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0L</span></span>
 <span>  <span class="op">}</span></span>
 <span>  <span class="va">A</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggraph.data-imaginist.com">ggraph</a></span><span class="op">)</span></span>
@@ -872,7 +886,7 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">ggtitle</a></span><span class="op">(</span><span class="va">nm</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_void</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
-<span><span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">plots</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span><span class="va">plots</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-network-types" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-network-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -916,7 +930,7 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <span>    Clustering <span class="op">=</span> <span class="fu">summ</span><span class="op">(</span><span class="va">C</span><span class="op">)</span>,</span>
 <span>    `Path length` <span class="op">=</span> <span class="fu">summ</span><span class="op">(</span><span class="va">L</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-local-compare" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-local-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;10.1: Topological properties of 50 replicate local networks (N = 100, M = 400) generated by removing arrows from a ring lattice (method 1) or by a geometric distribution of clockwise distances (method 3, p = 0.8). Values are means with standard deviations in parentheses.
@@ -978,7 +992,7 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <span>              C <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">A</span>, <span class="va">clustering_dir</span><span class="op">)</span>,</span>
 <span>              L <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">A</span>, <span class="va">path_length</span><span class="op">)</span></span>
 <span>       <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>       <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">A</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>       <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">A</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sw_sum</span> <span class="op">&lt;-</span> <span class="va">sw_sens</span> <span class="op">|&gt;</span></span>
@@ -1008,7 +1022,7 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <span>    shape <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    linetype <span class="op">=</span> <span class="cn">NULL</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-sw-sensitivity" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sw-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1045,7 +1059,7 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <span>    r_in_out <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">A</span>, \<span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/warning.html">suppressWarnings</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    lambda_max <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">A</span>, \<span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/complex.html">Re</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/eigen.html">eigen</a></span><span class="op">(</span><span class="va">a</span>, only.values <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">values</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    Type <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">Type</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">nets</span> <span class="op">|&gt;</span></span>
@@ -1071,7 +1085,7 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <span>    shape <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    linetype <span class="op">=</span> <span class="cn">NULL</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-compare-structures" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-compare-structures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1098,7 +1112,7 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span></span>
 <span>  digits <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Measure (M = 400)"</span>, <span class="st">"F"</span>, <span class="st">"p-value"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-anova-structures" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-anova-structures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;10.2: One-way ANOVA of clustering coefficient C and path length L among the four network types (N = 100, M = 400; replicate networks).
@@ -1132,7 +1146,7 @@ Watts, Duncan J. 1999. <em>Small Worlds: The Dynamics of Networks Between Order 
 <p>เมื่อเพิ่มระดับการเชื่อมต่อ path length ลดลงในทุกโครงสร้าง และ clustering ของ random network เพิ่มตามความหนาแน่นของ arrow ที่ <span class="math inline">\(M = 100\)</span> (เฉลี่ยหนึ่ง arrow ต่อ node) path length ของ random network กลับสั้นกว่าที่ <span class="math inline">\(M = 200\)</span> ทั้งที่เชื่อมต่อน้อยกว่า เพราะเครือข่ายแตกเป็นส่วนย่อยจำนวนมาก และ <span class="math inline">\(L\)</span> เฉลี่ยเฉพาะคู่ที่ไปถึงกันได้ ซึ่งมักอยู่ใกล้กัน ตัวเลขนี้จึงต้องอ่านคู่กับสัดส่วนคู่ที่ไปถึงกันได้เสมอ ข้อนี้สำคัญในทางปฏิบัติ เพราะเครือข่ายการค้าพืชมีการเชื่อมต่อเพิ่มขึ้นตลอดหลายทศวรรษที่ผ่านมา</p>
 <hr></section><section id="sec-sisc" class="level2 page-columns page-full" data-number="10.7"><h2 data-number="10.7" class="anchored" data-anchor-id="sec-sisc">
 <span class="header-section-number">10.7</span> โรคแพร่บนเครือข่าย: โมเดล SISc</h2>
-<p>ต้นฉบับนิยามโมเดลการระบาดบน digraph ที่ใช้ในงานวิจัยของผู้เขียน คือโมเดล susceptible–infected–susceptible แบบต่อเนื่อง (SISc) สถานะการติดเชื้อของแต่ละ node เป็นค่าต่อเนื่อง <span class="math inline">\(x_i(t)\)</span> ตั้งแต่ 0 (ไม่มีเชื้อเลย) ถึง 1 (ติดเชื้อเต็มที่) ซึ่งใกล้ความจริงของการระบาดผ่านการค้าพืช เพราะเรือนเพาะชำอาจไม่มีเชื้อเลย ติดเชื้อทั้งหมด หรืออยู่ระหว่างนั้น <span class="citation" data-cites="pautasso2008threshold">(<a href="references.html#ref-pautasso2008threshold" role="doc-biblioref">Pautasso and Jeger 2008</a>)</span> ให้ <span class="math inline">\(p_p\)</span> คือความน่าจะเป็นที่การติดเชื้อคงอยู่ถึงช่วงเวลาถัดไป (persistence) และ <span class="math inline">\(p_t\)</span> คือความน่าจะเป็นที่หน่วยติดเชื้อถ่ายทอดเชื้อไปยังหน่วยที่รับเชื้อได้ (transmission) สมการของต้นฉบับคือ</p>
+<p>ต้นฉบับนิยามโมเดลการระบาดบน digraph ที่ใช้ในงานวิจัยของผู้เขียน คือโมเดล susceptible–infected–susceptible แบบต่อเนื่อง (SISc) สถานะการติดเชื้อของแต่ละ node เป็นค่าต่อเนื่อง <span class="math inline">\(x_i(t)\)</span> ตั้งแต่ 0 (ไม่มีเชื้อเลย) ถึง 1 (ติดเชื้อเต็มที่) ซึ่งใกล้ความจริงของการระบาดผ่านการค้าพืช เพราะเรือนเพาะชำอาจไม่มีเชื้อเลย ติดเชื้อทั้งหมด หรืออยู่ระหว่างนั้น <span class="citation" data-cites="pautasso2008threshold">(<a href="references.html#ref-pautasso2008threshold" role="doc-biblioref">Pautasso และ Jeger 2008</a>)</span> ให้ <span class="math inline">\(p_p\)</span> คือความน่าจะเป็นที่การติดเชื้อคงอยู่ถึงช่วงเวลาถัดไป (persistence) และ <span class="math inline">\(p_t\)</span> คือความน่าจะเป็นที่หน่วยติดเชื้อถ่ายทอดเชื้อไปยังหน่วยที่รับเชื้อได้ (transmission) สมการของต้นฉบับคือ</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-sisc"><span class="math display">\[
 x_i(t + 1) = \min\left\{1,\; p_p\,x_i(t) + p_t \sum_{j=1}^{N} A(j,i)\,x_j(t)\right\}
 \tag{10.3}\]</span></span></p>
@@ -1151,7 +1165,7 @@ p_t^{*} = \frac{1 - p_p}{\lambda_{max}}
 <span>    `$\\lambda_{\\max}$` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">lambda_max</span><span class="op">)</span>,</span>
 <span>    `Threshold $p_t^*$` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="va">lambda_max</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-lambda" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;10.3: Correlation between in- and out-degree of nodes, largest eigenvalue of the adjacency matrix and the epidemic threshold <span class="math inline">\(p_t^*\)</span> for <span class="math inline">\(p_p\)</span> = 0.5 (N = 100, M = 400; means of 50 replicates). The correlation is not defined (NA) for local and small-world networks because every node has the same out-degree.
@@ -1240,7 +1254,7 @@ p_t^{*} = \frac{1 - p_p}{\lambda_{max}}
 <span>    shape <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    linetype <span class="op">=</span> <span class="cn">NULL</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-sisc" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sisc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1253,7 +1267,7 @@ p_t^{*} = \frac{1 - p_p}{\lambda_{max}}
 </div>
 </div>
 <p>ช่องสหสัมพันธ์ของ local และ small-world เป็น NA เพราะวิธีสร้างให้ทุก node ส่ง arrow ออกเท่ากัน out-degree จึงไม่แปรผันและสหสัมพันธ์นิยามไม่ได้ ด้วยเหตุเดียวกัน <span class="math inline">\(\lambda_{max}\)</span> ของสองแบบนี้เท่ากับ out-degree คือ 4 พอดี (เมทริกซ์ที่ทุกแถวรวมได้เท่ากันมี eigenvalue ที่ใหญ่ที่สุดเท่ากับผลรวมนั้น)</p>
-<p>scale-free network ที่สร้างในบทนี้เป็นแบบ two-way มีสหสัมพันธ์ระหว่าง in-degree กับ out-degree สูง <span class="math inline">\(\lambda_{max}\)</span> จึงใหญ่กว่าเครือข่ายแบบอื่นราว 3 เท่า และ threshold ต่ำกว่าในสัดส่วนเดียวกัน โรคระบาดได้แม้ <span class="math inline">\(p_t\)</span> ต่ำ เพราะ hub ที่รับเชื้อจากหลายแหล่งก็ส่งต่อไปหลายปลายทางด้วย แต่ระดับการติดเชื้อเฉลี่ยของ scale-free network เหนือ threshold กลับต่ำกว่าแบบอื่น เพราะ node ที่เพิ่มด้วยกฎ <span class="math inline">\(c\)</span> จำนวนมากมี arrow เพียงเส้นเดียว ถ้า arrow นั้นชี้ออก node นั้นไม่มีทางรับเชื้อได้เลย เชื้อจึงไปถึงได้เฉพาะ node ที่อยู่ถัดไปตามทิศทางของ arrow จากจุดเริ่มต้น (downstream) ขนาดของการระบาดจึงขึ้นกับว่าเริ่มที่ node ใดมาก <span class="citation" data-cites="pautasso2010startnode">(<a href="references.html#ref-pautasso2010startnode" role="doc-biblioref">Pautasso et al. 2010</a>)</span> ส่วน local, random และ small-world ที่ <span class="math inline">\(M\)</span> เท่ากันมี <span class="math inline">\(\lambda_{max}\)</span> ใกล้กัน (ราว <span class="math inline">\(M/N = 4\)</span>) threshold จึงใกล้กัน แต่ระดับการติดเชื้อเหนือ threshold ต่างกันตามโครงสร้าง ผลนี้ตรงกับข้อสรุปของ <span class="citation" data-cites="moslonka2009threshold">Moslonka-Lefebvre et al. (<a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">2009</a>)</span> ว่าความเสี่ยงที่สูงของ scale-free network ขึ้นกับสหสัมพันธ์เชิงบวกระหว่าง link เข้าและออก ไม่ใช่การกระจายของ degree อย่างเดียว ในทางการจัดการ การตรวจสุขอนามัยพืชที่ node ซึ่งทั้งรับและส่งพืชจำนวนมาก เช่น ศูนย์กระจายเมล็ดพันธุ์ขนาดใหญ่ จึงลดความเสี่ยงของทั้งเครือข่ายได้คุ้มค่าที่สุด</p>
+<p>scale-free network ที่สร้างในบทนี้เป็นแบบ two-way มีสหสัมพันธ์ระหว่าง in-degree กับ out-degree สูง <span class="math inline">\(\lambda_{max}\)</span> จึงใหญ่กว่าเครือข่ายแบบอื่นราว 3 เท่า และ threshold ต่ำกว่าในสัดส่วนเดียวกัน โรคระบาดได้แม้ <span class="math inline">\(p_t\)</span> ต่ำ เพราะ hub ที่รับเชื้อจากหลายแหล่งก็ส่งต่อไปหลายปลายทางด้วย แต่ระดับการติดเชื้อเฉลี่ยของ scale-free network เหนือ threshold กลับต่ำกว่าแบบอื่น เพราะ node ที่เพิ่มด้วยกฎ <span class="math inline">\(c\)</span> จำนวนมากมี arrow เพียงเส้นเดียว ถ้า arrow นั้นชี้ออก node นั้นไม่มีทางรับเชื้อได้เลย เชื้อจึงไปถึงได้เฉพาะ node ที่อยู่ถัดไปตามทิศทางของ arrow จากจุดเริ่มต้น (downstream) ขนาดของการระบาดจึงขึ้นกับว่าเริ่มที่ node ใดมาก <span class="citation" data-cites="pautasso2010startnode">(<a href="references.html#ref-pautasso2010startnode" role="doc-biblioref">Pautasso และคณะ 2010</a>)</span> ส่วน local, random และ small-world ที่ <span class="math inline">\(M\)</span> เท่ากันมี <span class="math inline">\(\lambda_{max}\)</span> ใกล้กัน (ราว <span class="math inline">\(M/N = 4\)</span>) threshold จึงใกล้กัน แต่ระดับการติดเชื้อเหนือ threshold ต่างกันตามโครงสร้าง ผลนี้ตรงกับข้อสรุปของ <span class="citation" data-cites="moslonka2009threshold">Moslonka-Lefebvre และคณะ (<a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">2009</a>)</span> ว่าความเสี่ยงที่สูงของ scale-free network ขึ้นกับสหสัมพันธ์เชิงบวกระหว่าง link เข้าและออก ไม่ใช่การกระจายของ degree อย่างเดียว ในทางการจัดการ การตรวจสุขอนามัยพืชที่ node ซึ่งทั้งรับและส่งพืชจำนวนมาก เช่น ศูนย์กระจายเมล็ดพันธุ์ขนาดใหญ่ จึงลดความเสี่ยงของทั้งเครือข่ายได้คุ้มค่าที่สุด</p>
 <div class="no-row-height column-margin column-container"></div><hr></section><section id="sec-ch10-exercises" class="level2 page-columns page-full" data-number="10.8"><h2 data-number="10.8" class="anchored" data-anchor-id="sec-ch10-exercises">
 <span class="header-section-number">10.8</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -1266,30 +1280,30 @@ p_t^{*} = \frac{1 - p_p}{\lambda_{max}}
 <li>
 <strong>ระดับการเชื่อมต่อ:</strong> เพิ่มคอลัมน์สัดส่วนคู่ node ที่ไปถึงกันได้ (<span class="math inline">\(\Pr[L(i,j) &lt; \infty]\)</span>) ใน <code>nets</code> แล้วพล็อตเทียบกับ <span class="math inline">\(M\)</span> สำหรับแต่ละโครงสร้าง ตัวเลขนี้ช่วยอธิบายค่า path length ที่ดูแปลกของ random network ที่ <span class="math inline">\(M = 100\)</span> อย่างไร</li>
 <li>
-<strong>SISc:</strong> ทำ <a href="#fig-sisc" class="quarto-xref">รูปที่&nbsp;<span>10.4</span></a> ซ้ำที่ <span class="math inline">\(p_p\)</span> = 0.2 และ 0.8 threshold ที่สังเกตจากกราฟตรงกับ <a href="#eq-epidemic-threshold" class="quarto-xref">สมการ&nbsp;<span>10.4</span></a> หรือไม่ ลองเริ่มการระบาดที่ node ที่มี out-degree สูงสุดเทียบกับ node ที่มี out-degree ต่ำสุด ผลต่างกันอย่างไร <span class="citation" data-cites="pautasso2010startnode">(<a href="references.html#ref-pautasso2010startnode" role="doc-biblioref">Pautasso et al. 2010</a>)</span>
+<strong>SISc:</strong> ทำ <a href="#fig-sisc" class="quarto-xref">รูปที่&nbsp;<span>10.4</span></a> ซ้ำที่ <span class="math inline">\(p_p\)</span> = 0.2 และ 0.8 threshold ที่สังเกตจากกราฟตรงกับ <a href="#eq-epidemic-threshold" class="quarto-xref">สมการ&nbsp;<span>10.4</span></a> หรือไม่ ลองเริ่มการระบาดที่ node ที่มี out-degree สูงสุดเทียบกับ node ที่มี out-degree ต่ำสุด ผลต่างกันอย่างไร <span class="citation" data-cites="pautasso2010startnode">(<a href="references.html#ref-pautasso2010startnode" role="doc-biblioref">Pautasso และคณะ 2010</a>)</span>
 </li>
 <li>
 <strong>(ขั้นสูง) one-way scale-free:</strong> ดัดแปลง <code>scale_free()</code> ให้กฎ <span class="math inline">\(c\)</span> เลือก node เดิมตาม in-degree เมื่อสร้าง arrow เข้า และตาม out-degree เมื่อสร้าง arrow ออก เพื่อให้สหสัมพันธ์ระหว่าง in-degree กับ out-degree ลดลงหรือเป็นลบ แล้วเทียบ <span class="math inline">\(\lambda_{max}\)</span> และ threshold กับแบบ two-way</li>
 </ol><div class="no-row-height column-margin column-container"><div id="ref-pautasso2010startnode" class="csl-entry" role="listitem">
-Pautasso, Marco, Mathieu Moslonka-Lefebvre, and Michael J. Jeger. 2010. <span>“The Number of Links to and from the Starting Node as a Predictor of Epidemic Size in Small-Size Directed Networks.”</span> <em>Ecological Complexity</em> 7 (4): 424–32. <a href="https://doi.org/10.1016/j.ecocom.2009.10.003">https://doi.org/10.1016/j.ecocom.2009.10.003</a>.
+Pautasso, Marco, Mathieu Moslonka-Lefebvre, และ Michael J. Jeger. 2010. <span>“The Number of Links to and from the Starting Node as a Predictor of Epidemic Size in Small-Size Directed Networks”</span>. <em>Ecological Complexity</em> 7 (4): 424–32. <a href="https://doi.org/10.1016/j.ecocom.2009.10.003">https://doi.org/10.1016/j.ecocom.2009.10.003</a>.
 </div></div></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="jeger2007networks">Jeger et al. (<a href="references.html#ref-jeger2007networks" role="doc-biblioref">2007</a>)</span> และ <span class="citation" data-cites="moslonka2011networks">Moslonka-Lefebvre et al. (<a href="references.html#ref-moslonka2011networks" role="doc-biblioref">2011</a>)</span> ทบทวนการใช้เครือข่ายในระบาดวิทยาพืชตั้งแต่ระดับยีนถึงระดับทวีป <span class="citation" data-cites="pautasso2008threshold">Pautasso and Jeger (<a href="references.html#ref-pautasso2008threshold" role="doc-biblioref">2008</a>)</span> และ <span class="citation" data-cites="moslonka2009threshold">Moslonka-Lefebvre et al. (<a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">2009</a>)</span> ศึกษา epidemic threshold ของ SISc บน digraph ขนาดเล็ก <span class="citation" data-cites="watts1998">Watts and Strogatz (<a href="references.html#ref-watts1998" role="doc-biblioref">1998</a>)</span> และ <span class="citation" data-cites="barabasi1999">Barabási and Albert (<a href="references.html#ref-barabasi1999" role="doc-biblioref">1999</a>)</span> เป็นบทความต้นแบบของ small-world และ scale-free network ส่วน <span class="citation" data-cites="fagiolo2007">Fagiolo (<a href="references.html#ref-fagiolo2007" role="doc-biblioref">2007</a>)</span> อธิบาย clustering coefficient ของ digraph</p>
+<p><span class="citation" data-cites="jeger2007networks">Jeger และคณะ (<a href="references.html#ref-jeger2007networks" role="doc-biblioref">2007</a>)</span> และ <span class="citation" data-cites="moslonka2011networks">Moslonka-Lefebvre และคณะ (<a href="references.html#ref-moslonka2011networks" role="doc-biblioref">2011</a>)</span> ทบทวนการใช้เครือข่ายในระบาดวิทยาพืชตั้งแต่ระดับยีนถึงระดับทวีป <span class="citation" data-cites="pautasso2008threshold">Pautasso และ Jeger (<a href="references.html#ref-pautasso2008threshold" role="doc-biblioref">2008</a>)</span> และ <span class="citation" data-cites="moslonka2009threshold">Moslonka-Lefebvre และคณะ (<a href="references.html#ref-moslonka2009threshold" role="doc-biblioref">2009</a>)</span> ศึกษา epidemic threshold ของ SISc บน digraph ขนาดเล็ก <span class="citation" data-cites="watts1998">Watts และ Strogatz (<a href="references.html#ref-watts1998" role="doc-biblioref">1998</a>)</span> และ <span class="citation" data-cites="barabasi1999">Barabási และ Albert (<a href="references.html#ref-barabasi1999" role="doc-biblioref">1999</a>)</span> เป็นบทความต้นแบบของ small-world และ scale-free network ส่วน <span class="citation" data-cites="fagiolo2007">Fagiolo (<a href="references.html#ref-fagiolo2007" role="doc-biblioref">2007</a>)</span> อธิบาย clustering coefficient ของ digraph</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-jeger2007networks" class="csl-entry" role="listitem">
-Jeger, Mike J., Marco Pautasso, Ottmar Holdenrieder, and Mike W. Shaw. 2007. <span>“Modelling Disease Spread and Control in Networks: Implications for Plant Sciences.”</span> <em>New Phytologist</em> 174 (2): 279–97. <a href="https://doi.org/10.1111/j.1469-8137.2007.02028.x">https://doi.org/10.1111/j.1469-8137.2007.02028.x</a>.
+Jeger, Mike J., Marco Pautasso, Ottmar Holdenrieder, และ Mike W. Shaw. 2007. <span>“Modelling Disease Spread and Control in Networks: Implications for Plant Sciences”</span>. <em>New Phytologist</em> 174 (2): 279–97. <a href="https://doi.org/10.1111/j.1469-8137.2007.02028.x">https://doi.org/10.1111/j.1469-8137.2007.02028.x</a>.
 </div><div id="ref-moslonka2011networks" class="csl-entry" role="listitem">
-Moslonka-Lefebvre, Mathieu, Ann Finley, Ilaria Dorigatti, et al. 2011. <span>“Networks in Plant Epidemiology: From Genes to Landscapes, Countries, and Continents.”</span> <em>Phytopathology</em> 101 (4): 392–403. <a href="https://doi.org/10.1094/PHYTO-07-10-0192">https://doi.org/10.1094/PHYTO-07-10-0192</a>.
+Moslonka-Lefebvre, Mathieu, Ann Finley, Ilaria Dorigatti, และคณะ. 2011. <span>“Networks in Plant Epidemiology: From Genes to Landscapes, Countries, and Continents”</span>. <em>Phytopathology</em> 101 (4): 392–403. <a href="https://doi.org/10.1094/PHYTO-07-10-0192">https://doi.org/10.1094/PHYTO-07-10-0192</a>.
 </div><div id="ref-pautasso2008threshold" class="csl-entry" role="listitem">
-Pautasso, Marco, and Michael J. Jeger. 2008. <span>“Epidemic Threshold and Network Structure: The Interplay of Probability of Transmission and of Persistence in Small-Size Directed Networks.”</span> <em>Ecological Complexity</em> 5 (1): 1–8. <a href="https://doi.org/10.1016/j.ecocom.2007.07.001">https://doi.org/10.1016/j.ecocom.2007.07.001</a>.
+Pautasso, Marco, และ Michael J. Jeger. 2008. <span>“Epidemic Threshold and Network Structure: The Interplay of Probability of Transmission and of Persistence in Small-Size Directed Networks”</span>. <em>Ecological Complexity</em> 5 (1): 1–8. <a href="https://doi.org/10.1016/j.ecocom.2007.07.001">https://doi.org/10.1016/j.ecocom.2007.07.001</a>.
 </div><div id="ref-moslonka2009threshold" class="csl-entry" role="listitem">
-Moslonka-Lefebvre, Mathieu, Marco Pautasso, and Mike J. Jeger. 2009. <span>“Disease Spread in Small-Size Directed Networks: Epidemic Threshold, Correlation Between Links to and from Nodes, and Clustering.”</span> <em>Journal of Theoretical Biology</em> 260 (3): 402–11. <a href="https://doi.org/10.1016/j.jtbi.2009.06.015">https://doi.org/10.1016/j.jtbi.2009.06.015</a>.
+Moslonka-Lefebvre, Mathieu, Marco Pautasso, และ Mike J. Jeger. 2009. <span>“Disease Spread in Small-Size Directed Networks: Epidemic Threshold, Correlation Between Links to and from Nodes, and Clustering”</span>. <em>Journal of Theoretical Biology</em> 260 (3): 402–11. <a href="https://doi.org/10.1016/j.jtbi.2009.06.015">https://doi.org/10.1016/j.jtbi.2009.06.015</a>.
 </div><div id="ref-watts1998" class="csl-entry" role="listitem">
-Watts, Duncan J., and Steven H. Strogatz. 1998. <span>“Collective Dynamics of <span>‘Small-World’</span> Networks.”</span> <em>Nature</em> 393 (6684): 440–42. <a href="https://doi.org/10.1038/30918">https://doi.org/10.1038/30918</a>.
+Watts, Duncan J., และ Steven H. Strogatz. 1998. <span>“Collective Dynamics of <span>‘Small-World’</span> Networks”</span>. <em>Nature</em> 393 (6684): 440–42. <a href="https://doi.org/10.1038/30918">https://doi.org/10.1038/30918</a>.
 </div><div id="ref-barabasi1999" class="csl-entry" role="listitem">
-Barabási, Albert-László, and Réka Albert. 1999. <span>“Emergence of Scaling in Random Networks.”</span> <em>Science</em> 286 (5439): 509–12. <a href="https://doi.org/10.1126/science.286.5439.509">https://doi.org/10.1126/science.286.5439.509</a>.
+Barabási, Albert-László, และ Réka Albert. 1999. <span>“Emergence of Scaling in Random Networks”</span>. <em>Science</em> 286 (5439): 509–12. <a href="https://doi.org/10.1126/science.286.5439.509">https://doi.org/10.1126/science.286.5439.509</a>.
 </div><div id="ref-fagiolo2007" class="csl-entry" role="listitem">
-Fagiolo, Giorgio. 2007. <span>“Clustering in Complex Directed Networks.”</span> <em>Physical Review E</em> 76 (2): 026107. <a href="https://doi.org/10.1103/PhysRevE.76.026107">https://doi.org/10.1103/PhysRevE.76.026107</a>.
+Fagiolo, Giorgio. 2007. <span>“Clustering in Complex Directed Networks”</span>. <em>Physical Review E</em> 76 (2): 026107. <a href="https://doi.org/10.1103/PhysRevE.76.026107">https://doi.org/10.1103/PhysRevE.76.026107</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1301,7 +1315,7 @@ Fagiolo, Giorgio. 2007. <span>“Clustering in Complex Directed Networks.”</sp
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1334,7 +1348,7 @@ Fagiolo, Giorgio. 2007. <span>“Clustering in Complex Directed Networks.”</sp
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1364,12 +1378,12 @@ Fagiolo, Giorgio. 2007. <span>“Clustering in Complex Directed Networks.”</sp
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1412,7 +1426,7 @@ Fagiolo, Giorgio. 2007. <span>“Clustering in Complex Directed Networks.”</sp
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1831,7 +1845,7 @@ Fagiolo, Giorgio. 2007. <span>“Clustering in Complex Directed Networks.”</sp
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/10-small-directed-networks.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/10-small-directed-networks.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

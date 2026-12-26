@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./08-distance-based-point-patterns.html" rel="next">
 <link href="./06-chaotic-dynamics.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="site_libs/quarto-diagram/mermaid.min.js"></script><script src="site_libs/quarto-diagram/mermaid-init.js"></script><link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -155,8 +156,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="7&nbsp; Comparing the Effects of Natural Enemies on Plant Virus Epidemiology – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="7&nbsp; Comparing the Effects of Natural Enemies on Plant Virus Epidemiology – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -330,13 +344,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-natural-enemies-virus.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Comparing the Effects of Natural Enemies on Plant Virus Epidemiology</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -353,13 +367,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -612,7 +626,7 @@ window.Quarto = {
   <li><a href="#sec-transmission-form" id="toc-sec-transmission-form" class="nav-link" data-scroll-target="#sec-transmission-form"><span class="header-section-number">7.5</span> รูปของพจน์การถ่ายทอดเชื้อเปลี่ยนข้อสรุป</a></li>
   <li><a href="#sec-ch7-exercises" id="toc-sec-ch7-exercises" class="nav-link" data-scroll-target="#sec-ch7-exercises"><span class="header-section-number">7.6</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/07-natural-enemies-virus.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/07-natural-enemies-virus.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -645,17 +659,17 @@ window.Quarto = {
 <span class="header-section-number">7.1</span> บทนำ</h2>
 <p>การใช้ศัตรูธรรมชาติควบคุมแมลงศัตรูพืชมีมานานหลายทศวรรษ และเป็นแกนหลักของการจัดการศัตรูพืชแบบผสมผสาน (integrated pest management) และเกษตรอินทรีย์ ในนาข้าว แมงมุมและมวนเขียวดูดไข่ (<em>Cyrtorhinus lividipennis</em>) เป็นตัวอย่างของศัตรูธรรมชาติที่ช่วยกดประชากรเพลี้ยกระโดดสีน้ำตาล</p>
 <p>นอกจากลดความเสียหายโดยตรงจากแมลงแล้ว ศัตรูธรรมชาติอาจช่วยควบคุมโรคที่มีแมลงเป็นพาหะได้ด้วย โดยเฉพาะโรคไวรัสที่ถ่ายทอดโดยแมลงในอันดับ Hemiptera เช่น เพลี้ยจักจั่น เพลี้ยกระโดด และเพลี้ยอ่อน แนวคิดตรงไปตรงมาคือ แมลงพาหะน้อยลงก็น่าจะแพร่ไวรัสได้น้อยลง</p>
-<p>แต่มีหลักฐานว่าการมีตัวห้ำหรือตัวเบียนกลับเพิ่ม incidence ของโรคไวรัสได้ <span class="citation" data-cites="smyrnioudis2001 hodge2008">(<a href="references.html#ref-smyrnioudis2001" role="doc-biblioref">Smyrnioudis et al. 2001</a>; <a href="references.html#ref-hodge2008" role="doc-biblioref">Hodge and Powell 2008</a>)</span> คำอธิบายหลักคือพฤติกรรมหนีของแมลงพาหะ เมื่อเพลี้ยอ่อนถูกตัวเบียนโจมตี มันจะปล่อยฟีโรโมนเตือนภัย (alarm pheromone) เพลี้ยอ่อนตัวอื่นจึงกระจายหนีออกจากกลุ่มไปยังต้นอื่น การหนีนี้เรียกว่า <strong>alarm response</strong> ซึ่งพาไวรัสไปยังต้นใหม่มากขึ้น อีกกลไกหนึ่งมาจากพืช ต้นที่ถูกแมลงดูดกินจะปล่อยสารระเหยที่ดึงดูดศัตรูธรรมชาติให้มายังจุดที่มีแมลง เรียกว่า <strong>cry for help</strong> ซึ่งเพิ่มความถี่ของการโจมตี ส่งผลให้แมลงพาหะหนีกระจายตัวมากขึ้นไปด้วย ความเชื่อมโยงของปรากฏการณ์เหล่านี้ทบทวนไว้ใน <span class="citation" data-cites="jeger2012tritrophic">Jeger et al. (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span></p>
+<p>แต่มีหลักฐานว่าการมีตัวห้ำหรือตัวเบียนกลับเพิ่ม incidence ของโรคไวรัสได้ <span class="citation" data-cites="smyrnioudis2001 hodge2008">(<a href="references.html#ref-smyrnioudis2001" role="doc-biblioref">Smyrnioudis และคณะ 2001</a>; <a href="references.html#ref-hodge2008" role="doc-biblioref">Hodge และ Powell 2008</a>)</span> คำอธิบายหลักคือพฤติกรรมหนีของแมลงพาหะ เมื่อเพลี้ยอ่อนถูกตัวเบียนโจมตี มันจะปล่อยฟีโรโมนเตือนภัย (alarm pheromone) เพลี้ยอ่อนตัวอื่นจึงกระจายหนีออกจากกลุ่มไปยังต้นอื่น การหนีนี้เรียกว่า <strong>alarm response</strong> ซึ่งพาไวรัสไปยังต้นใหม่มากขึ้น อีกกลไกหนึ่งมาจากพืช ต้นที่ถูกแมลงดูดกินจะปล่อยสารระเหยที่ดึงดูดศัตรูธรรมชาติให้มายังจุดที่มีแมลง เรียกว่า <strong>cry for help</strong> ซึ่งเพิ่มความถี่ของการโจมตี ส่งผลให้แมลงพาหะหนีกระจายตัวมากขึ้นไปด้วย ความเชื่อมโยงของปรากฏการณ์เหล่านี้ทบทวนไว้ใน <span class="citation" data-cites="jeger2012tritrophic">Jeger และคณะ (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p>บทนี้ใช้ระบบข้าวบาร์เลย์–<em>Barley yellow dwarf virus</em> (BYDV)–เพลี้ยอ่อน–ตัวเบียนเป็นกรณีศึกษา เพลี้ยอ่อนเป็นพาหะของ BYDV ส่วนตัวเบียนถูกปล่อยเพื่อลดประชากรเพลี้ยอ่อน ระบบนี้คล้ายโรคไวรัสของข้าวที่มีเพลี้ยกระโดดหรือเพลี้ยจักจั่นเป็นพาหะ</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/tpetzoldt/deSolve/">deSolve</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="sec-model-1a" class="level2 page-columns page-full" data-number="7.2"><h2 data-number="7.2" class="anchored" data-anchor-id="sec-model-1a">
 <span class="header-section-number">7.2</span> โมเดลพืช–แมลงพาหะ</h2>
-<p>โมเดลนี้ต่อยอดจากโมเดล SIR (susceptible, infectious, recovered) ที่ใช้กันแพร่หลายในระบาดวิทยา <span class="citation" data-cites="jeger2011parasitoid">(<a href="references.html#ref-jeger2011parasitoid" role="doc-biblioref"><span class="nocase">Jeger et al.</span> 2011</a>)</span> และเป็นโมเดลต่อเนื่อง (continuous model) คือการเปลี่ยนสถานะดำเนินไปอย่างต่อเนื่องตลอดเวลา ต้นพืชมีสองสถานะ คือ ต้นปกติ (<span class="math inline">\(Z\)</span>) และต้นติดไวรัส (<span class="math inline">\(Z_i\)</span>) โมเดลสมมติว่าต้นที่ติดไวรัสไม่หายจากโรค เพลี้ยอ่อนมีสองสถานะ คือ เพลี้ยปกติ (<span class="math inline">\(X\)</span>) และเพลี้ยที่มีไวรัส (viruliferous, <span class="math inline">\(X_i\)</span>) การเปลี่ยนสถานะแสดงใน <a href="#fig-model1-diagram" class="quarto-xref">รูปที่&nbsp;<span>7.1</span></a></p>
+<p>โมเดลนี้ต่อยอดจากโมเดล SIR (susceptible, infectious, recovered) ที่ใช้กันแพร่หลายในระบาดวิทยา <span class="citation" data-cites="jeger2011parasitoid">(<a href="references.html#ref-jeger2011parasitoid" role="doc-biblioref"><span class="nocase">Jeger และคณะ</span> 2011</a>)</span> และเป็นโมเดลต่อเนื่อง (continuous model) คือการเปลี่ยนสถานะดำเนินไปอย่างต่อเนื่องตลอดเวลา ต้นพืชมีสองสถานะ คือ ต้นปกติ (<span class="math inline">\(Z\)</span>) และต้นติดไวรัส (<span class="math inline">\(Z_i\)</span>) โมเดลสมมติว่าต้นที่ติดไวรัสไม่หายจากโรค เพลี้ยอ่อนมีสองสถานะ คือ เพลี้ยปกติ (<span class="math inline">\(X\)</span>) และเพลี้ยที่มีไวรัส (viruliferous, <span class="math inline">\(X_i\)</span>) การเปลี่ยนสถานะแสดงใน <a href="#fig-model1-diagram" class="quarto-xref">รูปที่&nbsp;<span>7.1</span></a></p>
 <div class="no-row-height column-margin column-container"></div><div class="cell page-columns page-full" data-layout-align="default">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-model1-diagram" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -715,7 +729,7 @@ window.Quarto = {
 </section><section id="alarm-response-และ-cry-for-help" class="level3 page-columns page-full" data-number="7.2.2"><h3 data-number="7.2.2" class="anchored" data-anchor-id="alarm-response-และ-cry-for-help">
 <span class="header-section-number">7.2.2</span> alarm response และ cry for help</h3>
 <p>ขั้นสุดท้ายเพิ่ม alarm response และ cry for help ต้นฉบับเขียนปรากฏการณ์ทั้งสองเป็นสามฟังก์ชัน ฟังก์ชัน <span class="math inline">\(a\)</span> เปลี่ยนอัตราการโจมตีให้ขึ้นกับจำนวนแตน ฟังก์ชัน <span class="math inline">\(r\)</span> แทน alarm response และ <span class="math inline">\(c\)</span> แทน cry for help ทั้ง <span class="math inline">\(r\)</span> และ <span class="math inline">\(c\)</span> ขึ้นกับความหนาแน่นของเพลี้ยอ่อนและระดับการเกาะกลุ่มของเพลี้ย (<span class="math inline">\(\alpha\)</span>) ยิ่งเพลี้ยเกาะกลุ่มมาก สัญญาณ cry for help ยิ่งแรงและโอกาสถูกโจมตียิ่งสูง ในสมการ อัตราการเบียน <span class="math inline">\(aX\)</span> ของ <a href="#eq-model1b" class="quarto-xref">สมการ&nbsp;<span>7.2</span></a> ถูกแทนด้วย <span class="math inline">\([a\,c\,(1 - r)]\,Y X\)</span> (และ <span class="math inline">\(aX_i\)</span> ด้วย <span class="math inline">\([a\,c\,(1 - r)]\,Y X_i\)</span>) พจน์ <span class="math inline">\((1 - r)\)</span> คือสัดส่วนของการโจมตีที่เพลี้ยหนีไม่พ้น</p>
-<p>ต้นฉบับไม่ได้ให้รูปของฟังก์ชันทั้งสาม (อ้างไปที่ <span class="citation" data-cites="jeger2012tritrophic">Jeger et al. (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span>) เล่มนี้จึงใช้รูปอย่างง่ายที่มีพฤติกรรมตามที่ต้นฉบับบรรยาย</p>
+<p>ต้นฉบับไม่ได้ให้รูปของฟังก์ชันทั้งสาม (อ้างไปที่ <span class="citation" data-cites="jeger2012tritrophic">Jeger และคณะ (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span>) เล่มนี้จึงใช้รูปอย่างง่ายที่มีพฤติกรรมตามที่ต้นฉบับบรรยาย</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-model2-functions"><span class="math display">\[
 \begin{aligned}
 r &amp;= \alpha\,\frac{N}{N + N_{1/2}}, \qquad c = 1 + \alpha\,\frac{N}{N + N_{1/2}} \\
@@ -729,7 +743,7 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>ช่องว่างในสมการของต้นฉบับ
+<span class="screen-reader-only">คำเตือน</span>ช่องว่างในสมการของต้นฉบับ
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -782,7 +796,7 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>incidence <span class="op">=</span> <span class="va">Zi</span> <span class="op">/</span> <span class="op">(</span><span class="va">Z</span> <span class="op">+</span> <span class="va">Zi</span><span class="op">)</span>, aphids <span class="op">=</span> <span class="va">X</span> <span class="op">+</span> <span class="va">Xi</span> <span class="op">+</span> <span class="va">Xp</span> <span class="op">+</span> <span class="va">Xpi</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="คาพารามเตอร" class="level3" data-number="7.2.4"><h3 data-number="7.2.4" class="anchored" data-anchor-id="คาพารามเตอร">
 <span class="header-section-number">7.2.4</span> ค่าพารามิเตอร์</h3>
@@ -821,7 +835,7 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <span>    Value <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_chr</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">Parameter</span> <span class="op">==</span> <span class="st">"a"</span>, <span class="fl">0.8</span>, <span class="va">Value</span><span class="op">)</span>, \<span class="op">(</span><span class="va">v</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html">format</a></span><span class="op">(</span><span class="va">v</span>, scientific <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    Source <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">Parameter</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">original</span>, <span class="st">"Original"</span>, <span class="st">"Hypothetical"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-vector-params" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vector-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;7.1: Parameter values used in this chapter. Values marked ‘Original’ follow the APS exercise; all others are hypothetical values chosen for illustration. Time unit: day.
@@ -961,7 +975,7 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <span>  <span class="fu">run_vector</span><span class="op">(</span><span class="va">params_1a</span>, <span class="va">y0_1a</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="st">"1A: no parasitoid"</span><span class="op">)</span>,</span>
 <span>  <span class="fu">run_vector</span><span class="op">(</span><span class="va">params_1b</span>, <span class="va">y0_1b</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="st">"1B: parasitoid"</span><span class="op">)</span>,</span>
 <span>  <span class="fu">run_vector</span><span class="op">(</span><span class="va">params_2</span>, <span class="va">y0_1b</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="st">"2: alarm + cry for help"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section></section><section id="sec-with-without-enemies" class="level2 page-columns page-full" data-number="7.3"><h2 data-number="7.3" class="anchored" data-anchor-id="sec-with-without-enemies">
 <span class="header-section-number">7.3</span> แบบฝึกหัดที่ 1: มีและไม่มีศัตรูธรรมชาติ</h2>
@@ -990,7 +1004,7 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">name</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Day"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-vector-sims" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-vector-sims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1007,7 +1021,7 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <hr></section><section id="sec-alarm-cry" class="level2 page-columns page-full" data-number="7.4"><h2 data-number="7.4" class="anchored" data-anchor-id="sec-alarm-cry">
 <span class="header-section-number">7.4</span> แบบฝึกหัดที่ 2: alarm response และ cry for help</h2>
 <p>ใน Model 2 ทุกค่าเหมือน Model 1B ยกเว้นเพิ่มฟังก์ชัน <span class="math inline">\(a\)</span>, <span class="math inline">\(r\)</span> และ <span class="math inline">\(c\)</span> ด้วยระดับการเกาะกลุ่ม <span class="math inline">\(\alpha = 0.5\)</span> ผลใน <a href="#fig-vector-sims" class="quarto-xref">รูปที่&nbsp;<span>7.2</span></a> ต่างจาก Model 1B ชัดที่ตอนท้าย ใน Model 1B ทั้งเพลี้ยอ่อนและแตนหายไปจากระบบ แต่ใน Model 2 เพลี้ยอ่อนลดลงต่ำสุดราว 0.048 ตัวแล้วฟื้นกลับขึ้นมาเป็น 27 ตัวในวันที่ 120 ขณะที่แตนเหลือ 0.19 ตัว เหตุผลคือการโจมตีใน Model 2 ขึ้นกับจำนวนแตน (<span class="math inline">\(a(Y)\,Y\)</span>) เมื่อแตนลดลงการเบียนก็ลดตาม และพจน์ <span class="math inline">\((1 - r)\)</span> ยังให้เพลี้ยบางส่วนหนีพ้น เพลี้ยที่เหลือจึงฟื้นตัวได้ ส่วนใน Model 1B อัตราการเบียน <span class="math inline">\(a = 0.8\)</span> ต่อวันคงที่<strong>ไม่ว่าจะมีแตนกี่ตัว</strong> เพลี้ยจึงถูกกดต่อไปแม้แตนเหลือน้อยมาก ซึ่งเป็นสมมติฐานที่ไม่สมจริงของ Model 1B</p>
-<p>ในด้านโรค Model 2 ถึง incidence 80% ในวันที่ 8.5 เร็วที่สุดในสามโมเดล ส่วนใหญ่เป็นผลของตัวคูณ <span class="math inline">\((1 + \varepsilon r)\)</span> ที่เพิ่มอัตราการถ่ายทอดไวรัสในช่วงที่เพลี้ยยังมีมาก ถ้าตั้ง <span class="math inline">\(\varepsilon = 0\)</span> (สมการตามที่ต้นฉบับพิมพ์) จะถึง 80% ช้าลงเป็นราววันที่ 9.5 ข้อสรุปเบื้องต้นจากโมเดลนี้คือ ศัตรูธรรมชาติไม่ได้ลดการแพร่ของไวรัส และเมื่อรวม alarm response ยังเร่งให้โรคระบาดเร็วขึ้น ซึ่งสอดคล้องกับผลทดลองของ <span class="citation" data-cites="smyrnioudis2001">Smyrnioudis et al. (<a href="references.html#ref-smyrnioudis2001" role="doc-biblioref">2001</a>)</span> แต่ก่อนจะเชื่อข้อสรุปนี้ ต้องดูหัวข้อถัดไป</p>
+<p>ในด้านโรค Model 2 ถึง incidence 80% ในวันที่ 8.5 เร็วที่สุดในสามโมเดล ส่วนใหญ่เป็นผลของตัวคูณ <span class="math inline">\((1 + \varepsilon r)\)</span> ที่เพิ่มอัตราการถ่ายทอดไวรัสในช่วงที่เพลี้ยยังมีมาก ถ้าตั้ง <span class="math inline">\(\varepsilon = 0\)</span> (สมการตามที่ต้นฉบับพิมพ์) จะถึง 80% ช้าลงเป็นราววันที่ 9.5 ข้อสรุปเบื้องต้นจากโมเดลนี้คือ ศัตรูธรรมชาติไม่ได้ลดการแพร่ของไวรัส และเมื่อรวม alarm response ยังเร่งให้โรคระบาดเร็วขึ้น ซึ่งสอดคล้องกับผลทดลองของ <span class="citation" data-cites="smyrnioudis2001">Smyrnioudis และคณะ (<a href="references.html#ref-smyrnioudis2001" role="doc-biblioref">2001</a>)</span> แต่ก่อนจะเชื่อข้อสรุปนี้ ต้องดูหัวข้อถัดไป</p>
 <div class="no-row-height column-margin column-container"></div><hr></section><section id="sec-transmission-form" class="level2 page-columns page-full" data-number="7.5"><h2 data-number="7.5" class="anchored" data-anchor-id="sec-transmission-form">
 <span class="header-section-number">7.5</span> รูปของพจน์การถ่ายทอดเชื้อเปลี่ยนข้อสรุป</h2>
 <p>ผลของ Model 1B มีจุดที่ควรสงสัย เพลี้ยอ่อนเหลือไม่ถึงหนึ่งตัวตั้งแต่ราววันที่ 10 แต่โรคยังเพิ่มเร็วเท่าเดิม สาเหตุอยู่ที่พจน์การถ่ายทอดเชื้อสู่พืช <span class="math inline">\(\psi\,(X_i + X_{pi})/N\)</span> ซึ่งขึ้นกับ<strong>สัดส่วน</strong>ของเพลี้ยที่มีไวรัส ไม่ใช่<strong>จำนวน</strong> ถ้ามีเพลี้ยเหลือ 0.1 ตัวและทั้งหมดมีไวรัส สัดส่วนก็ยังเป็น 1 และอัตราการถ่ายทอดเชื้อสู่พืชต่อต้นก็เท่ากับเมื่อมีเพลี้ย 3,000 ตัว รูปแบบนี้เรียกว่าการถ่ายทอดแบบ <strong>frequency-dependent</strong> เหมาะกับระบบที่จำนวนครั้งที่แมลงหนึ่งตัวลงกินพืชคงที่ และจำนวนแมลงต่อต้นไม่เปลี่ยนมาก แต่ไม่เหมาะกับการศึกษาผลของการลดจำนวนแมลงพาหะ เพราะรูปของสมการตัดผลนั้นทิ้งไปตั้งแต่ต้น</p>
@@ -1030,7 +1044,7 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">Transmission</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Day"</span>, y <span class="op">=</span> <span class="st">"Disease incidence"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-transmission-form" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-transmission-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1043,7 +1057,7 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 </div>
 </div>
 <p>เมื่อการถ่ายทอดขึ้นกับจำนวนเพลี้ย ข้อสรุปกลับตรงกันข้ามทั้งหมด เมื่อไม่มีตัวเบียน โรคยังระบาดจนเกือบทุกต้น แต่ช้าลง เพราะต้องรอให้เพลี้ยเพิ่มจำนวนก่อน เมื่อมีตัวเบียน incidence ในวันที่ 30 เหลือเพียง 0.1 (Model 1B) และ 0.11 (Model 2) แล้วลดลงต่อเพราะต้นติดไวรัสตายเร็วกว่าต้นปกติ ศัตรูธรรมชาติจึงเป็นมาตรการควบคุมโรคที่ได้ผลมาก ผลของ alarm response ในกรณีนี้มีเพียงเล็กน้อย เพราะเมื่อเพลี้ยถูกกดลงแล้ว <span class="math inline">\(r\)</span> ก็ลดลงตามความหนาแน่นของเพลี้ย</p>
-<p>บทเรียนของหัวข้อนี้ไม่ได้อยู่ที่ว่าแบบไหนถูก ระบบจริงอาจอยู่ระหว่างสองแบบ และขึ้นกับพฤติกรรมการลงกินของแมลงแต่ละชนิด ประเด็นคือ ข้อสรุปเชิงนโยบาย (“ศัตรูธรรมชาติช่วยหรือไม่ช่วยลดโรคไวรัส”) อาจเป็นผลของรูปสมการที่ผู้สร้างโมเดลเลือก มากกว่าเป็นผลของชีววิทยา ก่อนใช้ผลของโมเดลใด ๆ จึงต้องถามเสมอว่าข้อสมมติในแต่ละพจน์สมเหตุสมผลกับระบบที่สนใจหรือไม่ <span class="citation" data-cites="jeger2011parasitoid"><span class="nocase">Jeger et al.</span> (<a href="references.html#ref-jeger2011parasitoid" role="doc-biblioref">2011</a>)</span> อภิปรายผลของโมเดลนี้กับรูปแบบการถ่ายทอดต่าง ๆ ไว้อย่างละเอียด</p>
+<p>บทเรียนของหัวข้อนี้ไม่ได้อยู่ที่ว่าแบบไหนถูก ระบบจริงอาจอยู่ระหว่างสองแบบ และขึ้นกับพฤติกรรมการลงกินของแมลงแต่ละชนิด ประเด็นคือ ข้อสรุปเชิงนโยบาย (“ศัตรูธรรมชาติช่วยหรือไม่ช่วยลดโรคไวรัส”) อาจเป็นผลของรูปสมการที่ผู้สร้างโมเดลเลือก มากกว่าเป็นผลของชีววิทยา ก่อนใช้ผลของโมเดลใด ๆ จึงต้องถามเสมอว่าข้อสมมติในแต่ละพจน์สมเหตุสมผลกับระบบที่สนใจหรือไม่ <span class="citation" data-cites="jeger2011parasitoid"><span class="nocase">Jeger และคณะ</span> (<a href="references.html#ref-jeger2011parasitoid" role="doc-biblioref">2011</a>)</span> อภิปรายผลของโมเดลนี้กับรูปแบบการถ่ายทอดต่าง ๆ ไว้อย่างละเอียด</p>
 <div class="no-row-height column-margin column-container"></div><hr></section><section id="sec-ch7-exercises" class="level2" data-number="7.6"><h2 data-number="7.6" class="anchored" data-anchor-id="sec-ch7-exercises">
 <span class="header-section-number">7.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -1060,17 +1074,17 @@ a(Y) &amp;= \frac{a_0}{Y + Y_{1/2}}
 <li>
 <strong>ความหมายต่อการจัดการ:</strong> จากผลการจำลองทั้งหมด ถ้าจะใช้ศัตรูธรรมชาติในแปลงข้าวบาร์เลย์ที่มี BYDV หรือในนาข้าวที่มีโรคไวรัสซึ่งเพลี้ยกระโดดหรือเพลี้ยจักจั่นเป็นพาหะ ควรวัดอะไรในแปลงก่อน เพื่อตัดสินว่าโมเดลแบบใดใกล้ความจริงกว่า</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p>โมเดลในบทนี้มาจาก <span class="citation" data-cites="jeger2011parasitoid"><span class="nocase">Jeger et al.</span> (<a href="references.html#ref-jeger2011parasitoid" role="doc-biblioref">2011</a>)</span> ซึ่งรายงานผลกับรูปแบบการถ่ายทอดและพฤติกรรมของพาหะที่หลากหลายกว่าในบทนี้ <span class="citation" data-cites="jeger2012tritrophic">Jeger et al. (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span> ทบทวนปฏิสัมพันธ์ระหว่างพืช ไวรัส แมลงพาหะ และศัตรูธรรมชาติ รวมถึงรูปของฟังก์ชัน alarm response และ cry for help ส่วนผลทดลองที่พบว่าศัตรูธรรมชาติเพิ่มการแพร่ของ BYDV อยู่ใน <span class="citation" data-cites="smyrnioudis2001">Smyrnioudis et al. (<a href="references.html#ref-smyrnioudis2001" role="doc-biblioref">2001</a>)</span> และ <span class="citation" data-cites="hodge2008">Hodge and Powell (<a href="references.html#ref-hodge2008" role="doc-biblioref">2008</a>)</span></p>
+<p>โมเดลในบทนี้มาจาก <span class="citation" data-cites="jeger2011parasitoid"><span class="nocase">Jeger และคณะ</span> (<a href="references.html#ref-jeger2011parasitoid" role="doc-biblioref">2011</a>)</span> ซึ่งรายงานผลกับรูปแบบการถ่ายทอดและพฤติกรรมของพาหะที่หลากหลายกว่าในบทนี้ <span class="citation" data-cites="jeger2012tritrophic">Jeger และคณะ (<a href="references.html#ref-jeger2012tritrophic" role="doc-biblioref">2012</a>)</span> ทบทวนปฏิสัมพันธ์ระหว่างพืช ไวรัส แมลงพาหะ และศัตรูธรรมชาติ รวมถึงรูปของฟังก์ชัน alarm response และ cry for help ส่วนผลทดลองที่พบว่าศัตรูธรรมชาติเพิ่มการแพร่ของ BYDV อยู่ใน <span class="citation" data-cites="smyrnioudis2001">Smyrnioudis และคณะ (<a href="references.html#ref-smyrnioudis2001" role="doc-biblioref">2001</a>)</span> และ <span class="citation" data-cites="hodge2008">Hodge และ Powell (<a href="references.html#ref-hodge2008" role="doc-biblioref">2008</a>)</span></p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-jeger2011parasitoid" class="csl-entry" role="listitem">
-<span class="nocase">Jeger, M. J., Z. Chen, G. Powell, S. Hodge, and F. van den Bosch</span>. 2011. <span>“Interactions in a Host Plant–Virus–Vector–Parasitoid System: Modelling the Consequences for Virus Transmission and Disease Dynamics.”</span> <em>Virus Research</em> 159 (2): 183–93. <a href="https://doi.org/10.1016/j.virusres.2011.04.027">https://doi.org/10.1016/j.virusres.2011.04.027</a>.
+<span class="nocase">Jeger, M. J., Z. Chen, G. Powell, S. Hodge, และ F. van den Bosch</span>. 2011. <span>“Interactions in a Host Plant–Virus–Vector–Parasitoid System: Modelling the Consequences for Virus Transmission and Disease Dynamics”</span>. <em>Virus Research</em> 159 (2): 183–93. <a href="https://doi.org/10.1016/j.virusres.2011.04.027">https://doi.org/10.1016/j.virusres.2011.04.027</a>.
 </div><div id="ref-jeger2012tritrophic" class="csl-entry" role="listitem">
-Jeger, Michael, Ziyang Chen, Eleanor Cunningham, George Martin, and Glen Powell. 2012. <span>“Population Biology and Epidemiology of Plant Virus Epidemics: From Tripartite to Tritrophic Interactions.”</span> <em>European Journal of Plant Pathology</em> 133 (1): 3–23. <a href="https://doi.org/10.1007/s10658-011-9913-0">https://doi.org/10.1007/s10658-011-9913-0</a>.
+Jeger, Michael, Ziyang Chen, Eleanor Cunningham, George Martin, และ Glen Powell. 2012. <span>“Population Biology and Epidemiology of Plant Virus Epidemics: From Tripartite to Tritrophic Interactions”</span>. <em>European Journal of Plant Pathology</em> 133 (1): 3–23. <a href="https://doi.org/10.1007/s10658-011-9913-0">https://doi.org/10.1007/s10658-011-9913-0</a>.
 </div><div id="ref-smyrnioudis2001" class="csl-entry" role="listitem">
-Smyrnioudis, I. N., R. Harrington, S. J. Clark, and N. Katis. 2001. <span>“The Effect of Natural Enemies on the Spread of Barley Yellow Dwarf Virus (<span>BYDV</span>) by <em>Rhopalosiphum <span class="nocase">padi</span></em> (Hemiptera: Aphididae).”</span> <em>Bulletin of Entomological Research</em> 91 (4): 301–6. <a href="https://doi.org/10.1079/BER2001110">https://doi.org/10.1079/BER2001110</a>.
+Smyrnioudis, I. N., R. Harrington, S. J. Clark, และ N. Katis. 2001. <span>“The Effect of Natural Enemies on the Spread of Barley Yellow Dwarf Virus (<span>BYDV</span>) by <em>Rhopalosiphum <span>padi</span></em> (Hemiptera: Aphididae)”</span>. <em>Bulletin of Entomological Research</em> 91 (4): 301–6. <a href="https://doi.org/10.1079/BER2001110">https://doi.org/10.1079/BER2001110</a>.
 </div><div id="ref-hodge2008" class="csl-entry" role="listitem">
-Hodge, Simon, and Glen Powell. 2008. <span>“Complex Interactions Between a Plant Pathogen and Insect Parasitoid via the Shared Vector-Host: Consequences for Host Plant Infection.”</span> <em>Oecologia</em> 157 (3): 387–97. <a href="https://doi.org/10.1007/s00442-008-1083-1">https://doi.org/10.1007/s00442-008-1083-1</a>.
+Hodge, Simon, และ Glen Powell. 2008. <span>“Complex Interactions Between a Plant Pathogen and Insect Parasitoid via the Shared Vector-Host: Consequences for Host Plant Infection”</span>. <em>Oecologia</em> 157 (3): 387–97. <a href="https://doi.org/10.1007/s00442-008-1083-1">https://doi.org/10.1007/s00442-008-1083-1</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1082,7 +1096,7 @@ Hodge, Simon, and Glen Powell. 2008. <span>“Complex Interactions Between a Pla
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1115,7 +1129,7 @@ Hodge, Simon, and Glen Powell. 2008. <span>“Complex Interactions Between a Pla
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1145,12 +1159,12 @@ Hodge, Simon, and Glen Powell. 2008. <span>“Complex Interactions Between a Pla
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1193,7 +1207,7 @@ Hodge, Simon, and Glen Powell. 2008. <span>“Complex Interactions Between a Pla
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1612,7 +1626,7 @@ Hodge, Simon, and Glen Powell. 2008. <span>“Complex Interactions Between a Pla
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/07-natural-enemies-virus.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/07-natural-enemies-virus.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

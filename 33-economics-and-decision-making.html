@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./references.html" rel="next">
 <link href="./32-roc-action-thresholds.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="32&nbsp; Economics and Decision Making – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="32&nbsp; Economics and Decision Making – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./33-economics-and-decision-making.html"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Economics and Decision Making</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -613,7 +627,7 @@ window.Quarto = {
   <li><a href="#sec-payoff-matrix" id="toc-sec-payoff-matrix" class="nav-link" data-scroll-target="#sec-payoff-matrix"><span class="header-section-number">32.5</span> การตัดสินใจภายใต้ความไม่แน่นอน</a></li>
   <li><a href="#sec-ch33-exercises" id="toc-sec-ch33-exercises" class="nav-link" data-scroll-target="#sec-ch33-exercises"><span class="header-section-number">32.6</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/33-economics-and-decision-making.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/33-economics-and-decision-making.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -647,12 +661,12 @@ window.Quarto = {
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="32.1"><h2 data-number="32.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">32.1</span> บทนำ</h2>
 <p>เศรษฐศาสตร์เป็นแรงขับเคลื่อนสำคัญของความก้าวหน้าในโรคพืช เทคโนโลยีใหม่จะถูกนำไปใช้ก็ต่อเมื่อทำกำไรได้ แนวคิดสำคัญของการควบคุมโรคคือ economic injury level (EIL) หรือปริมาณความเสียหายที่พืชรับได้ก่อนที่ต้นทุนการควบคุมจะคุ้มค่า <span class="citation" data-cites="zadoks1985 bowen2015">(<a href="references.html#ref-zadoks1985" role="doc-biblioref">Zadoks 1985</a>; <a href="references.html#ref-bowen2015" role="doc-biblioref">Bowen 2015</a>)</span> การกำหนดระดับนี้ต้องเข้าใจการผลิตที่ทำกำไร ซึ่งบรรยายได้ด้วยฟังก์ชันการผลิต หากพิจารณามาตรการควบคุมโรคเป็นปัจจัยการผลิตแปรผัน ก็หาระดับการควบคุมที่ให้กำไรสูงสุดได้ ต้นฉบับตัดทอนพลวัตของการระบาดออกเพื่อให้ตัวอย่างง่ายขึ้น บทนี้ก็เช่นกัน</p>
-<div class="no-row-height column-margin column-container"></div><p>โรคพืชยังมีความไม่แน่นอนสูง ฤดูฝนที่ชื้นผิดปกติซึ่งอาจเกิดสี่ปีครั้งอาจทำให้เกิดโรคเน่าคอดินรุนแรง แต่ในปีอื่นไม่เกิด มาตรการป้องกันทุกปีจึงอาจไม่คุ้มค่า การตัดสินใจเหล่านี้มักต้องทำก่อนทราบระดับ disease intensity (ปริมาณโรค) ในฤดูนั้น จึงต้องใช้ความน่าจะเป็นของการเกิดโรคช่วยตัดสินใจ <span class="citation" data-cites="mumford1989">(<a href="references.html#ref-mumford1989" role="doc-biblioref">Mumford and Norton 1989</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>โรคพืชยังมีความไม่แน่นอนสูง ฤดูฝนที่ชื้นผิดปกติซึ่งอาจเกิดสี่ปีครั้งอาจทำให้เกิดโรคเน่าคอดินรุนแรง แต่ในปีอื่นไม่เกิด มาตรการป้องกันทุกปีจึงอาจไม่คุ้มค่า การตัดสินใจเหล่านี้มักต้องทำก่อนทราบระดับ disease intensity (ปริมาณโรค) ในฤดูนั้น จึงต้องใช้ความน่าจะเป็นของการเกิดโรคช่วยตัดสินใจ <span class="citation" data-cites="mumford1989">(<a href="references.html#ref-mumford1989" role="doc-biblioref">Mumford และ Norton 1989</a>)</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com">patchwork</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-production-functions" class="level2 page-columns page-full" data-number="32.2"><h2 data-number="32.2" class="anchored" data-anchor-id="sec-production-functions">
 <span class="header-section-number">32.2</span> ฟังก์ชันการผลิตและจุดที่กำไรสูงสุด</h2>
@@ -684,7 +698,7 @@ MPP &amp;: \; \frac{dy}{dx} = 23 + 1.8x - 0.024x^2
 <span><span class="va">quad_roots</span> <span class="op">&lt;-</span> \<span class="op">(</span><span class="va">a</span>, <span class="va">b</span>, <span class="va">c</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="op">(</span><span class="op">-</span><span class="va">b</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">b</span><span class="op">^</span><span class="fl">2</span> <span class="op">-</span> <span class="fl">4</span> <span class="op">*</span> <span class="va">a</span> <span class="op">*</span> <span class="va">c</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">a</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">x_tp_max</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu">quad_roots</span><span class="op">(</span><span class="op">-</span><span class="fl">0.024</span>, <span class="fl">1.8</span>, <span class="fl">23</span><span class="op">)</span><span class="op">)</span>       <span class="co"># MPP = 0</span></span>
-<span><span class="va">x_app_max</span> <span class="op">&lt;-</span> <span class="fl">0.9</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="fl">0.008</span><span class="op">)</span>                      <span class="co"># d(APP)/dx = 0, where APP = MPP</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">x_app_max</span> <span class="op">&lt;-</span> <span class="fl">0.9</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="fl">0.008</span><span class="op">)</span>                      <span class="co"># d(APP)/dx = 0, where APP = MPP</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>TP สูงสุดที่ <span class="math inline">\(x = 86.13\)</span> (ผลผลิต 3546 หน่วย) และ APP สูงสุดที่ <span class="math inline">\(x = 56.25\)</span> ซึ่งที่จุดนั้น <span class="math inline">\(APP = MPP = 48.31\)</span></p>
 <section id="กำไรสงสด" class="level3 page-columns page-full" data-number="32.2.1"><h3 data-number="32.2.1" class="anchored" data-anchor-id="กำไรสงสด">
@@ -699,7 +713,7 @@ VMP &amp;= MPP \cdot P_y = P_x \\
 <p>เงื่อนไขนี้ใช้ได้เฉพาะเมื่อการผลิตอยู่ในช่วงผลได้ลดน้อยถอยลง ถ้า <span class="math inline">\(P_x = 20\)</span> และ <span class="math inline">\(P_y = 2\)</span> จะได้ <span class="math inline">\(P_x / P_y = 10\)</span> ต้องแก้สมการ <span class="math inline">\(23 + 1.8x - 0.024x^2 = 10\)</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">price_ratio</span> <span class="op">&lt;-</span> <span class="fl">20</span> <span class="op">/</span> <span class="fl">2</span></span>
-<span><span class="va">x_opt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu">quad_roots</span><span class="op">(</span><span class="op">-</span><span class="fl">0.024</span>, <span class="fl">1.8</span>, <span class="fl">23</span> <span class="op">-</span> <span class="va">price_ratio</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">x_opt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu">quad_roots</span><span class="op">(</span><span class="op">-</span><span class="fl">0.024</span>, <span class="fl">1.8</span>, <span class="fl">23</span> <span class="op">-</span> <span class="va">price_ratio</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">prod_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">110</span>, by <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>TP <span class="op">=</span> <span class="fu">tp</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, APP <span class="op">=</span> <span class="fu">app</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, MPP <span class="op">=</span> <span class="fu">mpp</span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
@@ -718,7 +732,7 @@ VMP &amp;= MPP \cdot P_y = P_x \\
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">x_opt</span>, linetype <span class="op">=</span> <span class="st">"dotted"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Input (x)"</span>, y <span class="op">=</span> <span class="st">"Output per unit input"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="st">"B"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">p_tp</span> <span class="op">+</span> <span class="va">p_marg</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">p_tp</span> <span class="op">+</span> <span class="va">p_marg</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-production-curves" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-production-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -734,7 +748,7 @@ VMP &amp;= MPP \cdot P_y = P_x \\
 <p>ถ้าการผลิตไม่มีผลได้ลดน้อยถอยลง เช่น ฟังก์ชันเป็นเส้นตรงหรือเพิ่มขึ้นเรื่อย ๆ จะใช้ส่วนต่างของผลผลิตจริงแทน MPP คือ <span class="math inline">\(P_x / P_y = (y_n - y_{n-1}) / (x_n - x_{n-1})\)</span> โดย <span class="math inline">\(y_n\)</span> คือผลผลิตที่ระดับปัจจัย <span class="math inline">\(x_n\)</span> ทั้งหมดนี้สมมติว่ามีผลผลิตชนิดเดียวและปัจจัยแปรผันชนิดเดียว</p>
 </section></section><section id="sec-disease-application" class="level2 page-columns page-full" data-number="32.3"><h2 data-number="32.3" class="anchored" data-anchor-id="sec-disease-application">
 <span class="header-section-number">32.3</span> การประยุกต์กับการควบคุมโรค</h2>
-<p>ในการจัดการโรค ผลผลิตคือ output และมาตรการควบคุมโรคคือ input ซึ่งต้องใช้สามความสัมพันธ์ คือ (1) ผลผลิตเป็นฟังก์ชันของโรค (crop loss function) (<a href="26-yield-loss-estimation.html" class="quarto-xref"><span>Chapter 25</span></a>, <a href="27-modeling-yield-loss.html" class="quarto-xref"><span>Chapter 26</span></a>) (2) โรคเป็นฟังก์ชันของมาตรการควบคุม เช่น จำนวนครั้งที่พ่นสาร และ (3) ผลผลิตเป็นฟังก์ชันของมาตรการควบคุม ซึ่งได้จากการรวมสองความสัมพันธ์แรก</p>
+<p>ในการจัดการโรค ผลผลิตคือ output และมาตรการควบคุมโรคคือ input ซึ่งต้องใช้สามความสัมพันธ์ คือ (1) ผลผลิตเป็นฟังก์ชันของโรค (crop loss function) (<a href="26-yield-loss-estimation.html" class="quarto-xref"><span>บทที่ 25</span></a>, <a href="27-modeling-yield-loss.html" class="quarto-xref"><span>บทที่ 26</span></a>) (2) โรคเป็นฟังก์ชันของมาตรการควบคุม เช่น จำนวนครั้งที่พ่นสาร และ (3) ผลผลิตเป็นฟังก์ชันของมาตรการควบคุม ซึ่งได้จากการรวมสองความสัมพันธ์แรก</p>
 <p>ตัวอย่างที่ 2 ของต้นฉบับใช้ถั่วลิสงที่ติดเชื้อ <em>Sclerotium rolfsii</em> ผลผลิต <span class="math inline">\(y\)</span> (kg/ha) สัมพันธ์กับจำนวนจุดที่เป็นโรค <span class="math inline">\(d\)</span> (ระหว่าง 0 ถึง 40) และจำนวนจุดที่เป็นโรคสัมพันธ์กับจำนวนครั้งที่พ่นสาร tebuconazole <span class="math inline">\(s\)</span> (<span class="math inline">\(0 &lt; s &lt; 5\)</span>) ตามสมการ <span class="citation" data-cites="bowen2015">(<a href="references.html#ref-bowen2015" role="doc-biblioref">Bowen 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-peanut-functions"><span class="math display">\[
 \begin{aligned}
@@ -764,10 +778,10 @@ MPP &amp;= \frac{dy}{ds} = 504.6 - 234.9 s + 27.405 s^2
 <span><span class="va">yield_s</span> <span class="op">&lt;-</span> \<span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="va">yield_coef</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">yield_coef</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">*</span> <span class="va">s</span> <span class="op">+</span> <span class="va">yield_coef</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span> <span class="op">*</span> <span class="va">s</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="va">yield_coef</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span> <span class="op">*</span> <span class="va">s</span><span class="op">^</span><span class="fl">3</span></span>
 <span><span class="va">net_return</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>sprays <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>yield <span class="op">=</span> <span class="fu">yield_s</span><span class="op">(</span><span class="va">sprays</span><span class="op">)</span>,</span>
-<span>         net <span class="op">=</span> <span class="va">yield</span> <span class="op">*</span> <span class="va">peanut_py</span> <span class="op">-</span> <span class="va">sprays</span> <span class="op">*</span> <span class="va">peanut_px</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>         net <span class="op">=</span> <span class="va">yield</span> <span class="op">*</span> <span class="va">peanut_py</span> <span class="op">-</span> <span class="va">sprays</span> <span class="op">*</span> <span class="va">peanut_px</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">net_return</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">net_return</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-peanut" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-peanut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;32.1: Predicted peanut yield and return net of fungicide cost for 0-5 tebuconazole applications in example 2 of the original exercise (price received USD 0.65 per kg; cost USD 44.48 per application).
@@ -820,16 +834,16 @@ MPP &amp;= \frac{dy}{ds} = 504.6 - 234.9 s + 27.405 s^2
 <p>เมื่อ <span class="math inline">\(P_x = 44.48\)</span> ดอลลาร์ต่อการพ่นหนึ่งครั้งต่อเฮกตาร์ และ <span class="math inline">\(P_y = 0.65\)</span> ดอลลาร์ต่อกิโลกรัม จะได้ <span class="math inline">\(P_x / P_y = 68.43\)</span> สมการ <span class="math inline">\(MPP = P_x / P_y\)</span> มีสองราก คือ <span class="math inline">\(s = 2.7\)</span> และ <span class="math inline">\(5.9\)</span> แต่รากที่สองเกินขีดจำกัด 5 ครั้ง และรากแรกคือจุดที่ MPP ลดลงตัดผ่าน <span class="math inline">\(P_x/P_y\)</span> (ช่วงผลได้ลดน้อยถอยลง) เพราะพ่นสารได้เป็นจำนวนเต็มครั้งเท่านั้น ต้นฉบับจึงปัดขึ้นเป็น 3 ครั้ง <a href="#tbl-peanut" class="quarto-xref">ตารางที่&nbsp;<span>32.1</span></a> ยืนยันว่าการพ่น 3 ครั้งให้ผลตอบแทนหลังหักค่าสารสูงสุด (2737.9 ดอลลาร์ต่อเฮกตาร์) ฟังก์ชันจริงเป็นฟังก์ชันไม่ต่อเนื่อง การตรวจผลตอบแทนของจำนวนครั้งที่เป็นจำนวนเต็มโดยตรงจึงปลอดภัยกว่าการปัดเศษรากของสมการ</p>
 </section><section id="sec-eil-concept" class="level2 page-columns page-full" data-number="32.4"><h2 data-number="32.4" class="anchored" data-anchor-id="sec-eil-concept">
 <span class="header-section-number">32.4</span> Economic injury level</h2>
-<p><span class="citation" data-cites="pedigo1986">Pedigo et al. (<a href="references.html#ref-pedigo1986" role="doc-biblioref">1986</a>)</span> นิยาม economic injury level (EIL) ว่าเป็นความหนาแน่นของศัตรูพืชต่ำที่สุดที่ทำให้เกิดความเสียหายเท่ากับต้นทุนการควบคุม สำหรับโรคพืช เขียนในรูปอย่างง่ายได้ว่า</p>
+<p><span class="citation" data-cites="pedigo1986">Pedigo และคณะ (<a href="references.html#ref-pedigo1986" role="doc-biblioref">1986</a>)</span> นิยาม economic injury level (EIL) ว่าเป็นความหนาแน่นของศัตรูพืชต่ำที่สุดที่ทำให้เกิดความเสียหายเท่ากับต้นทุนการควบคุม สำหรับโรคพืช เขียนในรูปอย่างง่ายได้ว่า</p>
 <div class="no-row-height column-margin column-container"></div><p><span id="eq-eil-formula"><span class="math display">\[
 \text{EIL} = \frac{C}{P_y \cdot D \cdot K}
 \tag{32.5}\]</span></span></p>
-<p>โดย <span class="math inline">\(C\)</span> คือต้นทุนการควบคุมต่อหน่วยพื้นที่ (ค่าสาร ค่าแรง และค่าเครื่องมือ) <span class="math inline">\(P_y\)</span> คือราคาผลผลิตต่อหน่วย (สัญลักษณ์เดียวกับ <a href="#sec-production-functions" class="quarto-xref"><span>Section 32.2</span></a>) <span class="math inline">\(D\)</span> คือผลผลิตที่สูญเสียต่อ disease intensity หนึ่งหน่วย และ <span class="math inline">\(K\)</span> คือสัดส่วนของความเสียหายที่มาตรการนั้นป้องกันได้ (<span class="math inline">\(0 &lt; K \le 1\)</span>) ระดับที่ต้องเริ่มดำเนินการ (action threshold; AT) มักกำหนดให้ต่ำกว่า EIL เพื่อเผื่อเวลาที่โรคยังเพิ่มขึ้นก่อนมาตรการจะได้ผล</p>
+<p>โดย <span class="math inline">\(C\)</span> คือต้นทุนการควบคุมต่อหน่วยพื้นที่ (ค่าสาร ค่าแรง และค่าเครื่องมือ) <span class="math inline">\(P_y\)</span> คือราคาผลผลิตต่อหน่วย (สัญลักษณ์เดียวกับ <a href="#sec-production-functions" class="quarto-xref"><span>หัวข้อ 32.2</span></a>) <span class="math inline">\(D\)</span> คือผลผลิตที่สูญเสียต่อ disease intensity หนึ่งหน่วย และ <span class="math inline">\(K\)</span> คือสัดส่วนของความเสียหายที่มาตรการนั้นป้องกันได้ (<span class="math inline">\(0 &lt; K \le 1\)</span>) ระดับที่ต้องเริ่มดำเนินการ (action threshold; AT) มักกำหนดให้ต่ำกว่า EIL เพื่อเผื่อเวลาที่โรคยังเพิ่มขึ้นก่อนมาตรการจะได้ผล</p>
 <section id="ตวอยางสมมตในนาขาว" class="level3" data-number="32.4.1"><h3 data-number="32.4.1" class="anchored" data-anchor-id="ตวอยางสมมตในนาขาว">
 <span class="header-section-number">32.4.1</span> ตัวอย่างสมมติในนาข้าว</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eil_inputs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>C <span class="op">=</span> <span class="fl">450</span>, P_y <span class="op">=</span> <span class="fl">12</span>, D <span class="op">=</span> <span class="fl">15</span>, K <span class="op">=</span> <span class="fl">0.85</span><span class="op">)</span> <span class="co"># hypothetical values</span></span>
-<span><span class="va">eil</span> <span class="op">&lt;-</span> <span class="va">eil_inputs</span><span class="op">[</span><span class="st">"C"</span><span class="op">]</span> <span class="op">/</span> <span class="op">(</span><span class="va">eil_inputs</span><span class="op">[</span><span class="st">"P_y"</span><span class="op">]</span> <span class="op">*</span> <span class="va">eil_inputs</span><span class="op">[</span><span class="st">"D"</span><span class="op">]</span> <span class="op">*</span> <span class="va">eil_inputs</span><span class="op">[</span><span class="st">"K"</span><span class="op">]</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">eil</span> <span class="op">&lt;-</span> <span class="va">eil_inputs</span><span class="op">[</span><span class="st">"C"</span><span class="op">]</span> <span class="op">/</span> <span class="op">(</span><span class="va">eil_inputs</span><span class="op">[</span><span class="st">"P_y"</span><span class="op">]</span> <span class="op">*</span> <span class="va">eil_inputs</span><span class="op">[</span><span class="st">"D"</span><span class="op">]</span> <span class="op">*</span> <span class="va">eil_inputs</span><span class="op">[</span><span class="st">"K"</span><span class="op">]</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>สมมติว่าการพ่นสารป้องกันโรคไหม้คอรวงพร้อมค่าจ้างพ่นมีต้นทุน <span class="math inline">\(C = 450\)</span> บาทต่อไร่ ราคาข้าวเปลือก <span class="math inline">\(P_y = 12\)</span> บาทต่อกิโลกรัม ผลผลิตลดลง <span class="math inline">\(D = 15\)</span> กิโลกรัมต่อไร่ต่อ incidence ของคอรวงที่เป็นโรค 1% และสารป้องกันความเสียหายได้ <span class="math inline">\(K = 0.85\)</span> ค่าทั้งหมดเป็นค่าสมมติเพื่อการคำนวณ จะได้</p>
 <p><span class="math display">\[
@@ -858,12 +872,12 @@ MPP &amp;= \frac{dy}{ds} = 504.6 - 234.9 s + 27.405 s^2
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">Spray</span>, <span class="va">`No spray`</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"Decision"</span>, values_to <span class="op">=</span> <span class="st">"Return"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>Expected_value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">Probability</span> <span class="op">*</span> <span class="va">Return</span><span class="op">)</span>,</span>
 <span>            Worst_case <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">Return</span><span class="op">)</span>,</span>
-<span>            Best_case <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">Return</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">Decision</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>            Best_case <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">Return</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">Decision</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">payoff_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename_with</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_replace.html">str_replace_all</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"_"</span>, <span class="st">" "</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-payoff" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-payoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;32.2: Payoff matrix for a hypothetical rice field: yield (kg/rai) and return net of spray cost (THB/rai) for spraying and not spraying under three epidemic states with their probabilities.
@@ -921,7 +935,7 @@ MPP &amp;= \frac{dy}{ds} = 504.6 - 234.9 s + 27.405 s^2
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">decision_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename_with</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_replace.html">str_replace_all</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"_"</span>, <span class="st">" "</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-decision-criteria" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-decision-criteria-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;32.3: Expected value, worst-case (maximin criterion), and best-case (maximax criterion) returns (THB/rai) of the two decisions in the hypothetical rice example.
@@ -964,7 +978,7 @@ MPP &amp;= \frac{dy}{ds} = 504.6 - 234.9 s + 27.405 s^2
 <strong>ราคาที่เปลี่ยน:</strong> ใช้ <a href="#eq-peanut-yield" class="quarto-xref">สมการ&nbsp;<span>32.4</span></a> อธิบายว่าจำนวนครั้งที่เหมาะสมของการพ่นสารจะเปลี่ยนไปอย่างไร ถ้าค่าสารเพิ่มขึ้น และถ้าราคาถั่วลิสงเพิ่มขึ้น ตรวจคำตอบด้วยการแก้ค่า <code>peanut_px</code> และ <code>peanut_py</code>
 </li>
 <li>
-<strong>ราคาข้าวกับ EIL:</strong> ถ้าราคาข้าวเปลือกลดจาก 12 เป็น 8 บาทต่อกิโลกรัม EIL ใน <a href="#sec-eil-concept" class="quarto-xref"><span>Section 32.4</span></a> จะเปลี่ยนเป็นเท่าใด เกษตรกรควรยอมให้โรคมากขึ้นหรือน้อยลงก่อนตัดสินใจพ่นสาร</li>
+<strong>ราคาข้าวกับ EIL:</strong> ถ้าราคาข้าวเปลือกลดจาก 12 เป็น 8 บาทต่อกิโลกรัม EIL ใน <a href="#sec-eil-concept" class="quarto-xref"><span>หัวข้อ 32.4</span></a> จะเปลี่ยนเป็นเท่าใด เกษตรกรควรยอมให้โรคมากขึ้นหรือน้อยลงก่อนตัดสินใจพ่นสาร</li>
 <li>
 <strong>Minimax regret:</strong> สร้างตารางความเสียดาย (regret) จาก <code>payoff_df</code> โดยแต่ละช่องคือผลตอบแทนที่ดีที่สุดในสภาพการณ์นั้นลบด้วยผลตอบแทนของการตัดสินใจนั้น การตัดสินใจใดมีความเสียดายสูงสุดต่ำที่สุด</li>
 <li>
@@ -972,19 +986,19 @@ MPP &amp;= \frac{dy}{ds} = 504.6 - 234.9 s + 27.405 s^2
 <li>
 <strong>พันธุ์ต้านทาน:</strong> ถ้าเมล็ดพันธุ์ข้าวต้านทานโรคไหม้มีราคาสูงกว่าพันธุ์ทั่วไป 80 บาทต่อไร่ และทำให้ผลผลิตในทุกสภาพการณ์เท่ากับกรณีพ่นสารโดยไม่ต้องพ่น ให้เพิ่มทางเลือกนี้ใน <code>payoff_df</code> แล้วเปรียบเทียบค่าคาดหมายกับทางเลือกเดิม</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="bowen2015">Bowen (<a href="references.html#ref-bowen2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="pedigo1986">Pedigo et al. (<a href="references.html#ref-pedigo1986" role="doc-biblioref">1986</a>)</span> อธิบายทฤษฎีและการใช้ economic injury level <span class="citation" data-cites="headley1972">Headley (<a href="references.html#ref-headley1972" role="doc-biblioref">1972</a>)</span> เป็นงานบุกเบิกเรื่อง economic threshold <span class="citation" data-cites="mumford1989">Mumford and Norton (<a href="references.html#ref-mumford1989" role="doc-biblioref">1989</a>)</span> อธิบายเศรษฐศาสตร์ของการตัดสินใจจัดการศัตรูพืช และ <span class="citation" data-cites="zadoks1985">Zadoks (<a href="references.html#ref-zadoks1985" role="doc-biblioref">1985</a>)</span> อธิบายแนวคิดพื้นฐานของการประเมิน yield loss และทฤษฎีระดับวิกฤต</p>
+<p><span class="citation" data-cites="bowen2015">Bowen (<a href="references.html#ref-bowen2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="pedigo1986">Pedigo และคณะ (<a href="references.html#ref-pedigo1986" role="doc-biblioref">1986</a>)</span> อธิบายทฤษฎีและการใช้ economic injury level <span class="citation" data-cites="headley1972">Headley (<a href="references.html#ref-headley1972" role="doc-biblioref">1972</a>)</span> เป็นงานบุกเบิกเรื่อง economic threshold <span class="citation" data-cites="mumford1989">Mumford และ Norton (<a href="references.html#ref-mumford1989" role="doc-biblioref">1989</a>)</span> อธิบายเศรษฐศาสตร์ของการตัดสินใจจัดการศัตรูพืช และ <span class="citation" data-cites="zadoks1985">Zadoks (<a href="references.html#ref-zadoks1985" role="doc-biblioref">1985</a>)</span> อธิบายแนวคิดพื้นฐานของการประเมิน yield loss และทฤษฎีระดับวิกฤต</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-bowen2015" class="csl-entry" role="listitem">
-Bowen, Kira L. 2015. <span>“Economics and Decision Making.”</span> In <em>Exercises in Plant Disease Epidemiology</em>, 2nd ed., edited by K. L. Stevenson and M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.033">https://doi.org/10.1094/9780890544426.033</a>.
+Bowen, Kira L. 2015. <span>“Economics and Decision Making”</span>. ใน <em>Exercises in Plant Disease Epidemiology</em>, 2nd พิมพ์ครั้งที่, เรียบเรียงโดย K. L. Stevenson และ M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.033">https://doi.org/10.1094/9780890544426.033</a>.
 </div><div id="ref-pedigo1986" class="csl-entry" role="listitem">
-Pedigo, Larry P., Scott H. Hutchins, and Leon G. Higley. 1986. <span>“Economic Injury Levels in Theory and Practice.”</span> <em>Annual Review of Entomology</em> 31: 341–68. <a href="https://doi.org/10.1146/annurev.en.31.010186.002013">https://doi.org/10.1146/annurev.en.31.010186.002013</a>.
+Pedigo, Larry P., Scott H. Hutchins, และ Leon G. Higley. 1986. <span>“Economic Injury Levels in Theory and Practice”</span>. <em>Annual Review of Entomology</em> 31: 341–68. <a href="https://doi.org/10.1146/annurev.en.31.010186.002013">https://doi.org/10.1146/annurev.en.31.010186.002013</a>.
 </div><div id="ref-headley1972" class="csl-entry" role="listitem">
-Headley, J. C. 1972. <span>“Defining the Economic Threshold.”</span> <em>Pest Control Strategies for the Future</em>, 100–108.
+Headley, J. C. 1972. <span>“Defining the Economic Threshold”</span>. <em>Pest Control Strategies for the Future</em>, 100–108.
 </div><div id="ref-mumford1989" class="csl-entry" role="listitem">
-Mumford, John D., and Geoffrey A. Norton. 1989. <span>“Economics of Decision Making in Pest Management.”</span> In <em>Pest Management: Education and Training for Simulation and Forecasting</em>, edited by G. A. Norton and J. D. Mumford. CAB International.
+Mumford, John D., และ Geoffrey A. Norton. 1989. <span>“Economics of Decision Making in Pest Management”</span>. ใน <em>Pest Management: Education and Training for Simulation and Forecasting</em>, เรียบเรียงโดย G. A. Norton และ J. D. Mumford. CAB International.
 </div><div id="ref-zadoks1985" class="csl-entry" role="listitem">
-Zadoks, Jan C. 1985. <span>“On the Conceptual Basis of Crop Loss Assessment: The Threshold Theory.”</span> <em>Annual Review of Phytopathology</em> 23: 455–73. <a href="https://doi.org/10.1146/annurev.py.23.090185.002323">https://doi.org/10.1146/annurev.py.23.090185.002323</a>.
+Zadoks, Jan C. 1985. <span>“On the Conceptual Basis of Crop Loss Assessment: The Threshold Theory”</span>. <em>Annual Review of Phytopathology</em> 23: 455–73. <a href="https://doi.org/10.1146/annurev.py.23.090185.002323">https://doi.org/10.1146/annurev.py.23.090185.002323</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -996,7 +1010,7 @@ Zadoks, Jan C. 1985. <span>“On the Conceptual Basis of Crop Loss Assessment: T
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1029,7 +1043,7 @@ Zadoks, Jan C. 1985. <span>“On the Conceptual Basis of Crop Loss Assessment: T
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1059,12 +1073,12 @@ Zadoks, Jan C. 1985. <span>“On the Conceptual Basis of Crop Loss Assessment: T
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1107,7 +1121,7 @@ Zadoks, Jan C. 1985. <span>“On the Conceptual Basis of Crop Loss Assessment: T
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1526,7 +1540,7 @@ Zadoks, Jan C. 1985. <span>“On the Conceptual Basis of Crop Loss Assessment: T
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/33-economics-and-decision-making.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/33-economics-and-decision-making.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./31-binary-decision-risk-indicators.html" rel="next">
 <link href="./29-sanitation-vectors-susceptibility.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="29&nbsp; Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="29&nbsp; Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./30-spatial-autocorrelation-models.html"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -603,7 +617,7 @@ window.Quarto = {
   <li><a href="#sec-gls-comparison" id="toc-sec-gls-comparison" class="nav-link" data-scroll-target="#sec-gls-comparison"><span class="header-section-number">29.5</span> เปรียบเทียบ OLS กับ spatial GLS</a></li>
   <li><a href="#sec-ch30-exercises" id="toc-sec-ch30-exercises" class="nav-link" data-scroll-target="#sec-ch30-exercises"><span class="header-section-number">29.6</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/30-spatial-autocorrelation-models.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/30-spatial-autocorrelation-models.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -646,8 +660,8 @@ window.Quarto = {
 <li>
 <strong>พันธุกรรมของพืชอาศัย:</strong> พืชที่อยู่ใกล้กันอาจมีพันธุกรรมคล้ายกัน จึงอ่อนแอต่อเชื้อในระดับใกล้กัน</li>
 </ol>
-<p>ในทางกลับกัน ถ้าโรคถูกกำหนดโดยพาหะที่กระจายแบบสุ่ม spatial autocorrelation ของ incidence มักต่ำ ความสัมพันธ์เชิงพื้นที่จึงน่าสนใจในตัวเอง และเป็นพื้นฐานของเครื่องมืออย่าง kriging และ Moran’s <span class="math inline">\(I\)</span> (ดู <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>Chapter 4</span></a> และ <a href="08-distance-based-point-patterns.html" class="quarto-xref"><span>Chapter 8</span></a>) แต่ spatial autocorrelation ก็เป็นปัญหาได้ เมื่อเราวิเคราะห์ incidence ของโรคเป็นฟังก์ชันของตัวแปรสิ่งแวดล้อม ข้อมูลที่อยู่ใกล้กันให้ข้อมูลซ้ำซ้อนบางส่วน จำนวนองศาอิสระที่แท้จริงจึงน้อยกว่าจำนวนข้อมูล และค่า P อาจทำให้ตีความคลาดเคลื่อน ยิ่งไปกว่านั้น ถ้าตัวแปรอิสระมี spatial autocorrelation เองด้วย ค่าสัมประสิทธิ์ก็อาจผิดได้ <span class="citation" data-cites="dormann2007">(<a href="references.html#ref-dormann2007" role="doc-biblioref">Dormann et al. 2007</a>)</span></p>
-<div class="no-row-height column-margin column-container"></div><p>วิธีแก้มีหลายวิธี <span class="citation" data-cites="dormann2007">(<a href="references.html#ref-dormann2007" role="doc-biblioref">Dormann et al. 2007</a>)</span> ต้นฉบับใช้โมเดลผสมที่มีความคลาดเคลื่อนสัมพันธ์กันตามระยะทาง ซึ่งใน R ทำได้ด้วย <code><a href="https://rdrr.io/pkg/nlme/man/gls.html">gls()</a></code> ของแพ็กเกจ <code>nlme</code> <span class="citation" data-cites="pinheiro2000">(<a href="references.html#ref-pinheiro2000" role="doc-biblioref">Pinheiro and Bates 2000</a>)</span></p>
+<p>ในทางกลับกัน ถ้าโรคถูกกำหนดโดยพาหะที่กระจายแบบสุ่ม spatial autocorrelation ของ incidence มักต่ำ ความสัมพันธ์เชิงพื้นที่จึงน่าสนใจในตัวเอง และเป็นพื้นฐานของเครื่องมืออย่าง kriging และ Moran’s <span class="math inline">\(I\)</span> (ดู <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>บทที่ 4</span></a> และ <a href="08-distance-based-point-patterns.html" class="quarto-xref"><span>บทที่ 8</span></a>) แต่ spatial autocorrelation ก็เป็นปัญหาได้ เมื่อเราวิเคราะห์ incidence ของโรคเป็นฟังก์ชันของตัวแปรสิ่งแวดล้อม ข้อมูลที่อยู่ใกล้กันให้ข้อมูลซ้ำซ้อนบางส่วน จำนวนองศาอิสระที่แท้จริงจึงน้อยกว่าจำนวนข้อมูล และค่า P อาจทำให้ตีความคลาดเคลื่อน ยิ่งไปกว่านั้น ถ้าตัวแปรอิสระมี spatial autocorrelation เองด้วย ค่าสัมประสิทธิ์ก็อาจผิดได้ <span class="citation" data-cites="dormann2007">(<a href="references.html#ref-dormann2007" role="doc-biblioref">Dormann และคณะ 2007</a>)</span></p>
+<div class="no-row-height column-margin column-container"></div><p>วิธีแก้มีหลายวิธี <span class="citation" data-cites="dormann2007">(<a href="references.html#ref-dormann2007" role="doc-biblioref">Dormann และคณะ 2007</a>)</span> ต้นฉบับใช้โมเดลผสมที่มีความคลาดเคลื่อนสัมพันธ์กันตามระยะทาง ซึ่งใน R ทำได้ด้วย <code><a href="https://rdrr.io/pkg/nlme/man/gls.html">gls()</a></code> ของแพ็กเกจ <code>nlme</code> <span class="citation" data-cites="pinheiro2000">(<a href="references.html#ref-pinheiro2000" role="doc-biblioref">Pinheiro และ Bates 2000</a>)</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://svn.r-project.org/R-packages/trunk/nlme/">nlme</a></span><span class="op">)</span></span>
@@ -655,7 +669,7 @@ window.Quarto = {
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com">patchwork</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-fireblight-data" class="level2 page-columns page-full" data-number="29.2"><h2 data-number="29.2" class="anchored" data-anchor-id="sec-fireblight-data">
 <span class="header-section-number">29.2</span> ข้อมูลจำลองโรคไฟไหม้ระดับเทศบาล</h2>
@@ -686,7 +700,7 @@ window.Quarto = {
 <span><span class="va">log_inc</span> <span class="op">&lt;-</span> <span class="fl">2.5</span> <span class="op">+</span> <span class="va">true_coef</span><span class="op">[</span><span class="st">"altitude"</span><span class="op">]</span> <span class="op">*</span> <span class="va">altitude</span> <span class="op">+</span> <span class="va">true_coef</span><span class="op">[</span><span class="st">"log_host"</span><span class="op">]</span> <span class="op">*</span> <span class="va">log_host</span> <span class="op">+</span></span>
 <span>  <span class="va">true_coef</span><span class="op">[</span><span class="st">"log_area"</span><span class="op">]</span> <span class="op">*</span> <span class="va">log_area</span> <span class="op">+</span> <span class="fl">0.8</span> <span class="op">*</span> <span class="va">S_disease</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n_muni</span>, <span class="fl">0</span>, <span class="fl">0.5</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">swiss_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">n_muni</span>, <span class="va">x</span>, <span class="va">y</span>, <span class="va">altitude</span>, <span class="va">log_host</span>, <span class="va">log_pop</span>, <span class="va">log_area</span>, <span class="va">log_inc</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">swiss_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">n_muni</span>, <span class="va">x</span>, <span class="va">y</span>, <span class="va">altitude</span>, <span class="va">log_host</span>, <span class="va">log_pop</span>, <span class="va">log_area</span>, <span class="va">log_inc</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">map_plot</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">var</span>, <span class="va">title</span><span class="op">)</span> <span class="op">{</span></span>
@@ -696,7 +710,7 @@ window.Quarto = {
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_equal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Easting (km)"</span>, y <span class="op">=</span> <span class="st">"Northing (km)"</span>, colour <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="va">title</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="fu">map_plot</span><span class="op">(</span><span class="va">log_inc</span>, <span class="st">"A. log(incidence)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">map_plot</span><span class="op">(</span><span class="va">log_pop</span>, <span class="st">"B. log(human population)"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">map_plot</span><span class="op">(</span><span class="va">log_inc</span>, <span class="st">"A. log(incidence)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">map_plot</span><span class="op">(</span><span class="va">log_pop</span>, <span class="st">"B. log(human population)"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-fireblight-map" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-fireblight-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -723,14 +737,14 @@ window.Quarto = {
 <p>โดย <span class="math inline">\(\varepsilon\)</span> เป็นอิสระต่อกันและมีความแปรปรวนเท่ากันทุกเทศบาล</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">model_formula</span> <span class="op">&lt;-</span> <span class="va">log_inc</span> <span class="op">~</span> <span class="va">altitude</span> <span class="op">+</span> <span class="va">log_host</span> <span class="op">+</span> <span class="va">log_pop</span> <span class="op">+</span> <span class="va">log_area</span></span>
-<span><span class="va">mod_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">model_formula</span>, data <span class="op">=</span> <span class="va">swiss_df</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">mod_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">model_formula</span>, data <span class="op">=</span> <span class="va">swiss_df</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>ถ้าข้อสมมตินี้จริง residual ของโมเดลต้องไม่มี spatial pattern เราตรวจด้วย Moran’s <span class="math inline">\(I\)</span> โดยใช้น้ำหนักเป็นส่วนกลับของระยะทางสำหรับเทศบาลที่ห่างกันไม่เกิน 40 km และให้น้ำหนักเป็นศูนย์เมื่อไกลกว่านั้น</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">inv_dist</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">dists</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">inv_dist</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
 <span><span class="va">inv_dist</span><span class="op">[</span><span class="va">dists</span> <span class="op">&gt;</span> <span class="fl">40</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
-<span><span class="va">moran_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/MoranI.html">Moran.I</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">mod_ols</span><span class="op">)</span>, <span class="va">inv_dist</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">moran_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/MoranI.html">Moran.I</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">mod_ols</span><span class="op">)</span>, <span class="va">inv_dist</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Moran’s <span class="math inline">\(I\)</span> ของ residual เท่ากับ 0.421 (ค่าคาดหมายเมื่อไม่มี autocorrelation <span class="math inline">\(= -0.0013\)</span>, <span class="math inline">\(P &lt; 0.001\)</span>) residual จึงมี spatial autocorrelation อย่างชัดเจน และข้อสมมติความเป็นอิสระของโมเดล OLS ไม่เป็นจริง</p>
 </section><section id="sec-spatial-gls" class="level2" data-number="29.4"><h2 data-number="29.4" class="anchored" data-anchor-id="sec-spatial-gls">
@@ -765,7 +779,7 @@ window.Quarto = {
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/nlme/man/gls.html">gls</a></span><span class="op">(</span><span class="va">model_formula</span>, data <span class="op">=</span> <span class="va">swiss_df</span>, method <span class="op">=</span> <span class="st">"REML"</span>,</span>
 <span>      correlation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/nlme/man/corLin.html">corLin</a></span><span class="op">(</span>form <span class="op">=</span> <span class="op">~</span> <span class="va">x</span> <span class="op">+</span> <span class="va">y</span>, nugget <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="cn">NULL</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">aic_tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
@@ -773,7 +787,7 @@ window.Quarto = {
 <span>  AIC <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/AIC.html">AIC</a></span><span class="op">(</span><span class="va">gls_none</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html">AIC</a></span><span class="op">(</span><span class="va">gls_exp</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html">AIC</a></span><span class="op">(</span><span class="va">gls_gaus</span><span class="op">)</span>, <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html">is.null</a></span><span class="op">(</span><span class="va">gls_lin</span><span class="op">)</span><span class="op">)</span> <span class="cn">NA</span> <span class="kw">else</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html">AIC</a></span><span class="op">(</span><span class="va">gls_lin</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Delta_AIC <span class="op">=</span> <span class="va">AIC</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">AIC</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">aic_tbl</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Correlation structure"</span>, <span class="st">"AIC"</span>, <span class="st">"Delta AIC"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">aic_tbl</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Correlation structure"</span>, <span class="st">"AIC"</span>, <span class="st">"Delta AIC"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-gls-aic" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gls-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;29.1: AIC (REML) of generalized least squares models with the same fixed effects and different spatial correlation structures, fitted to simulated fire blight data. Lower AIC indicates a better structure.
@@ -815,7 +829,7 @@ window.Quarto = {
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cor_par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">gls_exp</span><span class="op">$</span><span class="va">modelStruct</span><span class="op">$</span><span class="va">corStruct</span>, unconstrained <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="va">moran_gls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/MoranI.html">Moran.I</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">gls_exp</span>, type <span class="op">=</span> <span class="st">"normalized"</span><span class="op">)</span>, <span class="va">inv_dist</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">moran_gls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/MoranI.html">Moran.I</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">gls_exp</span>, type <span class="op">=</span> <span class="st">"normalized"</span><span class="op">)</span>, <span class="va">inv_dist</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>ใน <a href="#tbl-gls-aic" class="quarto-xref">ตารางที่&nbsp;<span>29.1</span></a> โครงสร้างที่มี AIC ต่ำที่สุดคือ Exponential ซึ่งต่ำกว่าโมเดลที่ไม่มีสหสัมพันธ์ 657 หน่วย โมเดล exponential มีพารามิเตอร์ range 221 km และ nugget 0.12 ซึ่งเราจะใช้ในหัวข้อต่อไป หลังควบคุมด้วยโครงสร้างนี้ Moran’s <span class="math inline">\(I\)</span> ของ residual ที่ปรับมาตรฐานแล้ว (normalized residuals) เหลือ 0.002 (<span class="math inline">\(P = 0.75\)</span>) โครงสร้างนี้จึงอธิบาย spatial autocorrelation ได้เกือบทั้งหมด</p>
 </section><section id="sec-gls-comparison" class="level2" data-number="29.5"><h2 data-number="29.5" class="anchored" data-anchor-id="sec-gls-comparison">
@@ -828,13 +842,13 @@ window.Quarto = {
 <span>  True <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="va">true_coef</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"altitude"</span>, <span class="st">"log_host"</span>, <span class="st">"log_pop"</span>, <span class="st">"log_area"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  OLS_estimate <span class="op">=</span> <span class="va">coef_ols</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, OLS_SE <span class="op">=</span> <span class="va">coef_ols</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>, OLS_P <span class="op">=</span> <span class="va">coef_ols</span><span class="op">[</span>, <span class="fl">4</span><span class="op">]</span>,</span>
 <span>  GLS_estimate <span class="op">=</span> <span class="va">coef_gls</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, GLS_SE <span class="op">=</span> <span class="va">coef_gls</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>, GLS_P <span class="op">=</span> <span class="va">coef_gls</span><span class="op">[</span>, <span class="fl">4</span><span class="op">]</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">comparison_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>True <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">True</span><span class="op">)</span>, <span class="st">"—"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.4f"</span>, <span class="va">True</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>         <span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">OLS_P</span>, <span class="va">GLS_P</span><span class="op">)</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">p</span> <span class="op">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">p</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Variable"</span>, <span class="st">"True"</span>, <span class="st">"OLS estimate"</span>, <span class="st">"OLS SE"</span>, <span class="st">"OLS P"</span>, <span class="st">"GLS estimate"</span>, <span class="st">"GLS SE"</span>, <span class="st">"GLS P"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Variable"</span>, <span class="st">"True"</span>, <span class="st">"OLS estimate"</span>, <span class="st">"OLS SE"</span>, <span class="st">"OLS P"</span>, <span class="st">"GLS estimate"</span>, <span class="st">"GLS SE"</span>, <span class="st">"GLS P"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-ols-gls" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ols-gls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;29.2: Parameter estimates, standard errors, and P values from ordinary least squares (OLS) and spatial GLS with an exponential correlation structure, fitted to simulated fire blight data; True gives the coefficients used to simulate the data.
@@ -941,19 +955,19 @@ window.Quarto = {
 <li>
 <strong>ข้อมูลระดับจังหวัด:</strong> ถ้ากรมการข้าวสำรวจพื้นที่ระบาดของโรคใบสีส้มใน 77 จังหวัด แล้วต้องการวิเคราะห์ความสัมพันธ์กับปริมาณฝน ทำไมจึงไม่ควรใช้ OLS โดยไม่ตรวจ spatial autocorrelation และจำนวนหน่วยที่น้อยเพียง 77 จังหวัดมีผลต่อการเลือกวิธีอย่างไร</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="pautasso2015">Pautasso (<a href="references.html#ref-pautasso2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="dormann2007">Dormann et al. (<a href="references.html#ref-dormann2007" role="doc-biblioref">2007</a>)</span> ทบทวนวิธีจัดการ spatial autocorrelation ในการวิเคราะห์การกระจายของสิ่งมีชีวิต <span class="citation" data-cites="tobler1970">Tobler (<a href="references.html#ref-tobler1970" role="doc-biblioref">1970</a>)</span> เป็นที่มาของกฎข้อแรกของภูมิศาสตร์ที่ว่าสิ่งที่อยู่ใกล้กันสัมพันธ์กันมากกว่าสิ่งที่อยู่ไกล <span class="citation" data-cites="pinheiro2000">Pinheiro and Bates (<a href="references.html#ref-pinheiro2000" role="doc-biblioref">2000</a>)</span> เป็นคู่มือของโมเดลผสมและ GLS ในแพ็กเกจ <code>nlme</code> และ <span class="citation" data-cites="madden2007"><span class="nocase">Madden et al.</span> (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> สรุปการวิเคราะห์เชิงพื้นที่ในระบาดวิทยาโรคพืช</p>
+<p><span class="citation" data-cites="pautasso2015">Pautasso (<a href="references.html#ref-pautasso2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="dormann2007">Dormann และคณะ (<a href="references.html#ref-dormann2007" role="doc-biblioref">2007</a>)</span> ทบทวนวิธีจัดการ spatial autocorrelation ในการวิเคราะห์การกระจายของสิ่งมีชีวิต <span class="citation" data-cites="tobler1970">Tobler (<a href="references.html#ref-tobler1970" role="doc-biblioref">1970</a>)</span> เป็นที่มาของกฎข้อแรกของภูมิศาสตร์ที่ว่าสิ่งที่อยู่ใกล้กันสัมพันธ์กันมากกว่าสิ่งที่อยู่ไกล <span class="citation" data-cites="pinheiro2000">Pinheiro และ Bates (<a href="references.html#ref-pinheiro2000" role="doc-biblioref">2000</a>)</span> เป็นคู่มือของโมเดลผสมและ GLS ในแพ็กเกจ <code>nlme</code> และ <span class="citation" data-cites="madden2007"><span class="nocase">Madden และคณะ</span> (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> สรุปการวิเคราะห์เชิงพื้นที่ในระบาดวิทยาโรคพืช</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-pautasso2015" class="csl-entry" role="listitem">
-Pautasso, Marco. 2015. <span>“Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables.”</span> In <em>Exercises in Plant Disease Epidemiology</em>, 2nd ed., edited by K. L. Stevenson and M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.030">https://doi.org/10.1094/9780890544426.030</a>.
+Pautasso, Marco. 2015. <span>“Controlling for Spatial Autocorrelation in Models of Plant Disease Incidence as a Function of Environmental Variables”</span>. ใน <em>Exercises in Plant Disease Epidemiology</em>, 2nd พิมพ์ครั้งที่, เรียบเรียงโดย K. L. Stevenson และ M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.030">https://doi.org/10.1094/9780890544426.030</a>.
 </div><div id="ref-dormann2007" class="csl-entry" role="listitem">
-Dormann, Carsten F., Jana M. McPherson, Miguel B. Araújo, et al. 2007. <span>“Methods to Account for Spatial Autocorrelation in the Analysis of Species Distributional Data: A Review.”</span> <em>Ecography</em> 30: 609–28. <a href="https://doi.org/10.1111/j.2007.0906-7590.05171.x">https://doi.org/10.1111/j.2007.0906-7590.05171.x</a>.
+Dormann, Carsten F., Jana M. McPherson, Miguel B. Araújo, และคณะ. 2007. <span>“Methods to Account for Spatial Autocorrelation in the Analysis of Species Distributional Data: A Review”</span>. <em>Ecography</em> 30: 609–28. <a href="https://doi.org/10.1111/j.2007.0906-7590.05171.x">https://doi.org/10.1111/j.2007.0906-7590.05171.x</a>.
 </div><div id="ref-tobler1970" class="csl-entry" role="listitem">
-Tobler, Waldo R. 1970. <span>“A Computer Movie Simulating Urban Growth in the <span>Detroit</span> Region.”</span> <em>Economic Geography</em> 46: 234–40. <a href="https://doi.org/10.2307/143141">https://doi.org/10.2307/143141</a>.
+Tobler, Waldo R. 1970. <span>“A Computer Movie Simulating Urban Growth in the <span>Detroit</span> Region”</span>. <em>Economic Geography</em> 46: 234–40. <a href="https://doi.org/10.2307/143141">https://doi.org/10.2307/143141</a>.
 </div><div id="ref-pinheiro2000" class="csl-entry" role="listitem">
-Pinheiro, José C., and Douglas M. Bates. 2000. <em>Mixed-Effects Models in <span>S</span> and <span>S-PLUS</span></em>. Springer.
+Pinheiro, José C., และ Douglas M. Bates. 2000. <em>Mixed-Effects Models in <span>S</span> and <span>S-PLUS</span></em>. Springer.
 </div><div id="ref-madden2007" class="csl-entry" role="listitem">
-<span class="nocase">Madden, Laurence V., Gareth Hughes, and Frank van den Bosch</span>. 2007. <em>The Study of Plant Disease Epidemics</em>. The American Phytopathological Society.
+<span class="nocase">Madden, Laurence V., Gareth Hughes, และ Frank van den Bosch</span>. 2007. <em>The Study of Plant Disease Epidemics</em>. The American Phytopathological Society.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -965,7 +979,7 @@ Pinheiro, José C., and Douglas M. Bates. 2000. <em>Mixed-Effects Models in <spa
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -998,7 +1012,7 @@ Pinheiro, José C., and Douglas M. Bates. 2000. <em>Mixed-Effects Models in <spa
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1028,12 +1042,12 @@ Pinheiro, José C., and Douglas M. Bates. 2000. <em>Mixed-Effects Models in <spa
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1076,7 +1090,7 @@ Pinheiro, José C., and Douglas M. Bates. 2000. <em>Mixed-Effects Models in <spa
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1495,7 +1509,7 @@ Pinheiro, José C., and Douglas M. Bates. 2000. <em>Mixed-Effects Models in <spa
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/30-spatial-autocorrelation-models.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/30-spatial-autocorrelation-models.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./28-crop-growth-yield-simulator.html" rel="next">
 <link href="./26-yield-loss-estimation.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="26&nbsp; Modeling Yield Loss – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="26&nbsp; Modeling Yield Loss – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./27-modeling-yield-loss.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Modeling Yield Loss</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -610,7 +624,7 @@ window.Quarto = {
   <li><a href="#sec-model-comparison" id="toc-sec-model-comparison" class="nav-link" data-scroll-target="#sec-model-comparison"><span class="header-section-number">26.6</span> เปรียบเทียบโมเดล</a></li>
   <li><a href="#sec-ch27-exercises" id="toc-sec-ch27-exercises" class="nav-link" data-scroll-target="#sec-ch27-exercises"><span class="header-section-number">26.7</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/27-modeling-yield-loss.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/27-modeling-yield-loss.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -642,21 +656,21 @@ window.Quarto = {
 <li>เปรียบเทียบโมเดลด้วย <span class="math inline">\(R^2\)</span>, สัมประสิทธิ์ความแปรผัน (CV), AIC และการตรวจ residual</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="26.1"><h2 data-number="26.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">26.1</span> บทนำ</h2>
-<p>สาขาวิชาโรคพืชวิทยาเกิดขึ้นเพราะโรคพืชก่อให้เกิดความสูญเสียต่อผลผลิต การลดความสูญเสียให้อยู่ในระดับที่ยอมรับได้ต้องรู้ก่อนว่าสูญเสียเท่าใด และการระบาดสัมพันธ์กับผลผลิตอย่างไร ความรู้นี้ใช้ประเมินวิธีจัดการโรค จัดลำดับความสำคัญของงานวิจัย และเป็นข้อมูลประกอบการตัดสินใจเชิงนโยบาย <span class="citation" data-cites="gaunt1995 madden2007">(<a href="references.html#ref-gaunt1995" role="doc-biblioref">Gaunt 1995</a>; <a href="references.html#ref-madden2007" role="doc-biblioref"><span class="nocase">Madden et al.</span> 2007</a>)</span> วิธีสร้างโมเดล yield loss มีหลายแบบ ได้แก่ single-point model, multiple-point model, integral model (เช่น จาก AUDPC), โมเดลจำลองสถานการณ์เชิงกลไก (simulation model) และ synoptic model แต่ละแบบมีข้อดีข้อเสีย และยังไม่มีแบบใดดีกว่าแบบอื่นอย่างสม่ำเสมอ <span class="citation" data-cites="stevenson2015">(<a href="references.html#ref-stevenson2015" role="doc-biblioref">Stevenson and Bowen 2015</a>)</span></p>
+<p>สาขาวิชาโรคพืชวิทยาเกิดขึ้นเพราะโรคพืชก่อให้เกิดความสูญเสียต่อผลผลิต การลดความสูญเสียให้อยู่ในระดับที่ยอมรับได้ต้องรู้ก่อนว่าสูญเสียเท่าใด และการระบาดสัมพันธ์กับผลผลิตอย่างไร ความรู้นี้ใช้ประเมินวิธีจัดการโรค จัดลำดับความสำคัญของงานวิจัย และเป็นข้อมูลประกอบการตัดสินใจเชิงนโยบาย <span class="citation" data-cites="gaunt1995 madden2007">(<a href="references.html#ref-gaunt1995" role="doc-biblioref">Gaunt 1995</a>; <a href="references.html#ref-madden2007" role="doc-biblioref"><span class="nocase">Madden และคณะ</span> 2007</a>)</span> วิธีสร้างโมเดล yield loss มีหลายแบบ ได้แก่ single-point model, multiple-point model, integral model (เช่น จาก AUDPC), โมเดลจำลองสถานการณ์เชิงกลไก (simulation model) และ synoptic model แต่ละแบบมีข้อดีข้อเสีย และยังไม่มีแบบใดดีกว่าแบบอื่นอย่างสม่ำเสมอ <span class="citation" data-cites="stevenson2015">(<a href="references.html#ref-stevenson2015" role="doc-biblioref">Stevenson และ Bowen 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><ol type="1">
 <li>
-<strong>Single-point (critical-point) model:</strong> ใช้ disease intensity (ปริมาณโรค) ที่วัดครั้งเดียว มักเป็นช่วงปลายฤดูหรือระยะการเจริญเติบโตที่สำคัญ โมเดลนี้ใช้ง่ายและอธิบายความสูญเสียได้ดีอย่างน่าประหลาดใจในหลายพืช แต่ disease intensity ณ วันเดียวอาจสัมพันธ์กับผลผลิตไม่คงที่ข้ามปีหรือข้ามสภาพแวดล้อม (ดู <a href="26-yield-loss-estimation.html#sec-disease-measurement" class="quarto-xref"><span>Section 25.5</span></a>)</li>
+<strong>Single-point (critical-point) model:</strong> ใช้ disease intensity (ปริมาณโรค) ที่วัดครั้งเดียว มักเป็นช่วงปลายฤดูหรือระยะการเจริญเติบโตที่สำคัญ โมเดลนี้ใช้ง่ายและอธิบายความสูญเสียได้ดีอย่างน่าประหลาดใจในหลายพืช แต่ disease intensity ณ วันเดียวอาจสัมพันธ์กับผลผลิตไม่คงที่ข้ามปีหรือข้ามสภาพแวดล้อม (ดู <a href="26-yield-loss-estimation.html#sec-disease-measurement" class="quarto-xref"><span>หัวข้อ 25.5</span></a>)</li>
 <li>
 <strong>Multiple-point model:</strong> ใช้ disease intensity หลายช่วงเวลา จึงเหมาะกับพืชที่สะสมผลผลิตนาน แต่ disease intensity ต่างวันมักมีสหสัมพันธ์กันสูง ทำให้แยกผลของแต่ละช่วงได้ยาก</li>
 <li>
 <strong>Integral model:</strong> รวม disease intensity ตลอดฤดูเป็นค่าเดียว เช่น AUDPC ซึ่งใช้ได้ดีเป็นพิเศษกับการระบาดช่วงปลายฤดูที่สั้น แต่แยกผลของโรคระยะต้นกับระยะปลายออกจากกันไม่ได้ เว้นแต่จะถ่วงน้ำหนักการประเมินแต่ละครั้ง</li>
 </ol>
-<p>โรคสะแคบของพีแคน (pecan scab) เกิดจากเชื้อรา <em>Fusicladium effusum</em> เป็นโรคทางใบที่สำคัญของพีแคน เชื้อเข้าทำลายส่วนที่เจริญเติบโตในฤดูนั้น สร้างแผลสีเข้มค่อนข้างกลมบนใบ ก้านใบ และเปลือกนอกของผล (shuck) แผลบนเปลือกผลมีผลต่อผลผลิตมากที่สุด การติดเชื้อตั้งแต่ผลยังเล็กทำให้ผลร่วงก่อนกำหนด ส่วนการติดเชื้อภายหลังทำให้ผลเล็ก น้ำหนักและคุณภาพลดลง <span class="citation" data-cites="stevenson2015">(<a href="references.html#ref-stevenson2015" role="doc-biblioref">Stevenson and Bowen 2015</a>)</span></p>
+<p>โรคสะแคบของพีแคน (pecan scab) เกิดจากเชื้อรา <em>Fusicladium effusum</em> เป็นโรคทางใบที่สำคัญของพีแคน เชื้อเข้าทำลายส่วนที่เจริญเติบโตในฤดูนั้น สร้างแผลสีเข้มค่อนข้างกลมบนใบ ก้านใบ และเปลือกนอกของผล (shuck) แผลบนเปลือกผลมีผลต่อผลผลิตมากที่สุด การติดเชื้อตั้งแต่ผลยังเล็กทำให้ผลร่วงก่อนกำหนด ส่วนการติดเชื้อภายหลังทำให้ผลเล็ก น้ำหนักและคุณภาพลดลง <span class="citation" data-cites="stevenson2015">(<a href="references.html#ref-stevenson2015" role="doc-biblioref">Stevenson และ Bowen 2015</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-pecan-data" class="level2" data-number="26.2"><h2 data-number="26.2" class="anchored" data-anchor-id="sec-pecan-data">
 <span class="header-section-number">26.2</span> ข้อมูลจำลองโรคสะแคบกับน้ำหนักผล</h2>
@@ -694,10 +708,10 @@ window.Quarto = {
 <span><span class="co"># Change in severity between successive assessments (dy1 = y1 - 0)</span></span>
 <span><span class="va">dy_mat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">dis_mat</span>, <span class="fl">1</span>, \<span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/diff.html">diff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">dy_mat</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"dy"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">7</span><span class="op">)</span></span>
-<span><span class="va">pecan_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_cols.html">bind_cols</a></span><span class="op">(</span><span class="va">pecan_df</span>, <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">dy_mat</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">pecan_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_cols.html">bind_cols</a></span><span class="op">(</span><span class="va">pecan_df</span>, <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">dy_mat</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pecan_df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">nut</span>, <span class="va">W</span>, <span class="va">y1</span><span class="op">:</span><span class="va">y7</span>, <span class="va">audpc</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pecan_df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">nut</span>, <span class="va">W</span>, <span class="va">y1</span><span class="op">:</span><span class="va">y7</span>, <span class="va">audpc</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-pecan-sample" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pecan-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;26.1: First five of 50 simulated (hypothetical) pecan nuts: nut weight W (g), scab severity (% shuck area) on seven assessment dates, and AUDPC (%-days).
@@ -784,7 +798,7 @@ window.Quarto = {
 </figure>
 </div>
 </div>
-<p>AUDPC ในที่นี้คำนวณด้วยวิธีสี่เหลี่ยมคางหมู (<a href="#eq-audpc-pecan" class="quarto-xref">สมการ&nbsp;<span>26.1</span></a>) โดยถือว่าวันที่ 1 มิถุนายนมี severity เป็นศูนย์ ตามที่ต้นฉบับกำหนด หน่วยจึงเป็น %-วัน (หลักการเดียวกับ <a href="03-visualizing-describing-dpc.html#sec-audpc-audps" class="quarto-xref"><span>Section 3.4</span></a>)</p>
+<p>AUDPC ในที่นี้คำนวณด้วยวิธีสี่เหลี่ยมคางหมู (<a href="#eq-audpc-pecan" class="quarto-xref">สมการ&nbsp;<span>26.1</span></a>) โดยถือว่าวันที่ 1 มิถุนายนมี severity เป็นศูนย์ ตามที่ต้นฉบับกำหนด หน่วยจึงเป็น %-วัน (หลักการเดียวกับ <a href="03-visualizing-describing-dpc.html#sec-audpc-audps" class="quarto-xref"><span>หัวข้อ 3.4</span></a>)</p>
 <p><span id="eq-audpc-pecan"><span class="math display">\[
 \text{AUDPC} = \sum_{i=1}^{n-1} \frac{y_i + y_{i+1}}{2} (t_{i+1} - t_i)
 \tag{26.1}\]</span></span></p>
@@ -810,11 +824,11 @@ W = \beta_0 + \beta_1 y_k + \varepsilon
 <span>    AIC <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html">AIC</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
-<span><span class="va">best_sp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">sp_models</span>, <span class="va">R2</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">best_sp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">sp_models</span>, <span class="va">R2</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fmt_p</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">p</span> <span class="op">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">p</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">sp_models</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>P <span class="op">=</span> <span class="fu">fmt_p</span><span class="op">(</span><span class="va">P</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">sp_models</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>P <span class="op">=</span> <span class="fu">fmt_p</span><span class="op">(</span><span class="va">P</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-single-point" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-single-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;26.2: Single-point models of nut weight on scab severity at each of seven assessment dates (simulated data). P tests the slope; CV is 100 times the root mean square error divided by mean nut weight.
@@ -918,7 +932,7 @@ W = \beta_0 + \beta_1 y_k + \varepsilon
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">1.2</span>, alpha <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, colour <span class="op">=</span> <span class="st">"black"</span>, linewidth <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">Assessment</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Scab severity (% shuck area)"</span>, y <span class="op">=</span> <span class="st">"Nut weight (g)"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Scab severity (% shuck area)"</span>, y <span class="op">=</span> <span class="st">"Nut weight (g)"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-sp-models" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-sp-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -951,12 +965,12 @@ W = \beta_0 + \sum_{k=1}^{7} \beta_k y_k + \varepsilon
 <span>  <span class="va">vifs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span><span class="op">)</span>, \<span class="op">(</span><span class="va">j</span><span class="op">)</span> <span class="fl">1</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">X</span><span class="op">[</span>, <span class="va">j</span><span class="op">]</span> <span class="op">~</span> <span class="va">X</span><span class="op">[</span>, <span class="op">-</span><span class="va">j</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">r.squared</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="va">vifs</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="va">vif_y</span> <span class="op">&lt;-</span> <span class="fu">calc_vif</span><span class="op">(</span><span class="va">mod_multi_y</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">vif_y</span> <span class="op">&lt;-</span> <span class="fu">calc_vif</span><span class="op">(</span><span class="va">mod_multi_y</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html">tidy</a></span><span class="op">(</span><span class="va">mod_multi_y</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>VIF <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="va">vif_y</span><span class="op">)</span>, p.value <span class="op">=</span> <span class="fu">fmt_p</span><span class="op">(</span><span class="va">p.value</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-multi-y" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-multi-y-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;26.3: Multiple-point regression of nut weight on scab severity at all seven assessment dates (simulated data), with variance inflation factors (VIF).
@@ -1063,7 +1077,7 @@ W = \beta_0 + \sum_{k=1}^{7} \beta_k \, \Delta y_k + \varepsilon
 <span>  <span class="op">}</span></span>
 <span><span class="op">}</span></span>
 <span><span class="va">mod_diff_red</span> <span class="op">&lt;-</span> <span class="fu">backward_select</span><span class="op">(</span><span class="va">mod_diff_full</span><span class="op">)</span></span>
-<span><span class="va">vif_dy</span> <span class="op">&lt;-</span> <span class="fu">calc_vif</span><span class="op">(</span><span class="va">mod_diff_full</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">vif_dy</span> <span class="op">&lt;-</span> <span class="fu">calc_vif</span><span class="op">(</span><span class="va">mod_diff_full</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
@@ -1072,7 +1086,7 @@ W = \beta_0 + \sum_{k=1}^{7} \beta_k \, \Delta y_k + \varepsilon
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>p.value <span class="op">=</span> <span class="fu">fmt_p</span><span class="op">(</span><span class="va">p.value</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">Model</span>, <span class="va">term</span>, <span class="va">estimate</span>, <span class="va">std.error</span>, <span class="va">p.value</span>, <span class="va">VIF</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-multi-dy" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-multi-dy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;26.4: Full and reduced (backward selection, P &lt;= 0.05) multiple-point models of nut weight on the change in scab severity between successive assessments (simulated data).
@@ -1202,13 +1216,13 @@ W = 12.590 -0.1702 \, \Delta y_{3} -0.1379 \, \Delta y_{4} -0.0259 \, \Delta y_{
 W = \beta_0 + \beta_1 \, \text{AUDPC} + \varepsilon
 \tag{26.5}\]</span></span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_audpc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">W</span> <span class="op">~</span> <span class="va">audpc</span>, data <span class="op">=</span> <span class="va">pecan_df</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mod_audpc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">W</span> <span class="op">~</span> <span class="va">audpc</span>, data <span class="op">=</span> <span class="va">pecan_df</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">pecan_df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">audpc</span>, <span class="va">W</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, colour <span class="op">=</span> <span class="st">"black"</span>, fill <span class="op">=</span> <span class="st">"grey80"</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"AUDPC (%-days)"</span>, y <span class="op">=</span> <span class="st">"Nut weight (g)"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"AUDPC (%-days)"</span>, y <span class="op">=</span> <span class="st">"Nut weight (g)"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-audpc-yield" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-audpc-yield-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1238,10 +1252,10 @@ W = \beta_0 + \beta_1 \, \text{AUDPC} + \varepsilon
 <span>  Adj_R2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">$</span><span class="va">adj.r.squared</span>,</span>
 <span>  CV <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">$</span><span class="va">sigma</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">pecan_df</span><span class="op">$</span><span class="va">W</span><span class="op">)</span>,</span>
 <span>  AIC <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html">AIC</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
-<span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">models_summary</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>`Adj. R²` <span class="op">=</span> <span class="va">Adj_R2</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">models_summary</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>`Adj. R²` <span class="op">=</span> <span class="va">Adj_R2</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-model-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;26.5: Comparison of yield loss models fitted to the simulated pecan scab data.
@@ -1311,21 +1325,21 @@ W = \beta_0 + \beta_1 \, \text{AUDPC} + \varepsilon
 <li>
 <strong>การตรวจ residual:</strong> พล็อต residual เทียบกับค่าทำนายของ single-point model ที่ดีที่สุดและของ integral model มีแนวโน้มหรือความแปรปรวนไม่คงที่หรือไม่ ถ้ามี ลองแปลง <span class="math inline">\(W\)</span> หรือตัวแปรโรค (เช่น <span class="math inline">\(\sqrt{y}\)</span> หรือ <span class="math inline">\(\log W\)</span>) แล้วเปรียบเทียบอีกครั้ง</li>
 <li>
-<strong>ความไม่แน่นอนของการเลือกตัวแปร:</strong> จำลองข้อมูลใหม่ด้วย seed อื่นหลาย ๆ ครั้ง แล้วรัน backward selection ใน <a href="#sec-multiple-point" class="quarto-xref"><span>Section 26.4</span></a> ซ้ำ ตัวแปรที่เหลือในโมเดลเหมือนเดิมทุกครั้งหรือไม่ ผลนี้บอกอะไรเกี่ยวกับการแปลผลโมเดลที่ได้จาก backward selection</li>
+<strong>ความไม่แน่นอนของการเลือกตัวแปร:</strong> จำลองข้อมูลใหม่ด้วย seed อื่นหลาย ๆ ครั้ง แล้วรัน backward selection ใน <a href="#sec-multiple-point" class="quarto-xref"><span>หัวข้อ 26.4</span></a> ซ้ำ ตัวแปรที่เหลือในโมเดลเหมือนเดิมทุกครั้งหรือไม่ ผลนี้บอกอะไรเกี่ยวกับการแปลผลโมเดลที่ได้จาก backward selection</li>
 <li>
 <strong>AUDPC แบบถ่วงน้ำหนัก:</strong> สร้าง AUDPC ที่ถ่วงน้ำหนักโรคช่วงต้นฤดูให้มากกว่าช่วงปลาย (เช่น คูณพื้นที่สี่เหลี่ยมคางหมูแต่ละช่วงด้วยน้ำหนักที่ลดลงตามเวลา) แล้วเปรียบเทียบ <span class="math inline">\(R^2\)</span> กับ AUDPC ธรรมดา</li>
 <li>
 <strong>โรคไหม้คอรวงของข้าว:</strong> โรคไหม้คอรวง (neck blast) มักเกิดในช่วงสั้น ๆ หลังออกรวง ท่านคิดว่า single-point model หรือ integral model เหมาะกว่ากันสำหรับประเมินความสูญเสียจากโรคนี้ จงให้เหตุผลทั้งทางสรีรวิทยาของข้าวและทางระบาดวิทยา</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="stevenson2015">Stevenson and Bowen (<a href="references.html#ref-stevenson2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="gaunt1995">Gaunt (<a href="references.html#ref-gaunt1995" role="doc-biblioref">1995</a>)</span> ทบทวนความสัมพันธ์ระหว่าง severity กับผลผลิตและข้อจำกัดของโมเดลเชิงประจักษ์ และ <span class="citation" data-cites="madden2007"><span class="nocase">Madden et al.</span> (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 12 สรุปทฤษฎีการสร้างโมเดล yield loss</p>
+<p><span class="citation" data-cites="stevenson2015">Stevenson และ Bowen (<a href="references.html#ref-stevenson2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="gaunt1995">Gaunt (<a href="references.html#ref-gaunt1995" role="doc-biblioref">1995</a>)</span> ทบทวนความสัมพันธ์ระหว่าง severity กับผลผลิตและข้อจำกัดของโมเดลเชิงประจักษ์ และ <span class="citation" data-cites="madden2007"><span class="nocase">Madden และคณะ</span> (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 12 สรุปทฤษฎีการสร้างโมเดล yield loss</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-stevenson2015" class="csl-entry" role="listitem">
-Stevenson, Katherine L., and Kira L. Bowen. 2015. <span>“Modeling Yield Loss.”</span> In <em>Exercises in Plant Disease Epidemiology</em>, 2nd ed., edited by K. L. Stevenson and M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.027">https://doi.org/10.1094/9780890544426.027</a>.
+Stevenson, Katherine L., และ Kira L. Bowen. 2015. <span>“Modeling Yield Loss”</span>. ใน <em>Exercises in Plant Disease Epidemiology</em>, 2nd พิมพ์ครั้งที่, เรียบเรียงโดย K. L. Stevenson และ M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.027">https://doi.org/10.1094/9780890544426.027</a>.
 </div><div id="ref-gaunt1995" class="csl-entry" role="listitem">
-Gaunt, R. E. 1995. <span>“The Relationship Between Plant Disease Severity and Yield.”</span> <em>Annual Review of Phytopathology</em> 33: 119–44. <a href="https://doi.org/10.1146/annurev.py.33.090195.001003">https://doi.org/10.1146/annurev.py.33.090195.001003</a>.
+Gaunt, R. E. 1995. <span>“The Relationship Between Plant Disease Severity and Yield”</span>. <em>Annual Review of Phytopathology</em> 33: 119–44. <a href="https://doi.org/10.1146/annurev.py.33.090195.001003">https://doi.org/10.1146/annurev.py.33.090195.001003</a>.
 </div><div id="ref-madden2007" class="csl-entry" role="listitem">
-<span class="nocase">Madden, Laurence V., Gareth Hughes, and Frank van den Bosch</span>. 2007. <em>The Study of Plant Disease Epidemics</em>. The American Phytopathological Society.
+<span class="nocase">Madden, Laurence V., Gareth Hughes, และ Frank van den Bosch</span>. 2007. <em>The Study of Plant Disease Epidemics</em>. The American Phytopathological Society.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1337,7 +1351,7 @@ Gaunt, R. E. 1995. <span>“The Relationship Between Plant Disease Severity and 
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1370,7 +1384,7 @@ Gaunt, R. E. 1995. <span>“The Relationship Between Plant Disease Severity and 
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1400,12 +1414,12 @@ Gaunt, R. E. 1995. <span>“The Relationship Between Plant Disease Severity and 
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1448,7 +1462,7 @@ Gaunt, R. E. 1995. <span>“The Relationship Between Plant Disease Severity and 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1867,7 +1881,7 @@ Gaunt, R. E. 1995. <span>“The Relationship Between Plant Disease Severity and 
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/27-modeling-yield-loss.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/27-modeling-yield-loss.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

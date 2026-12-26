@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./12-soilborne-pathogens.html" rel="next">
 <link href="./10-small-directed-networks.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="site_libs/quarto-diagram/mermaid.min.js"></script><script src="site_libs/quarto-diagram/mermaid-init.js"></script><link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -155,8 +156,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="11&nbsp; Quantification of Airborne Plant Pathogens – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="11&nbsp; Quantification of Airborne Plant Pathogens – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -330,13 +344,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./11-airborne-pathogens.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Quantification of Airborne Plant Pathogens</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -353,13 +367,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -633,7 +647,7 @@ window.Quarto = {
 </li>
   <li><a href="#sec-ch11-exercises" id="toc-sec-ch11-exercises" class="nav-link" data-scroll-target="#sec-ch11-exercises"><span class="header-section-number">11.6</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/11-airborne-pathogens.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/11-airborne-pathogens.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -694,22 +708,22 @@ window.Quarto = {
 <p>เทคนิคการดักและวัดปริมาณเชื้อในอากาศคล้ายกับที่ใช้ดักฝุ่นและละอองเรณู เครื่องดักแบบอยู่กับที่ส่วนใหญ่แบ่งได้สามแบบตามวิธีที่แยกอนุภาคออกจากอากาศ แบบง่ายที่สุดอาศัยแรงโน้มถ่วงให้อนุภาคตกลงบนผิว (sedimentation) แบบที่ซับซ้อนกว่าอาศัยความเฉื่อยของอนุภาค ให้อนุภาคกระทบผิวดัก (impaction) โดยให้อากาศเคลื่อนผ่านผิวหรือให้ผิวเคลื่อนผ่านอากาศ ส่วนแบบที่สามดูดอากาศผ่านเครื่องด้วยปั๊ม แบบฝึกหัดนี้สาธิตเครื่องดักสี่ชนิดที่เป็นตัวแทนของทั้งสามแบบ ไม่รวมเครื่องที่ดักเชื้อในหยดน้ำและเครื่องที่เคลื่อนที่ไปหลายตำแหน่ง (เช่น ติดเครื่องบิน) เครื่องทุกเครื่องในบทนี้มีที่กันฝนหรือเก็บเข้าที่ร่มเมื่อฝนตก</p>
 <section id="สไลดแกวทาสารเหนยว" class="level3 page-columns page-full" data-number="11.1.1"><h3 data-number="11.1.1" class="anchored" data-anchor-id="สไลดแกวทาสารเหนยว">
 <span class="header-section-number">11.1.1</span> สไลด์แก้วทาสารเหนียว</h3>
-<p>สไลด์แก้วที่ทาวาสลีนหรือ silicone vacuum grease เป็นเครื่องดักที่ง่ายที่สุด เมื่อวางในแนวนอน สปอร์และอนุภาคอื่นตกลงบนผิวด้วยแรงโน้มถ่วง แต่วิธีนี้ดักสปอร์ขนาดใหญ่ได้มากกว่าขนาดเล็ก ได้รับผลจากลมและกระแสอากาศหมุนวน และไร้ประสิทธิภาพมากเมื่อลมแรง จำนวนสปอร์ที่ได้จึงตีความยาก ไม่เหมาะกับงานเชิงปริมาณส่วนใหญ่ ถ้าเอียงผิวสไลด์ 45° หันเข้าหาลม ประสิทธิภาพจะดีขึ้นบ้าง เพราะดักได้ทั้งจากแรงโน้มถ่วงและการกระทบ <span class="citation" data-cites="campbell1990">(<a href="references.html#ref-campbell1990" role="doc-biblioref">Campbell and Madden 1990</a>)</span> แต่ประสิทธิภาพยังจำกัดและขึ้นกับความเร็วลมมาก</p>
+<p>สไลด์แก้วที่ทาวาสลีนหรือ silicone vacuum grease เป็นเครื่องดักที่ง่ายที่สุด เมื่อวางในแนวนอน สปอร์และอนุภาคอื่นตกลงบนผิวด้วยแรงโน้มถ่วง แต่วิธีนี้ดักสปอร์ขนาดใหญ่ได้มากกว่าขนาดเล็ก ได้รับผลจากลมและกระแสอากาศหมุนวน และไร้ประสิทธิภาพมากเมื่อลมแรง จำนวนสปอร์ที่ได้จึงตีความยาก ไม่เหมาะกับงานเชิงปริมาณส่วนใหญ่ ถ้าเอียงผิวสไลด์ 45° หันเข้าหาลม ประสิทธิภาพจะดีขึ้นบ้าง เพราะดักได้ทั้งจากแรงโน้มถ่วงและการกระทบ <span class="citation" data-cites="campbell1990">(<a href="references.html#ref-campbell1990" role="doc-biblioref">Campbell และ Madden 1990</a>)</span> แต่ประสิทธิภาพยังจำกัดและขึ้นกับความเร็วลมมาก</p>
 <div class="no-row-height column-margin column-container"></div></section><section id="rotorod-sampler" class="level3 page-columns page-full" data-number="11.1.2"><h3 data-number="11.1.2" class="anchored" data-anchor-id="rotorod-sampler">
 <span class="header-section-number">11.1.2</span> Rotorod sampler</h3>
-<p>Rotorod sampler (Model 20) พัฒนาขึ้นครั้งแรกในปี 1957 และเป็นตัวอย่างของการดักด้วยความเฉื่อย เครื่องประกอบด้วยแท่งพลาสติกอะคริลิกสองแท่งตั้งในแนวดิ่ง หมุนด้วยมอเตอร์ไฟฟ้าที่ความเร็วคงที่ 2,400 รอบต่อนาที ผิวด้านหน้าของแต่ละแท่ง (ด้านที่หมุนเข้าหาอากาศ) ทาสารเหนียวไว้ ดักสปอร์และอนุภาคด้วยการกระทบขณะหมุนผ่านอากาศ แท่งกว้าง 1.59 mm ยาว 32 mm แต่เมื่อเสียบเข้าแขนหมุนแบบหัวจับคงที่ (fixed-head) จะโผล่ให้ดักได้ราว 24 mm เมื่อเทียบกับเครื่องที่ดูดอากาศอย่างเครื่อง Burkard เครื่อง Rotorod เบากว่า ถูกกว่า และประสิทธิภาพการดักแทบไม่ขึ้นกับความเร็วลม <span class="citation" data-cites="aylor1993">(<a href="references.html#ref-aylor1993" role="doc-biblioref">Aylor 1993</a>)</span> จึงเหมาะกับการวัด gradient ของสปอร์ในแนวตั้ง แต่ใช้ได้เป็นช่วงสั้น ๆ เท่านั้น เพราะผิวดักเต็มเร็ว จึงไม่สะดวกกับการศึกษารูปแบบตามเวลา ผิวดักเต็มเร็วเพียงใดขึ้นกับสภาพแวดล้อม ในทะเลทรายของรัฐแอริโซนา แท่งดักเต็มไปด้วยฝุ่นถ้าเปิดเครื่องเกิน 2 ชั่วโมง <span class="citation" data-cites="bock2006">(<a href="references.html#ref-bock2006" role="doc-biblioref">Bock and Cotty 2006</a>)</span></p>
+<p>Rotorod sampler (Model 20) พัฒนาขึ้นครั้งแรกในปี 1957 และเป็นตัวอย่างของการดักด้วยความเฉื่อย เครื่องประกอบด้วยแท่งพลาสติกอะคริลิกสองแท่งตั้งในแนวดิ่ง หมุนด้วยมอเตอร์ไฟฟ้าที่ความเร็วคงที่ 2,400 รอบต่อนาที ผิวด้านหน้าของแต่ละแท่ง (ด้านที่หมุนเข้าหาอากาศ) ทาสารเหนียวไว้ ดักสปอร์และอนุภาคด้วยการกระทบขณะหมุนผ่านอากาศ แท่งกว้าง 1.59 mm ยาว 32 mm แต่เมื่อเสียบเข้าแขนหมุนแบบหัวจับคงที่ (fixed-head) จะโผล่ให้ดักได้ราว 24 mm เมื่อเทียบกับเครื่องที่ดูดอากาศอย่างเครื่อง Burkard เครื่อง Rotorod เบากว่า ถูกกว่า และประสิทธิภาพการดักแทบไม่ขึ้นกับความเร็วลม <span class="citation" data-cites="aylor1993">(<a href="references.html#ref-aylor1993" role="doc-biblioref">Aylor 1993</a>)</span> จึงเหมาะกับการวัด gradient ของสปอร์ในแนวตั้ง แต่ใช้ได้เป็นช่วงสั้น ๆ เท่านั้น เพราะผิวดักเต็มเร็ว จึงไม่สะดวกกับการศึกษารูปแบบตามเวลา ผิวดักเต็มเร็วเพียงใดขึ้นกับสภาพแวดล้อม ในทะเลทรายของรัฐแอริโซนา แท่งดักเต็มไปด้วยฝุ่นถ้าเปิดเครื่องเกิน 2 ชั่วโมง <span class="citation" data-cites="bock2006">(<a href="references.html#ref-bock2006" role="doc-biblioref">Bock และ Cotty 2006</a>)</span></p>
 <div class="no-row-height column-margin column-container"><div id="ref-bock2006" class="csl-entry" role="listitem">
-Bock, C. H., and P. J. Cotty. 2006. <span>“Methods to Sample Air Borne Propagules of <em>Aspergillus <span class="nocase">flavus</span></em>.”</span> <em>European Journal of Plant Pathology</em> 114 (4): 357–62. <a href="https://doi.org/10.1007/s10658-005-4514-4">https://doi.org/10.1007/s10658-005-4514-4</a>.
+Bock, C. H., และ P. J. Cotty. 2006. <span>“Methods to Sample Air Borne Propagules of <em>Aspergillus <span>flavus</span></em>”</span>. <em>European Journal of Plant Pathology</em> 114 (4): 357–62. <a href="https://doi.org/10.1007/s10658-005-4514-4">https://doi.org/10.1007/s10658-005-4514-4</a>.
 </div></div></section><section id="burkard-7-day-recording-volumetric-spore-sampler" class="level3 page-columns page-full" data-number="11.1.3"><h3 data-number="11.1.3" class="anchored" data-anchor-id="burkard-7-day-recording-volumetric-spore-sampler">
 <span class="header-section-number">11.1.3</span> Burkard 7-day recording volumetric spore sampler</h3>
-<p>เครื่องดักแบบดูดอากาศใช้ปั๊มสุญญากาศดูดอากาศผ่านช่องรับ (orifice) ให้อนุภาคกระทบผิวเหนียวด้านใน ผิวดักของ Burkard 7-day recording sampler เป็นเทปพันรอบดรัมที่หมุนผ่านหน้าช่องรับช้า ๆ จึงหาความเข้มข้นของสปอร์ ณ เวลาต่าง ๆ ของวันได้ และเชื่อมกับสภาพอากาศ เช่น รอบรายวันหรือเหตุการณ์ฝนตก ปกตินับสปอร์บนเทปด้วยกล้องจุลทรรศน์ แต่ใช้เทคนิค DNA ตรวจและระบุชนิดสปอร์บนเทปได้ด้วย <span class="citation" data-cites="calderon2002">(<a href="references.html#ref-calderon2002" role="doc-biblioref">Calderon et al. 2002</a>)</span> เพราะเครื่องดูดอากาศด้วยอัตราคงที่ที่วัดได้ จึงคำนวณปริมาตรอากาศที่ผ่านเครื่องในช่วงดักได้ง่าย เครื่องแบบนี้จึงเรียกว่า volumetric spore sampler ประสิทธิภาพการดักสูงและแทบไม่ขึ้นกับความเร็วลม</p>
+<p>เครื่องดักแบบดูดอากาศใช้ปั๊มสุญญากาศดูดอากาศผ่านช่องรับ (orifice) ให้อนุภาคกระทบผิวเหนียวด้านใน ผิวดักของ Burkard 7-day recording sampler เป็นเทปพันรอบดรัมที่หมุนผ่านหน้าช่องรับช้า ๆ จึงหาความเข้มข้นของสปอร์ ณ เวลาต่าง ๆ ของวันได้ และเชื่อมกับสภาพอากาศ เช่น รอบรายวันหรือเหตุการณ์ฝนตก ปกตินับสปอร์บนเทปด้วยกล้องจุลทรรศน์ แต่ใช้เทคนิค DNA ตรวจและระบุชนิดสปอร์บนเทปได้ด้วย <span class="citation" data-cites="calderon2002">(<a href="references.html#ref-calderon2002" role="doc-biblioref">Calderon และคณะ 2002</a>)</span> เพราะเครื่องดูดอากาศด้วยอัตราคงที่ที่วัดได้ จึงคำนวณปริมาตรอากาศที่ผ่านเครื่องในช่วงดักได้ง่าย เครื่องแบบนี้จึงเรียกว่า volumetric spore sampler ประสิทธิภาพการดักสูงและแทบไม่ขึ้นกับความเร็วลม</p>
 <div class="no-row-height column-margin column-container"></div></section><section id="burkard-multi-vial-cyclone-sampler" class="level3 page-columns page-full" data-number="11.1.4"><h3 data-number="11.1.4" class="anchored" data-anchor-id="burkard-multi-vial-cyclone-sampler">
 <span class="header-section-number">11.1.4</span> Burkard multi-vial cyclone sampler</h3>
-<p>cyclone sampler ไม่ได้ดักสปอร์บนผิวเหนียว แต่ดูดอากาศเข้าทำมุมกับผนังของ cyclone ทำให้เกิดแรงหนีศูนย์กลาง อนุภาคที่หนาแน่นกว่าอากาศถูกเหวี่ยงเข้าผนังแล้วตกลงในหลอด microcentrifuge ขนาด 1.5 ml ด้านล่าง เก็บตัวอย่างได้ทั้งแบบแห้งและในของเหลว การเก็บสปอร์ลงหลอดโดยตรงสะดวกต่อการตรวจด้วย ELISA หรือ PCR หรือนำสปอร์ไปเลี้ยงต่อ เครื่องดูดอากาศด้วยอัตราคงที่เช่นกัน ประสิทธิภาพสูงมากสำหรับอนุภาคเล็กกว่า 1 µm และแทบไม่ขึ้นกับความเร็วลม แต่สปอร์ราบางชนิดเกาะผนังด้านในแทนที่จะตกลงหลอด ทำให้ประสิทธิภาพลดลง <span class="citation" data-cites="larson2001">(<a href="references.html#ref-larson2001" role="doc-biblioref">Larson et al. 2001</a>)</span> รุ่น multi-vial มีถาดหมุนใส่หลอดได้ 8 หลอด และตั้งโปรแกรมให้ดักแยก 8 ช่วงเวลาได้โดยไม่ต้องมีคนเฝ้า</p>
+<p>cyclone sampler ไม่ได้ดักสปอร์บนผิวเหนียว แต่ดูดอากาศเข้าทำมุมกับผนังของ cyclone ทำให้เกิดแรงหนีศูนย์กลาง อนุภาคที่หนาแน่นกว่าอากาศถูกเหวี่ยงเข้าผนังแล้วตกลงในหลอด microcentrifuge ขนาด 1.5 ml ด้านล่าง เก็บตัวอย่างได้ทั้งแบบแห้งและในของเหลว การเก็บสปอร์ลงหลอดโดยตรงสะดวกต่อการตรวจด้วย ELISA หรือ PCR หรือนำสปอร์ไปเลี้ยงต่อ เครื่องดูดอากาศด้วยอัตราคงที่เช่นกัน ประสิทธิภาพสูงมากสำหรับอนุภาคเล็กกว่า 1 µm และแทบไม่ขึ้นกับความเร็วลม แต่สปอร์ราบางชนิดเกาะผนังด้านในแทนที่จะตกลงหลอด ทำให้ประสิทธิภาพลดลง <span class="citation" data-cites="larson2001">(<a href="references.html#ref-larson2001" role="doc-biblioref">Larson และคณะ 2001</a>)</span> รุ่น multi-vial มีถาดหมุนใส่หลอดได้ 8 หลอด และตั้งโปรแกรมให้ดักแยก 8 ช่วงเวลาได้โดยไม่ต้องมีคนเฝ้า</p>
 <div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section></section><section id="sec-airborne-procedure" class="level2" data-number="11.2"><h2 data-number="11.2" class="anchored" data-anchor-id="sec-airborne-procedure">
 <span class="header-section-number">11.2</span> ขั้นตอนในห้องปฏิบัติการ</h2>
@@ -725,7 +739,7 @@ Bock, C. H., and P. J. Cotty. 2006. <span>“Methods to Sample Air Borne Propagu
 <ol type="1">
 <li>ทาซิลิโคนบาง ๆ ที่ขอบด้านหน้าของแท่งสะอาดสองแท่ง เว้นปลายที่จะเสียบเข้าแขนหมุน แล้วเสียบแท่งเข้าแขนโดยหันขอบเหนียวไปทางทิศหมุน</li>
 <li>เมื่อสิ้นสุดการดัก ใช้ปากคีบดึงแท่งออกโดยไม่แตะผิวเหนียว วางแท่งบนสไลด์โดยหงายขอบด้านหน้าขึ้น หยดน้ำ ปิด cover slip แล้วนับสปอร์ทั้งหมดบนขอบด้านหน้าของแต่ละแท่ง เพราะแท่งหันทางเดียวขณะหมุน จึงนับเฉพาะขอบด้านหน้า</li>
-<li>คำนวณปริมาตรอากาศที่ดักได้ด้วยสองวิธีใน <a href="#sec-rotorod-volume" class="quarto-xref"><span>Section 11.3.1</span></a> แล้วหาความเข้มข้นของสปอร์</li>
+<li>คำนวณปริมาตรอากาศที่ดักได้ด้วยสองวิธีใน <a href="#sec-rotorod-volume" class="quarto-xref"><span>หัวข้อ 11.3.1</span></a> แล้วหาความเข้มข้นของสปอร์</li>
 </ol></section><section id="burkard-7-day-recording-sampler" class="level3" data-number="11.2.3"><h3 data-number="11.2.3" class="anchored" data-anchor-id="burkard-7-day-recording-sampler">
 <span class="header-section-number">11.2.3</span> Burkard 7-day recording sampler</h3>
 <ol type="1">
@@ -768,7 +782,7 @@ Q_2 = 2\,\pi d\,w\,h\,n
 <span>     `m3 per min` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">Q1</span>, <span class="va">Q2</span><span class="op">)</span>,</span>
 <span>     `L per min` <span class="op">=</span> <span class="fl">1000</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">Q1</span>, <span class="va">Q2</span><span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>     <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>     <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-rotorod-volume" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rotorod-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;11.1: Air volume sampled per minute by the rotorod computed with two methods.
@@ -821,7 +835,7 @@ C = \frac{\text{total spores collected}}{Q \times t}
 <span>         <span class="fl">5</span> ,                <span class="fl">33</span> ,             <span class="fl">121</span> ,             <span class="fl">117</span> ,      <span class="fl">562</span> ,           <span class="fl">108</span> ,            <span class="fl">36</span> ,</span>
 <span>         <span class="fl">6</span> ,                <span class="fl">41</span> ,              <span class="fl">93</span> ,             <span class="fl">109</span> ,      <span class="fl">540</span> ,           <span class="fl">121</span> ,            <span class="fl">34</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">class_counts</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">class_counts</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-class-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-class-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;11.2: Spore counts recorded by each student for the three samplers.
@@ -924,7 +938,7 @@ C = \frac{\text{total spores collected}}{Q \times t}
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">student</span>, names_to <span class="op">=</span> <span class="st">"Sampler"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">Sampler</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>Mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">value</span><span class="op">)</span>, SD <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">value</span><span class="op">)</span>, `CV (%)` <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">SD</span> <span class="op">/</span> <span class="va">Mean</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-concentrations" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-concentrations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;11.3: Mean, standard deviation (SD) and coefficient of variation (CV) of estimated spore concentrations for each sampler.
@@ -981,7 +995,7 @@ C = \frac{\text{total spores collected}}{Q \times t}
 </figure>
 </div>
 </div>
-<p>ตัวเลขของสไลด์กับของเครื่องดักแบบปริมาตรเปรียบเทียบกันตรง ๆ ไม่ได้ เพราะต่างหน่วยกัน ระหว่างสไลด์ด้วยกัน สไลด์แนวตั้งและแนวเอียงที่หันเข้าหาลมดักได้มากกว่าแนวนอน เพราะในห้องที่มีพัดลม สปอร์เคลื่อนในแนวนอนเร็วกว่าความเร็วตกตามแรงโน้มถ่วงมาก การกระทบจึงสำคัญกว่าการตก ส่วนเครื่องดักแบบปริมาตรทั้งสามเครื่องควรได้ความเข้มข้นใกล้กัน ถ้าดักกระแสอากาศเดียวกันและมีประสิทธิภาพเท่ากัน ในข้อมูลสมมตินี้ Rotorod และ Burkard 7-day ได้ค่าใกล้กัน แต่ cyclone ได้ต่ำกว่าค่าเฉลี่ยของสองเครื่องนั้นราว 24% ซึ่งเข้ากับรายงานว่าสปอร์ราบางชนิดเกาะผนังด้านในของ cyclone <span class="citation" data-cites="larson2001">(<a href="references.html#ref-larson2001" role="doc-biblioref">Larson et al. 2001</a>)</span> ความต่างที่เหลืออาจมาจากการวางเครื่องที่ไม่ได้รับอากาศเดียวกันจริง และความคลาดเคลื่อนจากการนับ ซึ่งเป็นหัวข้อถัดไป</p>
+<p>ตัวเลขของสไลด์กับของเครื่องดักแบบปริมาตรเปรียบเทียบกันตรง ๆ ไม่ได้ เพราะต่างหน่วยกัน ระหว่างสไลด์ด้วยกัน สไลด์แนวตั้งและแนวเอียงที่หันเข้าหาลมดักได้มากกว่าแนวนอน เพราะในห้องที่มีพัดลม สปอร์เคลื่อนในแนวนอนเร็วกว่าความเร็วตกตามแรงโน้มถ่วงมาก การกระทบจึงสำคัญกว่าการตก ส่วนเครื่องดักแบบปริมาตรทั้งสามเครื่องควรได้ความเข้มข้นใกล้กัน ถ้าดักกระแสอากาศเดียวกันและมีประสิทธิภาพเท่ากัน ในข้อมูลสมมตินี้ Rotorod และ Burkard 7-day ได้ค่าใกล้กัน แต่ cyclone ได้ต่ำกว่าค่าเฉลี่ยของสองเครื่องนั้นราว 24% ซึ่งเข้ากับรายงานว่าสปอร์ราบางชนิดเกาะผนังด้านในของ cyclone <span class="citation" data-cites="larson2001">(<a href="references.html#ref-larson2001" role="doc-biblioref">Larson และคณะ 2001</a>)</span> ความต่างที่เหลืออาจมาจากการวางเครื่องที่ไม่ได้รับอากาศเดียวกันจริง และความคลาดเคลื่อนจากการนับ ซึ่งเป็นหัวข้อถัดไป</p>
 <div class="no-row-height column-margin column-container"></div><hr></section><section id="sec-counting-error" class="level2 page-columns page-full" data-number="11.5"><h2 data-number="11.5" class="anchored" data-anchor-id="sec-counting-error">
 <span class="header-section-number">11.5</span> ความคลาดเคลื่อนจากการนับ</h2>
 <section id="poisson-counting-error" class="level3" data-number="11.5.1"><h3 data-number="11.5.1" class="anchored" data-anchor-id="poisson-counting-error">
@@ -1021,7 +1035,7 @@ CV(X) = \frac{\sqrt{X}}{X} = \frac{1}{\sqrt{X}}
 <span>      <span class="st">"95% CI lower"</span>,</span>
 <span>      <span class="st">"95% CI upper"</span></span>
 <span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-poisson-ci" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-poisson-ci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;11.4: Estimated spore concentrations with exact Poisson 95% confidence intervals for the three samplers.
@@ -1087,7 +1101,7 @@ CV(X) = \frac{\sqrt{X}}{X} = \frac{1}{\sqrt{X}}
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">X</span>, <span class="fl">100</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">20</span><span class="op">)</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, colour <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Number of spores counted"</span>, y <span class="op">=</span> <span class="st">"CV of the count (%)"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Number of spores counted"</span>, y <span class="op">=</span> <span class="st">"CV of the count (%)"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-counts-needed" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-counts-needed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1102,7 +1116,7 @@ CV(X) = \frac{\sqrt{X}}{X} = \frac{1}{\sqrt{X}}
 <p>ถ้าต้องการ CV ไม่เกิน 10% ต้องนับอย่างน้อย 100 สปอร์ ถ้าสปอร์บนเทปน้อย ให้นับแถบที่กว้างขึ้นหรือนับหลายแนวต่อชั่วโมงแทนการนับแนวเดียวแล้วคูณ</p>
 </section><section id="ตรวจวาการนบซำเปน-poisson-หรอไม" class="level3" data-number="11.5.3"><h3 data-number="11.5.3" class="anchored" data-anchor-id="ตรวจวาการนบซำเปน-poisson-หรอไม">
 <span class="header-section-number">11.5.3</span> ตรวจว่าการนับซ้ำเป็น Poisson หรือไม่</h3>
-<p>ถ้านักศึกษาหลายคนนับจากตัวอย่างเดียวกันซ้ำ ๆ (เช่น หยด 25 µl จากหลอด cyclone เดียวกัน) ความแปรปรวนระหว่างคนควรใกล้ค่าเฉลี่ยถ้าความผันแปรมาจากการสุ่มของ Poisson เท่านั้น ใช้ index of dispersion และ chi-square test แบบเดียวกับใน <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>Chapter 4</span></a> ได้ ถ้าความแปรปรวนสูงกว่าค่าเฉลี่ยชัดเจน แปลว่ามีแหล่งความผันแปรอื่น เช่น สปอร์จับกลุ่มกัน เขย่าหลอดไม่ทั่ว หรือผู้นับแต่ละคนนับได้ไม่เท่ากัน</p>
+<p>ถ้านักศึกษาหลายคนนับจากตัวอย่างเดียวกันซ้ำ ๆ (เช่น หยด 25 µl จากหลอด cyclone เดียวกัน) ความแปรปรวนระหว่างคนควรใกล้ค่าเฉลี่ยถ้าความผันแปรมาจากการสุ่มของ Poisson เท่านั้น ใช้ index of dispersion และ chi-square test แบบเดียวกับใน <a href="04-analysis-of-spatial-pattern.html" class="quarto-xref"><span>บทที่ 4</span></a> ได้ ถ้าความแปรปรวนสูงกว่าค่าเฉลี่ยชัดเจน แปลว่ามีแหล่งความผันแปรอื่น เช่น สปอร์จับกลุ่มกัน เขย่าหลอดไม่ทั่ว หรือผู้นับแต่ละคนนับได้ไม่เท่ากัน</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">disp_test</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">D</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
@@ -1127,7 +1141,7 @@ CV(X) = \frac{\sqrt{X}}{X} = \frac{1}{\sqrt{X}}
 <span>      <span class="st">"Index of dispersion D"</span>,</span>
 <span>      <span class="st">"p-value (D &gt; 1)"</span></span>
 <span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-dispersion-test" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dispersion-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;11.5: Index of dispersion and chi-square test of the counts for each sampler against the Poisson distribution.
@@ -1177,7 +1191,7 @@ CV(X) = \frac{\sqrt{X}}{X} = \frac{1}{\sqrt{X}}
 </figure>
 </div>
 </div>
-<p>สำหรับข้อมูลสมมตินี้ ไม่มีเครื่องใดที่ความแปรปรวนระหว่างผู้นับสูงกว่าที่ Poisson คาดไว้อย่างมีนัยสำคัญ ความต่างระหว่างนักศึกษาจึงอธิบายได้ด้วยความคลาดเคลื่อนจากการนับอย่างเดียว ข้อนี้ช่วยตอบคำถามว่าความต่างระหว่างเครื่องดักใน <a href="#sec-counts-to-concentration" class="quarto-xref"><span>Section 11.4</span></a> ใหญ่กว่าความคลาดเคลื่อนจากการนับหรือไม่</p>
+<p>สำหรับข้อมูลสมมตินี้ ไม่มีเครื่องใดที่ความแปรปรวนระหว่างผู้นับสูงกว่าที่ Poisson คาดไว้อย่างมีนัยสำคัญ ความต่างระหว่างนักศึกษาจึงอธิบายได้ด้วยความคลาดเคลื่อนจากการนับอย่างเดียว ข้อนี้ช่วยตอบคำถามว่าความต่างระหว่างเครื่องดักใน <a href="#sec-counts-to-concentration" class="quarto-xref"><span>หัวข้อ 11.4</span></a> ใหญ่กว่าความคลาดเคลื่อนจากการนับหรือไม่</p>
 <hr></section></section><section id="sec-ch11-exercises" class="level2" data-number="11.6"><h2 data-number="11.6" class="anchored" data-anchor-id="sec-ch11-exercises">
 <span class="header-section-number">11.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -1194,17 +1208,17 @@ CV(X) = \frac{\sqrt{X}}{X} = \frac{1}{\sqrt{X}}
 <li>
 <strong>วางแผนการนับ:</strong> ถ้าความเข้มข้นจริงราว 50 สปอร์/m³ และดัก 2 ชั่วโมงด้วย Burkard 7-day ที่ 10 L/min ต้องนับเทปกี่แนวขวางกว้าง 0.1 mm ต่อชั่วโมง จึงจะได้ CV ของการนับไม่เกิน 20% (สมมติว่าแนวขวาง 0.1 mm หนึ่งแนวแทน 1/20 ของการดักหนึ่งชั่วโมง)</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="campbell1990">Campbell and Madden (<a href="references.html#ref-campbell1990" role="doc-biblioref">1990</a>)</span> อธิบายหลักการดักสปอร์และประสิทธิภาพของเครื่องแบบต่าง ๆ <span class="citation" data-cites="aylor1993">Aylor (<a href="references.html#ref-aylor1993" role="doc-biblioref">1993</a>)</span> เปรียบเทียบประสิทธิภาพของ Rotorod กับ Burkard สำหรับ ascospore ของ <em>Venturia inaequalis</em> <span class="citation" data-cites="larson2001">Larson et al. (<a href="references.html#ref-larson2001" role="doc-biblioref">2001</a>)</span> ประเมินประสิทธิภาพของ cyclone sampler ส่วน <span class="citation" data-cites="calderon2002">Calderon et al. (<a href="references.html#ref-calderon2002" role="doc-biblioref">2002</a>)</span> เป็นตัวอย่างการตรวจเชื้อในอากาศด้วย PCR</p>
+<p><span class="citation" data-cites="campbell1990">Campbell และ Madden (<a href="references.html#ref-campbell1990" role="doc-biblioref">1990</a>)</span> อธิบายหลักการดักสปอร์และประสิทธิภาพของเครื่องแบบต่าง ๆ <span class="citation" data-cites="aylor1993">Aylor (<a href="references.html#ref-aylor1993" role="doc-biblioref">1993</a>)</span> เปรียบเทียบประสิทธิภาพของ Rotorod กับ Burkard สำหรับ ascospore ของ <em>Venturia inaequalis</em> <span class="citation" data-cites="larson2001">Larson และคณะ (<a href="references.html#ref-larson2001" role="doc-biblioref">2001</a>)</span> ประเมินประสิทธิภาพของ cyclone sampler ส่วน <span class="citation" data-cites="calderon2002">Calderon และคณะ (<a href="references.html#ref-calderon2002" role="doc-biblioref">2002</a>)</span> เป็นตัวอย่างการตรวจเชื้อในอากาศด้วย PCR</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-campbell1990" class="csl-entry" role="listitem">
-Campbell, C. Lee, and Laurence V. Madden. 1990. <em>Introduction to Plant Disease Epidemiology</em>. John Wiley &amp; Sons.
+Campbell, C. Lee, และ Laurence V. Madden. 1990. <em>Introduction to Plant Disease Epidemiology</em>. John Wiley &amp; Sons.
 </div><div id="ref-aylor1993" class="csl-entry" role="listitem">
-Aylor, Donald E. 1993. <span>“Relative Collection Efficiency of <span>Rotorod</span> and <span>Burkard</span> Spore Samplers for Airborne <em>Venturia <span class="nocase">inaequalis</span></em> Ascospores.”</span> <em>Phytopathology</em> 83: 1116–19. <a href="https://doi.org/10.1094/Phyto-83-1116">https://doi.org/10.1094/Phyto-83-1116</a>.
+Aylor, Donald E. 1993. <span>“Relative Collection Efficiency of <span>Rotorod</span> and <span>Burkard</span> Spore Samplers for Airborne <em>Venturia <span>inaequalis</span></em> Ascospores”</span>. <em>Phytopathology</em> 83: 1116–19. <a href="https://doi.org/10.1094/Phyto-83-1116">https://doi.org/10.1094/Phyto-83-1116</a>.
 </div><div id="ref-larson2001" class="csl-entry" role="listitem">
-Larson, Carrie, Leonard J. Francl, and Timothy Friesen. 2001. <span>“Evaluation of the <span>Burkard</span> Cyclonic Spore Sampler for Collection Efficiency of Ascospores.”</span> <em>Plant Disease</em> 85 (12): 1249–52. <a href="https://doi.org/10.1094/PDIS.2001.85.12.1249">https://doi.org/10.1094/PDIS.2001.85.12.1249</a>.
+Larson, Carrie, Leonard J. Francl, และ Timothy Friesen. 2001. <span>“Evaluation of the <span>Burkard</span> Cyclonic Spore Sampler for Collection Efficiency of Ascospores”</span>. <em>Plant Disease</em> 85 (12): 1249–52. <a href="https://doi.org/10.1094/PDIS.2001.85.12.1249">https://doi.org/10.1094/PDIS.2001.85.12.1249</a>.
 </div><div id="ref-calderon2002" class="csl-entry" role="listitem">
-Calderon, C., E. Ward, J. Freeman, S. J. Foster, and H. A. McCartney. 2002. <span>“Detection of Airborne Inoculum of <em>Leptosphaeria <span class="nocase">maculans</span></em> and <em>Pyrenopeziza <span class="nocase">brassicae</span></em> in Oilseed Rape Crops by Polymerase Chain Reaction (<span>PCR</span>) Assays.”</span> <em>Plant Pathology</em> 51 (3): 303–10. <a href="https://doi.org/10.1046/j.1365-3059.2002.00721.x">https://doi.org/10.1046/j.1365-3059.2002.00721.x</a>.
+Calderon, C., E. Ward, J. Freeman, S. J. Foster, และ H. A. McCartney. 2002. <span>“Detection of Airborne Inoculum of <em>Leptosphaeria <span>maculans</span></em> and <em>Pyrenopeziza <span>brassicae</span></em> in Oilseed Rape Crops by Polymerase Chain Reaction (<span>PCR</span>) Assays”</span>. <em>Plant Pathology</em> 51 (3): 303–10. <a href="https://doi.org/10.1046/j.1365-3059.2002.00721.x">https://doi.org/10.1046/j.1365-3059.2002.00721.x</a>.
 </div></div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1216,7 +1230,7 @@ Calderon, C., E. Ward, J. Freeman, S. J. Foster, and H. A. McCartney. 2002. <spa
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1249,7 +1263,7 @@ Calderon, C., E. Ward, J. Freeman, S. J. Foster, and H. A. McCartney. 2002. <spa
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1279,12 +1293,12 @@ Calderon, C., E. Ward, J. Freeman, S. J. Foster, and H. A. McCartney. 2002. <spa
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1327,7 +1341,7 @@ Calderon, C., E. Ward, J. Freeman, S. J. Foster, and H. A. McCartney. 2002. <spa
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1746,7 +1760,7 @@ Calderon, C., E. Ward, J. Freeman, S. J. Foster, and H. A. McCartney. 2002. <spa
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/11-airborne-pathogens.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/11-airborne-pathogens.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

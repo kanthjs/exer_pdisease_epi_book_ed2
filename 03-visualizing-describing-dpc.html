@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./04-analysis-of-spatial-pattern.html" rel="next">
 <link href="./02-models-of-disease-progress.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="3&nbsp; Visualizing, Describing, and Modeling Disease Progress Curves – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="3&nbsp; Visualizing, Describing, and Modeling Disease Progress Curves – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-visualizing-describing-dpc.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualizing, Describing, and Modeling Disease Progress Curves</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -624,7 +638,7 @@ window.Quarto = {
 </li>
   <li><a href="#sec-multi-fit" id="toc-sec-multi-fit" class="nav-link" data-scroll-target="#sec-multi-fit"><span class="header-section-number">3.6</span> การปรับโมเดลหลายเส้นด้วย <code>epifitter::fit_multi</code></a></li>
   <li><a href="#sec-ch3-exercises" id="toc-sec-ch3-exercises" class="nav-link" data-scroll-target="#sec-ch3-exercises"><span class="header-section-number">3.7</span> แบบฝึกหัดท้ายบท</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/03-visualizing-describing-dpc.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/03-visualizing-describing-dpc.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -644,7 +658,7 @@ window.Quarto = {
 
 </header><!-- เรียบเรียงจากหัวข้อของ Chapter 3: Visualizing, Describing, and Modeling Disease Progress Curves, Exercises in Plant Disease Epidemiology 2nd ed. (APS)
      เน้นการวิเคราะห์เส้นการพัฒนาของโรคหลายเส้นพร้อมกัน การคำนวณ AUDPC / AUDPS และการใช้ epifitter --><section id="การเตรยมตว" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="การเตรยมตว">การเตรียมตัว</h2>
-<p>แบบฝึกหัดนี้ต่อยอดจาก <a href="02-models-of-disease-progress.html" class="quarto-xref"><span>Chapter 2</span></a> โดยมุ่งเน้นการจัดการข้อมูลการระบาดจากการทดลองจริงที่มีหลายแปลง หลายกรรมวิธี และการสรุปการระบาดตลอดฤดูปลูก ต้องติดตั้งแพ็กเกจ <code>tidyverse</code> และ <code>epifitter</code> ใน R ก่อนเริ่ม</p>
+<p>แบบฝึกหัดนี้ต่อยอดจาก <a href="02-models-of-disease-progress.html" class="quarto-xref"><span>บทที่ 2</span></a> โดยมุ่งเน้นการจัดการข้อมูลการระบาดจากการทดลองจริงที่มีหลายแปลง หลายกรรมวิธี และการสรุปการระบาดตลอดฤดูปลูก ต้องติดตั้งแพ็กเกจ <code>tidyverse</code> และ <code>epifitter</code> ใน R ก่อนเริ่ม</p>
 </section><section id="บทนำ" class="level2" data-number="3.1"><h2 data-number="3.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">3.1</span> บทนำ</h2>
 <p>การทดลองทางโรคพืช เช่นการประเมิน resistance ของพันธุ์ข้าวต่อโรคไหม้ (rice blast) หรือการทดสอบประสิทธิภาพของสารป้องกันกำจัดเชื้อราต่อโรคกาบใบแห้ง (sheath blight) นักวิจัยมักบันทึกระดับโรคซ้ำหลายช่วงเวลาจากหลายแปลงย่อย (plots) และหลายการทำซ้ำ (replications)</p>
@@ -662,7 +676,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/AlvesKS/epifitter">epifitter</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section><section id="ชดขอมลตวอยาง-การทดลองโรคราแปง" class="level2" data-number="3.2"><h2 data-number="3.2" class="anchored" data-anchor-id="ชดขอมลตวอยาง-การทดลองโรคราแปง">
 <span class="header-section-number">3.2</span> ชุดข้อมูลตัวอย่าง: การทดลองโรคราแป้ง</h2>
@@ -673,7 +687,7 @@ window.Quarto = {
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="va">irrigation_type</span>, <span class="va">moisture</span>, <span class="va">block</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">irrigation_type</span>, <span class="va">moisture</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">moisture</span>, values_from <span class="op">=</span> <span class="va">n</span>, values_fill <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-pm-design" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pm-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;3.1: Number of blocks per irrigation type and moisture level in PowderyMildew
@@ -720,7 +734,7 @@ window.Quarto = {
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"PowderyMildew"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">PowderyMildew</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">PowderyMildew</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  irrigation_type      moisture block time   sev
 1            Drip High moisture     1    0 0.011
@@ -747,7 +761,7 @@ window.Quarto = {
 <span>    y <span class="op">=</span> <span class="st">"Disease severity (%)"</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Irrigation"</span>,</span>
 <span>    linetype <span class="op">=</span> <span class="st">"Moisture"</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-pm-all-curves" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-pm-all-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -782,7 +796,7 @@ window.Quarto = {
 <span>    y <span class="op">=</span> <span class="st">"Mean disease severity (%)"</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Irrigation"</span>,</span>
 <span>    linetype <span class="op">=</span> <span class="st">"Moisture"</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-pm-mean-curves" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-pm-mean-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -824,9 +838,9 @@ window.Quarto = {
 <p>sAUDPC มีหน่วยเดียวกับระดับโรค (เช่น %) และตีความได้ว่าเป็นระดับโรคเฉลี่ยตลอดช่วงที่ประเมิน</p>
 </section><section id="area-under-the-disease-progress-stairs-audps" class="level3 page-columns page-full" data-number="3.4.2"><h3 data-number="3.4.2" class="anchored" data-anchor-id="area-under-the-disease-progress-stairs-audps">
 <span class="header-section-number">3.4.2</span> Area Under the Disease Progress Stairs (AUDPS)</h3>
-<p><span class="citation" data-cites="simko2012audps">Simko and Piepho (<a href="references.html#ref-simko2012audps" role="doc-biblioref">2012</a>)</span> ชี้จุดอ่อนของ AUDPC ว่า ในกฎสี่เหลี่ยมคางหมู จุดประเมินครั้งแรกและครั้งสุดท้ายถูกใช้เพียงครั้งเดียว (ครึ่งหนึ่งของคางหมูหนึ่งรูป) ขณะที่จุดตรงกลางถูกใช้สองครั้ง จุดปลายทั้งสองจึงมีน้ำหนักเพียงครึ่งเดียวของจุดอื่น ผลคือถ้าสองกรรมวิธีต่างกันมากในวันประเมินแรกหรือวันสุดท้าย AUDPC จะสะท้อนความต่างนั้นน้อยเกินไป และถ้าข้อมูลบางแปลงขาดวันประเมินปลาย ค่าที่ได้จะลดลงมากผิดปกติ</p>
+<p><span class="citation" data-cites="simko2012audps">Simko และ Piepho (<a href="references.html#ref-simko2012audps" role="doc-biblioref">2012</a>)</span> ชี้จุดอ่อนของ AUDPC ว่า ในกฎสี่เหลี่ยมคางหมู จุดประเมินครั้งแรกและครั้งสุดท้ายถูกใช้เพียงครั้งเดียว (ครึ่งหนึ่งของคางหมูหนึ่งรูป) ขณะที่จุดตรงกลางถูกใช้สองครั้ง จุดปลายทั้งสองจึงมีน้ำหนักเพียงครึ่งเดียวของจุดอื่น ผลคือถ้าสองกรรมวิธีต่างกันมากในวันประเมินแรกหรือวันสุดท้าย AUDPC จะสะท้อนความต่างนั้นน้อยเกินไป และถ้าข้อมูลบางแปลงขาดวันประเมินปลาย ค่าที่ได้จะลดลงมากผิดปกติ</p>
 <div class="no-row-height column-margin column-container"><div id="ref-simko2012audps" class="csl-entry" role="listitem">
-Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Progress Stairs: Calculation, Advantage, and Application.”</span> <em>Phytopathology</em> 102 (4): 381–89. <a href="https://doi.org/10.1094/PHYTO-07-11-0216">https://doi.org/10.1094/PHYTO-07-11-0216</a>.
+Simko, Ivan, และ Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Progress Stairs: Calculation, Advantage, and Application”</span>. <em>Phytopathology</em> 102 (4): 381–89. <a href="https://doi.org/10.1094/PHYTO-07-11-0216">https://doi.org/10.1094/PHYTO-07-11-0216</a>.
 </div></div><p><strong>AUDPS</strong> แก้โดยมองแต่ละจุดเป็นขั้นบันไดที่กว้างเท่ากับช่วงเวลาประเมินเฉลี่ย <span class="math inline">\((t_n - t_1)/(n - 1)\)</span> ทุกจุดจึงมีน้ำหนักเท่ากัน ผลลัพธ์คือ AUDPC บวกด้วยครึ่งหนึ่งของขั้นบันไดของจุดแรกและจุดสุดท้าย:</p>
 <p><span id="eq-audps"><span class="math display">\[
 \text{AUDPS} = \text{AUDPC} + \left[ \frac{y_1 + y_n}{2} \right] \left( \frac{t_n - t_1}{n - 1} \right)
@@ -845,7 +859,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
-<span><span class="va">pm_indices</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">pm_indices</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 24 × 6
    irrigation_type moisture          block audpc raudpc audps
@@ -872,7 +886,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span>    x <span class="op">=</span> <span class="st">"Irrigation type"</span>,</span>
 <span>    y <span class="op">=</span> <span class="st">"AUDPC (proportion x days)"</span>,</span>
 <span>    fill <span class="op">=</span> <span class="st">"Moisture"</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-pm-audpc-box" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-pm-audpc-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -889,10 +903,10 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <p>ก่อนนำ <span class="math inline">\(y_0\)</span> และ <span class="math inline">\(r\)</span> ไปเปรียบเทียบระหว่างกรรมวิธี ต้องแน่ใจก่อนว่าโมเดลที่เลือกบรรยายรูปร่างของเส้นการพัฒนาของโรคได้จริง ถ้าเลือกผิด ค่า <span class="math inline">\(r\)</span> จะไม่มีความหมายทางชีววิทยา ไม่ว่า <span class="math inline">\(R^2\)</span> จะสูงเพียงใด</p>
 <section id="ตองประเมนโรคอยางนอย-5-ครง" class="level3" data-number="3.5.1"><h3 data-number="3.5.1" class="anchored" data-anchor-id="ตองประเมนโรคอยางนอย-5-ครง">
 <span class="header-section-number">3.5.1</span> ต้องประเมินโรคอย่างน้อย 5 ครั้ง</h3>
-<p>การประเมินโรคต้องมีอย่างน้อย 5 ครั้งที่ระดับโรคอยู่ระหว่าง 0 ถึง 100% (ไม่นับครั้งที่ยังไม่พบโรคหรือโรคเต็มแล้ว) จึงจะเห็นรูปร่างของเส้นโค้งพอจะเลือกโมเดลได้ ถ้ามีเพียง 3 จุด เส้นตรงจะฟิตเข้ากับจุดข้อมูลได้เกือบพอดีในทุกสเกลที่แปลงรูป จุดที่ <span class="math inline">\(y = 0\)</span> หรือ <span class="math inline">\(y = 1\)</span> ใช้ไม่ได้ในสเกลแปลงรูปส่วนใหญ่ (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>Section 2.5</span></a>) ข้อนี้จึงควรคิดตั้งแต่ตอนวางแผนว่าจะประเมินโรคบ่อยเพียงใด</p>
+<p>การประเมินโรคต้องมีอย่างน้อย 5 ครั้งที่ระดับโรคอยู่ระหว่าง 0 ถึง 100% (ไม่นับครั้งที่ยังไม่พบโรคหรือโรคเต็มแล้ว) จึงจะเห็นรูปร่างของเส้นโค้งพอจะเลือกโมเดลได้ ถ้ามีเพียง 3 จุด เส้นตรงจะฟิตเข้ากับจุดข้อมูลได้เกือบพอดีในทุกสเกลที่แปลงรูป จุดที่ <span class="math inline">\(y = 0\)</span> หรือ <span class="math inline">\(y = 1\)</span> ใช้ไม่ได้ในสเกลแปลงรูปส่วนใหญ่ (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>หัวข้อ 2.5</span></a>) ข้อนี้จึงควรคิดตั้งแต่ตอนวางแผนว่าจะประเมินโรคบ่อยเพียงใด</p>
 </section><section id="linear-model-เปนจดเรมตน" class="level3" data-number="3.5.2"><h3 data-number="3.5.2" class="anchored" data-anchor-id="linear-model-เปนจดเรมตน">
 <span class="header-section-number">3.5.2</span> linear model เป็นจุดเริ่มต้น</h3>
-<p>นอกจากโมเดลสี่แบบใน <a href="02-models-of-disease-progress.html" class="quarto-xref"><span>Chapter 2</span></a> ควรลอง linear model <span class="math inline">\(y = y_0 + r t\)</span> ด้วย ซึ่งสมมติว่าโรคเพิ่มขึ้นในอัตราคงที่ (<span class="math inline">\(dy/dt = r\)</span>) ไม่ขึ้นกับ disease intensity หรือเนื้อเยื่อที่เหลือ เป็นโมเดลที่ง่ายที่สุด ถ้าโมเดลที่ซับซ้อนกว่าอธิบายข้อมูลได้ไม่ดีกว่า linear model ก็ไม่มีเหตุผลจะใช้</p>
+<p>นอกจากโมเดลสี่แบบใน <a href="02-models-of-disease-progress.html" class="quarto-xref"><span>บทที่ 2</span></a> ควรลอง linear model <span class="math inline">\(y = y_0 + r t\)</span> ด้วย ซึ่งสมมติว่าโรคเพิ่มขึ้นในอัตราคงที่ (<span class="math inline">\(dy/dt = r\)</span>) ไม่ขึ้นกับ disease intensity หรือเนื้อเยื่อที่เหลือ เป็นโมเดลที่ง่ายที่สุด ถ้าโมเดลที่ซับซ้อนกว่าอธิบายข้อมูลได้ไม่ดีกว่า linear model ก็ไม่มีเหตุผลจะใช้</p>
 </section><section id="สญกรณ-y_0-และ-r" class="level3" data-number="3.5.3"><h3 data-number="3.5.3" class="anchored" data-anchor-id="สญกรณ-y_0-และ-r">
 <span class="header-section-number">3.5.3</span> สัญกรณ์ <span class="math inline">\(y_0^*\)</span> และ <span class="math inline">\(r^*\)</span>
 </h3>
@@ -901,7 +915,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span class="header-section-number">3.5.4</span> ดู residual ไม่ใช่ดูแค่ <span class="math inline">\(R^2\)</span>
 </h3>
 <p>residual คือผลต่างระหว่างค่าสังเกตกับค่าที่โมเดลทำนาย (<span class="math inline">\(y - \hat{y}\)</span>) ถ้าโมเดลเหมาะสม residual ควรกระจายแบบสุ่มรอบศูนย์ตลอดช่วงเวลา ถ้า residual เรียงเป็นรูปแบบ เช่น เป็นบวกช่วงต้น ลบช่วงกลาง แล้วบวกอีกช่วงปลาย (รูปตัว U) หรือกลับกัน แปลว่าโมเดลมีรูปร่างไม่ตรงกับข้อมูลอย่างเป็นระบบ แม้ <span class="math inline">\(R^2\)</span> จะสูงก็ตาม</p>
-<p>ตัวอย่างข้างล่างใช้แปลง Drip, High moisture, block 1 ชุดเดียวกับ <a href="02-models-of-disease-progress.html#sec-fitting-example" class="quarto-xref"><span>Section 2.6</span></a> ปรับทั้งห้าโมเดล แล้วพล็อต residual บนสเกลเดิมเทียบกับเวลา (<a href="#fig-residuals" class="quarto-xref">รูปที่&nbsp;<span>3.4</span></a>)</p>
+<p>ตัวอย่างข้างล่างใช้แปลง Drip, High moisture, block 1 ชุดเดียวกับ <a href="02-models-of-disease-progress.html#sec-fitting-example" class="quarto-xref"><span>หัวข้อ 2.6</span></a> ปรับทั้งห้าโมเดล แล้วพล็อต residual บนสเกลเดิมเทียบกับเวลา (<a href="#fig-residuals" class="quarto-xref">รูปที่&nbsp;<span>3.4</span></a>)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pm_one</span> <span class="op">&lt;-</span> <span class="va">PowderyMildew</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">irrigation_type</span> <span class="op">==</span> <span class="st">"Drip"</span>, <span class="va">moisture</span> <span class="op">==</span> <span class="st">"High moisture"</span>, <span class="va">block</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
@@ -917,7 +931,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">pm_one</span><span class="op">$</span><span class="va">time</span>, model <span class="op">=</span> <span class="st">"Linear"</span>, residual <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">fit_linear</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">model</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Linear"</span>, <span class="st">"Exponential"</span>, <span class="st">"Monomolecular"</span>,</span>
-<span>                                          <span class="st">"Logistic"</span>, <span class="st">"Gompertz"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>                                          <span class="st">"Logistic"</span>, <span class="st">"Gompertz"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">res_all</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">residual</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -925,7 +939,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">model</span>, nrow <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (days)"</span>, y <span class="op">=</span> <span class="st">"Residual"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (days)"</span>, y <span class="op">=</span> <span class="st">"Residual"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-residuals" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-residuals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -950,7 +964,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span>    by <span class="op">=</span> <span class="st">"model"</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="va">RMSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-model-compare" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;3.2: Fit statistics for the five models. R² for the four population models is computed on each model’s linearized scale, so it is not directly comparable across models; RMSE is on the original scale for all five.
@@ -997,7 +1011,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 </div>
 <p>อ่าน <a href="#fig-residuals" class="quarto-xref">รูปที่&nbsp;<span>3.4</span></a> ควบคู่กับ <a href="#tbl-model-compare" class="quarto-xref">ตารางที่&nbsp;<span>3.2</span></a> ทุกครั้ง โมเดลที่ residual กระจายแบบสุ่มและ RMSE ต่ำคือตัวเลือกที่ดี ในข้อมูลชุดนี้ exponential และ logistic model มี residual เป็นรูปแบบชัดเจน คือบวกช่วงกลางการระบาดและติดลบที่ปลาย โดยเฉพาะ exponential model ที่ทำนายสูงเกินจริงมากในสองวันประเมินสุดท้าย เพราะเพิ่มขึ้นได้ไม่มีขีดจำกัด ส่วน Gompertz model และ linear model มี residual กระจายรอบศูนย์และ RMSE ต่ำสุดใกล้กัน</p>
 <p>ผลที่ linear model ทำได้ดีไม่ได้แปลว่าโรคราแป้งเพิ่มแบบเส้นตรงโดยธรรมชาติ ข้อมูลชุดนี้เริ่มที่ราว 1% และจบที่ราว 43% จึงครอบคลุมเฉพาะช่วงกลางของเส้นรูปตัว S ซึ่งค่อนข้างตรง ถ้าใช้ linear model ทำนายต่อไปข้างหน้า ระดับโรคจะเกิน 100% ในที่สุด ซึ่งเป็นไปไม่ได้ การเลือกโมเดลจึงต้องดูทั้งสถิติ รูปแบบของ residual และความสมเหตุสมผลทางชีววิทยาไปพร้อมกัน ในกรณีนี้ Gompertz model เป็นตัวเลือกที่ดีกว่า เพราะฟิตได้ดีพอ ๆ กันและยังมีขีดจำกัดบน</p>
-<p>เมื่อจุดข้อมูลมีน้อย การดูด้วยตาอาจตัดสินยาก เราทดสอบได้ว่าเครื่องหมายของ residual (บวกหรือลบ) เรียงต่อกันเป็นกลุ่มมากกว่าที่ควรเป็นโดยบังเอิญหรือไม่ ด้วย ordinary runs test ซึ่งจะพบอีกครั้งใน <a href="04-analysis-of-spatial-pattern.html#sec-runs-test" class="quarto-xref"><span>Section 4.3</span></a></p>
+<p>เมื่อจุดข้อมูลมีน้อย การดูด้วยตาอาจตัดสินยาก เราทดสอบได้ว่าเครื่องหมายของ residual (บวกหรือลบ) เรียงต่อกันเป็นกลุ่มมากกว่าที่ควรเป็นโดยบังเอิญหรือไม่ ด้วย ordinary runs test ซึ่งจะพบอีกครั้งใน <a href="04-analysis-of-spatial-pattern.html#sec-runs-test" class="quarto-xref"><span>หัวข้อ 4.3</span></a></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">res_all</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1006,7 +1020,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span>    n_negative <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">residual</span> <span class="op">&lt;</span> <span class="fl">0</span><span class="op">)</span>,</span>
 <span>    runs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diff.html">diff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sign.html">sign</a></span><span class="op">(</span><span class="va">residual</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">time</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span> <span class="op">!=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1</span>,</span>
 <span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 4
   model         n_positive n_negative  runs
@@ -1036,7 +1050,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span><span class="co"># parameter table for the Logistic and Gompertz models</span></span>
 <span><span class="va">multi_fit</span><span class="op">$</span><span class="va">Parameters</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">model</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Logistic"</span>, <span class="st">"Gompertz"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">irrigation_type</span>, <span class="va">moisture</span>, <span class="va">model</span>, <span class="va">y0</span>, <span class="va">r</span>, <span class="va">CCC</span>, <span class="va">RSE</span>, <span class="va">best_model</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">irrigation_type</span>, <span class="va">moisture</span>, <span class="va">model</span>, <span class="va">y0</span>, <span class="va">r</span>, <span class="va">CCC</span>, <span class="va">RSE</span>, <span class="va">best_model</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   irrigation_type          moisture    model          y0          r       CCC
 1             Drip     High moisture Gompertz 0.027915072 0.02452764 0.9816081
@@ -1106,7 +1120,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <span>    y <span class="op">=</span> <span class="st">"Disease severity (%)"</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Irrigation"</span>,</span>
 <span>    linetype <span class="op">=</span> <span class="st">"Moisture"</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-multi-fit-curves" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-multi-fit-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1156,7 +1170,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
 <li>
 <strong>อ่านค่าบนสเกลแปลงรูป:</strong> ถ้า <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> ให้ intercept ของ logistic model บนสเกลแปลงรูป <span class="math inline">\(y_0^* = -3.6\)</span> และของ Gompertz model <span class="math inline">\(y_0^* = -1.34\)</span> จงแปลงกลับเป็น <span class="math inline">\(y_0\)</span> ของแต่ละโมเดล แล้วอธิบายว่าทำไมสองค่าจึงไม่เท่ากัน ทั้งที่มาจากข้อมูลชุดเดียวกัน</li>
 <li>
-<strong>รูปแบบของ residual:</strong> ทำตาม <a href="#sec-model-selection" class="quarto-xref"><span>Section 3.5</span></a> กับแปลง Overhead, High moisture, block 1
+<strong>รูปแบบของ residual:</strong> ทำตาม <a href="#sec-model-selection" class="quarto-xref"><span>หัวข้อ 3.5</span></a> กับแปลง Overhead, High moisture, block 1
 <ul>
 <li>โมเดลใดที่ residual กระจายแบบสุ่ม (ไม่เป็นรูปแบบ) และมี RMSE ต่ำที่สุด</li>
 <li>ผลต่างจากแปลง Drip หรือไม่ และสะท้อนอะไรเกี่ยวกับรูปร่างของการระบาดในสองระบบการให้น้ำ</li>
@@ -1184,7 +1198,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1217,7 +1231,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1247,12 +1261,12 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1295,7 +1309,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1714,7 +1728,7 @@ Simko, Ivan, and Hans-Peter Piepho. 2012. <span>“The Area Under the Disease Pr
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/03-visualizing-describing-dpc.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/03-visualizing-describing-dpc.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

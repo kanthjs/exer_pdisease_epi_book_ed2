@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -88,6 +88,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./23-pathogen-induced-mortality.html" rel="next">
 <link href="./21-gene-deployment-evolution.html" rel="prev">
+<link href="./figures/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -100,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-944244b9106b4832c5a2864b9eb93e2a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-497def1150c7998d62282c61168e0526.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-107f680bfa2a243214482ca4dc8d9780.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44c3260889132546f9ad10666306d739.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,17 +117,17 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
+    "search-no-results-text": "ไม่พบผลลัพธ์",
+    "search-matching-documents-text": "หน้าที่พบ",
     "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-hide-matches-text": "ซ่อนผลลัพธ์เพิ่มเติม",
+    "search-more-match-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-more-matches-text": "ผลลัพธ์เพิ่มเติมในหน้านี้",
+    "search-clear-button-title": "ล้าง",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "ยกเลิก",
+    "search-submit-button-title": "ค้นหา",
+    "search-label": "ค้นหา"
   }
 }</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
@@ -154,8 +155,21 @@ window.Quarto = {
   typesetMath
 };
 </script>
+<meta property="og:title" content="21&nbsp; Disease Influence on the Growth and Structure of Natural Plant Populations – Exercise in Plant Disease Epidemiology">
+<meta property="og:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta property="og:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta property="og:site_name" content="Exercise in Plant Disease Epidemiology">
+<meta property="og:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image:height" content="869">
+<meta property="og:image:width" content="700">
+<meta name="twitter:title" content="21&nbsp; Disease Influence on the Growth and Structure of Natural Plant Populations – Exercise in Plant Disease Epidemiology">
+<meta name="twitter:description" content="ตำราแบบฝึกหัดระบาดวิทยาโรคพืชภาษาไทยที่เน้นโรคข้าว และลงมือวิเคราะห์ด้วย R ทุกขั้นตอน">
+<meta name="twitter:image" content="https://kanthjs.github.io/exer_pdisease_epi_book_ed2/figures/cover-web.jpg">
+<meta name="twitter:image:alt" content="Book cover: green, orange and purple jigsaw pattern above the title, with a rice plant and pathogen emblem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">ข้ามไปเนื้อหาหลัก</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -329,13 +343,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="เปิด/ปิดสารบัญ" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./22-natural-plant-populations.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Disease Influence on the Growth and Structure of Natural Plant Populations</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="ค้นหา" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -352,13 +366,13 @@ window.Quarto = {
       <a href="./">Exercise in Plant Disease Epidemiology</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="สลับโหมดมืด" aria-label="สลับโหมดมืด"><i class="bi"></i></button>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="ค้นหา"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -608,7 +622,7 @@ window.Quarto = {
   <li><a href="#sec-chestnut-comparison" id="toc-sec-chestnut-comparison" class="nav-link" data-scroll-target="#sec-chestnut-comparison"><span class="header-section-number">21.5</span> เปรียบเทียบกับโรคแคงเกอร์ของเกาลัดอเมริกัน</a></li>
   <li><a href="#sec-ch22-exercises" id="toc-sec-ch22-exercises" class="nav-link" data-scroll-target="#sec-ch22-exercises"><span class="header-section-number">21.6</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/22-natural-plant-populations.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/22-natural-plant-populations.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
@@ -640,7 +654,7 @@ window.Quarto = {
 <li>เปรียบเทียบผลของโรคราสนิมในพืชล้มลุก (<em>Arisaema triphyllum</em>) กับโรคแคงเกอร์ของเกาลัดอเมริกัน (<em>Castanea dentata</em>)</li>
 </ul></section><section id="บทนำ" class="level2 page-columns page-full" data-number="21.1"><h2 data-number="21.1" class="anchored" data-anchor-id="บทนำ">
 <span class="header-section-number">21.1</span> บทนำ</h2>
-<p>ในระบบการเกษตร เรามักสนใจ yield loss (ความสูญเสียผลผลิต) จากโรคพืชในพืชฤดูเดียว แต่ในระบบนิเวศธรรมชาติ โรคพืชลดการเจริญเติบโต การรอดชีวิต และการสืบพันธุ์ของพืชที่เป็นโรค และสร้างแรงคัดเลือกที่เอื้อต่อ resistance ในพืชอาศัย <span class="citation" data-cites="burdon1987">(<a href="references.html#ref-burdon1987" role="doc-biblioref">Burdon 1987</a>)</span> สิ่งที่ยังเข้าใจน้อยกว่าคือการระบาดส่งผลต่ออัตราการเพิ่มและโครงสร้างขนาดของประชากรพืชอย่างไร ตัวอย่างที่เห็นชัดที่สุดคือโรคแคงเกอร์ของเกาลัด (chestnut blight) ที่เกิดจากเชื้อรา <em>Cryphonectria parasitica</em> ซึ่งเข้าสู่อเมริกาเหนือต้นคริสต์ศตวรรษที่ 20 และภายในทศวรรษ 1950 ได้ทำลายเกาลัดอเมริกัน (<em>Castanea dentata</em>) ทั่วทั้งเขตการกระจายพันธุ์ ต้นเกาลัดหายไปจากเรือนยอดของป่าไม้ผลัดใบทางตะวันออกของสหรัฐอเมริกา เหลือเพียงต้นขนาดเล็กใต้เรือนยอด <span class="citation" data-cites="davelos2004chestnut">(<a href="references.html#ref-davelos2004chestnut" role="doc-biblioref">Davelos and Jarosz 2004</a>)</span></p>
+<p>ในระบบการเกษตร เรามักสนใจ yield loss (ความสูญเสียผลผลิต) จากโรคพืชในพืชฤดูเดียว แต่ในระบบนิเวศธรรมชาติ โรคพืชลดการเจริญเติบโต การรอดชีวิต และการสืบพันธุ์ของพืชที่เป็นโรค และสร้างแรงคัดเลือกที่เอื้อต่อ resistance ในพืชอาศัย <span class="citation" data-cites="burdon1987">(<a href="references.html#ref-burdon1987" role="doc-biblioref">Burdon 1987</a>)</span> สิ่งที่ยังเข้าใจน้อยกว่าคือการระบาดส่งผลต่ออัตราการเพิ่มและโครงสร้างขนาดของประชากรพืชอย่างไร ตัวอย่างที่เห็นชัดที่สุดคือโรคแคงเกอร์ของเกาลัด (chestnut blight) ที่เกิดจากเชื้อรา <em>Cryphonectria parasitica</em> ซึ่งเข้าสู่อเมริกาเหนือต้นคริสต์ศตวรรษที่ 20 และภายในทศวรรษ 1950 ได้ทำลายเกาลัดอเมริกัน (<em>Castanea dentata</em>) ทั่วทั้งเขตการกระจายพันธุ์ ต้นเกาลัดหายไปจากเรือนยอดของป่าไม้ผลัดใบทางตะวันออกของสหรัฐอเมริกา เหลือเพียงต้นขนาดเล็กใต้เรือนยอด <span class="citation" data-cites="davelos2004chestnut">(<a href="references.html#ref-davelos2004chestnut" role="doc-biblioref">Davelos และ Jarosz 2004</a>)</span></p>
 <div class="no-row-height column-margin column-container"></div><p>เพื่อศึกษาผลระยะยาวของโรคต่อประชากรพืช นักนิเวศวิทยาประชากรนิยมใช้เมทริกซ์เลฟโควิช <span class="citation" data-cites="lefkovitch1965 caswell2001">(<a href="references.html#ref-lefkovitch1965" role="doc-biblioref">Lefkovitch 1965</a>; <a href="references.html#ref-caswell2001" role="doc-biblioref">Caswell 2001</a>)</span> ซึ่งจัดกลุ่มพืชตามระยะหรือขนาดร่วมกับสถานะการเป็นโรค แทนการจัดตามอายุ จำนวนพืชในปีถัดไปคำนวณได้จาก</p>
 <p><span id="eq-lefkovitch"><span class="math display">\[
 \mathbf{n}(t + 1) = \mathbf{A} \, \mathbf{n}(t)
@@ -655,7 +669,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com">patchwork</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Google Sans"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="sec-matrix-construction" class="level2 page-columns page-full" data-number="21.2"><h2 data-number="21.2" class="anchored" data-anchor-id="sec-matrix-construction">
 <span class="header-section-number">21.2</span> การสร้างและวิเคราะห์เมทริกซ์ประชากร</h2>
@@ -672,7 +686,7 @@ window.Quarto = {
 <li>
 <strong>Dorm:</strong> หัวใต้ดินที่พักตัวและไม่สร้างใบในปีนั้น</li>
 </ol>
-<p>ต้นฉบับระบุว่าเมทริกซ์ชุดนี้สร้างขึ้นโดยอ้างอิงคร่าว ๆ จากข้อมูลประชากรในรัฐมิชิแกนที่ยังไม่ได้ตีพิมพ์ของ E. E. South และ A. M. Jarosz <span class="citation" data-cites="baines2015">(<a href="references.html#ref-baines2015" role="doc-biblioref">Davelos Baines et al. 2015</a>)</span> ไม่ใช่ข้อมูลที่ตีพิมพ์แล้ว พฤติกรรมของหัวพักตัวเป็นค่าเฉลี่ยจากหลายประชากรเพื่อไม่ให้เมทริกซ์ใหญ่เกินไป</p>
+<p>ต้นฉบับระบุว่าเมทริกซ์ชุดนี้สร้างขึ้นโดยอ้างอิงคร่าว ๆ จากข้อมูลประชากรในรัฐมิชิแกนที่ยังไม่ได้ตีพิมพ์ของ E. E. South และ A. M. Jarosz <span class="citation" data-cites="baines2015">(<a href="references.html#ref-baines2015" role="doc-biblioref">Davelos Baines และคณะ 2015</a>)</span> ไม่ใช่ข้อมูลที่ตีพิมพ์แล้ว พฤติกรรมของหัวพักตัวเป็นค่าเฉลี่ยจากหลายประชากรเพื่อไม่ให้เมทริกซ์ใหญ่เกินไป</p>
 <div class="no-row-height column-margin column-container"></div><p>ในเมทริกซ์ <span class="math inline">\(\mathbf{T}\)</span> (Table 22.1 ของต้นฉบับ) อ่านลงตามคอลัมน์ได้ เช่น ต้น 3H มีโอกาส 0.432 ที่จะยังเป็น 3H ในปีหน้า มีโอกาส 0.061 ที่จะเล็กลงเป็น 2H และติดโรคใหม่ไปเป็น 2D, 3D และ 4D ด้วยโอกาส 0.028, 0.085 และ 0.015 ตามลำดับ ต้นที่เป็นโรคบางส่วนหายจากโรคได้ เช่น คอลัมน์ 3D มีการเปลี่ยนไปเป็น 2H, 3H และ 4H ด้วยความน่าจะเป็น 0.019, 0.129 และ 0.020 ตามลำดับ ส่วนเมทริกซ์ <span class="math inline">\(\mathbf{R}\)</span> (Table 22.2) แถวแรกคือต้นกล้าจากเมล็ด ซึ่งเกิดจากต้นระยะ 4 เท่านั้น แถวอื่นคือต้นใหม่จากหัวย่อย (cormlet) ซึ่งเป็นทางขยายพันธุ์หลัก และหัวย่อยจำนวนมากเป็นโรคตั้งแต่เกิด เพราะได้รับเชื้อจากต้นแม่หรือติดเชื้อเมื่อใบโผล่พ้นดินครั้งแรก</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stage_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1H"</span>, <span class="st">"2H"</span>, <span class="st">"2D"</span>, <span class="st">"3H"</span>, <span class="st">"3D"</span>, <span class="st">"4H"</span>, <span class="st">"4D"</span>, <span class="st">"Dorm"</span><span class="op">)</span></span>
@@ -697,10 +711,10 @@ window.Quarto = {
 <span><span class="va">R_mat</span><span class="op">[</span><span class="st">"3H"</span>, <span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>,     <span class="fl">0</span>,     <span class="fl">0.048</span>, <span class="fl">0.082</span>, <span class="fl">0.216</span>, <span class="fl">0.250</span>, <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="va">R_mat</span><span class="op">[</span><span class="st">"3D"</span>, <span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>,     <span class="fl">0</span>,     <span class="fl">0.015</span>, <span class="fl">0.015</span>, <span class="fl">0.068</span>, <span class="fl">0.087</span>, <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">A_baseline</span> <span class="op">&lt;-</span> <span class="va">T_mat</span> <span class="op">+</span> <span class="va">R_mat</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">A_baseline</span> <span class="op">&lt;-</span> <span class="va">T_mat</span> <span class="op">+</span> <span class="va">R_mat</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">A_baseline</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">A_baseline</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-transition-matrix" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transition-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;21.1: Complete transition matrix A = T + R for <em>Arisaema triphyllum</em> in Michigan (Table 22.3 of the original exercise). Columns are stages at year t; rows are stages at year t + 1.
@@ -851,7 +865,7 @@ window.Quarto = {
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
-<span><span class="va">res_base</span> <span class="op">&lt;-</span> <span class="fu">analyze_matrix</span><span class="op">(</span><span class="va">A_baseline</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">res_base</span> <span class="op">&lt;-</span> <span class="fu">analyze_matrix</span><span class="op">(</span><span class="va">A_baseline</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>เมทริกซ์นี้มี <span class="math inline">\(\lambda = 1.047\)</span> ซึ่งตรงกับค่าที่ PopTools ให้ในต้นฉบับ (1.047) ประชากรจึงเพิ่มขึ้นประมาณ 4.7% ต่อปีแม้จะมีโรคอยู่ในระดับปัจจุบัน</p>
 </section></section><section id="sec-stable-stages" class="level2 page-columns page-full" data-number="21.3"><h2 data-number="21.3" class="anchored" data-anchor-id="sec-stable-stages">
@@ -876,7 +890,7 @@ window.Quarto = {
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Diseased"</span> <span class="op">=</span> <span class="st">"grey25"</span>, <span class="st">"Healthy or dormant"</span> <span class="op">=</span> <span class="st">"grey85"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Stage"</span>, y <span class="op">=</span> <span class="st">"Reproductive value (1H = 1)"</span>, fill <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="st">"B"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">p1</span> <span class="op">+</span> <span class="va">p2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">p1</span> <span class="op">+</span> <span class="va">p2</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-demography-summary" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-demography-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -935,14 +949,14 @@ window.Quarto = {
 <span><span class="va">delta_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, by <span class="op">=</span> <span class="fl">0.005</span><span class="op">)</span></span>
 <span><span class="va">feasible</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_lgl</a></span><span class="op">(</span><span class="va">delta_grid</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html">is.null</a></span><span class="op">(</span><span class="fu">perturb_transmission</span><span class="op">(</span><span class="va">T_mat</span>, <span class="va">R_mat</span>, <span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">delta_max</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">delta_grid</span><span class="op">[</span><span class="va">feasible</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="va">lambda_max</span> <span class="op">&lt;-</span> <span class="fu">analyze_matrix</span><span class="op">(</span><span class="fu">perturb_transmission</span><span class="op">(</span><span class="va">T_mat</span>, <span class="va">R_mat</span>, <span class="va">delta_max</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">lambda</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">lambda_max</span> <span class="op">&lt;-</span> <span class="fu">analyze_matrix</span><span class="op">(</span><span class="fu">perturb_transmission</span><span class="op">(</span><span class="va">T_mat</span>, <span class="va">R_mat</span>, <span class="va">delta_max</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">lambda</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span>`Change in transmission (%)` <span class="op">=</span> <span class="va">change_pct</span>,</span>
 <span>         `Lambda` <span class="op">=</span> <span class="va">lambda</span>,</span>
 <span>         `Diseased plants (%)` <span class="op">=</span> <span class="va">pct_diseased</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-transmission" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transmission-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 ตารางที่&nbsp;21.2: Finite rate of population increase (<span class="math inline">\(\lambda\)</span>) and percentage of diseased plants at the stable stage distribution under five disease transmission scenarios defined in this chapter.
@@ -1002,7 +1016,7 @@ window.Quarto = {
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">30</span>, <span class="op">-</span><span class="fl">15</span>, <span class="fl">0</span>, <span class="fl">15</span>, <span class="fl">30</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Change in transmission rate (%)"</span>, y <span class="op">=</span> <span class="st">"Diseased plants (%)"</span>, title <span class="op">=</span> <span class="st">"B"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">p_lam</span> <span class="op">+</span> <span class="va">p_dis</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">p_lam</span> <span class="op">+</span> <span class="va">p_dis</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-transmission-response" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-transmission-response-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1025,7 +1039,7 @@ window.Quarto = {
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html">position_dodge</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">0.75</span>, colour <span class="op">=</span> <span class="st">"black"</span>, linewidth <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_grey.html">scale_fill_grey</a></span><span class="op">(</span>start <span class="op">=</span> <span class="fl">0.95</span>, end <span class="op">=</span> <span class="fl">0.15</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/percent_format.html">percent_format</a></span><span class="op">(</span>accuracy <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Stage"</span>, y <span class="op">=</span> <span class="st">"Proportion at stable stage"</span>, fill <span class="op">=</span> <span class="st">"Change in\ntransmission"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Stage"</span>, y <span class="op">=</span> <span class="st">"Proportion at stable stage"</span>, fill <span class="op">=</span> <span class="st">"Change in\ntransmission"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-stage-scenarios" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-stage-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1041,7 +1055,7 @@ window.Quarto = {
 <p>ผลที่เห็นชัดกว่าอยู่ที่โครงสร้างประชากร สัดส่วนพืชที่เป็นโรคเพิ่มจาก 10.1% เป็น 19.1% หรือเกือบเท่าตัว ขณะที่ <span class="math inline">\(\lambda\)</span> เปลี่ยนไปเพียงราว 4% และใน <a href="#fig-stage-scenarios" class="quarto-xref">รูปที่&nbsp;<span>21.3</span></a> สัดส่วนของต้นใหญ่ที่ปกติ (4H) ลดลงจาก 7.8% เหลือ 6.6% ซึ่งเป็นระยะที่มี reproductive value สูงสุด อย่างไรก็ตามการตอบสนองที่ได้เกือบเป็นเส้นตรง ไม่ได้พุ่งขึ้นอย่างฉับพลันที่อัตราการถ่ายทอดสูงตามที่คำถามของต้นฉบับชี้นำ ความต่างนี้น่าจะมาจากวิธีปรับเมทริกซ์ที่ต่างกัน ผู้อ่านที่มีไฟล์ <code>matrices.xlsx</code> ควรเทียบผลทั้งสองแบบ</p>
 </section><section id="sec-chestnut-comparison" class="level2 page-columns page-full" data-number="21.5"><h2 data-number="21.5" class="anchored" data-anchor-id="sec-chestnut-comparison">
 <span class="header-section-number">21.5</span> เปรียบเทียบกับโรคแคงเกอร์ของเกาลัดอเมริกัน</h2>
-<p><span class="citation" data-cites="davelos2004chestnut">Davelos and Jarosz (<a href="references.html#ref-davelos2004chestnut" role="doc-biblioref">2004</a>)</span> วิเคราะห์ประชากรศาสตร์ของเกาลัดอเมริกันที่เป็นโรคด้วยวิธีเดียวกัน และพบภาพที่ต่างจากโรคราสนิมของ <em>A. triphyllum</em> อย่างชัดเจน</p>
+<p><span class="citation" data-cites="davelos2004chestnut">Davelos และ Jarosz (<a href="references.html#ref-davelos2004chestnut" role="doc-biblioref">2004</a>)</span> วิเคราะห์ประชากรศาสตร์ของเกาลัดอเมริกันที่เป็นโรคด้วยวิธีเดียวกัน และพบภาพที่ต่างจากโรคราสนิมของ <em>A. triphyllum</em> อย่างชัดเจน</p>
 <div class="no-row-height column-margin column-container"></div><ul>
 <li>โรคแคงเกอร์ของเกาลัดเข้าทำลายเฉพาะต้นขนาดใหญ่ โดยเฉพาะต้นที่มีเส้นผ่านศูนย์กลางเพียงอกมากกว่า 10 ซม. ส่วนบนดินทั้งหมดอาจแห้งตายได้ภายใน 5 ปี แต่ระบบรากมักไม่ตายและยังแตกหน่อใหม่ที่ปลอดโรคได้จนกว่าหน่อนั้นจะโตพอที่จะติดเชื้อ</li>
 <li>อัตราการเพิ่มของประชากรจึงแทบไม่ต่างกัน คือ <span class="math inline">\(\lambda = 1.009\)</span> ในประชากรที่ไม่มีโรค และ <span class="math inline">\(0.997\)</span> ในประชากรที่เป็นโรค</li>
@@ -1056,24 +1070,24 @@ window.Quarto = {
 <li>
 <strong>Elasticity:</strong> elasticity ของสมาชิก <span class="math inline">\(a_{ij}\)</span> คือ <span class="math inline">\(e_{ij} = \dfrac{a_{ij}}{\lambda} \dfrac{v_i w_j}{\mathbf{v}^\top \mathbf{w}}\)</span> ซึ่งคำนวณไว้แล้วใน <code>res_base$elasticity</code> สมาชิกใดมี elasticity สูงที่สุด ระหว่างการคงอยู่ของต้นใหญ่ (4H <span class="math inline">\(\to\)</span> 4H) กับการสร้างต้นกล้าจากเมล็ด (4H <span class="math inline">\(\to\)</span> 1H) กระบวนการใดมีผลต่อ <span class="math inline">\(\lambda\)</span> มากกว่า และผลนี้บอกอะไรเกี่ยวกับการอนุรักษ์ประชากรพืชหายาก</li>
 <li>
-<strong>ผลของการตายจากโรค:</strong> ลดสมาชิกทุกตำแหน่งในคอลัมน์ 2D, 3D และ 4D ของ <span class="math inline">\(\mathbf{T}\)</span> ลงทีละ 10% (เท่ากับเพิ่มอัตราการตายของต้นที่เป็นโรค) แล้วหาว่าต้องลดเท่าใด <span class="math inline">\(\lambda\)</span> จึงต่ำกว่า 1 เปรียบเทียบกับผลของการเพิ่มอัตราการถ่ายทอดโรคใน <a href="#sec-transmission-scenarios" class="quarto-xref"><span>Section 21.4</span></a>
+<strong>ผลของการตายจากโรค:</strong> ลดสมาชิกทุกตำแหน่งในคอลัมน์ 2D, 3D และ 4D ของ <span class="math inline">\(\mathbf{T}\)</span> ลงทีละ 10% (เท่ากับเพิ่มอัตราการตายของต้นที่เป็นโรค) แล้วหาว่าต้องลดเท่าใด <span class="math inline">\(\lambda\)</span> จึงต่ำกว่า 1 เปรียบเทียบกับผลของการเพิ่มอัตราการถ่ายทอดโรคใน <a href="#sec-transmission-scenarios" class="quarto-xref"><span>หัวข้อ 21.4</span></a>
 </li>
 <li>
 <strong>การหายจากโรค:</strong> ใน <span class="math inline">\(\mathbf{T}\)</span> ต้น 3D มีโอกาสหายจากโรคและเปลี่ยนเป็น 3H ได้ 0.129 (ใน <span class="math inline">\(\mathbf{A}\)</span> สมาชิกตำแหน่งนี้เท่ากับ 0.211 เพราะรวมหัวย่อยปกติที่ต้น 3D สร้างด้วย) ถ้าสภาพอากาศเปลี่ยนจนต้นที่เป็นโรคไม่หายอีกเลย คือย้ายการเปลี่ยนจาก <span class="math inline">\(k\)</span>D ไป <span class="math inline">\(k'\)</span>H ทั้งหมดใน <span class="math inline">\(\mathbf{T}\)</span> ไปเป็น <span class="math inline">\(k\)</span>D ไป <span class="math inline">\(k'\)</span>D แทน ค่า <span class="math inline">\(\lambda\)</span> และสัดส่วนพืชที่เป็นโรคจะเปลี่ยนไปอย่างไร</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
-<p><span class="citation" data-cites="baines2015">Davelos Baines et al. (<a href="references.html#ref-baines2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="lefkovitch1965">Lefkovitch (<a href="references.html#ref-lefkovitch1965" role="doc-biblioref">1965</a>)</span> เป็นบทความต้นแบบที่เสนอการจัดกลุ่มประชากรตามระยะแทนอายุ <span class="citation" data-cites="caswell2001">Caswell (<a href="references.html#ref-caswell2001" role="doc-biblioref">2001</a>)</span> เป็นตำรามาตรฐานด้านโมเดลเมทริกซ์ประชากร รวมถึงการวิเคราะห์ sensitivity และ elasticity <span class="citation" data-cites="davelos2004chestnut">Davelos and Jarosz (<a href="references.html#ref-davelos2004chestnut" role="doc-biblioref">2004</a>)</span> วิเคราะห์ประชากรศาสตร์ของเกาลัดอเมริกันภายใต้เชื้อโรคและไวรัสที่ลดความรุนแรงของเชื้อ (hyperparasite) <span class="citation" data-cites="bierzychudek1984">Bierzychudek (<a href="references.html#ref-bierzychudek1984" role="doc-biblioref">1984</a>)</span> ศึกษาปัจจัยที่กำหนดเพศของ jack-in-the-pulpit และ <span class="citation" data-cites="burdon1987">Burdon (<a href="references.html#ref-burdon1987" role="doc-biblioref">1987</a>)</span> เป็นหนังสือพื้นฐานด้านชีววิทยาประชากรของโรคพืชในระบบนิเวศธรรมชาติ</p>
+<p><span class="citation" data-cites="baines2015">Davelos Baines และคณะ (<a href="references.html#ref-baines2015" role="doc-biblioref">2015</a>)</span> เป็นต้นฉบับของแบบฝึกหัดในบทนี้ <span class="citation" data-cites="lefkovitch1965">Lefkovitch (<a href="references.html#ref-lefkovitch1965" role="doc-biblioref">1965</a>)</span> เป็นบทความต้นแบบที่เสนอการจัดกลุ่มประชากรตามระยะแทนอายุ <span class="citation" data-cites="caswell2001">Caswell (<a href="references.html#ref-caswell2001" role="doc-biblioref">2001</a>)</span> เป็นตำรามาตรฐานด้านโมเดลเมทริกซ์ประชากร รวมถึงการวิเคราะห์ sensitivity และ elasticity <span class="citation" data-cites="davelos2004chestnut">Davelos และ Jarosz (<a href="references.html#ref-davelos2004chestnut" role="doc-biblioref">2004</a>)</span> วิเคราะห์ประชากรศาสตร์ของเกาลัดอเมริกันภายใต้เชื้อโรคและไวรัสที่ลดความรุนแรงของเชื้อ (hyperparasite) <span class="citation" data-cites="bierzychudek1984">Bierzychudek (<a href="references.html#ref-bierzychudek1984" role="doc-biblioref">1984</a>)</span> ศึกษาปัจจัยที่กำหนดเพศของ jack-in-the-pulpit และ <span class="citation" data-cites="burdon1987">Burdon (<a href="references.html#ref-burdon1987" role="doc-biblioref">1987</a>)</span> เป็นหนังสือพื้นฐานด้านชีววิทยาประชากรของโรคพืชในระบบนิเวศธรรมชาติ</p>
 
 
 <div class="no-row-height column-margin column-container"><div id="ref-baines2015" class="csl-entry" role="listitem">
-Davelos Baines, Anita, Erin E. South, and Andrew M. Jarosz. 2015. <span>“Disease Influence on the Growth and Structure of Natural Plant Populations.”</span> In <em>Exercises in Plant Disease Epidemiology</em>, 2nd ed., edited by K. L. Stevenson and M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.022">https://doi.org/10.1094/9780890544426.022</a>.
+Davelos Baines, Anita, Erin E. South, และ Andrew M. Jarosz. 2015. <span>“Disease Influence on the Growth and Structure of Natural Plant Populations”</span>. ใน <em>Exercises in Plant Disease Epidemiology</em>, 2nd พิมพ์ครั้งที่, เรียบเรียงโดย K. L. Stevenson และ M. J. Jeger. The American Phytopathological Society. <a href="https://doi.org/10.1094/9780890544426.022">https://doi.org/10.1094/9780890544426.022</a>.
 </div><div id="ref-lefkovitch1965" class="csl-entry" role="listitem">
-Lefkovitch, L. P. 1965. <span>“The Study of Population Growth in Organisms Grouped by Stages.”</span> <em>Biometrics</em> 21 (1): 1–18. <a href="https://doi.org/10.2307/2528348">https://doi.org/10.2307/2528348</a>.
+Lefkovitch, L. P. 1965. <span>“The Study of Population Growth in Organisms Grouped by Stages”</span>. <em>Biometrics</em> 21 (1): 1–18. <a href="https://doi.org/10.2307/2528348">https://doi.org/10.2307/2528348</a>.
 </div><div id="ref-caswell2001" class="csl-entry" role="listitem">
-Caswell, Hal. 2001. <em>Matrix Population Models: Construction, Analysis, and Interpretation</em>. 2nd ed. Sinauer Associates.
+Caswell, Hal. 2001. <em>Matrix Population Models: Construction, Analysis, and Interpretation</em>. 2nd พิมพ์ครั้งที่. Sinauer Associates.
 </div><div id="ref-davelos2004chestnut" class="csl-entry" role="listitem">
-Davelos, Anita L., and Andrew M. Jarosz. 2004. <span>“Demography of American Chestnut Populations: Effects of a Pathogen and a Hyperparasite.”</span> <em>Journal of Ecology</em> 92 (4): 675–85. <a href="https://doi.org/10.1111/j.0022-0477.2004.00907.x">https://doi.org/10.1111/j.0022-0477.2004.00907.x</a>.
+Davelos, Anita L., และ Andrew M. Jarosz. 2004. <span>“Demography of American Chestnut Populations: Effects of a Pathogen and a Hyperparasite”</span>. <em>Journal of Ecology</em> 92 (4): 675–85. <a href="https://doi.org/10.1111/j.0022-0477.2004.00907.x">https://doi.org/10.1111/j.0022-0477.2004.00907.x</a>.
 </div><div id="ref-bierzychudek1984" class="csl-entry" role="listitem">
-Bierzychudek, Paulette. 1984. <span>“Determinants of Gender in Jack-in-the-Pulpit: The Influence of Plant Size and Reproductive History.”</span> <em>Oecologia</em> 65: 14–18. <a href="https://doi.org/10.1007/BF00384456">https://doi.org/10.1007/BF00384456</a>.
+Bierzychudek, Paulette. 1984. <span>“Determinants of Gender in Jack-in-the-Pulpit: The Influence of Plant Size and Reproductive History”</span>. <em>Oecologia</em> 65: 14–18. <a href="https://doi.org/10.1007/BF00384456">https://doi.org/10.1007/BF00384456</a>.
 </div><div id="ref-burdon1987" class="csl-entry" role="listitem">
 Burdon, Jeremy J. 1987. <em>Diseases and Plant Population Biology</em>. Cambridge University Press.
 </div></div>
@@ -1087,7 +1101,7 @@ Burdon, Jeremy J. 1987. <em>Diseases and Plant Population Biology</em>. Cambridg
       toggle.setAttribute("aria-checked", "false");
       toggle.classList.add('top-right');
       toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.setAttribute("aria-label", "สลับโหมดมืด");
       toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
@@ -1120,7 +1134,7 @@ Burdon, Jeremy J. 1987. <em>Diseases and Plant Population Biology</em>. Cambridg
       const container = window.document.createElement(hasBanner ? "div" : "header");
       if (hasBanner) {
         container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
+        container.setAttribute("aria-label", "สลับโหมดมืด");
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
@@ -1150,12 +1164,12 @@ Burdon, Jeremy J. 1987. <em>Diseases and Plant Population Biology</em>. Cambridg
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "คัดลอกแล้ว");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "คัดลอกแล้ว");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1198,7 +1212,7 @@ Burdon, Jeremy J. 1987. <em>Diseases and Plant Population Biology</em>. Cambridg
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kanthjs\.github\.io\/exer_pdisease_epi_book_ed2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1617,7 +1631,7 @@ Burdon, Jeremy J. 1987. <em>Diseases and Plant Population Biology</em>. Cambridg
     </div>   
     <div class="nav-footer-center">
 <p>© กันต์ธณวิชญ์ ใจสงฆ์ · ศูนย์วิจัยข้าวปทุมธานี</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/22-natural-plant-populations.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/22-natural-plant-populations.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
