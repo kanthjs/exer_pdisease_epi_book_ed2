@@ -618,16 +618,16 @@ window.Quarto = {
   </ul>
 </li>
   <li>
-<a href="#sec-bayes-ex1" id="toc-sec-bayes-ex1" class="nav-link" data-scroll-target="#sec-bayes-ex1"><span class="header-section-number">14.3</span> แบบฝึกหัดที่ 1: เส้นทางของ chain และการลู่เข้า</a>
+<a href="#sec-bayes-ex1" id="toc-sec-bayes-ex1" class="nav-link" data-scroll-target="#sec-bayes-ex1"><span class="header-section-number">14.3</span> ตัวอย่างที่ 1: เส้นทางของ chain และการลู่เข้า</a>
   <ul class="collapse">
 <li><a href="#chain-%E0%B9%80%E0%B8%94%E0%B8%A2%E0%B8%A7" id="toc-chain-เดยว" class="nav-link" data-scroll-target="#chain-%E0%B9%80%E0%B8%94%E0%B8%A2%E0%B8%A7"><span class="header-section-number">14.3.1</span> chain เดียว</a></li>
   <li><a href="#autocorrelation" id="toc-autocorrelation" class="nav-link" data-scroll-target="#autocorrelation"><span class="header-section-number">14.3.2</span> Autocorrelation</a></li>
   <li><a href="#%E0%B8%AA%E0%B8%AD%E0%B8%87-chain-%E0%B9%81%E0%B8%A5%E0%B8%B0-gelmanrubin-statistic" id="toc-สอง-chain-และ-gelmanrubin-statistic" class="nav-link" data-scroll-target="#%E0%B8%AA%E0%B8%AD%E0%B8%87-chain-%E0%B9%81%E0%B8%A5%E0%B8%B0-gelmanrubin-statistic"><span class="header-section-number">14.3.3</span> สอง chain และ Gelman–Rubin statistic</a></li>
   </ul>
 </li>
-  <li><a href="#sec-bayes-ex2" id="toc-sec-bayes-ex2" class="nav-link" data-scroll-target="#sec-bayes-ex2"><span class="header-section-number">14.4</span> แบบฝึกหัดที่ 2: burn-in และจำนวนรอบ</a></li>
-  <li><a href="#sec-bayes-ex3" id="toc-sec-bayes-ex3" class="nav-link" data-scroll-target="#sec-bayes-ex3"><span class="header-section-number">14.5</span> แบบฝึกหัดที่ 3: ผลของ prior และขนาดข้อมูล</a></li>
-  <li><a href="#sec-bayes-ex4" id="toc-sec-bayes-ex4" class="nav-link" data-scroll-target="#sec-bayes-ex4"><span class="header-section-number">14.6</span> แบบฝึกหัดที่ 4: เทียบกับการวิเคราะห์แบบ frequentist</a></li>
+  <li><a href="#sec-bayes-ex2" id="toc-sec-bayes-ex2" class="nav-link" data-scroll-target="#sec-bayes-ex2"><span class="header-section-number">14.4</span> ตัวอย่างที่ 2: burn-in และจำนวนรอบ</a></li>
+  <li><a href="#sec-bayes-ex3" id="toc-sec-bayes-ex3" class="nav-link" data-scroll-target="#sec-bayes-ex3"><span class="header-section-number">14.5</span> ตัวอย่างที่ 3: ผลของ prior และขนาดข้อมูล</a></li>
+  <li><a href="#sec-bayes-ex4" id="toc-sec-bayes-ex4" class="nav-link" data-scroll-target="#sec-bayes-ex4"><span class="header-section-number">14.6</span> ตัวอย่างที่ 4: เทียบกับการวิเคราะห์แบบ frequentist</a></li>
   <li><a href="#sec-ch14-exercises" id="toc-sec-ch14-exercises" class="nav-link" data-scroll-target="#sec-ch14-exercises"><span class="header-section-number">14.7</span> แบบฝึกหัดท้ายบท</a></li>
   <li><a href="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1" id="toc-อานเพมเตม" class="nav-link" data-scroll-target="#%E0%B8%AD%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1">อ่านเพิ่มเติม</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/14-bayesian-introduction.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
@@ -813,7 +813,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span><span class="op">}</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr></section></section><section id="sec-bayes-ex1" class="level2 page-columns page-full" data-number="14.3"><h2 data-number="14.3" class="anchored" data-anchor-id="sec-bayes-ex1">
-<span class="header-section-number">14.3</span> แบบฝึกหัดที่ 1: เส้นทางของ chain และการลู่เข้า</h2>
+<span class="header-section-number">14.3</span> ตัวอย่างที่ 1: เส้นทางของ chain และการลู่เข้า</h2>
 <section id="chain-เดยว" class="level3 page-columns page-full" data-number="14.3.1"><h3 data-number="14.3.1" class="anchored" data-anchor-id="chain-เดยว">
 <span class="header-section-number">14.3.1</span> chain เดียว</h3>
 <p>ต้นฉบับให้กด update ทีละ 100 รอบ แล้วจดค่าเฉลี่ยของพารามิเตอร์ตั้งแต่ 100 ถึง 1,000 รอบ (ทีละ 100) และที่ 2,000 ถึง 5,000 รอบ ใน R เราสุ่ม 5,000 รอบครั้งเดียวแล้วคำนวณค่าเฉลี่ยสะสมได้ทันที เริ่มที่ค่าตามต้นฉบับ <span class="math inline">\(\alpha = 0\)</span>, <span class="math inline">\(\beta = 0\)</span>, <span class="math inline">\(\tau = 1\)</span></p>
@@ -1208,7 +1208,7 @@ centred   2790    2798 1580</code></pre>
 </div>
 <p>แม้ที่ 5,000 รอบ <span class="math inline">\(\hat{R}\)</span> ของ <span class="math inline">\(\alpha\)</span> และ <span class="math inline">\(\beta\)</span> จากโมเดลเดิมยังเป็น 1.36 ซึ่ง<strong>ยังไม่ลู่เข้า</strong> chain ที่สองยังเดินทางมาจากค่าเริ่มต้นที่ไกลตามสันแคบ ๆ ของ posterior ไม่เสร็จ ถ้าดูแค่ค่าเฉลี่ยของ chain เดียวใน 5,000 รอบ เราอาจคิดว่าได้คำตอบแล้ว ซึ่งเป็นอันตรายที่พบบ่อยของ MCMC เมื่อ center ตัวแปรเวลา (ตารางที่สอง) <span class="math inline">\(\hat{R}\)</span> ลดลงใกล้ 1 ตั้งแต่หลักร้อยรอบ ข้อสรุปจาก trace plot และจาก <span class="math inline">\(\hat{R}\)</span> ควรตรงกัน ถ้าไม่ตรง ให้เชื่อสิ่งที่บอกว่ายังไม่ลู่เข้า</p>
 <hr></section></section><section id="sec-bayes-ex2" class="level2" data-number="14.4"><h2 data-number="14.4" class="anchored" data-anchor-id="sec-bayes-ex2">
-<span class="header-section-number">14.4</span> แบบฝึกหัดที่ 2: burn-in และจำนวนรอบ</h2>
+<span class="header-section-number">14.4</span> ตัวอย่างที่ 2: burn-in และจำนวนรอบ</h2>
 <p>ต้นฉบับให้รัน 2,000 รอบแรกโดยไม่เก็บค่า แล้วจึงเริ่มเก็บ ค่าช่วงแรกที่ตัดทิ้งนี้คือ burn-in คำถามต่อมาคือ หลัง burn-in ต้องเก็บกี่รอบ ค่าสรุปจึงนิ่ง</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1404</span><span class="op">)</span></span>
@@ -1297,7 +1297,7 @@ centred   2790    2798 1580</code></pre>
 </div>
 <p>ตารางนี้ใช้โมเดลเดิม (ไม่ center) และแสดงอันตรายที่ไม่ชัดในตอนแรก ค่าเฉลี่ยของ apparent infection rate แกว่งอยู่แถว 0.22–0.24 ตลอด ดูเหมือนนิ่ง แต่ส่วนเบี่ยงเบนมาตรฐานจาก 100 รอบเป็นเพียง 0.0065 ขณะที่จาก 20,000 รอบเป็น 0.039 ช่วงสั้น ๆ ของ chain ที่มี autocorrelation สูงสำรวจ posterior ได้เพียงส่วนเล็ก ความไม่แน่นอนจึงถูกประเมินต่ำกว่าความเป็นจริงมาก ค่าจาก 20,000 รอบใกล้กับ posterior SD จาก chain ที่ center แล้ว (<a href="#tbl-priors" class="quarto-xref">ตารางที่&nbsp;<span>14.6</span></a> แถวแรก) การใช้รอบมากไม่ทำให้ผลผิด แต่เปลืองเวลาและหน่วยความจำ สิ่งที่ควรดูจึงเป็น effective sample size และ <span class="math inline">\(\hat{R}\)</span> ไม่ใช่จำนวนรอบ และวิธีที่ดีกว่าการเพิ่มรอบคือแก้ให้ chain ผสมดีขึ้น (mix well)ตั้งแต่ต้น</p>
 <hr></section><section id="sec-bayes-ex3" class="level2 page-columns page-full" data-number="14.5"><h2 data-number="14.5" class="anchored" data-anchor-id="sec-bayes-ex3">
-<span class="header-section-number">14.5</span> แบบฝึกหัดที่ 3: ผลของ prior และขนาดข้อมูล</h2>
+<span class="header-section-number">14.5</span> ตัวอย่างที่ 3: ผลของ prior และขนาดข้อมูล</h2>
 <p>prior ของ apparent infection rate ในโมเดลเดิมมีค่าเฉลี่ย 0 และ precision ต่ำมาก ข้อมูลนี้มาจากพันธุ์อ่อนแอที่ไม่พ่นสาร ซึ่งจากการทดลองอื่นทราบว่า apparent infection rate มักอยู่ระหว่าง 0.2–0.5 ต่อวัน prior ที่สมจริงกว่าจึงเป็น <span class="math inline">\(N(0.3,\ \text{precision } 16)\)</span> ซึ่งมีส่วนเบี่ยงเบนมาตรฐาน <span class="math inline">\(1/\sqrt{16} = 0.25\)</span> และลองเทียบกับ prior ที่แคบมาก <span class="math inline">\(N(0.45,\ \text{precision } 400)\)</span> (ส่วนเบี่ยงเบนมาตรฐาน 0.05) แล้วลองเพิ่มข้อมูลเป็น 11 จุดตามต้นฉบับ ทุกกรณีใช้ burn-in 2,000 รอบและเก็บ 5,000 รอบ ใช้ตัวแปรเวลาที่ center แล้วเพื่อให้ chain ผสมดี</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">blight11</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
@@ -1455,7 +1455,7 @@ centred   2790    2798 1580</code></pre>
 <p>ส่วนการเพิ่มข้อมูลเป็น 11 จุดทำให้ posterior แคบลงภายใต้ flat prior (SD 0.017) และลดอิทธิพลของ prior ที่ขัดกับข้อมูล ค่าเฉลี่ยของ posterior ภายใต้ prior สองแบบจึงเข้าใกล้กัน (0.222 และ 0.256) เมื่อข้อมูลมากขึ้น ข้อมูลจะมีน้ำหนักเหนือ prior ซึ่งเป็นหลักทั่วไปของการวิเคราะห์แบบ Bayesian</p>
 <p>ข้อควรสังเกตคือ ข้อมูล 11 จุดเป็นการประเมินที่ปะปนจากสองชุด จุดที่เพิ่มเข้ามาอยู่ในช่วงต้นการระบาด และความสัมพันธ์บนสเกล logit อาจไม่เป็นเส้นตรงตลอดช่วง การเพิ่มข้อมูลจึงเปลี่ยนค่าประมาณด้วย ไม่ใช่แค่ทำให้แคบลง</p>
 <hr></section><section id="sec-bayes-ex4" class="level2" data-number="14.6"><h2 data-number="14.6" class="anchored" data-anchor-id="sec-bayes-ex4">
-<span class="header-section-number">14.6</span> แบบฝึกหัดที่ 4: เทียบกับการวิเคราะห์แบบ frequentist</h2>
+<span class="header-section-number">14.6</span> ตัวอย่างที่ 4: เทียบกับการวิเคราะห์แบบ frequentist</h2>
 <p>ฟิต linear regression ของ logit ของระดับโรคกับ Julian day ด้วยข้อมูล 6 จุด แล้วเทียบกับ posterior ภายใต้ flat prior</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">ldisease</span> <span class="op">~</span> <span class="va">julian_day</span>, data <span class="op">=</span> <span class="va">blight</span><span class="op">)</span></span>
@@ -1533,25 +1533,25 @@ centred   2790    2798 1580</code></pre>
 <p>ข้อสังเกตอีกข้อคือ ข้อมูลชุดนี้มีจุดที่ระดับโรคสูงมาก (96.9% และ 99.1%) ซึ่งบนสเกล logit ไวต่อความคลาดเคลื่อนเล็กน้อยของการประเมิน การสมมติว่าความคลาดเคลื่อนบนสเกล logit มีความแปรปรวนเท่ากันทุกจุดจึงอาจไม่เป็นจริง ข้อนี้เป็นปัญหาของโมเดล ไม่ใช่ของวิธี Bayesian หรือ frequentist และเป็นเหตุผลหนึ่งที่ <a href="03-visualizing-describing-dpc.html" class="quarto-xref"><span>บทที่ 3</span></a> แนะนำให้ฟิตโมเดลไม่เชิงเส้นบนสเกลเดิม</p>
 <hr></section><section id="sec-ch14-exercises" class="level2" data-number="14.7"><h2 data-number="14.7" class="anchored" data-anchor-id="sec-ch14-exercises">
 <span class="header-section-number">14.7</span> แบบฝึกหัดท้ายบท</h2>
-<p><strong>แบบฝึกหัดที่ 1</strong></p>
+<p><strong>คำถามจากตัวอย่างที่ 1</strong></p>
 <ol type="1">
 <li>ค่าของ <code>alpha</code>, <code>app_inf</code> และ <code>tau</code> เปลี่ยนไปอย่างไรเมื่อจำนวนรอบเพิ่ม ถ้าเทียบความต่างระหว่าง 100 กับ 200 รอบ กับความต่างระหว่าง 4,000 กับ 5,000 รอบ การเปลี่ยนแปลงมากที่สุดเกิดที่ช่วงใด</li>
 <li>เมื่อจำนวนรอบเพิ่ม สอง chain เป็นอย่างไร ต้องใช้กี่รอบจนสอง chain ไม่ต่างกันอย่างเห็นได้ชัดสำหรับทั้งสามพารามิเตอร์</li>
 <li>ข้อสรุปนี้ตรงกับ Gelman–Rubin statistic หรือไม่ ลองพล็อต <code>coda::gelman.plot(to_mcmc_list(chains))</code>
 </li>
 </ol>
-<p><strong>แบบฝึกหัดที่ 2</strong></p>
+<p><strong>คำถามจากตัวอย่างที่ 2</strong></p>
 <ol start="4" type="1">
 <li>ค่าที่ไม่นำมาใช้ 2,000 รอบแรกเรียกว่าอะไร และทำไมต้องตัดทิ้ง</li>
 <li>ต้องใช้กี่รอบ ค่าสถิติที่บรรยาย posterior จึงไม่ค่อยเปลี่ยน การใช้รอบมากเกินไปมีข้อดีหรือข้อเสียอย่างไร ตอบโดยอ้างถึง effective sample size</li>
 </ol>
-<p><strong>แบบฝึกหัดที่ 3</strong></p>
+<p><strong>คำถามจากตัวอย่างที่ 3</strong></p>
 <ol start="6" type="1">
 <li>prior <span class="math inline">\(N(0.3,\ \text{precision } 16)\)</span> เปลี่ยนผลเทียบกับ <span class="math inline">\(N(0,\ \text{precision } 10^{-6})\)</span> หรือไม่</li>
 <li>การเปลี่ยน precision ของ prior มีผลอย่างไร precision เท่าใดตรงกับส่วนเบี่ยงเบนมาตรฐาน 0.01 ลองใช้ prior นั้นแล้วอธิบายผล</li>
 <li>ถ้าคง prior เดิม <span class="math inline">\(N(0,\ \text{precision } 10^{-6})\)</span> แต่ใช้ข้อมูล 11 จุด ผลเป็นอย่างไร</li>
 </ol>
-<p><strong>แบบฝึกหัดที่ 4</strong></p>
+<p><strong>คำถามจากตัวอย่างที่ 4</strong></p>
 <ol start="9" type="1">
 <li><p>เทียบค่าประมาณแบบจุดจาก regression แบบดั้งเดิมกับผลแบบ Bayesian สรุปได้อย่างไรเกี่ยวกับพารามิเตอร์และค่าสถิติที่บรรยายพารามิเตอร์จากสองแนวทาง</p></li>
 <li>
