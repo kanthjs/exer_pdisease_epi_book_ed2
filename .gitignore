@@ -18,3 +18,10 @@ Thumbs.db
 /_gemini/out/
 /_gemini/reports/**/raw-*
 /_gemini/run/*.log
+
+# R plots written outside Quarto
+/Rplots.pdf
+/ch10plots.png
+
+# Internal review notes and scratch scripts
+/_notes/
