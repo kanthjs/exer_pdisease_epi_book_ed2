@@ -70,7 +70,7 @@ $$
 b_{corrected} = \frac{b_{OLS}}{\lambda_{rel}}
 $$ {#eq-b-corrected}
 
-มีวิธีลัดที่น่าใช้แต่ผิด คือวิเคราะห์การถดถอยของโรคเทียบกับผลผลิต (เพราะผลผลิตวัดได้แม่นกว่า) แล้วกลับเศษส่วนของความชัน (1/c) วิธีนี้อาจประเมินความเสียหายสูงเกินจริงอย่างมาก (ดูแบบฝึกหัดข้อ 2) ทางที่ถูกต้องเมื่อรู้ความคลาดเคลื่อนของทั้งสองตัวแปรคือใช้วิธีภาวะน่าจะเป็นสูงสุดสำหรับ errors-in-variables models เช่น Deming regression [@deming1943]
+มีวิธีลัดที่น่าใช้แต่ผิด คือวิเคราะห์การถดถอยของโรคเทียบกับผลผลิต (เพราะผลผลิตวัดได้แม่นกว่า) แล้วกลับเศษส่วนของความชัน (1/c) วิธีนี้ประเมินความเสียหายสูงเกินจริงได้เมื่อผลผลิตมีความแปรผันที่ไม่ได้มาจากโรค (เช่น ความอุดมสมบูรณ์ของดินที่ไม่ได้ใส่ในโมเดล) เพราะความแปรผันส่วนนั้นทำให้ความชัน $c$ เข้าใกล้ศูนย์ และ $1/c$ จึงใหญ่ขึ้น แต่ขนาดของความเอนเอียงขึ้นกับโมเดลที่ใช้ ถ้าใส่ตัวแปรที่อธิบายความแปรผันนั้นไว้แล้ว ผลอาจใกล้ความจริง (ดูแบบฝึกหัดข้อ 2 และตัวเลขท้ายหัวข้อ @sec-layout) ทางที่ถูกต้องเมื่อรู้ความคลาดเคลื่อนของทั้งสองตัวแปรคือใช้วิธีภาวะน่าจะเป็นสูงสุดสำหรับ errors-in-variables models เช่น Deming regression [@deming1943]
 
 ## การจำลองผลของการแก้ความชัน {#sec-sim-attenuation}
 
@@ -104,7 +104,8 @@ sim_summary <- sims |>
     med_ols = median(OLS), share_attenuated = mean(abs(OLS) < abs(b_true)),
     med_corr = median(Corrected, na.rm = TRUE),
     share_double = mean(Corrected < 2 * b_true, na.rm = TRUE),
-    share_no_corr = mean(is.na(Corrected))
+    share_no_corr = mean(is.na(Corrected)),
+    mean_corr = mean(Corrected, na.rm = TRUE), min_corr = min(Corrected, na.rm = TRUE)
   )
 ```
 
@@ -125,7 +126,7 @@ plot_sims(sims, OLS, "A. OLS") +
   plot_sims(filter(sims, !is.na(Corrected)), Corrected, "B. Corrected")
 ```
 
-ใน @fig-attenuation-sims A ความชันจาก OLS เข้าใกล้ศูนย์กว่าค่าจริงใน `r round(100 * sim_summary$share_attenuated)`% ของการทดลอง และค่ามัธยฐานเท่ากับ `r sprintf("%.3f", sim_summary$med_ols)` หรือราวครึ่งหนึ่งของความชันจริง เมื่อแก้ด้วย reliability ratio (@fig-attenuation-sims B) ค่ามัธยฐานขยับเป็น `r sprintf("%.3f", sim_summary$med_corr)` ซึ่งใกล้ค่าจริงขึ้นมาก แต่การกระจายกว้างขึ้นมาก `r round(100 * sim_summary$share_double)`% ของการทดลองให้ความชันที่แก้แล้วชันกว่าค่าจริงเกินสองเท่า และอีก `r round(100 * sim_summary$share_no_corr, 1)`% แก้ไม่ได้เลยเพราะ $\lambda_{rel} \le 0$ (ความแปรปรวนที่สังเกตได้น้อยกว่าความแปรปรวนของความคลาดเคลื่อนที่ประมาณไว้) การแก้จึงได้คำตอบที่ถูกโดยเฉลี่ย แต่การทดลองแต่ละครั้งอาจได้ค่าที่สูงเกินจริงมาก ทางแก้ที่ดีกว่าคือลดความคลาดเคลื่อนของการวัดโรค และสร้างช่วงของ disease intensity ให้กว้าง
+ใน @fig-attenuation-sims A ความชันจาก OLS เข้าใกล้ศูนย์กว่าค่าจริงใน `r round(100 * sim_summary$share_attenuated)`% ของการทดลอง และค่ามัธยฐานเท่ากับ `r sprintf("%.3f", sim_summary$med_ols)` หรือราวครึ่งหนึ่งของความชันจริง เมื่อแก้ด้วย reliability ratio (@fig-attenuation-sims B) ค่ามัธยฐานขยับเป็น `r sprintf("%.3f", sim_summary$med_corr)` ซึ่งใกล้ค่าจริงขึ้นมาก แต่การกระจายกว้างขึ้นมาก `r round(100 * sim_summary$share_double)`% ของการทดลองให้ความชันที่แก้แล้วชันกว่าค่าจริงเกินสองเท่า และอีก `r round(100 * sim_summary$share_no_corr, 1)`% แก้ไม่ได้เลยเพราะ $\lambda_{rel} \le 0$ (ความแปรปรวนที่สังเกตได้น้อยกว่าความแปรปรวนของความคลาดเคลื่อนที่ประมาณไว้) การแก้จึงทำให้ค่ามัธยฐานใกล้ความจริงขึ้น แต่ไม่ได้ให้ตัวประมาณที่ไม่เอนเอียง ค่ามัธยฐานยังชันกว่าค่าจริงเล็กน้อย และค่าเฉลี่ยของความชันที่แก้แล้วคือ `r sprintf("%.2f", sim_summary$mean_corr)` ห่างจากค่าจริง ($`r b_true`$) มาก เพราะการหารด้วย $\lambda_{rel}$ ที่เข้าใกล้ศูนย์ทำให้บางการทดลองได้ค่าที่สูงเกินจริงอย่างรุนแรง (ต่ำสุด `r sprintf("%.1f", sim_summary$min_corr)`) ค่าเฉลี่ยจึงใช้สรุปไม่ได้ ควรดูค่ามัธยฐานและการกระจายควบคู่กัน ทางแก้ที่ดีกว่าคือลดความคลาดเคลื่อนของการวัดโรค และสร้างช่วงของ disease intensity ให้กว้าง
 
 ## การออกแบบการทดลอง: ผังแปลงแบบเป็นระบบกับแบบสุ่ม {#sec-layout}
 
@@ -178,6 +179,10 @@ var_u_rnd <- (cv_x * mean(rnd$disease))^2
 lambda_rnd <- (var_obs_rnd - var_u_rnd) / var_obs_rnd
 b_rnd <- lf("Randomized", with_plot, "Estimate")
 b_rnd_corr <- b_rnd / lambda_rnd
+
+# Reciprocal of the slope from regressing disease on yield (exercise 2), with and without plot order
+inv_with_plot <- unname(1 / coef(lm(disease ~ yield + plot, data = rnd))["yield"])
+inv_without_plot <- unname(1 / coef(lm(disease ~ yield, data = rnd))["yield"])
 ```
 
 ```{r}
@@ -196,6 +201,8 @@ ggplot(layout_df, aes(disease, yield)) +
 ในผังแบบเป็นระบบ (@fig-layout ซ้าย) ผลผลิตเพิ่มขึ้นตาม disease intensity ความชันจากการถดถอยอย่างง่ายเท่ากับ `r sprintf("%+.2f", lf("Systematic", simple, "Estimate"))` ($P = `r signif(lf("Systematic", simple, "Pr(>|t|)"), 2)`$) ซึ่งเป็นความสัมพันธ์ที่ชัดเจนแต่ผิดทิศทาง สาเหตุคือในผังนี้ทั้งโรคและความอุดมสมบูรณ์เพิ่มขึ้นตามลำดับแปลง (สหสัมพันธ์ระหว่างโรคกับลำดับแปลง $r = `r sprintf("%.2f", layout_fits$r_disease_plot[1])`$) เมื่อใส่ลำดับแปลงในการถดถอยพหุคูณ ความชันของโรคเหลือ `r sprintf("%.3f", lf("Systematic", with_plot, "Estimate"))` ($P = `r sprintf("%.2f", lf("Systematic", with_plot, "Pr(>|t|)"))`$) ผลของโรคกับผลของตำแหน่งแปลงจึงแยกออกจากกันไม่ได้ ผังแบบนี้ดูสะดวก แต่ให้ผลที่ชวนเข้าใจผิดได้มาก
 
 ในผังแบบสุ่ม (@fig-layout ขวา) ความชันจากการถดถอยอย่างง่ายเท่ากับ `r sprintf("%.2f", lf("Randomized", simple, "Estimate"))` และ`r sig_word(lf("Randomized", simple, "Pr(>|t|)"))` ($P = `r sprintf("%.3f", lf("Randomized", simple, "Pr(>|t|)"))`$) เพราะความต่างของความอุดมสมบูรณ์ยังรวมอยู่ในความคลาดเคลื่อน เมื่อใส่ลำดับแปลง ความชันเป็น `r sprintf("%.2f", b_rnd)` และ`r sig_word(lf("Randomized", with_plot, "Pr(>|t|)"))` ($P = `r sprintf("%.3f", lf("Randomized", with_plot, "Pr(>|t|)"))`$) แต่ยังห่างจากความชันจริงที่ใช้สร้างข้อมูล ($-2$) มาก ถ้าประมาณ $\operatorname{Var}(u)$ อย่างหยาบจาก CV 50% กับค่าเฉลี่ยของโรค ($(0.5 \times `r sprintf("%.2f", mean(rnd$disease))`)^2 = `r sprintf("%.2f", var_u_rnd)`$) จะได้ $\lambda_{rel} \approx `r sprintf("%.2f", lambda_rnd)`$ และความชันที่แก้แล้วประมาณ `r sprintf("%.2f", b_rnd_corr)` ซึ่งใกล้ค่าจริงขึ้นแต่ยังไม่ถึง ส่วนหนึ่งเพราะการประมาณนี้หยาบ (ความคลาดเคลื่อนแปรผันตามค่าจริงของแต่ละแปลง ไม่ใช่ตามค่าเฉลี่ย) และส่วนหนึ่งเพราะข้อมูล 20 แปลงให้ความชันที่ไม่แน่นอนสูง ดังที่เห็นใน @fig-attenuation-sims ความเสียหายที่ประเมินต่ำไปเช่นนี้ทำให้การควบคุมโรคดูไม่คุ้มค่า ทั้งที่จริงอาจคุ้มค่า
+
+วิธีลัดที่กลับความชันของโรคเทียบกับผลผลิต (ตอนท้ายหัวข้อ @sec-errors-in-variables) ให้ผลต่างกันมากตามโมเดล ถ้าใส่ลำดับแปลงในโมเดล $1/c$ เท่ากับ `r sprintf("%.2f", inv_with_plot)` ซึ่งใกล้ความชันจริง ($-2$) แต่ถ้าไม่ใส่ลำดับแปลง $1/c$ เท่ากับ `r sprintf("%.2f", inv_without_plot)` สูงเกินจริงหลายเท่า เพราะความอุดมสมบูรณ์ของดินที่ขาดไปเพิ่มความแปรผันของผลผลิตที่ไม่ได้มาจากโรค ทำให้ $c$ เล็กลงและ $1/c$ ใหญ่ขึ้น ข้อมูลชุดนี้มีเพียงชุดเดียวจึงยืนยันได้แค่ว่าความเอนเอียงขึ้นกับโมเดล ไม่ได้ยืนยันว่าวิธีลัดใช้ได้ในกรณีทั่วไป
 
 ## การวัดโรค: วันเดียวหรือตลอดฤดู {#sec-disease-measurement}
 
@@ -251,6 +258,8 @@ septoria_fits <- tibble(measure = c("30 Jun", "14 Jul", "audpc")) |>
     with_year = map(measure, \(m) lm(reformulate(c(sprintf("`%s`", m), "year"), "yield"), data = septoria)),
     R2 = map_dbl(pooled, \(f) summary(f)$r.squared),
     P_year = map_dbl(with_year, \(f) coef(summary(f))["year1987", 4]),
+    with_int = map(measure, \(m) lm(reformulate(sprintf("`%s` * year", m), "yield"), data = septoria)),
+    P_int = map_dbl(with_int, \(f) coef(summary(f))[4, 4]),
     slope_1986 = map_dbl(measure, \(m) coef(lm(reformulate(sprintf("`%s`", m), "yield"), data = filter(septoria, year == "1986")))[2]),
     slope_1987 = map_dbl(measure, \(m) coef(lm(reformulate(sprintf("`%s`", m), "yield"), data = filter(septoria, year == "1987")))[2])
   )
@@ -265,7 +274,7 @@ audpc_missing <- septoria |> filter(is.na(audpc_table)) |> pull(audpc)
 ```{r}
 #| label: fig-septoria
 #| fig-cap: "Wheat yield against Septoria tritici blotch severity on 30 June (A), on 14 July (B), and against AUDPC (C) in 1986 (circles) and 1987 (triangles); data from Table 26.2 of the original exercise. Lines are least-squares fits for each year."
-#| fig-alt: "Three scatter charts of yield (about 5.5 to 9) against disease measures, with one fitted line per year. For severity on 30 June and on 14 July the 1987 points cover a narrow range of low severity, and the 1987 lines are steeper than those for 1986. Against AUDPC the two years lie closer to a common declining trend. Yield decreases with disease in every panel."
+#| fig-alt: "Three scatter charts of yield (about 5.5 to 9) against disease measures, with one fitted line per year. For severity on 30 June and on 14 July the 1987 points cover a narrow range of low severity, and the 1987 lines are steeper than those for 1986. Against AUDPC the points of the two years lie closer together around a declining trend, although the two lines still differ in slope. Yield decreases with disease in every panel."
 #| fig-width: 9
 #| fig-height: 3.6
 plot_sep <- function(xvar, xlab, title) {
@@ -285,7 +294,7 @@ AUDPC ที่หายไปคำนวณได้เป็น `r paste(spri
 
 จาก @fig-septoria ปีทั้งสองต่างกันชัดเจน ปี 1986 โรคพัฒนาเร็วจนใบธงของหลายแปลงเป็นโรค 95% ภายในกลางเดือนกรกฎาคม ส่วนปี 1987 โรคน้อยและมาช้า ความชันระหว่างผลผลิตกับ severity ณ วันที่ 30 มิถุนายนจึงต่างกันมากระหว่างปี (`r sprintf("%.3f", sf("30 Jun")$slope_1986)` ในปี 1986 เทียบกับ `r sprintf("%.3f", sf("30 Jun")$slope_1987)` ในปี 1987) และผลของปีในการถดถอยที่รวมสองปี`r sig_word(sf("30 Jun")$P_year)` ($P = `r sprintf("%.3f", sf("30 Jun")$P_year)`$) เมื่อใช้ severity วันที่ 14 กรกฎาคม หรือ AUDPC $R^2$ ของข้อมูลรวมสองปีเพิ่มเป็น `r sprintf("%.2f", sf("14 Jul")$R2)` และ `r sprintf("%.2f", sf("audpc")$R2)` ตามลำดับ (เทียบกับ `r sprintf("%.2f", sf("30 Jun")$R2)` ของวันที่ 30 มิถุนายน) และผลของปีกลายเป็น`r sig_word(sf("audpc")$P_year)`สำหรับ AUDPC ($P = `r sprintf("%.2f", sf("audpc")$P_year)`$)
 
-AUDPC จึงให้ความสัมพันธ์ที่คงที่ข้ามปีมากกว่า เพราะรวมทั้งเวลาที่โรคเริ่มและความเร็วของการพัฒนาไว้ด้วย ขณะที่การประเมินวันเดียวสะท้อนเพียงจุดเดียวบนเส้นโค้งที่ต่างกันในแต่ละปี อย่างไรก็ตาม ความชันของ AUDPC ในแต่ละปียังต่างกันราว `r sprintf("%.1f", sf("audpc")$slope_1987 / sf("audpc")$slope_1986)` เท่า (`r sprintf("%.4f", sf("audpc")$slope_1986)` เทียบกับ `r sprintf("%.4f", sf("audpc")$slope_1987)`) ข้อมูลสองปีกับ 16 แปลงจึงยังไม่พอสร้างโมเดลทำนายที่ใช้ได้ทั่วไป AUDPC ยังสมมติว่าผลของโรคแปรผันตามพื้นที่ใบที่ถูกทำลายเท่ากันทุกช่วงเวลา ซึ่งอาจไม่จริงเสมอ
+สิ่งที่ผลลัพธ์แสดงจึงมีสองส่วน ส่วนแรก AUDPC และ severity วันที่ 14 กรกฎาคมอธิบายข้อมูลรวมสองปีได้ดีกว่าวันที่ 30 มิถุนายน และลดความต่างของระดับผลผลิตระหว่างปี (ผลของปี) ส่วนที่สองคือความชันที่ต่างกันระหว่างปี ซึ่ง AUDPC ไม่ได้แก้ อัตราส่วนความชันปี 1987 ต่อปี 1986 ของ AUDPC เท่ากับ `r sprintf("%.2f", sf("audpc")$slope_1987 / sf("audpc")$slope_1986)` (`r sprintf("%.4f", sf("audpc")$slope_1986)` เทียบกับ `r sprintf("%.4f", sf("audpc")$slope_1987)`) ใกล้เคียงกับของ severity วันที่ 30 มิถุนายนที่เท่ากับ `r sprintf("%.2f", sf("30 Jun")$slope_1987 / sf("30 Jun")$slope_1986)` และการทดสอบปฏิสัมพันธ์ระหว่างโรคกับปีของ AUDPC ให้ $P = `r sprintf("%.3f", sf("audpc")$P_int)`$ เทียบกับ $`r sprintf("%.2f", sf("30 Jun")$P_int)`$ ของวันที่ 30 มิถุนายน ซึ่งไม่ได้แปลว่าความชันของวันที่ 30 มิถุนายนคงที่กว่า เพราะปี 1987 มีช่วง severity แคบและข้อมูลมีเพียง 16 แปลง การทดสอบจึงมีกำลังต่ำ ข้อมูลนี้จึงไม่สนับสนุนว่า AUDPC ให้ความสัมพันธ์ที่คงที่ข้ามปีมากกว่าในด้านความชัน และข้อมูลสองปีกับ 16 แปลงยังไม่พอสร้างโมเดลทำนายที่ใช้ได้ทั่วไป ในเชิงแนวคิด AUDPC รวมทั้งเวลาที่โรคเริ่มและความเร็วของการพัฒนาไว้ด้วย ขณะที่การประเมินวันเดียวสะท้อนเพียงจุดเดียวบนเส้นโค้งที่ต่างกันในแต่ละปี แต่ AUDPC ยังสมมติว่าผลของโรคแปรผันตามพื้นที่ใบที่ถูกทำลายเท่ากันทุกช่วงเวลา ซึ่งอาจไม่จริงเสมอ
 
 ## หลักการออกแบบแปลงทดลองประเมิน yield loss {#sec-plot-design}
 
@@ -300,7 +309,7 @@ AUDPC จึงให้ความสัมพันธ์ที่คงท�
 ## แบบฝึกหัดท้ายบท {#sec-ch26-exercises}
 
 1. **residual ของผังแบบเป็นระบบ:** ถดถอยผลผลิตบนโรคสำหรับผังแบบเป็นระบบใน @tbl-layout-data แล้วพล็อต standardized residuals เทียบกับค่าทำนายและเทียบกับลำดับแปลง residual กระจายแบบสุ่มหรือไม่ และบอกอะไรเกี่ยวกับตัวแปรที่ขาดไปจากโมเดล
-2. **ทำไมจึงไม่ควรกลับความชัน:** ใช้ข้อมูลผังแบบสุ่มวิเคราะห์การถดถอยของโรคเทียบกับผลผลิตและลำดับแปลง แล้วคำนวณ $1 / c$ จากความชัน $c$ ของผลผลิต เทียบกับความชันจริง ($-2$) และความชันจาก @sec-layout แล้วอธิบายว่าทำไมวิธีนี้จึงประเมินความเสียหายสูงเกินจริง
+2. **ทำไมจึงไม่ควรกลับความชัน:** ใช้ข้อมูลผังแบบสุ่มวิเคราะห์การถดถอยของโรคเทียบกับผลผลิตและลำดับแปลง แล้วคำนวณ $1 / c$ จากความชัน $c$ ของผลผลิต ทั้งเมื่อมีและไม่มีลำดับแปลงในโมเดล เทียบกับความชันจริง ($-2$) และความชันจาก @sec-layout แล้วอธิบายว่าทำไม $1/c$ จึงต่างกันมากระหว่างสองโมเดล (ในข้อมูลชุดนี้ได้ `r sprintf("%.2f", inv_with_plot)` และ `r sprintf("%.2f", inv_without_plot)`) และวิธีนี้ประเมินความเสียหายสูงเกินจริงภายใต้เงื่อนไขใด
 3. **Deming regression:** ให้ $\delta = \operatorname{Var}(\varepsilon_Y) / \operatorname{Var}(u)$ เป็นอัตราส่วนของความแปรปรวนของความคลาดเคลื่อนในผลผลิตกับในโรค ความชันของ Deming regression คือ
 
    $$b = \left[s_{yy} - \delta s_{xx} + \sqrt{(s_{yy} - \delta s_{xx})^2 + 4 \delta s_{xy}^2}\right] / (2 s_{xy})$$

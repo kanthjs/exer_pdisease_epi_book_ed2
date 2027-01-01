@@ -216,7 +216,15 @@ V &= \text{AUC}(1 - \text{AUC}) \\
 \end{aligned}
 $$ {#eq-hanley-mcneil}
 
-โดย $Q_1 = \text{AUC} / (2 - \text{AUC})$, $Q_2 = 2\,\text{AUC}^2 / (1 + \text{AUC})$, $N_+ = a + c$ คือจำนวนกรณี และ $N_- = b + d$ คือจำนวนกรณีควบคุม การทดสอบ $H_0: \text{AUC} = 0.5$ ใช้ $Z = (\text{AUC} - 0.5) / SE_{\text{AUC}}$ และการเปรียบเทียบตัวชี้วัดทั้งสองใช้
+โดย $Q_1 = \text{AUC} / (2 - \text{AUC})$, $Q_2 = 2\,\text{AUC}^2 / (1 + \text{AUC})$, $N_+ = a + c$ คือจำนวนกรณี และ $N_- = b + d$ คือจำนวนกรณีควบคุม
+
+สูตรนี้ตั้งอยู่บนการจัดอันดับคะแนนความเสี่ยงแบบต่อเนื่อง $Q_1$ และ $Q_2$ คือความน่าจะเป็นที่กรณีสองรายได้คะแนนสูงกว่ากรณีควบคุมหนึ่งราย และที่กรณีหนึ่งรายได้คะแนนสูงกว่ากรณีควบคุมสองราย ซึ่งประมาณจาก AUC โดยสมมติการแจกแจงคะแนนแบบเอกซ์โพเนนเชียล ตัวชี้วัดในบทนี้ไม่มีคะแนนต่อเนื่องให้จัดอันดับ มีเพียงเกณฑ์เดียว AUC จึงเป็นฟังก์ชันของสัดส่วนทวินามสองตัวที่เป็นอิสระต่อกัน (กรณีกับกรณีควบคุมเป็นคนละกลุ่ม) ตาม @eq-auc-binary จึงหา standard error ได้ตรง ๆ จากความแปรปรวนของสัดส่วนทวินาม
+
+$$
+SE^{\text{bin}}_{\text{AUC}} = \frac{1}{2} \sqrt{\frac{Se\,(1 - Se)}{N_+} + \frac{Sp\,(1 - Sp)}{N_-}}
+$$ {#eq-binomial-se}
+
+ค่าจาก @eq-binomial-se เล็กกว่าค่าจาก @eq-hanley-mcneil อย่างสม่ำเสมอในข้อมูลชุดนี้ และตรงกับส่วนเบี่ยงเบนมาตรฐานที่ได้จากการจำลองการสุ่มซ้ำ สูตรของ Hanley และ McNeil จึงให้ค่าสูงเกินไปเมื่อใช้กับตัวชี้วัดแบบทวิภาค บทนี้แสดงทั้งสองค่าไว้เทียบกัน แต่ใช้ @eq-binomial-se ในการทดสอบ ส่วนต้นฉบับใช้ @eq-hanley-mcneil การทดสอบ $H_0: \text{AUC} = 0.5$ ใช้ $Z = (\text{AUC} - 0.5) / SE_{\text{AUC}}$ และการเปรียบเทียบตัวชี้วัดสองตัวใช้
 
 $$
 Z = \frac{\text{AUC}_1 - \text{AUC}_2}{\sqrt{SE_1^2 + SE_2^2}}
@@ -231,27 +239,35 @@ calc_hanley_se <- function(auc, n_pos, n_neg) {
   sqrt(num / (n_pos * n_neg))
 }
 
+# Direct binomial standard error for a single-threshold (binary) indicator
+calc_binom_se <- function(se, sp, n_pos, n_neg) {
+  0.5 * sqrt(se * (1 - se) / n_pos + sp * (1 - sp) / n_neg)
+}
+
 auc_df <- comparison_df |>
   mutate(
     AUC = (Sensitivity + Specificity) / 2,
-    SE_AUC = calc_hanley_se(AUC, TP + FN, FP + TN),
-    Z_vs_0.5 = (AUC - 0.5) / SE_AUC,
+    SE_hanley = calc_hanley_se(AUC, TP + FN, FP + TN),
+    SE_binom = calc_binom_se(Sensitivity, Specificity, TP + FN, FP + TN),
+    Z_vs_0.5 = (AUC - 0.5) / SE_binom,
     P_vs_0.5 = 2 * pnorm(-abs(Z_vs_0.5))
   )
 
-compare_auc <- function(df, ind1, ind2) {
+compare_auc <- function(df, ind1, ind2, se_col = "SE_binom") {
   x <- filter(df, Indicator == ind1)
   y <- filter(df, Indicator == ind2)
-  z <- (x$AUC - y$AUC) / sqrt(x$SE_AUC^2 + y$SE_AUC^2)
+  z <- (x$AUC - y$AUC) / sqrt(x[[se_col]]^2 + y[[se_col]]^2)
   tibble(Comparison = paste(ind1, "vs", ind2), Difference = x$AUC - y$AUC,
          Z = z, P_value = 2 * pnorm(-abs(z)))
 }
 
-pairwise_auc <- bind_rows(
-  compare_auc(auc_df, "UCSC model", "3-10 rule"),
-  compare_auc(auc_df, "UCSC model", "EPI model"),
-  compare_auc(auc_df, "EPI model", "3-10 rule")
-)
+pairwise_auc <- list(c("UCSC model", "3-10 rule"), c("UCSC model", "EPI model"),
+                     c("EPI model", "3-10 rule")) |>
+  map_dfr(\(pair) {
+    bin <- compare_auc(auc_df, pair[1], pair[2], "SE_binom")
+    hm <- compare_auc(auc_df, pair[1], pair[2], "SE_hanley")
+    mutate(bin, Z_HM = hm$Z, P_HM = hm$P_value)
+  })
 
 # Worked example from the original exercise
 ```
@@ -263,7 +279,7 @@ ex_auc <- (ex$Sensitivity + ex$Specificity) / 2
 
 ```{r}
 #| include: false
-ex_se <- calc_hanley_se(ex_auc, ex$TP + ex$FN, ex$FP + ex$TN)
+ex_se <- calc_binom_se(ex$Sensitivity, ex$Specificity, ex$TP + ex$FN, ex$FP + ex$TN)
 ```
 
 ```{r}
@@ -273,20 +289,22 @@ ex_p <- 2 * pnorm(-abs((ex_auc - 0.5) / ex_se))
 
 ```{r}
 #| label: tbl-auc
-#| tbl-cap: "Area under the ROC curve (AUC) of three binary risk indicators (hypothetical counts), Hanley-McNeil standard errors, and Z-tests of AUC = 0.5."
+#| tbl-cap: "Area under the ROC curve (AUC) of three binary risk indicators (hypothetical counts), standard errors from the Hanley-McNeil formula and from the binomial formula for a single-threshold indicator, and Z-tests of AUC = 0.5 based on the binomial standard error."
 auc_df |>
-  select(Indicator, AUC, SE_AUC, Z_vs_0.5, P_vs_0.5) |>
+  select(Indicator, AUC, SE_hanley, SE_binom, Z_vs_0.5, P_vs_0.5) |>
   mutate(P_vs_0.5 = ifelse(P_vs_0.5 < 0.001, "< 0.001", sprintf("%.3f", P_vs_0.5))) |>
-  rename(`SE of AUC` = SE_AUC, `Z (vs 0.5)` = Z_vs_0.5, `P (vs 0.5)` = P_vs_0.5) |>
+  rename(`SE (Hanley-McNeil)` = SE_hanley, `SE (binomial)` = SE_binom,
+         `Z (vs 0.5)` = Z_vs_0.5, `P (vs 0.5)` = P_vs_0.5) |>
   knitr::kable(digits = 3)
 ```
 
 ```{r}
 #| label: tbl-auc-pairwise
-#| tbl-cap: "Pairwise Z-tests comparing AUCs of the three indicators (hypothetical counts), treating the AUCs as independent as in the original exercise."
+#| tbl-cap: "Pairwise Z-tests comparing AUCs of the three indicators (hypothetical counts), with the binomial standard error and, for comparison, the Hanley-McNeil standard error used by the original exercise. Both treat the AUCs as independent."
 pairwise_auc |>
-  mutate(P_value = ifelse(P_value < 0.001, "< 0.001", sprintf("%.3f", P_value))) |>
-  rename(`P value` = P_value) |>
+  mutate(across(c(P_value, P_HM), \(p) ifelse(p < 0.001, "< 0.001", sprintf("%.3f", p)))) |>
+  rename(`Z (binomial)` = Z, `P (binomial)` = P_value,
+         `Z (Hanley-McNeil)` = Z_HM, `P (Hanley-McNeil)` = P_HM) |>
   knitr::kable(digits = 3)
 ```
 
@@ -324,16 +342,16 @@ p_of <- function(comp) filter(pairwise_auc, Comparison == comp)
 
 จาก @tbl-auc ตัวชี้วัดทั้งสามมี AUC มากกว่า 0.5 อย่างมีนัยสำคัญ (กฎ 3-10: AUC $= `r round(a_of("3-10 rule")$AUC, 3)`$, $P = `r signif(a_of("3-10 rule")$P_vs_0.5, 2)`$; EPI: AUC $= `r round(a_of("EPI model")$AUC, 3)`$, $P = `r signif(a_of("EPI model")$P_vs_0.5, 2)`$; UCSC: AUC $= `r round(a_of("UCSC model")$AUC, 3)`$, $P < 0.001$) ต่างจากตัวอย่างของต้นฉบับใน @tbl-example-metrics ซึ่งมี AUC เพียง `r round(ex_auc, 3)` และไม่ต่างจาก 0.5 ($P = `r round(ex_p, 2)`$)
 
-เมื่อเปรียบเทียบเป็นคู่ (@tbl-auc-pairwise) UCSC มี AUC สูงกว่ากฎ 3-10 อย่างมีนัยสำคัญ ($Z = `r round(p_of("UCSC model vs 3-10 rule")$Z, 2)`$, $P = `r round(p_of("UCSC model vs 3-10 rule")$P_value, 3)`$) แต่ความต่างระหว่าง UCSC กับ EPI ยังไม่มีนัยสำคัญที่ระดับ 0.05 ($Z = `r round(p_of("UCSC model vs EPI model")$Z, 2)`$, $P = `r round(p_of("UCSC model vs EPI model")$P_value, 3)`$) และ EPI กับกฎ 3-10 แทบไม่ต่างกัน ($P = `r round(p_of("EPI model vs 3-10 rule")$P_value, 2)`$) แม้ UCSC จะดูดีกว่าทุกดัชนีใน @tbl-three-indicators แต่ด้วยกรณีเพียง 52 กรณี ความต่างที่เห็นยังอาจเกิดจากความแปรผันของการสุ่มได้
+เมื่อเปรียบเทียบเป็นคู่ (@tbl-auc-pairwise) UCSC มี AUC สูงกว่ากฎ 3-10 อย่างมีนัยสำคัญ ($Z = `r round(p_of("UCSC model vs 3-10 rule")$Z, 2)`$, $P = `r round(p_of("UCSC model vs 3-10 rule")$P_value, 3)`$) ส่วน EPI กับกฎ 3-10 แทบไม่ต่างกัน ($P = `r round(p_of("EPI model vs 3-10 rule")$P_value, 2)`$) คู่ที่ข้อสรุปขึ้นกับสูตร standard error คือ UCSC กับ EPI ด้วย @eq-binomial-se ความต่างมีนัยสำคัญที่ระดับ 0.05 ($Z = `r round(p_of("UCSC model vs EPI model")$Z, 2)`$, $P = `r round(p_of("UCSC model vs EPI model")$P_value, 3)`$) แต่ด้วยสูตรของ Hanley และ McNeil ที่ต้นฉบับใช้ กลับไม่มีนัยสำคัญ ($Z = `r round(p_of("UCSC model vs EPI model")$Z_HM, 2)`$, $P = `r round(p_of("UCSC model vs EPI model")$P_HM, 3)`$) ความต่างของ standard error เพียงเล็กน้อยจึงพลิกข้อสรุปได้เมื่อค่า P อยู่ใกล้ 0.05 และด้วยกรณีเพียง 52 กรณี ความต่างที่เห็นยังอาจเกิดจากความแปรผันของการสุ่มได้ จึงไม่ควรสรุปจากค่า P เพียงค่าเดียว
 
-การทดสอบใน @eq-auc-z สมมติว่า AUC ทั้งสองเป็นอิสระต่อกัน ซึ่งต้นฉบับก็สมมติเช่นนี้ แต่ในความจริงตัวชี้วัดทั้งสามประเมินกับวันฝนตกชุดเดียวกัน AUC จึงมีสหสัมพันธ์กัน การทดสอบที่ถูกต้องควรใช้วิธีสำหรับ AUC แบบจับคู่ (paired) เช่น วิธีของ DeLong ซึ่งใช้ได้ใน `pROC::roc.test()` เมื่อมีข้อมูลรายกรณี
+การทดสอบใน @eq-auc-z สมมติว่า AUC ทั้งสองเป็นอิสระต่อกัน ซึ่งต้นฉบับก็สมมติเช่นนี้ แต่ในความจริงตัวชี้วัดทั้งสามประเมินกับวันฝนตกชุดเดียวกัน AUC จึงมีสหสัมพันธ์กัน การทดสอบที่ถูกต้องควรใช้วิธีสำหรับ AUC แบบจับคู่ (paired) เช่น วิธีของ DeLong ซึ่งใช้ได้ใน `pROC::roc.test()` เมื่อมีข้อมูลรายกรณี นอกจากนี้วันฝนตกในฤดูเดียวกันและในแปลงเดียวกันก็ไม่เป็นอิสระต่อกัน ข้อมูล 52 กรณีจากแปลงเดียวสามปีจึงให้ข้อมูลน้อยกว่า 52 ค่าที่เป็นอิสระ และค่า P ทุกค่าในสองตารางข้างต้นต่ำกว่าที่ควรเป็น ซึ่ง DeLong ก็แก้ให้ไม่ได้ ถ้ามีหลายฤดูหรือหลายแปลงควรใช้ bootstrap ที่สุ่มทั้งฤดูหรือทั้งแปลงเป็นกลุ่ม (cluster bootstrap)
 
 ## แบบฝึกหัดท้ายบท {#sec-ch31-exercises}
 
 1. **การปรับความน่าจะเป็นก่อน:** ใช้ $LR+$ และ $LR-$ ของโมเดล UCSC จาก @tbl-three-indicators คำนวณความน่าจะเป็นภายหลังของการเกิดโรคเมื่อตัวชี้วัดแจ้งเตือน ($P+$) และเมื่อไม่แจ้งเตือน ($P-$) ในพื้นที่แห้งแล้งที่มีประวัติการเกิดโรคน้อย ($\Pr(O+) = 0.05$) เปรียบเทียบกับพื้นที่ชื้นที่มี $\Pr(O+) = 0.40$ แล้วอธิบายว่าทำไมตัวชี้วัดเดียวกันจึงมีประโยชน์ต่างกันในสองพื้นที่
 2. **Sensitivity หรือ specificity:** สำหรับโรคที่สร้างความเสียหายสูงและรักษาไม่ได้หลังแสดงอาการ (เช่น โรคไวรัสที่มีแมลงเป็นพาหะ) ท่านจะเลือกตัวชี้วัดที่เน้น sensitivity หรือ specificity สูง เพราะเหตุใด และการเลือกนี้มีต้นทุนอย่างไร (ดู @sec-roc-action-thresholds)
 3. **AUC ของตัวชี้วัดแบบทวิภาค:** แสดงว่าตัวชี้วัดทั้งสองที่มี $(Se, Sp) = (0.90, 0.60)$ และ $(0.60, 0.90)$ มี AUC เท่ากัน แล้วอภิปรายว่า AUC เพียงค่าเดียวเพียงพอสำหรับเลือกตัวชี้วัดหรือไม่ เมื่อต้นทุนของผลบวกเท็จและผลลบเท็จไม่เท่ากัน
-4. **การออกแบบการประเมินระบบเตือนภัยโรคไหม้ข้าว:** สมมติว่าศูนย์วิจัยข้าวมีระบบเตือนภัยโรคไหม้ที่ใช้ชั่วโมงใบเปียกและอุณหภูมิ ท่านจะกำหนด "กรณี" ($O+$) และ "กรณีควบคุม" ($O-$) อย่างไร ควรเก็บข้อมูลอะไรในแปลงบ้าง และหน่วยของการประเมิน (วัน แปลง หรือฤดูปลูก) ควรเป็นอะไร เพื่อสร้างตาราง $2 \times 2$ ที่เชื่อถือได้
+4. **การออกแบบการประเมินระบบเตือนภัยโรคไหม้ข้าว:** สมมติว่าศูนย์วิจัยข้าวมีระบบเตือนภัยโรคไหม้ที่ใช้ชั่วโมงใบเปียกและอุณหภูมิ ท่านจะกำหนด "กรณี" ($O+$) และ "กรณีควบคุม" ($O-$) อย่างไร ควรเก็บข้อมูลอะไรในแปลงบ้าง และหน่วยของการประเมิน (วัน แปลง หรือฤดูปลูก) ควรเป็นอะไร เพื่อสร้างตาราง $2 \times 2$ ที่เชื่อถือได้ ในคำตอบให้ระบุสามข้อนี้ด้วย คือ ช่วงเวลา (lag) ระหว่างคำเตือนกับการแสดงอาการซึ่งต้องเผื่อระยะฟักตัว การที่หน่วยที่อยู่ติดกันไม่เป็นอิสระต่อกัน (ดูย่อหน้าท้าย @sec-roc-analysis) และการพ่นสารที่ทำไปแล้วซึ่งทำให้สภาพจริงที่สังเกตได้บิดเบือนจากสิ่งที่ตัวชี้วัดพยากรณ์
 
 ## อ่านเพิ่มเติม {.unnumbered}
 

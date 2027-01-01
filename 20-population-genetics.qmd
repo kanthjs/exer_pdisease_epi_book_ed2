@@ -94,7 +94,7 @@ $$ {#eq-genotypic-diversity}
 
 ```{r}
 #| label: tbl-diversity
-#| tbl-cap: "Diversity indices for each subpopulation, before and after clone correction (hypothetical AFLP data)."
+#| tbl-cap: "Diversity indices for each population and for all isolates combined, before clone correction (hypothetical AFLP data). N: isolates; MLG: multilocus genotypes; G: Stoddart and Taylor index; H: Shannon-Wiener index; E5: evenness."
 diversity_index <- function(mlg) {
   p <- as.vector(table(mlg)) / length(mlg)
   G <- 1 / sum(p^2)
@@ -317,6 +317,8 @@ heterozygosity ที่สังเกตได้เท่ากับ 1 ท�
 #| label: tbl-amova-hap
 #| tbl-cap: "AMOVA table for the haploid microsatellite data: degrees of freedom, sums of squares, mean squares and variance components (hypothetical data)."
 amova3 <- function(d2, group, pop) {
+  # every population must sit inside exactly one group (nested design)
+  stopifnot(all(rowSums(table(pop, group) > 0) == 1))
   N <- length(pop)
   n_p <- table(pop)
   grp_of_pop <- tapply(group, pop, unique)
@@ -366,16 +368,20 @@ amova_hap$phi
 ```{r}
 #| label: amova-permutation
 #| cache: true
+#| dependson: "tbl-amova-hap"
 set.seed(2006)
 perm_phi <- replicate(
   999,
-  amova3(d2_hap, ssr$state, sample(ssr$pop))$phi[["PhiST"]]
+  {
+    i <- sample(nrow(ssr)) # permute isolates, keeping each state-year label pair together
+    amova3(d2_hap, ssr$state[i], ssr$pop[i])$phi[["PhiST"]]
+  }
 )
 p_phist <- (sum(perm_phi >= amova_hap$phi[["PhiST"]]) + 1) / 1000
 p_phist
 ```
 
-ทดสอบนัยสำคัญด้วย permutation คือสลับ isolate ระหว่างประชากรแบบสุ่ม 999 ครั้งแล้วดูว่า $\Phi_{ST}$ ที่ได้จากการสลับมีค่าเท่าหรือมากกว่าค่าจริงกี่ครั้ง ในข้อมูลสมมตินี้ ความแปรผันระหว่างรัฐคิดเป็นราว `r round(amova_hap$table$percent[1])`% ระหว่างปีภายในรัฐราว `r round(amova_hap$table$percent[2])`% และภายในปีราว `r round(amova_hap$table$percent[3])`% ($\Phi_{ST}$ = `r round(amova_hap$phi[["PhiST"]], 3)`, $p$ = `r p_phist`) ถ้า variance component ใดติดลบ (ซึ่งเกิดได้กับข้อมูลจริง เช่นที่ต้นฉบับพบระหว่างปีภายในรัฐในข้อมูล diploid) แปลว่าความแปรผันภายในประชากรมากกว่าระหว่างประชากร ซึ่งชี้ว่าการกำหนดประชากรตามปีอาจไม่ตรงกับโครงสร้างจริง
+ทดสอบนัยสำคัญด้วย permutation คือสลับ isolate ระหว่างประชากรแบบสุ่ม 999 ครั้ง (สลับ isolate ทีละตัวพร้อมป้ายรัฐและปีที่ติดกันไป เพื่อให้ปีอยู่ในรัฐเดียวเสมอ)แล้วดูว่า $\Phi_{ST}$ ที่ได้จากการสลับมีค่าเท่าหรือมากกว่าค่าจริงกี่ครั้ง ในข้อมูลสมมตินี้ ความแปรผันระหว่างรัฐคิดเป็นราว `r round(amova_hap$table$percent[1])`% ระหว่างปีภายในรัฐราว `r round(amova_hap$table$percent[2])`% และภายในปีราว `r round(amova_hap$table$percent[3])`% ($\Phi_{ST}$ = `r round(amova_hap$phi[["PhiST"]], 3)`, $p$ = `r p_phist`) ถ้า variance component ใดติดลบ (ซึ่งเกิดได้กับข้อมูลจริง เช่นที่ต้นฉบับพบระหว่างปีภายในรัฐในข้อมูล diploid) แปลว่าความแปรผันภายในประชากรมากกว่าระหว่างประชากร ซึ่งชี้ว่าการกำหนดประชากรตามปีอาจไม่ตรงกับโครงสร้างจริง
 
 ### จัดกลุ่มโดยไม่กำหนดประชากรล่วงหน้า
 
@@ -463,7 +469,15 @@ hap_cc <- hap[
 rbind(`All isolates` = ia_test(hap), `Clone-corrected` = ia_test(hap_cc))
 ```
 
-$I_A$ มากกว่าศูนย์อย่างมีนัยสำคัญทั้งก่อนและหลัง clone correction ซึ่งเข้ากับประชากรที่สืบพันธุ์แบบไม่อาศัยเพศ การทดสอบควรทำทั้งสองแบบเสมอ เพราะการเก็บ clone เดียวกันซ้ำ ๆ ทำให้ $I_A$ สูงขึ้นได้แม้ประชากรจริงจะมีการสืบพันธุ์แบบอาศัยเพศ การวิเคราะห์ประชากรที่สืบพันธุ์ทั้งสองแบบต้องระวังมากและอยู่นอกขอบเขตของบทนี้ [@milgroom1996]
+```{r}
+#| label: ia-within-clusters
+#| cache: true
+#| dependson: "index-association"
+set.seed(2010)
+ia_cl <- lapply(levels(ssr$km_cluster), \(k) ia_test(hap[ssr$km_cluster == k, ]))
+```
+
+$I_A$ มากกว่าศูนย์อย่างมีนัยสำคัญทั้งก่อนและหลัง clone correction ซึ่งเข้ากับประชากรที่สืบพันธุ์แบบไม่อาศัยเพศ แต่ต้องอ่านอย่างระวัง เมื่อแยกวิเคราะห์ภายในแต่ละกลุ่มที่ k-means จัดไว้ $I_A$ เหลือ `r round(ia_cl[[1]][["IA"]], 3)` ($p$ = `r round(ia_cl[[1]][["p_value"]], 2)`) และ `r round(ia_cl[[2]][["IA"]], 3)` ($p$ = `r round(ia_cl[[2]][["p_value"]], 2)`) ซึ่งไม่ต่างจากศูนย์ แปลว่า linkage disequilibrium ในข้อมูลสมมตินี้มาจากการรวมสองกลุ่ม MLG ที่ต่างกันทุก locus (ข้อมูลสร้างโดยให้การกลายพันธุ์แต่ละ locus เกิดอิสระกันภายในกลุ่ม) ผลรวมของประชากรที่มีโครงสร้างให้ $I_A$ สูงได้ แม้ภายในแต่ละกลุ่มจะไม่มี linkage disequilibrium จึงควรทดสอบแยกตามกลุ่มหรือประชากรย่อยด้วย ไม่ใช่ทดสอบจากข้อมูลรวมอย่างเดียว การทดสอบควรทำทั้งสองแบบเสมอ เพราะการเก็บ clone เดียวกันซ้ำ ๆ ทำให้ $I_A$ สูงขึ้นได้แม้ประชากรจริงจะมีการสืบพันธุ์แบบอาศัยเพศ การวิเคราะห์ประชากรที่สืบพันธุ์ทั้งสองแบบต้องระวังมากและอยู่นอกขอบเขตของบทนี้ [@milgroom1996]
 
 ---
 
@@ -497,8 +511,8 @@ ia(gc, sample = 499, plot = FALSE) # index of association with permutation test
 ## แบบฝึกหัดท้ายบท {#sec-ch20-exercises}
 
 1. **clone correction และ genetic distance:** สร้าง dendrogram ใน @fig-upgma ซ้ำโดยใช้ข้อมูลทั้งหมด (ไม่ clone correct) แล้วเทียบโครงสร้างต้นไม้และ bootstrap support พร้อมอธิบายว่า clone correction มีผลอย่างไร และทำไม
-2. **ดัชนีความหลากหลาย:** คำนวณ $G$, $H'$ และ $E_5$ ของแต่ละประชากรย่อย แล้วอธิบายว่าทำไมจึงไม่ควรเปรียบเทียบ $G$ ระหว่างประชากรย่อยที่มี 5 isolate กับที่มี 15 isolate โดยตรง ใช้ rarefaction ที่ขนาดตัวอย่างเท่ากันแทน
-3. **AMOVA กับการกำหนดประชากร:** ทำ AMOVA ซ้ำโดยใช้กลุ่มจาก k-means (`km_cluster`) แทนรัฐ สัดส่วนความแปรผันระหว่างกลุ่มเปลี่ยนไปอย่างไร และบอกอะไรเกี่ยวกับการกำหนดประชากรตามภูมิศาสตร์
+2. **ดัชนีความหลากหลาย:** คำนวณ $G$, $H'$ และ $E_5$ ของแต่ละประชากรย่อย แล้วอธิบายว่าทำไมจึงไม่ควรเปรียบเทียบ $G$ ระหว่างประชากรย่อยที่มีขนาดตัวอย่างต่างกันโดยตรง (ในข้อมูลนี้ประชากรย่อยมี `r min(table(aflp_info$subpop))` ถึง `r max(table(aflp_info$subpop))` isolate) ใช้ rarefaction ที่ขนาดตัวอย่างเท่ากันแทน
+3. **AMOVA กับการกำหนดประชากร:** ทำ AMOVA ซ้ำโดยใช้กลุ่มจาก k-means (`km_cluster`) แทนรัฐ ต้องกำหนดประชากรให้ซ้อนอยู่ในกลุ่ม เช่น `pop = paste(km_cluster, pop)` (ถ้าไม่ซ้อน `amova3()` จะหยุดพร้อมข้อความผิดพลาด) สัดส่วนความแปรผันระหว่างกลุ่มเปลี่ยนไปอย่างไร และส่วนระหว่างประชากร (รัฐและปี) ภายในกลุ่มเหลือเท่าใด ระวังว่ากลุ่ม k-means สร้างจากข้อมูล haplotype ชุดเดียวกับที่ใช้ทำ AMOVA ความแปรผันระหว่างกลุ่มจึงสูงโดยการสร้าง ไม่ใช่หลักฐานอิสระ อภิปรายว่าผลนี้บอกอะไรได้ และบอกอะไรไม่ได้เกี่ยวกับการกำหนดประชากรตามภูมิศาสตร์
 4. **ข้อมูลขาดหาย:** ในข้อมูลจริงของต้นฉบับ locus ที่สามมี null allele (เพิ่มปริมาณด้วย PCR ไม่ติด) จำนวนมาก ลองกำหนดให้ `Loc3` ของ isolate 15% ที่สุ่มเลือกเป็นค่าขาดหาย แล้วเปรียบเทียบผล AMOVA ระหว่าง (a) ตัด locus ที่สามทิ้ง และ (b) ตัด isolate ที่มีค่าขาดหายทิ้ง
 5. **ข้อสมมติของ Structure:** อธิบายว่าทำไมการใช้ Structure ที่สมมติ HWE และ linkage equilibrium กับ clonal lineage จึงอาจให้ผลที่คลาดเคลื่อน แล้วอธิบายว่าทำไม PCA และ k-means จึงเป็นทางเลือกที่ปลอดภัยกว่าในกรณีนี้ และมีข้อจำกัดอะไร ลองเลือก $K$ ด้วย BIC $= N\ln(\text{WSS}/N) + K\ln N$ (WSS คือ within-cluster sum of squares ของ `kmeans()`) ที่ $K$ = 1–8 แล้วอธิบายว่าทำไมจึงไม่ได้จุดต่ำสุดที่ชัด
 6. **เชื้อโรคไหม้ข้าว:** ถ้าเก็บ isolate ของ *P. oryzae* จากนาข้าวในสามภาค ภาคละ 3 จังหวัด จังหวัดละ 20 isolate แล้ววิเคราะห์ด้วย SSR 10 locus จะวางลำดับชั้นของ AMOVA อย่างไร จะทำ clone correction ที่ระดับใด และจะใช้ $I_A$ ตอบคำถามอะไร

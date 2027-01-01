@@ -94,7 +94,7 @@ $$
 - ค่าสถิติมาตรฐาน $Z$ คำนวณได้จาก:
 
 $$
-Z = \frac{U - E(U) + 0.5}{\sqrt{V(U)}}
+Z = \frac{U - E(U)}{\sqrt{V(U)}}
 $$
 
 โดยให้ $N$ คือจำนวนต้นทั้งหมดในแถว และ $m$ คือจำนวนต้นเป็นโรค ค่าคาดหมายและความแปรปรวนของจำนวน run ภายใต้สมมติฐานว่าโรคเกิดแบบสุ่ม คือ
@@ -106,11 +106,14 @@ V(U) &= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
 \end{aligned}
 $$ {#eq-runs-moments}
 
-ค่า $+0.5$ ใน $Z$ คือ continuity correction เพราะ $U$ เป็นจำนวนเต็มแต่ประมาณด้วย normal distribution ซึ่งต่อเนื่อง ตัวอย่างเช่น แถวข้างบนมี $N = 11$, $m = 6$ จะได้ $E(U) = 1 + 2(6)(5)/11 \approx 6.45$ เทียบกับ $U = 5$ ที่สังเกตได้
+ตัวอย่างเช่น แถวข้างบนมี $N = 11$, $m = 6$ จะได้ $E(U) = 1 + 2(6)(5)/11 \approx 6.45$ เทียบกับ $U = 5$ ที่สังเกตได้
+
+สมการนี้ไม่มี continuity correction และเป็นสูตรเดียวกับที่ `oruns_test()` ใน `r4pde` ใช้คำนวณ $Z$ ตำราบางเล่มเติม $+0.5$ ที่ตัวเศษเมื่อทดสอบหางซ้าย ($Z = [U - E(U) + 0.5]/\sqrt{V(U)}$) เพราะ $U$ เป็นจำนวนเต็มแต่ประมาณด้วย normal distribution ซึ่งต่อเนื่อง การเติมทำให้ $Z$ เข้าใกล้ 0 มากขึ้นเล็กน้อย ผู้อ่านที่ทำด้วยมือโดยเติม $+0.5$ จึงจะได้ค่าไม่ตรงกับที่ฟังก์ชันคืนมา ซึ่งไม่ใช่ความผิดพลาด (แบบฝึกหัดข้อ 1 ให้ลองทั้งสองแบบ)
 
 เมื่อทดสอบทิศทางเดียว (one-tailed test) เพื่อตรวจการเกาะกลุ่ม:
 
 - ถ้า $Z < -1.64$ (ที่ระดับนัยสำคัญ $\alpha = 0.05$) หรือ $Z < -2.33$ ($\alpha = 0.01$) แสดงว่าปฏิเสธสมมติฐานหลัก และสรุปได้ว่าโรคมีการ **เกาะกลุ่ม (aggregation)**
+- ค่า $p$ ทางเดียวของการทดสอบนี้คือ $P(Z \le z_{\text{obs}}) = \Phi(z_{\text{obs}})$ ซึ่งใน R คือ `pnorm(Z)`
 
 ### การวิเคราะห์ Runs Test ด้วย `r4pde`
 
@@ -125,18 +128,20 @@ row_clustered <- c(rep(0, 8), rep(1, 7), rep(0, 10), rep(1, 5))
 res_rand <- oruns_test(row_random)
 res_clust <- oruns_test(row_clustered)
 
-# oruns_test() returns U, EU, sU, Z, pvalue and result
+# oruns_test() returns U, EU, sU, Z, pvalue and result;
+# its Z has no continuity correction. Its pvalue is 1 - pnorm(abs(Z)),
+# not the one-sided aggregation p-value, so we use pnorm(Z) instead.
 tibble(
   Pattern = c("Simulated random", "Simulated clustered"),
   N_plants = c(length(row_random), length(row_clustered)),
   Observed_runs = c(res_rand$U, res_clust$U),
   Expected_runs = c(res_rand$EU, res_clust$EU),
   Z_score = c(res_rand$Z, res_clust$Z),
-  P_value = c(res_rand$pvalue, res_clust$pvalue)
+  P_one_sided = c(pnorm(res_rand$Z), pnorm(res_clust$Z))
 )
 ```
 
-ผลการทดสอบแสดงว่า แถวพืชที่สุ่มขึ้นมีค่า $Z = `r round(res_rand$Z, 2)`$ ($p = `r signif(res_rand$pvalue, 2)`$) ส่วนแถวที่จัดให้เกาะกลุ่มมีค่า $Z = `r round(res_clust$Z, 2)`$ ($p = `r signif(res_clust$pvalue, 2)`$) ฟังก์ชันสรุปผลไว้ใน `result` ว่า "`r res_rand$result`" และ "`r res_clust$result`" ตามลำดับ (ข้อมูลสมมติ ตัวเลขจะเปลี่ยนถ้าเปลี่ยน `set.seed()`)
+ผลการทดสอบแสดงว่า แถวพืชที่สุ่มขึ้นมีค่า $Z = `r round(res_rand$Z, 2)`$ และ $p = `r signif(pnorm(res_rand$Z), 2)`$ จึงไม่พบการเกาะกลุ่ม ส่วนแถวที่จัดให้เกาะกลุ่มมีค่า $Z = `r round(res_clust$Z, 2)`$ และ $p = `r signif(pnorm(res_clust$Z), 2)`$ ค่า $Z$ ในตารางเป็นค่าที่ `oruns_test()` คืนมา (ไม่มี continuity correction) ส่วน $p$ คำนวณเองเป็น `pnorm(Z)` ไม่ใช่ `pvalue` ของฟังก์ชัน เพราะ `pvalue` คือ $1 - \Phi(|Z|)$ ซึ่งเป็นหางบนของ $|Z|$ จึงเท่ากับ $\Phi(Z)$ เฉพาะเมื่อ $Z < 0$ ในแถวสุ่มที่ $Z = `r round(res_rand$Z, 2)`$ ฟังก์ชันให้ `pvalue` = `r signif(res_rand$pvalue, 2)` ทั้งที่ $p$ ของการทดสอบการเกาะกลุ่มคือ `r signif(pnorm(res_rand$Z), 2)` ฟังก์ชันสรุปผลไว้ใน `result` ว่า "`r res_rand$result`" และ "`r res_clust$result`" ตามลำดับ ซึ่งใช้เกณฑ์ $Z < -1.64$ ตรงกับการทดสอบหางซ้ายที่ $\alpha = 0.05$ (ข้อมูลสมมติ ตัวเลขจะเปลี่ยนถ้าเปลี่ยน `set.seed()`)
 
 ---
 
@@ -375,7 +380,7 @@ rbind(by_hand, by_epiphy)
 
 ### ขนาด quadrat มีผลต่อข้อสรุป
 
-ค่าดัชนีการเกาะกลุ่มไม่ใช่สมบัติของแปลงเพียงอย่างเดียว แต่ขึ้นกับขนาดของ quadrat ด้วย ถ้า quadrat เล็กกว่ากลุ่มของต้นเป็นโรคมาก แต่ละ quadrat จะเห็นเพียงบางส่วนของกลุ่ม ถ้า quadrat ใหญ่กว่ากลุ่มมาก ความแตกต่างระหว่าง quadrat จะถูกเกลี่ยจนลดลง
+ค่าดัชนีการเกาะกลุ่มไม่ใช่สมบัติของแปลงเพียงอย่างเดียว แต่ขึ้นกับขนาดของ quadrat ด้วย ถ้า quadrat เล็กกว่ากลุ่มของต้นเป็นโรคมาก แต่ละ quadrat จะเห็นเพียงบางส่วนของกลุ่ม ส่วนเมื่อ quadrat ใหญ่ขึ้น ดัชนีแต่ละชนิดตอบสนองต่างกัน ดังที่เห็นในรูปและข้อความใต้รูป
 
 ```{r}
 #| label: fig-quadrat-size
@@ -396,7 +401,33 @@ expand_grid(size = c(2.5, 5, 10, 25), Pattern = c("Random", "Aggregated")) |>
   labs(x = "Quadrat side length (m)", y = expression("Index of dispersion (" * I[D] * ")"))
 ```
 
-ในแปลงจำลองนี้ $I_D$ ของแปลงเกาะกลุ่มเพิ่มขึ้นตามขนาด quadrat ส่วนแปลงสุ่มอยู่ใกล้ 1 ยกเว้นที่ quadrat ใหญ่สุดซึ่งเหลือเพียง 6 หน่วย ทำให้ค่าประมาณแกว่งมาก ข้อสรุปเชิงปฏิบัติคือ เวลารายงานหรือเปรียบเทียบดัชนีการเกาะกลุ่ม ต้องบอกขนาดของหน่วยตัวอย่างเสมอ และเปรียบเทียบได้เฉพาะเมื่อใช้หน่วยขนาดเดียวกัน
+```{r}
+#| label: quadrat-size-values
+#| echo: false
+# indices per quadrat size (same data and function as fig-quadrat-size)
+size_idx <- function(pts, size) {
+  x <- count_quadrats(pts, size)$i
+  m <- mean(x)
+  c(mean = m, ID = var(x) / m, IP = (m + var(x) / m - 1) / m,
+    Imor = length(x) * sum(x * (x - 1)) / (sum(x) * (sum(x) - 1)))
+}
+sz_all <- c(2.5, 5, 10, 25)
+sz_agg <- sapply(sz_all, \(s) size_idx(pts_agg, s))
+sz_rnd <- sapply(sz_all, \(s) size_idx(pts_random, s))
+colnames(sz_agg) <- colnames(sz_rnd) <- sz_all
+
+# random pattern at 25 m: 70 m is not a multiple of 25 m, so the edge
+# quadrats are 20 m wide; mean I_D over 2000 random fields (hypothetical)
+set.seed(1)
+id25_sim <- replicate(2000, {
+  qx <- floor(runif(n_pts, 0, field_w) / 25)
+  qy <- floor(runif(n_pts, 0, field_h) / 25)
+  cnt <- tabulate(qx * 2 + qy + 1, nbins = 6)
+  var(cnt) / mean(cnt)
+})
+```
+
+ในแปลงจำลองนี้ $I_D$ ของแปลงเกาะกลุ่มเพิ่มขึ้นตามขนาด quadrat จาก `r round(sz_agg["ID", "2.5"], 1)` ที่ 2.5 เมตร เป็น `r round(sz_agg["ID", "25"], 1)` ที่ 25 เมตร ทั้งที่ quadrat ขนาด 25 เมตรใหญ่กว่ากลุ่มมาก (กลุ่มมีส่วนเบี่ยงเบนมาตรฐานรอบ focus 3 เมตรตามที่ตั้งใน chunk `sim-quadrat-data`) จึงไม่ได้ "เกลี่ย" ความต่างระหว่าง quadrat ให้ลดลงอย่างที่อาจคาด สาเหตุคือ $I_D = s^2/\bar{x}$ เทียบความแปรปรวนกับค่าเฉลี่ย และค่าเฉลี่ยต่อ quadrat โตตามพื้นที่ (จาก `r round(sz_agg["mean", "2.5"], 2)` เป็น `r round(sz_agg["mean", "25"], 1)` ต้น) จากนิยามของ Lloyd จะได้ $I_D = 1 + \bar{x}(I_P - 1)$ ดังนั้นแม้ความเกาะกลุ่มสัมพัทธ์ลดลง $I_D$ ก็ยังเพิ่มได้ถ้า $\bar{x}$ โตเร็วกว่า ดัชนีที่เป็นอัตราส่วนเทียบกับกรณีสุ่มแสดงการเกลี่ยที่คาดไว้จริง $I_P$ ลดจาก `r round(sz_agg["IP", "2.5"], 2)` เหลือ `r round(sz_agg["IP", "25"], 2)` และ $I_\delta$ ลดจาก `r round(sz_agg["Imor", "2.5"], 2)` เหลือ `r round(sz_agg["Imor", "25"], 2)` เพราะ quadrat ใหญ่รวมหลายกลุ่มไว้ด้วยกันจนแต่ละ quadrat คล้ายกันมากขึ้น ส่วนแปลงสุ่ม $I_D$ อยู่ที่ `r round(min(sz_rnd["ID", 1:3]), 2)`–`r round(max(sz_rnd["ID", 1:3]), 2)` ที่ 2.5–10 เมตร แต่เป็น `r round(sz_rnd["ID", "25"], 2)` ที่ 25 เมตร เพราะแปลงกว้าง 70 เมตรหารด้วย 25 ไม่ลงตัว quadrat ริมกว้างเพียง 20 เมตร พื้นที่ไม่เท่ากัน จำนวนจุดที่คาดหมายจึงต่างกันระหว่าง quadrat แม้จุดวางสุ่มจริง และเมื่อ $\bar{x}$ สูงถึง `r round(sz_rnd["mean", "25"], 1)` ต้น $I_P$ ที่เบี่ยงจาก 1 เพียง `r round(sz_rnd["IP", "25"] - 1, 2)` ก็ดัน $I_D$ ให้สูงกว่า 1 มาก จำลองแปลงสุ่มซ้ำ 2,000 ครั้งได้ $I_D$ เฉลี่ยที่ 25 เมตรเท่ากับ `r round(mean(id25_sim), 2)` ไม่ใช่ 1 (นอกจากนี้ที่ขนาดนี้เหลือเพียง 6 quadrat ค่าประมาณจึงแกว่งมาก) ข้อสรุปเชิงปฏิบัติคือ เวลารายงานหรือเปรียบเทียบดัชนีการเกาะกลุ่ม ต้องบอกขนาดของหน่วยตัวอย่างเสมอ เปรียบเทียบได้เฉพาะเมื่อใช้หน่วยขนาดเดียวกัน และ $I_D$ ไม่ควรใช้เทียบข้ามขนาด quadrat
 
 ---
 
@@ -406,13 +437,13 @@ expand_grid(size = c(2.5, 5, 10, 25), Pattern = c("Random", "Aggregated")) |>
    $$1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0$$
    - จงนับจำนวนต้นทั้งหมด ($N$), ต้นเป็นโรค ($m$) และจำนวน run ที่สังเกตได้ ($U$) ตามสัญลักษณ์ใน @sec-runs-test
    - คำนวณค่าคาดหมาย $E(U)$ และความแปรปรวน $V(U)$
-   - คำนวณค่าสถิติ $Z$ และสรุปผลว่าโรคมีการเกาะกลุ่มหรือไม่ที่ $\alpha = 0.05$
+   - คำนวณค่าสถิติ $Z$ ตามสมการในบท (ไม่มี continuity correction) ตรวจกับ `oruns_test()` แล้วลองเติม $+0.5$ ที่ตัวเศษเพื่อเทียบ และสรุปผลว่าโรคมีการเกาะกลุ่มหรือไม่ที่ $\alpha = 0.05$ โดยใช้ $p = \Phi(Z)$
 2. **การเปรียบเทียบ Point Pattern:** ใช้ชุดข้อมูล `SpatialRandom` และ `SpatialAggregated` ใน `r4pde`:
-   - แปลงพิกัดจุดเป็นตารางกริด (quadrat counting) ขนาด $5 \times 5$ ช่อง
+   - แปลงพิกัดจุดเป็นตารางกริด (quadrat counting) ขนาด $5 \times 5$ ช่อง (แบ่งแต่ละแกนเป็น 5 ส่วนเท่ากัน ได้ 25 ช่อง โดยใช้ขอบเขตของพิกัดร่วมกันทั้งสองชุดข้อมูล พิกัดมีค่าติดลบ จึงเลื่อนให้เริ่มที่ 0 ก่อน หรือใช้ `cut()` เพราะ `count_quadrats()` ในบทนี้ใช้กับพิกัดติดลบไม่ได้)
    - เปรียบเทียบค่าเฉลี่ยและความแปรปรวนของจำนวนจุดต่อช่องในแต่ละชุดข้อมูล
 3. **การประยุกต์ใช้ Join Count:** อธิบายว่าเหตุใดการวิเคราะห์ Join count จึงมีประโยชน์ในการประเมินประสิทธิภาพของการเว้นระยะห่างระหว่างกอข้าว หรือการปลูกพืชแซม (intercropping) ต่อการแพร่ระบาดของโรค
 4. **เปรียบเทียบดัชนีการเกาะกลุ่ม:** คำนวณ $I_D$, $I_P$ และ $I_\delta$ ของแปลงจำลอง `pts_agg` ที่ quadrat ขนาด 5, 10 และ 25 เมตร (ใช้ `count_quadrats()` ใน @sec-count-data) ดัชนีใดเปลี่ยนตามขนาด quadrat มากที่สุด และถ้าต้องเปรียบเทียบการเกาะกลุ่มระหว่างแปลงที่สำรวจด้วยหน่วยต่างขนาดกัน จะทำอย่างไร
 5. **Index of dispersion ด้วยมือ:** ใช้ข้อมูล `q_agg` ใน @sec-count-data คำนวณ $I_D = s^2/\bar{x}$ และค่า $(N_q - 1)I_D$ ด้วยมือ (ใช้ R ช่วยคำนวณ $\bar{x}$ และ $s^2$ ได้) แล้วหาค่า p จาก `pchisq()` เทียบกับผลของ `chisq.test()`
 6. **Poisson หรือ negative binomial:** ใช้ `fit_two_distr()` กับ `cnt_random` และอธิบายผล likelihood ratio test กับค่า $k$ ที่ได้ เทียบกับ `cnt_agg`
 7. **จำลองแปลงเอง:** เปลี่ยนจำนวน focus ใน chunk `sim-quadrat-data` จาก 15 เป็น 5 และ 50 (คงจำนวนต้นเป็นโรค 200 ต้น) ค่า $I_D$ และ $k$ เปลี่ยนไปอย่างไร และผลนี้สอดคล้องกับชีววิทยาของการแพร่ระบาดจาก focus อย่างไร
-8. **ขนาด quadrat:** จาก @fig-quadrat-size อธิบายว่าทำไมแปลงเกาะกลุ่มจึงได้ค่า $I_D$ ต่างกันตามขนาด quadrat และทำไมแปลงสุ่มได้ค่าใกล้ 1 ที่ quadrat ขนาด 2.5–10 เมตร แต่เบี่ยงไปที่ 25 เมตร (แนะ: ที่ 25 เมตรมี quadrat เพียง 6 หน่วย)
+8. **ขนาด quadrat:** จาก @fig-quadrat-size อธิบายว่าทำไมแปลงเกาะกลุ่มจึงได้ค่า $I_D$ ต่างกันตามขนาด quadrat และทำไมแปลงสุ่มได้ค่าใกล้ 1 ที่ quadrat ขนาด 2.5–10 เมตร แต่เบี่ยงไปที่ 25 เมตร (แนะ: ที่ 25 เมตรมี quadrat เพียง 6 หน่วย และ 70 เมตรหารด้วย 25 ไม่ลงตัว ให้ดู $I_P$ ประกอบด้วย โดยใช้ความสัมพันธ์ $I_D = 1 + \bar{x}(I_P - 1)$)
