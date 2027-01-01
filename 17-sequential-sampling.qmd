@@ -182,6 +182,7 @@ $$ {#eq-sprt-limits}
 
 ```{r}
 #| label: sprt-functions
+#| cache: true
 sprt_lines <- function(p0, p1, alpha, beta, n, a, b, type = c("betabinomial", "binomial")) {
   type <- match.arg(type)
   pt <- (p0 + p1) / 2
