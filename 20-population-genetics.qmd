@@ -4,13 +4,16 @@
      ต้นฉบับใช้ TFPGA, Arlequin, SAS และ Structure กับไฟล์ข้อมูลจากงานตีพิมพ์ ซึ่งเล่มนี้ไม่มี
      ตอนเขียนบทนี้ครั้งแรก แพ็กเกจ R เฉพาะทาง (poppr, adegenet, hierfstat, pegas) ยังไม่ได้ติดตั้ง (28 พ.ย. 2026: ติดตั้ง poppr แล้ว chunk เทียบรันได้ ร้อยละ AMOVA, Phi และ I_A ตรงกับที่เขียนเอง)
      เล่มนี้จึงเขียนการวิเคราะห์หลักด้วย base R + ape และใส่โค้ด poppr ที่ทำงานเมื่อติดตั้งแพ็กเกจแล้ว (eval guard)
-     ข้อมูลทุกชุดเป็นข้อมูลสมมติที่จำลองให้มีโครงสร้างคล้ายข้อมูลในต้นฉบับ (AFLP ของ Aphanomyces euteiches และ microsatellite ของ Phytophthora ramorum) -->
+     (1 ม.ค. 2027) ข้อมูล AFLP เปลี่ยนจากข้อมูลสมมติมาใช้ชุดจริงของต้นฉบับ คือ poppr::Aeut (Grunwald & Hoheisel 2006)
+     ซึ่งมาพร้อมแพ็กเกจ poppr (GPL) ไม่ใช่หนังสือ R4PDE จึงใช้ในเล่มที่พิมพ์จำหน่ายได้ โครงสร้างตรงกับที่จำลองไว้เดิมเกือบพอดี
+     (187 isolate, 56 locus, 2 ประชากร, 18 ประชากรย่อย) chunk ถัดจาก aflp-data จึงไม่ต้องแก้
+     ส่วนข้อมูล microsatellite ของ Phytophthora ramorum ยังเป็นข้อมูลสมมติ เพราะไฟล์ของ Goss et al. 2009 ไม่ได้มากับแพ็กเกจใด -->
 
 ## การเตรียมตัว {.unnumbered}
 
-บทนี้ใช้ `tidyverse` และ `ape` ต้นฉบับใช้โปรแกรมสี่โปรแกรม คือ TFPGA, Arlequin, SAS และ Structure ซึ่งส่วนใหญ่ทำงานบน Windows ในงานจริงด้วย R แพ็กเกจที่นิยมคือ `poppr` [@kamvar2014poppr] และ `adegenet` ซึ่งทำการวิเคราะห์ทุกอย่างในบทนี้ได้ แต่บทนี้เขียนการวิเคราะห์หลักเองด้วย base R เพื่อให้เห็นว่าแต่ละค่าสถิติคำนวณอย่างไร แล้วรวบรวมคำสั่ง `poppr` ที่เทียบกันไว้ในหัวข้อท้ายบท คำสั่งเหล่านั้นจะทำงานเมื่อติดตั้ง `poppr` แล้วเท่านั้น
+บทนี้ใช้ `tidyverse`, `ape` และ `poppr` (ซึ่งติดตั้ง `adegenet` มาด้วย) โดยใช้ `poppr` เฉพาะเป็นแหล่งข้อมูล AFLP และในหัวข้อคำสั่งเทียบท้ายบท ต้นฉบับใช้โปรแกรมสี่โปรแกรม คือ TFPGA, Arlequin, SAS และ Structure ซึ่งส่วนใหญ่ทำงานบน Windows ในงานจริงด้วย R แพ็กเกจที่นิยมคือ `poppr` [@kamvar2014poppr] และ `adegenet` ซึ่งทำการวิเคราะห์ทุกอย่างในบทนี้ได้ แต่บทนี้เขียนการวิเคราะห์หลักเองด้วย base R เพื่อให้เห็นว่าแต่ละค่าสถิติคำนวณอย่างไร แล้วรวบรวมคำสั่ง `poppr` ที่เทียบกันไว้ในหัวข้อท้ายบท คำสั่งเหล่านั้นจะทำงานเมื่อติดตั้ง `poppr` แล้วเท่านั้น
 
-บทนี้ไม่ใช่บทเรียนพันธุศาสตร์ประชากรเบื้องต้น ผู้อ่านควรเข้าใจเครื่องหมายโมเลกุลและพันธุศาสตร์ประชากรพื้นฐานมาก่อน ข้อมูลในต้นฉบับมาจากงานตีพิมพ์ [@grunwald2006aphanomyces; @goss2009ramorum] ซึ่งไม่ได้แนบมากับเล่มนี้ ข้อมูลทุกชุดในบทนี้จึงเป็น**ข้อมูลสมมติ**ที่จำลองให้มีโครงสร้างคล้ายข้อมูลจริง
+บทนี้ไม่ใช่บทเรียนพันธุศาสตร์ประชากรเบื้องต้น ผู้อ่านควรเข้าใจเครื่องหมายโมเลกุลและพันธุศาสตร์ประชากรพื้นฐานมาก่อน ข้อมูลในต้นฉบับมาจากงานตีพิมพ์สองชิ้น [@grunwald2006aphanomyces; @goss2009ramorum] ชุดแรกคือข้อมูล AFLP ของ *Aphanomyces euteiches* ซึ่งมาพร้อมแพ็กเกจ `poppr` บทนี้จึงใช้ข้อมูลจริงชุดนั้น ส่วนชุดที่สองคือข้อมูล microsatellite ของ *Phytophthora ramorum* ไม่ได้เผยแพร่เป็นไฟล์ที่ดึงมาใช้ได้ หัวข้อที่ใช้ข้อมูลชุดนี้จึงเป็น**ข้อมูลสมมติ**ที่จำลองให้มีโครงสร้างคล้ายข้อมูลจริง และกำกับไว้ในคำบรรยายทุกรูปและตาราง
 
 เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
 
@@ -33,6 +36,7 @@
 #| warning: false
 library(tidyverse)
 library(ape)
+library(poppr)
 
 theme_set(theme_minimal(base_family = "Google Sans"))
 ```
@@ -43,36 +47,20 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 ### ข้อมูล
 
-ต้นฉบับวิเคราะห์ข้อมูล AFLP ของ *Aphanomyces euteiches* จาก @grunwald2006aphanomyces ซึ่งมี 187 isolate จากสองประชากร (10 และ 8 ประชากรย่อย) และ 56 locus เราจำลองข้อมูลสมมติที่มีโครงสร้างเดียวกัน แต่ละประชากรมีจีโนไทป์จำนวนหนึ่ง และบางจีโนไทป์ถูกเก็บได้ซ้ำหลายครั้งเพราะเป็น clone เดียวกัน
+ต้นฉบับวิเคราะห์ข้อมูล AFLP ของ *Aphanomyces euteiches* จาก @grunwald2006aphanomyces ซึ่งมี 187 isolate จากสองแปลงถั่วลันเตาที่อยู่ห่างกัน (Athena 10 ประชากรย่อย และ Mt. Vernon 8 ประชากรย่อย โดยประชากรย่อยคือจุดเก็บตัวอย่างดินภายในแปลง) และ 56 locus ข้อมูลชุดนี้มาพร้อมแพ็กเกจ `poppr` ในชื่อ `Aeut` บทนี้จึงใช้ข้อมูลจริงชุดเดียวกับต้นฉบับ ไม่ต้องจำลองขึ้นใหม่
+
+`Aeut` เป็น object แบบ `genind` ซึ่งเก็บข้อมูลแถบดีเอ็นเอแบบมีหรือไม่มี (`@type` เป็น `"PA"`) ฟังก์ชัน `adegenet::tab()` ดึงออกมาเป็นเมทริกซ์ 0/1 หนึ่งแถวต่อหนึ่ง isolate ส่วนป้ายประชากรและประชากรย่อยอยู่ในช่อง `other()` ชื่อ `population_hierarchy` บางจีโนไทป์ถูกเก็บได้ซ้ำหลายครั้งเพราะเป็น clone เดียวกัน ซึ่งเป็นประเด็นหลักของหัวข้อนี้
 
 ```{r}
 #| label: aflp-data
-set.seed(2001)
-n_loci <- 56
-band_freq <- tibble(locus = 1:n_loci, base = rbeta(n_loci, 1.2, 1.2)) |>
-  mutate(
-    Pop1 = base,
-    Pop2 = plogis(qlogis(pmin(pmax(base, 0.02), 0.98)) + rnorm(n_loci, 0, 1.8))
-  )
-make_genotypes <- function(freq, n_geno) {
-  matrix(rbinom(n_geno * length(freq), 1, rep(freq, each = n_geno)), n_geno)
-}
-sample_clonal <- function(G, n_ind, subpops) {
-  w <- 1 / seq_len(nrow(G))^0.7 # some genotypes are common clones
-  idx <- sample(nrow(G), n_ind, replace = TRUE, prob = w)
-  list(
-    markers = G[idx, ],
-    subpop = sample(subpops, n_ind, replace = TRUE),
-    geno = idx
-  )
-}
-p1 <- sample_clonal(make_genotypes(band_freq$Pop1, 75), 100, paste0("1.", 1:10))
-p2 <- sample_clonal(make_genotypes(band_freq$Pop2, 60), 87, paste0("2.", 1:8))
-aflp <- rbind(p1$markers, p2$markers)
-colnames(aflp) <- paste0("L", 1:n_loci)
+#| cache: true
+data(Aeut)
+aflp <- adegenet::tab(Aeut) # 0/1 presence-absence of 56 AFLP bands
+colnames(aflp) <- adegenet::locNames(Aeut)
+hierarchy <- adegenet::other(Aeut)$population_hierarchy
 aflp_info <- tibble(
-  population = rep(c("Pop1", "Pop2"), c(100, 87)),
-  subpop = c(p1$subpop, p2$subpop),
+  population = hierarchy$Pop, # field: Athena or Mt. Vernon
+  subpop = hierarchy$Pop_Subpop, # sampling point within the field
   mlg = apply(aflp, 1, paste, collapse = "")
 ) # multilocus genotype
 c(
@@ -94,7 +82,7 @@ $$ {#eq-genotypic-diversity}
 
 ```{r}
 #| label: tbl-diversity
-#| tbl-cap: "Diversity indices for each population and for all isolates combined, before clone correction (hypothetical AFLP data). N: isolates; MLG: multilocus genotypes; G: Stoddart and Taylor index; H: Shannon-Wiener index; E5: evenness."
+#| tbl-cap: "Diversity indices for each population and for all isolates combined, before clone correction, for the AFLP data of Grunwald and Hoheisel (2006). N: isolates; MLG: multilocus genotypes; G: Stoddart and Taylor index; H: Shannon-Wiener index; E5: evenness."
 diversity_index <- function(mlg) {
   p <- as.vector(table(mlg)) / length(mlg)
   G <- 1 / sum(p^2)
@@ -121,12 +109,12 @@ ci_all
 
 ตัวอย่างทั้งหมด `r div_all[["N"]]` isolate มี `r div_all[["MLG"]]` จีโนไทป์ $G$ = `r round(div_all[["G"]], 1)` (ช่วงความเชื่อมั่น 95% จาก bootstrap 2,000 ครั้ง `r round(ci_all[1, "G"], 1)`–`r round(ci_all[2, "G"], 1)`) ช่วงนี้จะต่างกันเล็กน้อยทุกครั้งที่รัน เพราะ bootstrap สุ่มใหม่ทุกครั้ง
 
-ข้อควรระวังสำคัญคือ bootstrap ของดัชนีความหลากหลายมีความเอนเอียง ตัวอย่างที่สุ่มแบบใส่คืนมีจีโนไทป์ซ้ำมากกว่าข้อมูลเดิม ค่าเฉลี่ยของ $G$ จาก bootstrap จึงต่ำกว่าค่าที่สังเกตได้ จะเห็นว่าค่า $G$ ที่สังเกตได้อยู่ที่ขอบบนของช่วงความเชื่อมั่นข้างต้น ไม่ใช่ตรงกลาง @grunwald2003diversity อภิปรายวิธีแก้ (bias-corrected bootstrap) และยังเตือนว่าการเปรียบเทียบดัชนีระหว่างประชากรที่ขนาดตัวอย่างต่างกัน **ห้าม**หารดัชนีด้วยขนาดตัวอย่าง แต่ต้องใช้ตัวปรับที่ถูกต้องตามดัชนี เช่น $H'$ หารด้วย $\ln(g_{max})$ เมื่อ $g_{max}$ คือจำนวนจีโนไทป์สูงสุดที่เป็นไปได้ในตัวอย่าง (เท่ากับจำนวน isolate ที่สุ่ม) หรือใช้ rarefaction ให้ขนาดตัวอย่างเท่ากัน
+ข้อควรระวังสำคัญคือ bootstrap ของดัชนีความหลากหลายมีความเอนเอียง ตัวอย่างที่สุ่มแบบใส่คืนมีจีโนไทป์ซ้ำมากกว่าข้อมูลเดิม ค่าเฉลี่ยของ $G$ จาก bootstrap จึงต่ำกว่าค่าที่สังเกตได้ ในข้อมูลชุดนี้ค่า $G$ ที่สังเกตได้อยู่เหนือขอบบนของช่วงความเชื่อมั่นข้างต้นด้วยซ้ำ ไม่ใช่ตรงกลาง ช่วงนี้จึงไม่ใช่ช่วงความเชื่อมั่นของ $G$ ในความหมายปกติ @grunwald2003diversity อภิปรายวิธีแก้ (bias-corrected bootstrap) และยังเตือนว่าการเปรียบเทียบดัชนีระหว่างประชากรที่ขนาดตัวอย่างต่างกัน **ห้าม**หารดัชนีด้วยขนาดตัวอย่าง แต่ต้องใช้ตัวปรับที่ถูกต้องตามดัชนี เช่น $H'$ หารด้วย $\ln(g_{max})$ เมื่อ $g_{max}$ คือจำนวนจีโนไทป์สูงสุดที่เป็นไปได้ในตัวอย่าง (เท่ากับจำนวน isolate ที่สุ่ม) หรือใช้ rarefaction ให้ขนาดตัวอย่างเท่ากัน
 
 ```{r}
 #| label: fig-rarefaction
-#| fig-cap: "Rarefaction curves: expected number of multilocus genotypes in random subsamples of increasing size from each population (mean of 200 subsamples). Hypothetical data."
-#| fig-alt: "Line chart of expected number of genotypes against number of isolates sampled. The two curves overlap up to about 15 isolates and then separate, with population 1 higher. At 85 isolates the expected numbers are about 42 for population 1 and 39 for population 2, and neither curve has levelled off."
+#| fig-cap: "Rarefaction curves: expected number of multilocus genotypes in random subsamples of increasing size from each population (mean of 200 subsamples), for the AFLP data of Grunwald and Hoheisel (2006)."
+#| fig-alt: "Line chart of expected number of genotypes against number of isolates sampled. The two curves are close up to about 15 isolates and then separate, with Athena above Mt. Vernon. At 85 isolates the expected numbers are about 63 for Athena and 48 for Mt. Vernon, and neither curve has levelled off."
 #| fig-width: 6.5
 #| fig-height: 3.8
 set.seed(2003)
@@ -145,7 +133,7 @@ aflp_info |>
   )
 ```
 
-เมื่อเทียบที่ขนาดตัวอย่างเท่ากัน (เช่น 80 isolate) จึงบอกได้ว่าประชากรใดมี richness มากกว่า โดยไม่ถูกบิดเบือนจากขนาดตัวอย่างที่ต่างกัน
+เมื่อเทียบที่ขนาดตัวอย่างเท่ากัน (เช่น 85 isolate ซึ่งทั้งสองแปลงมีข้อมูลพอ) แปลง Athena ยังมีจำนวนจีโนไทป์คาดหวังมากกว่า Mt. Vernon จึงบอกได้ว่าประชากรใดมี richness มากกว่า โดยไม่ถูกบิดเบือนจากขนาดตัวอย่างที่ต่างกัน
 
 ### clone correction
 
@@ -206,11 +194,12 @@ UPGMA (`hclust(..., method = "average")`) รวมประชากรย่�
 
 ```{r}
 #| label: fig-upgma
-#| fig-cap: "UPGMA dendrogram of 18 subpopulations based on Nei's genetic distance from dominant AFLP markers (clone-corrected data). Node labels are bootstrap support (%) from 1,000 resamples of loci. Hypothetical data."
-#| fig-alt: "Dendrogram with a genetic distance axis from 0 to about 0.09. The 18 subpopulations separate into two main groups, ten subpopulations numbered 1.1 to 1.10 and eight numbered 2.1 to 2.8, joined at a distance of about 0.09 with 100% bootstrap support for both groups. Within each group the branches join at distances below 0.04 and most nodes have support below 70%."
+#| fig-cap: "UPGMA dendrogram of 18 subpopulations based on Nei's genetic distance from dominant AFLP markers (clone-corrected data). Node labels are bootstrap support (%) from 1,000 resamples of loci."
+#| fig-alt: "Dendrogram with a Nei's genetic distance axis running from 0.3 on the left to 0 at the tips. The 18 subpopulations separate into two main groups, ten labelled Athena 1 to Athena 10 and eight labelled Mt. Vernon 1 to Mt. Vernon 8, which join at about 0.33 and each have 100% bootstrap support. Within each group every node is below 0.05 and most have support under 70%."
 #| fig-width: 7
 #| fig-height: 5.5
 #| cache: true
+#| dependson: "aflp-data"
 set.seed(2004)
 m_cc <- aflp[aflp_cc_idx, ]
 g_cc <- aflp_info$subpop[aflp_cc_idx]
@@ -235,7 +224,7 @@ root_desc <- tree$edge[tree$edge[, 1] == Ntip(tree) + 1, 2] # children of the ro
 pop_split_support <- support[root_desc[root_desc > Ntip(tree)] - Ntip(tree)]
 ```
 
-ประชากรย่อยของสองประชากรแยกเป็นสองกลุ่มชัดเจนที่ node ลึกที่สุด และกลุ่มของแต่ละประชากรได้ bootstrap support `r paste(round(pop_split_support), collapse = "% และ ")`% ส่วน node ภายในประชากรเดียวกันมี support ต่ำ ซึ่งแปลว่าประชากรย่อยภายในประชากรเดียวกันแยกกันไม่ชัด งานตีพิมพ์ส่วนใหญ่แสดงค่า support ที่เกิน 70% แต่ไม่มีเกณฑ์ตายตัว
+ประชากรย่อยของสองประชากรแยกเป็นสองกลุ่มชัดเจนที่ node ลึกที่สุด และกลุ่มของแต่ละประชากรได้ bootstrap support `r paste(round(pop_split_support), collapse = "% และ ")`% ส่วน node ภายในประชากรเดียวกันมี support ต่ำเป็นส่วนใหญ่ (`r sum(support > 70)` จาก `r length(support)` node ทั้งหมดที่เกิน 70%) ซึ่งแปลว่าประชากรย่อยภายในแปลงเดียวกันแยกกันไม่ชัด งานตีพิมพ์ส่วนใหญ่แสดงค่า support ที่เกิน 70% แต่ไม่มีเกณฑ์ตายตัว ข้อควรระวังคือ support ต่ำไม่ได้แปลว่าไม่มีความแตกต่าง @grunwald2006aphanomyces รายงานว่าประชากรของเชื้อนี้แตกต่างกันอย่างมีนัยสำคัญทั้งที่ระดับตัวอย่างดิน ระดับแปลง และระดับภูมิภาค การทดสอบที่ตอบคำถามนี้ได้ตรงกว่าคือ AMOVA และ $\Phi$-statistic ใน @sec-population-structure ไม่ใช่ bootstrap support ของ dendrogram ซึ่งวัดเพียงว่ารูปร่างของต้นไม้มั่นคงต่อการสุ่ม locus ใหม่เพียงใด
 
 ---
 
@@ -367,8 +356,6 @@ amova_hap$phi
 
 ```{r}
 #| label: amova-permutation
-#| cache: true
-#| dependson: "tbl-amova-hap"
 set.seed(2006)
 perm_phi <- replicate(
   999,
