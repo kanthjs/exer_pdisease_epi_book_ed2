@@ -604,7 +604,7 @@ window.Quarto = {
   <li><a href="#sec-exponential" id="toc-sec-exponential" class="nav-link" data-scroll-target="#sec-exponential"><span class="header-section-number">1.5</span> exponential distribution และ exponential model</a></li>
   <li><a href="#sec-logistic" id="toc-sec-logistic" class="nav-link" data-scroll-target="#sec-logistic"><span class="header-section-number">1.6</span> logistic model</a></li>
   <li><a href="#sec-beta" id="toc-sec-beta" class="nav-link" data-scroll-target="#sec-beta"><span class="header-section-number">1.7</span> beta และ beta-binomial distribution</a></li>
-  <li><a href="#sec-ch1-exercises" id="toc-sec-ch1-exercises" class="nav-link" data-scroll-target="#sec-ch1-exercises"><span class="header-section-number">1.8</span> แบบฝึกหัด</a></li>
+  <li><a href="#sec-ch1-exercises" id="toc-sec-ch1-exercises" class="nav-link" data-scroll-target="#sec-ch1-exercises"><span class="header-section-number">1.8</span> แบบฝึกหัดท้ายบท</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/01-key-distributions.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
 <!-- main -->
@@ -780,7 +780,7 @@ f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\righ
 </div>
 </div>
 </div>
-<p>normal distribution สมมาตรเสมอ และให้ความน่าจะเป็น (แม้น้อยมาก) แก่ค่าติดลบ ซึ่งเป็นไปไม่ได้สำหรับตัวแปรอย่างจำนวนแผลหรือผลผลิต สำหรับตัวแปรต่อเนื่องที่เป็นบวกเสมอและเบ้ขวา เช่น ขนาดแผลหรือความหนาแน่นของสปอร์ในอากาศ ทางเลือกที่ใช้บ่อยคือ lognormal distribution ซึ่งหมายถึงตัวแปรที่เมื่อแปลงด้วยลอการิทึม (log-transform) แล้วมี normal distribution (ใน R คือ <code><a href="https://rdrr.io/r/stats/Lognormal.html">dlnorm()</a></code> และ <code><a href="https://rdrr.io/r/stats/Lognormal.html">rlnorm()</a></code>) ส่วนการวิเคราะห์ที่สมมติ normality ควรตรวจก่อนเสมอว่าข้อมูลหรือ residual (ค่าสังเกตลบค่าทำนาย) เบี่ยงจาก normal distribution มากเพียงใด ดังตัวอย่างการทดสอบด้วย Shapiro-Wilk test ต่อไปนี้</p>
+<p>normal distribution สมมาตรเสมอ และให้ความน่าจะเป็น (แม้น้อยมาก) แก่ค่าติดลบ ซึ่งเป็นไปไม่ได้สำหรับตัวแปรอย่างจำนวนแผลหรือผลผลิต สำหรับตัวแปรต่อเนื่องที่เป็นบวกเสมอและเบ้ขวา เช่น ขนาดแผลหรือความหนาแน่นของสปอร์ในอากาศ ทางเลือกที่ใช้บ่อยคือ log-normal distribution ซึ่งหมายถึงตัวแปรที่เมื่อแปลงด้วยลอการิทึม (log-transform) แล้วมี normal distribution (ใน R คือ <code><a href="https://rdrr.io/r/stats/Lognormal.html">dlnorm()</a></code> และ <code><a href="https://rdrr.io/r/stats/Lognormal.html">rlnorm()</a></code>) ส่วนการวิเคราะห์ที่สมมติ normality ควรตรวจก่อนเสมอว่าข้อมูลหรือ residual (ค่าสังเกตลบค่าทำนาย) เบี่ยงจาก normal distribution มากเพียงใด ดังตัวอย่างการทดสอบด้วย Shapiro-Wilk test ต่อไปนี้</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">30</span>, mean <span class="op">=</span> <span class="fl">4.5</span>, sd <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span>   <span class="co"># hypothetical data: yield (t/ha) of 30 plots</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/shapiro.test.html">shapiro.test</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1002,7 +1002,7 @@ beta_binomial 4.0003 13.313631</code></pre>
 </div>
 <p>ค่าเฉลี่ยใกล้กัน แต่ความแปรปรวนของ beta-binomial สูงกว่ามาก นี่คือหลักการเบื้องหลังการวัดการเกาะกลุ่มของ incidence ของโรคที่จะพบในบทต่อ ๆ ไป</p>
 </section><section id="sec-ch1-exercises" class="level2" data-number="1.8"><h2 data-number="1.8" class="anchored" data-anchor-id="sec-ch1-exercises">
-<span class="header-section-number">1.8</span> แบบฝึกหัด</h2>
+<span class="header-section-number">1.8</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
 <li>
 <strong>normal distribution</strong> เปลี่ยนค่าเฉลี่ยโดยคงส่วนเบี่ยงเบนมาตรฐาน (<span class="math inline">\(\sigma\)</span>) ไว้ แล้วเปลี่ยน <span class="math inline">\(\sigma\)</span> โดยคงค่าเฉลี่ยไว้ อธิบายว่าพารามิเตอร์แต่ละตัวมีผลต่อรูปร่างและตำแหน่งของเส้นโค้งอย่างไร</li>
@@ -1015,9 +1015,9 @@ beta_binomial 4.0003 13.313631</code></pre>
 <li>
 <strong>exponential</strong> ระยะทางเฉลี่ยของการแพร่กระจายเมื่อ <span class="math inline">\(\lambda = 0.2\)</span> ต่อเมตร เป็นเท่าใด ใช้ <code><a href="https://rdrr.io/r/stats/Exponential.html">pexp()</a></code> หาสัดส่วนของสปอร์ที่ตกภายใน 10 เมตร</li>
 <li>
-<strong>logistic</strong> คงค่า <span class="math inline">\(r\)</span> ไว้แล้วเปลี่ยน <span class="math inline">\(y_0\)</span> และ <span class="math inline">\(K\)</span> ทีละตัว เวลาที่โรคถึงครึ่งหนึ่งของ <span class="math inline">\(K\)</span> เปลี่ยนไปอย่างไร (แนะ: แก้สมการหา <span class="math inline">\(t\)</span> ที่ <span class="math inline">\(y = K/2\)</span>)</li>
+<strong>logistic</strong> ใช้ <code>logistic()</code> และหน่วยของ <a href="#fig-logistic" class="quarto-xref">รูปที่&nbsp;<span>1.7</span></a> (เริ่มที่ <span class="math inline">\(y_0 = 5\)</span> และ <span class="math inline">\(K = 100\)</span> ในหน่วยเดียวกับ <span class="math inline">\(y\)</span>) คงค่า <span class="math inline">\(r\)</span> ไว้แล้วเปลี่ยน <span class="math inline">\(y_0\)</span> และ <span class="math inline">\(K\)</span> ทีละตัว โดยให้ <span class="math inline">\(y_0\)</span> เป็นค่าสัมบูรณ์ ไม่ใช่สัดส่วนของ <span class="math inline">\(K\)</span> และให้ <span class="math inline">\(y_0 &lt; K/2\)</span> เสมอ เวลาที่โรคถึงครึ่งหนึ่งของ <span class="math inline">\(K\)</span> เปลี่ยนไปอย่างไร (แนะ: แก้สมการหา <span class="math inline">\(t\)</span> ที่ <span class="math inline">\(y = K/2\)</span>) แล้วตอบเพิ่มว่าถ้าเปลี่ยน <span class="math inline">\(K\)</span> พร้อมกับปรับ <span class="math inline">\(y_0\)</span> ให้สัดส่วน <span class="math inline">\(y_0/K\)</span> คงที่ เวลานี้จะเปลี่ยนหรือไม่ เพราะอะไร</li>
 <li>
-<strong>beta-binomial</strong> คงค่าเฉลี่ย <span class="math inline">\(\alpha/(\alpha+\beta) = 0.2\)</span> แต่เพิ่ม <span class="math inline">\(\alpha + \beta\)</span> เป็น 50 และ 500 ความแปรปรวนของ beta-binomial เปลี่ยนไปอย่างไร และเข้าใกล้การแจกแจงใด</li>
+<strong>beta-binomial</strong> ใช้ <span class="math inline">\(n = 20\)</span> เหมือน <a href="#fig-betabinom" class="quarto-xref">รูปที่&nbsp;<span>1.9</span></a> คงค่าเฉลี่ย <span class="math inline">\(\alpha/(\alpha+\beta) = 0.2\)</span> แต่เพิ่ม <span class="math inline">\(\alpha + \beta\)</span> เป็น 50 และ 500 ประมาณความแปรปรวนด้วยการจำลองแบบเดียวกับ chunk <code>betabinom-sim</code> (สุ่ม <span class="math inline">\(p\)</span> จาก beta แล้วสุ่มจำนวนต้นเป็นโรคจาก binomial) ความแปรปรวนของ beta-binomial เปลี่ยนไปอย่างไร และเข้าใกล้การแจกแจงใดที่มีความแปรปรวนเท่าใด</li>
 </ol>
 
 

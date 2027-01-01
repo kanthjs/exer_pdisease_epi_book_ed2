@@ -693,8 +693,7 @@ window.Quarto = {
 <strong>Dorm:</strong> หัวใต้ดินที่พักตัวและไม่สร้างใบในปีนั้น</li>
 </ol>
 <p>ต้นฉบับระบุว่าเมทริกซ์ชุดนี้สร้างขึ้นโดยอ้างอิงคร่าว ๆ จากข้อมูลประชากรในรัฐมิชิแกนที่ยังไม่ได้ตีพิมพ์ของ E. E. South และ A. M. Jarosz <span class="citation" data-cites="baines2015">(<a href="references.html#ref-baines2015" role="doc-biblioref">Davelos Baines และคณะ 2015</a>)</span> ไม่ใช่ข้อมูลที่ตีพิมพ์แล้ว พฤติกรรมของหัวพักตัวเป็นค่าเฉลี่ยจากหลายประชากรเพื่อไม่ให้เมทริกซ์ใหญ่เกินไป</p>
-<div class="no-row-height column-margin column-container"></div><p>ในเมทริกซ์ <span class="math inline">\(\mathbf{T}\)</span> (Table 22.1 ของต้นฉบับ) อ่านลงตามคอลัมน์ได้ เช่น ต้น 3H มีโอกาส 0.432 ที่จะยังเป็น 3H ในปีหน้า มีโอกาส 0.061 ที่จะเล็กลงเป็น 2H และติดโรคใหม่ไปเป็น 2D, 3D และ 4D ด้วยโอกาส 0.028, 0.085 และ 0.015 ตามลำดับ ต้นที่เป็นโรคบางส่วนหายจากโรคได้ เช่น คอลัมน์ 3D มีการเปลี่ยนไปเป็น 2H, 3H และ 4H ด้วยความน่าจะเป็น 0.019, 0.129 และ 0.020 ตามลำดับ ส่วนเมทริกซ์ <span class="math inline">\(\mathbf{R}\)</span> (Table 22.2) แถวแรกคือต้นกล้าจากเมล็ด ซึ่งเกิดจากต้นระยะ 4 เท่านั้น แถวอื่นคือต้นใหม่จากหัวย่อย (cormlet) ซึ่งเป็นทางขยายพันธุ์หลัก และหัวย่อยจำนวนมากเป็นโรคตั้งแต่เกิด เพราะได้รับเชื้อจากต้นแม่หรือติดเชื้อเมื่อใบโผล่พ้นดินครั้งแรก</p>
-<div class="cell">
+<div class="no-row-height column-margin column-container"></div><div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stage_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1H"</span>, <span class="st">"2H"</span>, <span class="st">"2D"</span>, <span class="st">"3H"</span>, <span class="st">"3D"</span>, <span class="st">"4H"</span>, <span class="st">"4D"</span>, <span class="st">"Dorm"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Survival and growth matrix T (Table 22.1 of the original exercise)</span></span>
@@ -720,10 +719,242 @@ window.Quarto = {
 <span><span class="va">A_baseline</span> <span class="op">&lt;-</span> <span class="va">T_mat</span> <span class="op">+</span> <span class="va">R_mat</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">A_baseline</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">T_mat</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-matrix-T" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-matrix-T-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;21.1: Survival and growth matrix T for <em>Arisaema triphyllum</em> (Table 22.1 of the original exercise). Columns are stages at year t; rows are stages at year t + 1.
+</figcaption><div aria-describedby="tbl-matrix-T-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">1H</th>
+<th style="text-align: right;">2H</th>
+<th style="text-align: right;">2D</th>
+<th style="text-align: right;">3H</th>
+<th style="text-align: right;">3D</th>
+<th style="text-align: right;">4H</th>
+<th style="text-align: right;">4D</th>
+<th style="text-align: right;">Dorm</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1H</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2H</td>
+<td style="text-align: right;">0.212</td>
+<td style="text-align: right;">0.337</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">0.061</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.285</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2D</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.114</td>
+<td style="text-align: right;">0.028</td>
+<td style="text-align: right;">0.060</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">0.009</td>
+<td style="text-align: right;">0.095</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3H</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">0.155</td>
+<td style="text-align: right;">0.060</td>
+<td style="text-align: right;">0.432</td>
+<td style="text-align: right;">0.129</td>
+<td style="text-align: right;">0.083</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.353</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3D</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">0.060</td>
+<td style="text-align: right;">0.085</td>
+<td style="text-align: right;">0.260</td>
+<td style="text-align: right;">0.073</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: right;">0.138</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4H</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.122</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.586</td>
+<td style="text-align: right;">0.108</td>
+<td style="text-align: right;">0.064</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4D</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">0.243</td>
+<td style="text-align: right;">0.065</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dorm</td>
+<td style="text-align: right;">0.143</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">0.065</td>
+<td style="text-align: right;">0.067</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">0.140</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">R_mat</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-matrix-R" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-matrix-R-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;21.2: Reproduction matrix R for <em>Arisaema triphyllum</em> (Table 22.2 of the original exercise): seedlings from seed (row 1H) and cormlets (rows 2H to 3D). Columns are stages at year t; rows are stages at year t + 1.
+</figcaption><div aria-describedby="tbl-matrix-R-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">1H</th>
+<th style="text-align: right;">2H</th>
+<th style="text-align: right;">2D</th>
+<th style="text-align: right;">3H</th>
+<th style="text-align: right;">3D</th>
+<th style="text-align: right;">4H</th>
+<th style="text-align: right;">4D</th>
+<th style="text-align: right;">Dorm</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1H</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">0.200</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2H</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.029</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.151</td>
+<td style="text-align: right;">0.111</td>
+<td style="text-align: right;">0.330</td>
+<td style="text-align: right;">0.233</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2D</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.035</td>
+<td style="text-align: right;">0.082</td>
+<td style="text-align: right;">0.043</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3H</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.082</td>
+<td style="text-align: right;">0.216</td>
+<td style="text-align: right;">0.250</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3D</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.068</td>
+<td style="text-align: right;">0.087</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4H</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4D</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dorm</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>ในเมทริกซ์ <span class="math inline">\(\mathbf{T}\)</span> (<a href="#tbl-matrix-T" class="quarto-xref">ตารางที่&nbsp;<span>21.1</span></a>; Table 22.1 ของต้นฉบับ) อ่านลงตามคอลัมน์ได้ เช่น ต้น 3H มีโอกาส 0.432 ที่จะยังเป็น 3H ในปีหน้า มีโอกาส 0.061 ที่จะเล็กลงเป็น 2H และติดโรคใหม่ไปเป็น 2D, 3D และ 4D ด้วยโอกาส 0.028, 0.085 และ 0.015 ตามลำดับ ต้นที่เป็นโรคบางส่วนหายจากโรคได้ เช่น คอลัมน์ 3D มีการเปลี่ยนไปเป็น 2H, 3H และ 4H ด้วยความน่าจะเป็น 0.019, 0.129 และ 0.02 ตามลำดับ ส่วนเมทริกซ์ <span class="math inline">\(\mathbf{R}\)</span> (<a href="#tbl-matrix-R" class="quarto-xref">ตารางที่&nbsp;<span>21.2</span></a>; Table 22.2) แถวแรกคือต้นกล้าจากเมล็ด ซึ่งเกิดจากต้นระยะ 4 เท่านั้น แถวอื่นคือต้นใหม่จากหัวย่อย (cormlet) ซึ่งเป็นทางขยายพันธุ์หลัก และหัวย่อยจำนวนมากเป็นโรคตั้งแต่เกิด เพราะได้รับเชื้อจากต้นแม่หรือติดเชื้อเมื่อใบโผล่พ้นดินครั้งแรก</p>
+<p>ตารางสมบูรณ์ <span class="math inline">\(\mathbf{A} = \mathbf{T} + \mathbf{R}\)</span> อยู่ใน <a href="#tbl-transition-matrix" class="quarto-xref">ตารางที่&nbsp;<span>21.3</span></a> สมาชิกของ <span class="math inline">\(\mathbf{A}\)</span> จึงเป็นผลรวมของสองตารางข้างต้น เช่น 3H <span class="math inline">\(\to\)</span> 3H คือ 0.432 + 0.048 = 0.480 (โอกาสคงอยู่เป็น 3H รวมกับหัวย่อยปกติที่ต้น 3H สร้าง) และ 3D <span class="math inline">\(\to\)</span> 3H คือ 0.129 + 0.082 = 0.211 (โอกาสหายจากโรครวมกับหัวย่อยปกติที่ต้น 3D สร้าง) ค่าใน <a href="#tbl-transition-matrix" class="quarto-xref">ตารางที่&nbsp;<span>21.3</span></a> จึงไม่ใช่ค่าที่อ่านในย่อหน้าก่อนหน้า</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">A_baseline</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-transition-matrix" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transition-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;21.1: Complete transition matrix A = T + R for <em>Arisaema triphyllum</em> in Michigan (Table 22.3 of the original exercise). Columns are stages at year t; rows are stages at year t + 1.
+ตารางที่&nbsp;21.3: Complete transition matrix A = T + R for <em>Arisaema triphyllum</em> in Michigan (Table 22.3 of the original exercise). Columns are stages at year t; rows are stages at year t + 1.
 </figcaption><div aria-describedby="tbl-transition-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
@@ -846,7 +1077,7 @@ window.Quarto = {
 <strong>Reproductive value (<span class="math inline">\(\mathbf{v}\)</span>):</strong> คือเวกเตอร์ไอเกนซ้ายของ <span class="math inline">\(\lambda\)</span> ซึ่งบอกว่าพืชหนึ่งต้นในแต่ละระยะมีส่วนต่อจำนวนประชากรในอนาคตมากน้อยเพียงใด</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">analyze_matrix</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">mat</span><span class="op">)</span> <span class="op">{</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">analyze_matrix</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">mat</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">ev</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/eigen.html">eigen</a></span><span class="op">(</span><span class="va">mat</span><span class="op">)</span></span>
 <span>  <span class="va">lambda</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/complex.html">Re</a></span><span class="op">(</span><span class="va">ev</span><span class="op">$</span><span class="va">values</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
 <span></span>
@@ -877,7 +1108,7 @@ window.Quarto = {
 </section></section><section id="sec-stable-stages" class="level2 page-columns page-full" data-number="21.3"><h2 data-number="21.3" class="anchored" data-anchor-id="sec-stable-stages">
 <span class="header-section-number">21.3</span> การแจกแจงระยะที่เสถียรและ reproductive value</h2>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">demo_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">demo_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
 <span>  stage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">stage_names</span>, levels <span class="op">=</span> <span class="va">stage_names</span><span class="op">)</span>,</span>
 <span>  stable_prop <span class="op">=</span> <span class="va">res_base</span><span class="op">$</span><span class="va">stable_stage</span>,</span>
 <span>  reprod_val <span class="op">=</span> <span class="va">res_base</span><span class="op">$</span><span class="va">reproductive_value</span>,</span>
@@ -922,7 +1153,7 @@ window.Quarto = {
 </ol>
 <p>ข้อ 3 ทำให้ผลรวมของแต่ละคอลัมน์ (การรอดชีวิตและการสร้างต้นใหม่) และการเปลี่ยนขนาดเท่าเดิมทุกประการ สิ่งที่เปลี่ยนมีเพียงสัดส่วนของพืชที่จะเป็นโรคในปีหน้า ผลของโรคที่เห็นจึงมาจากความแตกต่างระหว่างความเป็นไป (fate) ของต้นปกติกับต้นเป็นโรคที่มีอยู่แล้วในเมทริกซ์ วิธีนี้มีขีดจำกัด คือเพิ่ม <span class="math inline">\(\delta\)</span> ได้จนสมาชิกในแถว <span class="math inline">\(k\)</span>H ตำแหน่งใดตำแหน่งหนึ่งเหลือศูนย์เท่านั้น</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">perturb_transmission</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">T_mat</span>, <span class="va">R_mat</span>, <span class="va">delta</span><span class="op">)</span> <span class="op">{</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">perturb_transmission</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">T_mat</span>, <span class="va">R_mat</span>, <span class="va">delta</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">pairs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"2H"</span>, <span class="st">"2D"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"3H"</span>, <span class="st">"3D"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"4H"</span>, <span class="st">"4D"</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="va">healthy_cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1H"</span>, <span class="st">"2H"</span>, <span class="st">"3H"</span>, <span class="st">"4H"</span>, <span class="st">"Dorm"</span><span class="op">)</span></span>
 <span>  <span class="va">T_new</span> <span class="op">&lt;-</span> <span class="va">T_mat</span></span>
@@ -958,14 +1189,14 @@ window.Quarto = {
 <span><span class="va">lambda_max</span> <span class="op">&lt;-</span> <span class="fu">analyze_matrix</span><span class="op">(</span><span class="fu">perturb_transmission</span><span class="op">(</span><span class="va">T_mat</span>, <span class="va">R_mat</span>, <span class="va">delta_max</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">lambda</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span>`Change in transmission (%)` <span class="op">=</span> <span class="va">change_pct</span>,</span>
 <span>         `Lambda` <span class="op">=</span> <span class="va">lambda</span>,</span>
 <span>         `Diseased plants (%)` <span class="op">=</span> <span class="va">pct_diseased</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-transmission" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transmission-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;21.2: Finite rate of population increase (<span class="math inline">\(\lambda\)</span>) and percentage of diseased plants at the stable stage distribution under five disease transmission scenarios defined in this chapter.
+ตารางที่&nbsp;21.4: Finite rate of population increase (<span class="math inline">\(\lambda\)</span>) and percentage of diseased plants at the stable stage distribution under five disease transmission scenarios defined in this chapter.
 </figcaption><div aria-describedby="tbl-transmission-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
@@ -1008,7 +1239,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p_lam</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">scenarios</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">change_pct</span>, <span class="va">lambda</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p_lam</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">scenarios</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">change_pct</span>, <span class="va">lambda</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">1</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, colour <span class="op">=</span> <span class="st">"grey40"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1035,7 +1266,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>stage_df <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">stage_dist</span>, \<span class="op">(</span><span class="va">w</span><span class="op">)</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>stage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span>, prop <span class="op">=</span> <span class="va">w</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">change_pct</span>, <span class="va">stage_df</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">stage_df</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1057,8 +1288,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>ภายใต้นิยามนี้ (<a href="#tbl-transmission" class="quarto-xref">ตารางที่&nbsp;<span>21.2</span></a> และ <a href="#fig-transmission-response" class="quarto-xref">รูปที่&nbsp;<span>21.2</span></a>) ค่า <span class="math inline">\(\lambda\)</span> ลดลงเกือบเป็นเส้นตรง จาก 1.068 เมื่อการถ่ายทอดโรคลดลง 30% เหลือ 1.026 เมื่อเพิ่มขึ้น 30% หรือลดลงราว 0.0070 ต่อการถ่ายทอดที่เพิ่มขึ้นทุก 10% ประชากรจึงยังเพิ่มขึ้นในทุกสถานการณ์ แม้จะเพิ่มการถ่ายทอดจนถึงขีดจำกัดของวิธีนี้ (38%) ก็ยังได้ <span class="math inline">\(\lambda = 1.021\)</span> คำถามของต้นฉบับที่ว่าโรคเริ่มทำให้ประชากรลดลงเมื่อใด จึงตอบไม่ได้จากเมทริกซ์นี้ การจะทำให้ <span class="math inline">\(\lambda &lt; 1\)</span> ต้องให้โรคมีผลรุนแรงกว่าที่เมทริกซ์นี้มี เช่น เพิ่มอัตราการตายของต้นที่เป็นโรค (ดูแบบฝึกหัดข้อ 3)</p>
-<p>ผลที่เห็นชัดกว่าอยู่ที่โครงสร้างประชากร สัดส่วนพืชที่เป็นโรคเพิ่มจาก 10.1% เป็น 19.1% หรือเกือบเท่าตัว ขณะที่ <span class="math inline">\(\lambda\)</span> เปลี่ยนไปเพียงราว 4% และใน <a href="#fig-stage-scenarios" class="quarto-xref">รูปที่&nbsp;<span>21.3</span></a> สัดส่วนของต้นใหญ่ที่ปกติ (4H) ลดลงจาก 7.8% เหลือ 6.6% ซึ่งเป็นระยะที่มี reproductive value สูงสุด อย่างไรก็ตามการตอบสนองที่ได้เกือบเป็นเส้นตรง ไม่ได้พุ่งขึ้นอย่างฉับพลันที่อัตราการถ่ายทอดสูงตามที่คำถามของต้นฉบับชี้นำ ความต่างนี้น่าจะมาจากวิธีปรับเมทริกซ์ที่ต่างกัน ผู้อ่านที่มีไฟล์ <code>matrices.xlsx</code> ควรเทียบผลทั้งสองแบบ</p>
+<p>ภายใต้นิยามนี้ (<a href="#tbl-transmission" class="quarto-xref">ตารางที่&nbsp;<span>21.4</span></a> และ <a href="#fig-transmission-response" class="quarto-xref">รูปที่&nbsp;<span>21.2</span></a>) ค่า <span class="math inline">\(\lambda\)</span> ลดลงเกือบเป็นเส้นตรง จาก 1.068 เมื่อการถ่ายทอดโรคลดลง 30% เหลือ 1.026 เมื่อเพิ่มขึ้น 30% หรือลดลงราว 0.0070 ต่อการถ่ายทอดที่เพิ่มขึ้นทุก 10% ประชากรจึงยังเพิ่มขึ้นในทุกสถานการณ์ แม้จะเพิ่มการถ่ายทอดจนถึงขีดจำกัดของวิธีนี้ (38%) ก็ยังได้ <span class="math inline">\(\lambda = 1.021\)</span> คำถามของต้นฉบับที่ว่าโรคเริ่มทำให้ประชากรลดลงเมื่อใด จึงตอบไม่ได้จากเมทริกซ์นี้ การจะทำให้ <span class="math inline">\(\lambda &lt; 1\)</span> ต้องให้โรคมีผลรุนแรงกว่าที่เมทริกซ์นี้มี เช่น เพิ่มอัตราการตายของต้นที่เป็นโรค (ดูแบบฝึกหัดข้อ 3)</p>
+<p>ผลที่เห็นชัดกว่าอยู่ที่โครงสร้างประชากร สัดส่วนพืชที่เป็นโรคเพิ่มจาก 10.1% เป็น 19.1% หรือเกือบเท่าตัว ขณะที่ <span class="math inline">\(\lambda\)</span> เปลี่ยนไปเพียงราว 4% และใน <a href="#fig-stage-scenarios" class="quarto-xref">รูปที่&nbsp;<span>21.3</span></a> สัดส่วนของต้นใหญ่ที่ปกติ (4H) ลดลงจาก 7.8% เหลือ 6.6% ซึ่งเป็นระยะที่มี reproductive value สูงสุด ข้อควรระวังคือข้อสรุปว่าโรคกระทบโครงสร้างมากกว่า <span class="math inline">\(\lambda\)</span> เกือบถูกกำหนดไว้แล้วโดยวิธีปรับเมทริกซ์ เพราะเรากำหนดให้ผลรวมของทุกคอลัมน์คงเดิม การรอดชีวิตรวมและจำนวนต้นใหม่ต่อต้นแม่จึงไม่เปลี่ยน สิ่งเดียวที่เปลี่ยนคือสัดส่วนของต้นที่ไปอยู่ในระยะเป็นโรค และ <span class="math inline">\(\lambda\)</span> ขยับได้เฉพาะผ่านความต่างของความเป็นไประหว่างต้นปกติกับต้นเป็นโรคเท่านั้น (ที่ขีดจำกัด 38% <span class="math inline">\(\lambda\)</span> ยังเป็น 1.021) ถ้าการติดโรคเพิ่มอัตราการตายหรือลดการสืบพันธุ์ของต้นที่ติดใหม่ในปีนั้นด้วย ผลต่อ <span class="math inline">\(\lambda\)</span> จะมากกว่านี้ จึงอ่านได้เพียงว่าภายใต้นิยามนี้โรคกระทบโครงสร้างมากกว่า <span class="math inline">\(\lambda\)</span> ไม่ใช่ข้อค้นพบทั่วไปว่าการถ่ายทอดโรคไม่มีผลต่ออัตราการเพิ่ม อนึ่ง การตอบสนองที่ได้เกือบเป็นเส้นตรง ไม่ได้พุ่งขึ้นอย่างฉับพลันที่อัตราการถ่ายทอดสูงตามที่คำถามของต้นฉบับชี้นำ ความต่างนี้น่าจะมาจากวิธีปรับเมทริกซ์ที่ต่างกัน ผู้อ่านที่มีไฟล์ <code>matrices.xlsx</code> ควรเทียบผลทั้งสองแบบ</p>
 </section><section id="sec-chestnut-comparison" class="level2 page-columns page-full" data-number="21.5"><h2 data-number="21.5" class="anchored" data-anchor-id="sec-chestnut-comparison">
 <span class="header-section-number">21.5</span> เปรียบเทียบกับโรคแคงเกอร์ของเกาลัดอเมริกัน</h2>
 <p><span class="citation" data-cites="davelos2004chestnut">Davelos และ Jarosz (<a href="references.html#ref-davelos2004chestnut" role="doc-biblioref">2004</a>)</span> วิเคราะห์ประชากรศาสตร์ของเกาลัดอเมริกันที่เป็นโรคด้วยวิธีเดียวกัน และพบภาพที่ต่างจากโรคราสนิมของ <em>A. triphyllum</em> อย่างชัดเจน</p>
@@ -1067,7 +1298,7 @@ window.Quarto = {
 <li>อัตราการเพิ่มของประชากรจึงแทบไม่ต่างกัน คือ <span class="math inline">\(\lambda = 1.009\)</span> ในประชากรที่ไม่มีโรค และ <span class="math inline">\(0.997\)</span> ในประชากรที่เป็นโรค</li>
 <li>แต่การแจกแจงระยะที่เสถียรต่างกันมาก ประชากรที่ไม่มีโรคมีต้นเล็กที่เกิดจากเมล็ดเป็นส่วนใหญ่ เพราะต้นใหญ่ระยะ 7 และ 8 ติดเมล็ดมาก ส่วนประชากรที่เป็นโรคมีต้นระยะ 6 (เส้นผ่านศูนย์กลาง 1–10 ซม.) เป็นส่วนใหญ่ ซึ่งเล็กกว่าขนาดที่มักติดโรคเล็กน้อย ต้นระยะนี้ติดเมล็ดได้น้อยกว่าต้นระยะ 8 ที่ปลอดโรคราว 100 เท่า</li>
 </ul>
-<p>ในทางตรงกันข้าม โรคราสนิมของ <em>A. triphyllum</em> ติดได้ทุกระยะยกเว้นต้นกล้า และเพิ่มอัตราการตายของต้นที่เป็นโรคโดยตรง แต่ผลจากเมทริกซ์ในบทนี้แสดงว่า ในระดับการถ่ายทอดโรคที่พิจารณา ผลหลักของโรคทั้งสองชนิดอยู่ที่โครงสร้างประชากรมากกว่าอัตราการเพิ่ม</p>
+<p>ในทางตรงกันข้าม โรคราสนิมของ <em>A. triphyllum</em> ติดได้ทุกระยะยกเว้นต้นกล้า และเพิ่มอัตราการตายของต้นที่เป็นโรคโดยตรง แต่ผลจากเมทริกซ์ในบทนี้แสดงว่า ในระดับการถ่ายทอดโรคที่พิจารณา ผลหลักของโรคทั้งสองชนิดอยู่ที่โครงสร้างประชากรมากกว่าอัตราการเพิ่ม (สำหรับโรคราสนิม ข้อนี้ขึ้นกับวิธีปรับเมทริกซ์ที่คงผลรวมคอลัมน์ไว้ ดูหัวข้อ <a href="#sec-transmission-scenarios" class="quarto-xref"><span>หัวข้อ 21.4</span></a>)</p>
 </section><section id="sec-ch22-exercises" class="level2" data-number="21.6"><h2 data-number="21.6" class="anchored" data-anchor-id="sec-ch22-exercises">
 <span class="header-section-number">21.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">

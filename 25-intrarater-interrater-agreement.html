@@ -772,7 +772,8 @@ window.Quarto = {
 <p><span id="eq-retest-reg"><span class="math display">\[
 T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 \tag{24.1}\]</span></span></p>
-<p>ผู้ประเมินที่มี repeatability สมบูรณ์จะได้ <span class="math inline">\(\beta_0 = 0\)</span>, <span class="math inline">\(\beta_1 = 1\)</span>, <span class="math inline">\(R^2 = 1\)</span> และ <span class="math inline">\(SEE_y = 0\)</span> จุดตัดแกนที่ต่างจาก 0 อย่างมีนัยสำคัญแสดง constant variation คือครั้งที่สองสูงหรือต่ำกว่าครั้งแรกเป็นปริมาณคงที่ ความชันที่ต่างจาก 1 อย่างมีนัยสำคัญแสดง systematic variation คือความต่างเปลี่ยนไปตามระดับโรค ส่วน <span class="math inline">\(R^2\)</span> และ <span class="math inline">\(SEE_y\)</span> วัด random variation เราคำนวณ Lin’s CCC (<a href="24-disease-severity-assessment.html#eq-lin-ccc" class="quarto-xref">สมการ&nbsp;<span>23.2</span></a>) ประกอบด้วย</p>
+<p>ผู้ประเมินที่มี repeatability สมบูรณ์จะได้ <span class="math inline">\(\beta_0 = 0\)</span>, <span class="math inline">\(\beta_1 = 1\)</span>, <span class="math inline">\(R^2 = 1\)</span> และ <span class="math inline">\(SEE_y = 0\)</span> จุดตัดแกนที่ต่างจาก 0 แสดง constant variation คือครั้งที่สองสูงหรือต่ำกว่าครั้งแรกเป็นปริมาณคงที่ ความชันที่ต่างจาก 1 แสดง systematic variation คือความต่างเปลี่ยนไปตามระดับโรค ส่วน <span class="math inline">\(R^2\)</span> และ <span class="math inline">\(SEE_y\)</span> วัด random variation เราคำนวณ Lin’s CCC (<a href="24-disease-severity-assessment.html#eq-lin-ccc" class="quarto-xref">สมการ&nbsp;<span>23.2</span></a>) ประกอบด้วย</p>
+<p>มีข้อควรระวังในการทดสอบ <span class="math inline">\(H_0: \beta_1 = 1\)</span> จากการถดถอยนี้ ค่าครั้งแรก <span class="math inline">\(T_1\)</span> เป็นค่าประเมินที่มีความคลาดเคลื่อนเอง ไม่ใช่ตัวแปรอิสระที่วัดได้ไร้ความคลาดเคลื่อนตามข้อสมมติของ OLS ความชันจึงถูกดึงเข้าหาศูนย์ (attenuation bias, ดู <a href="26-yield-loss-estimation.html#sec-errors-in-variables" class="quarto-xref"><span>หัวข้อ 25.2</span></a>) และการทดสอบว่าความชันเท่ากับ 1 เอนเอียงไปทางปฏิเสธ <span class="math inline">\(H_0\)</span> แม้ผู้ประเมินไม่มีความเอนเอียงเชิงระบบเลย ในบทนี้เราจึงรายงานจุดตัดแกนและความชันของ OLS เป็นตัวบรรยาย และใช้การทดสอบที่ไม่ขึ้นกับปัญหานี้แทน ได้แก่ paired <span class="math inline">\(t\)</span>-test ของผลต่าง <span class="math inline">\(d = T_2 - T_1\)</span> (<span class="math inline">\(H_0\)</span>: ผลต่างเฉลี่ยเท่ากับ 0 ตรวจ constant variation) และการถดถอยของ <span class="math inline">\(d\)</span> บนค่าเฉลี่ย <span class="math inline">\((T_1 + T_2)/2\)</span> (<span class="math inline">\(H_0\)</span>: ความชันเท่ากับ 0 ตรวจว่าผลต่างเปลี่ยนตามระดับโรคหรือไม่ คือ systematic variation) ซึ่งเป็นแนวทางเดียวกับแผนภาพ Bland–Altman ในหัวข้อถัดไป</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">calc_agreement_stats</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">name</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span><span class="op">)</span></span>
@@ -785,9 +786,11 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
 <span>    Comparison <span class="op">=</span> <span class="va">name</span>,</span>
 <span>    Intercept <span class="op">=</span> <span class="va">ct</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">]</span>,</span>
-<span>    P_intercept <span class="op">=</span> <span class="va">ct</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">4</span><span class="op">]</span>,                                        <span class="co"># H0: beta0 = 0</span></span>
+<span>    P_intercept_ols <span class="op">=</span> <span class="va">ct</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">4</span><span class="op">]</span>,                                    <span class="co"># H0: beta0 = 0 (descriptive only)</span></span>
 <span>    Slope <span class="op">=</span> <span class="va">ct</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">]</span>,</span>
-<span>    P_slope <span class="op">=</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">pt</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="op">(</span><span class="va">ct</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="va">ct</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span>, df <span class="op">=</span> <span class="va">s</span><span class="op">$</span><span class="va">df</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span>, <span class="co"># H0: beta1 = 1</span></span>
+<span>    <span class="co"># tests that do not treat the first rating as error-free:</span></span>
+<span>    P_bias <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/t.test.html">t.test</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">x</span>, paired <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">p.value</span>,                  <span class="co"># H0: mean(y - x) = 0</span></span>
+<span>    P_trend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">y</span> <span class="op">-</span> <span class="va">x</span><span class="op">)</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="op">(</span><span class="va">x</span> <span class="op">+</span> <span class="va">y</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">4</span><span class="op">]</span>,  <span class="co"># H0: slope of difference on mean = 0</span></span>
 <span>    R2 <span class="op">=</span> <span class="va">s</span><span class="op">$</span><span class="va">r.squared</span>,</span>
 <span>    SEE <span class="op">=</span> <span class="va">s</span><span class="op">$</span><span class="va">sigma</span>,</span>
 <span>    Lin_CCC <span class="op">=</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">sxy</span> <span class="op">/</span> <span class="op">(</span><span class="va">sx2</span> <span class="op">+</span> <span class="va">sy2</span> <span class="op">+</span> <span class="op">(</span><span class="va">my</span> <span class="op">-</span> <span class="va">mx</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
@@ -800,29 +803,33 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">intrarater_tbl</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">intrarater_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"P_"</span><span class="op">)</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">p</span> <span class="op">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">p</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-intrarater" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-intrarater-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;24.2: Intrarater repeatability statistics from regressing the repeated rating (<span class="math inline">\(T_2\)</span>) on the first rating (<span class="math inline">\(T_1\)</span>) for two hypothetical raters (simulated data). P_intercept tests <span class="math inline">\(\beta_0\)</span> = 0, P_slope tests <span class="math inline">\(\beta_1\)</span> = 1, and SEE is the standard error of the estimate.
+ตารางที่&nbsp;24.2: Intrarater repeatability statistics from regressing the repeated rating (<span class="math inline">\(T_2\)</span>) on the first rating (<span class="math inline">\(T_1\)</span>) for two hypothetical raters (simulated data). Intercept and Slope are descriptive OLS estimates (the slope is attenuated because <span class="math inline">\(T_1\)</span> contains rating error), P_bias is the paired t-test of mean difference = 0, P_trend tests whether the difference changes with the mean of the two ratings (slope = 0), and SEE is the standard error of the estimate.
 </figcaption><div aria-describedby="tbl-intrarater-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 14%">
-<col style="width: 17%">
-<col style="width: 8%">
-<col style="width: 11%">
-<col style="width: 8%">
-<col style="width: 8%">
-<col style="width: 11%">
+<col style="width: 13%">
+<col style="width: 12%">
+<col style="width: 20%">
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 10%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Comparison</th>
 <th style="text-align: right;">Intercept</th>
-<th style="text-align: right;">P_intercept</th>
+<th style="text-align: left;">P_intercept_ols</th>
 <th style="text-align: right;">Slope</th>
-<th style="text-align: right;">P_slope</th>
+<th style="text-align: left;">P_bias</th>
+<th style="text-align: left;">P_trend</th>
 <th style="text-align: right;">R2</th>
 <th style="text-align: right;">SEE</th>
 <th style="text-align: right;">Lin_CCC</th>
@@ -831,9 +838,10 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <tr class="odd">
 <td style="text-align: left;">Rater 1</td>
 <td style="text-align: right;">-0.613</td>
-<td style="text-align: right;">0.316</td>
+<td style="text-align: left;">0.316</td>
 <td style="text-align: right;">1.015</td>
-<td style="text-align: right;">0.282</td>
+<td style="text-align: left;">0.918</td>
+<td style="text-align: left;">0.192</td>
 <td style="text-align: right;">0.994</td>
 <td style="text-align: right;">1.631</td>
 <td style="text-align: right;">0.997</td>
@@ -841,9 +849,10 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <tr class="even">
 <td style="text-align: left;">Rater 2</td>
 <td style="text-align: right;">-1.660</td>
-<td style="text-align: right;">0.546</td>
+<td style="text-align: left;">0.546</td>
 <td style="text-align: right;">0.917</td>
-<td style="text-align: right;">0.132</td>
+<td style="text-align: left;">&lt; 0.001</td>
+<td style="text-align: left;">0.558</td>
 <td style="text-align: right;">0.898</td>
 <td style="text-align: right;">6.884</td>
 <td style="text-align: right;">0.917</td>
@@ -878,8 +887,8 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 </div>
 </div>
 </div>
-<p>จาก <a href="#tbl-intrarater" class="quarto-xref">ตารางที่&nbsp;<span>24.2</span></a> และ <a href="#fig-intrarater-reg" class="quarto-xref">รูปที่&nbsp;<span>24.1</span></a> Rater 1 มี repeatability ดีมาก (<span class="math inline">\(R^2 = 0.994\)</span>, <span class="math inline">\(SEE_y = 1.63\)</span>, <span class="math inline">\(\rho_c = 0.997\)</span>) จุดตัดแกนไม่ต่างจาก 0 อย่างมีนัยสำคัญ (<span class="math inline">\(P = 0.32\)</span>) และความชันไม่ต่างจาก 1 อย่างมีนัยสำคัญ (<span class="math inline">\(P = 0.28\)</span>)</p>
-<p>Rater 2 มี random variation สูงกว่ามาก (<span class="math inline">\(R^2 = 0.898\)</span>, <span class="math inline">\(SEE_y = 6.88\)</span> จุดร้อยละ) ความชัน 0.917 ไม่ต่างจาก 1 อย่างมีนัยสำคัญ (<span class="math inline">\(P = 0.13\)</span>) และจุดตัดแกน -1.66 ไม่ต่างจาก 0 อย่างมีนัยสำคัญ (<span class="math inline">\(P = 0.55\)</span>) แม้ในการจำลองเราตั้งให้ครั้งที่สองต่ำกว่าครั้งแรกจริง แต่ด้วยข้อมูล 35 ใบและความคลาดเคลื่อนสุ่มระดับนี้ การทดสอบจุดตัดแกนและความชันแยกกันยังแยก constant variation กับ systematic variation ออกจาก random variation ได้ไม่ชัด ผลนี้แสดงว่าผลการทดสอบที่ “ไม่มีนัยสำคัญ” ไม่ได้แปลว่าไม่มีความเอนเอียง</p>
+<p>จาก <a href="#tbl-intrarater" class="quarto-xref">ตารางที่&nbsp;<span>24.2</span></a> และ <a href="#fig-intrarater-reg" class="quarto-xref">รูปที่&nbsp;<span>24.1</span></a> Rater 1 มี repeatability ดีมาก (<span class="math inline">\(R^2 = 0.994\)</span>, <span class="math inline">\(SEE_y = 1.63\)</span>, <span class="math inline">\(\rho_c = 0.997\)</span>) ผลต่างเฉลี่ยไม่ต่างจาก 0 อย่างมีนัยสำคัญ (paired <span class="math inline">\(t\)</span>-test, <span class="math inline">\(P = 0.92\)</span>) และผลต่างไม่เปลี่ยนตามระดับโรคอย่างมีนัยสำคัญ (<span class="math inline">\(P = 0.19\)</span>)</p>
+<p>Rater 2 มี random variation สูงกว่ามาก (<span class="math inline">\(R^2 = 0.898\)</span>, <span class="math inline">\(SEE_y = 6.88\)</span> จุดร้อยละ) ผลต่างเฉลี่ยของครั้งที่สองกับครั้งแรกคือ -5.5 จุดร้อยละ ซึ่งต่างจาก 0 อย่างมีนัยสำคัญ (paired <span class="math inline">\(t\)</span>-test, <span class="math inline">\(P = 5.7\times 10^{-5}\)</span>) นั่นคือ Rater 2 มี constant variation ชัดเจน ส่วนผลต่างไม่เปลี่ยนตามระดับโรคอย่างมีนัยสำคัญ (<span class="math inline">\(P = 0.56\)</span>) ในการจำลองเราตั้งให้ครั้งที่สองต่ำกว่าครั้งแรกจริง ผลจากการถดถอย OLS ของ <span class="math inline">\(T_2\)</span> บน <span class="math inline">\(T_1\)</span> จึงต้องอ่านด้วยความระวัง ความชัน 0.917 และจุดตัดแกน -1.66 (<span class="math inline">\(P = 0.55\)</span> สำหรับ <span class="math inline">\(H_0: \beta_0 = 0\)</span>) ถูกกระทบจากความคลาดเคลื่อนใน <span class="math inline">\(T_1\)</span> และการทดสอบจุดตัดแกนกับความชันแยกกันมีอำนาจต่ำกว่าการทดสอบผลต่างโดยตรงมาก ผลการทดสอบที่ “ไม่มีนัยสำคัญ” จึงไม่ได้แปลว่าไม่มีความเอนเอียง</p>
 </section><section id="sec-bland-altman" class="level2 page-columns page-full" data-number="24.4"><h2 data-number="24.4" class="anchored" data-anchor-id="sec-bland-altman">
 <span class="header-section-number">24.4</span> แผนภาพ Bland–Altman</h2>
 <p><span class="citation" data-cites="bland1986">Bland และ Altman (<a href="references.html#ref-bland1986" role="doc-biblioref">1986</a>)</span> ชี้ว่าสหสัมพันธ์อาจสูงได้แม้การวัดสองครั้งให้ค่าต่างกันมาก จึงเสนอให้พล็อตผลต่างของการวัดสองครั้ง (<span class="math inline">\(d = y - x\)</span>) เทียบกับค่าเฉลี่ยของทั้งสองครั้ง (<span class="math inline">\((x + y)/2\)</span>) แล้วคำนวณช่วงจำกัดความสอดคล้อง 95%</p>
@@ -898,7 +907,7 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <span>  <span class="fu">ba_stats</span><span class="op">(</span><span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t1</span>, <span class="va">rater_df</span><span class="op">$</span><span class="va">r2_t2</span>, <span class="st">"Rater 2"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">bland_altman_plot</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">title_str</span>, <span class="va">ylim</span><span class="op">)</span> <span class="op">{</span></span>
+<span><span class="va">bland_altman_plot</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">title_str</span>, <span class="va">ylim</span> <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">y_lab</span> <span class="op">=</span> <span class="st">"Difference, time 2 - time 1 (%)"</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>mean_val <span class="op">=</span> <span class="op">(</span><span class="va">x</span> <span class="op">+</span> <span class="va">y</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span>, diff_val <span class="op">=</span> <span class="va">y</span> <span class="op">-</span> <span class="va">x</span><span class="op">)</span></span>
 <span>  <span class="va">st</span> <span class="op">&lt;-</span> <span class="fu">ba_stats</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">title_str</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">mean_val</span>, <span class="va">diff_val</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -907,7 +916,7 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">st</span><span class="op">$</span><span class="va">lower</span>, <span class="va">st</span><span class="op">$</span><span class="va">upper</span><span class="op">)</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, linewidth <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian</a></span><span class="op">(</span>ylim <span class="op">=</span> <span class="va">ylim</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Mean of two ratings (%)"</span>, y <span class="op">=</span> <span class="st">"Difference, time 2 - time 1 (%)"</span>, title <span class="op">=</span> <span class="va">title_str</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Mean of two ratings (%)"</span>, y <span class="op">=</span> <span class="va">y_lab</span>, title <span class="op">=</span> <span class="va">title_str</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="co"># Common y-axis range covering every point and every limit of agreement</span></span>
@@ -928,7 +937,7 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 </div>
 </div>
 </div>
-<p>ใน <a href="#fig-bland-altman" class="quarto-xref">รูปที่&nbsp;<span>24.2</span></a> Rater 1 มีผลต่างเฉลี่ย -0.03 จุดร้อยละ แทบไม่มีความเอนเอียง และมีช่วงจำกัดความสอดคล้องแคบ ตั้งแต่ -3.2 ถึง 3.2 จุดร้อยละ Rater 2 มีผลต่างเฉลี่ย -5.5 จุดร้อยละ คือการประเมินครั้งที่สองต่ำกว่าครั้งแรกโดยเฉลี่ย และช่วงจำกัดความสอดคล้องกว้างมาก ตั้งแต่ -19.2 ถึง 8.3 จุดร้อยละ ความเอนเอียงเฉลี่ยของ Rater 2 ซึ่งการทดสอบจุดตัดแกนกับความชันแยกกันใน <a href="#tbl-intrarater" class="quarto-xref">ตารางที่&nbsp;<span>24.2</span></a> ตรวจไม่ชัด จึงเห็นได้ง่ายกว่าในแผนภาพนี้</p>
+<p>ใน <a href="#fig-bland-altman" class="quarto-xref">รูปที่&nbsp;<span>24.2</span></a> Rater 1 มีผลต่างเฉลี่ย -0.03 จุดร้อยละ แทบไม่มีความเอนเอียง และมีช่วงจำกัดความสอดคล้องแคบ ตั้งแต่ -3.2 ถึง 3.2 จุดร้อยละ Rater 2 มีผลต่างเฉลี่ย -5.5 จุดร้อยละ คือการประเมินครั้งที่สองต่ำกว่าครั้งแรกโดยเฉลี่ย และช่วงจำกัดความสอดคล้องกว้างมาก ตั้งแต่ -19.2 ถึง 8.3 จุดร้อยละ ความเอนเอียงเฉลี่ยของ Rater 2 เห็นได้ง่ายในแผนภาพนี้ เพราะจุดส่วนใหญ่อยู่ใต้เส้น 0 และ paired <span class="math inline">\(t\)</span>-test ใน <a href="#tbl-intrarater" class="quarto-xref">ตารางที่&nbsp;<span>24.2</span></a> ยืนยันว่าต่างจาก 0 อย่างชัดเจน</p>
 </section><section id="sec-interrater-analysis" class="level2 page-columns page-full" data-number="24.5"><h2 data-number="24.5" class="anchored" data-anchor-id="sec-interrater-analysis">
 <span class="header-section-number">24.5</span> Interrater agreement</h2>
 <p>ต่อไปเราเปรียบเทียบผลการประเมินครั้งแรกของ Rater 1 (<span class="math inline">\(x\)</span>) กับ Rater 2 (<span class="math inline">\(y\)</span>) บนใบชุดเดียวกัน</p>
@@ -950,7 +959,7 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 </div>
 </div>
 </div>
-<p>ใน <a href="#fig-interrater" class="quarto-xref">รูปที่&nbsp;<span>24.3</span></a> เส้นถดถอยมีความชัน 1.05 และจุดตัดแกน 5.67 (<span class="math inline">\(P = 0.027\)</span> สำหรับ <span class="math inline">\(H_0: \beta_0 = 0\)</span>) Rater 2 ให้ค่าสูงกว่า Rater 1 โดยเฉลี่ย 7.4 จุดร้อยละ (<span class="math inline">\(\rho_c = 0.894\)</span>) ถ้างานวิจัยให้ Rater 1 ประเมินแปลงควบคุม และ Rater 2 ประเมินแปลงที่พ่นสาร ความต่างระหว่างผู้ประเมินจะปนกับผลของสาร ผู้ประเมินแต่ละคนจึงควรประเมินทุกกรรมวิธีในบล็อกที่รับผิดชอบ หรือใช้ผู้ประเมินเป็นปัจจัยบล็อกในการวิเคราะห์</p>
+<p>ใน <a href="#fig-interrater" class="quarto-xref">รูปที่&nbsp;<span>24.3</span></a> เส้นถดถอยมีความชัน 1.05 และจุดตัดแกน 5.67 (<span class="math inline">\(P = 0.027\)</span> สำหรับ <span class="math inline">\(H_0: \beta_0 = 0\)</span> แต่ความชันและจุดตัดแกนนี้ถูกกระทบจากความคลาดเคลื่อนใน Rater 1 เช่นกัน) Rater 2 ให้ค่าสูงกว่า Rater 1 โดยเฉลี่ย 7.4 จุดร้อยละ (paired <span class="math inline">\(t\)</span>-test <span class="math inline">\(P = 1.4\times 10^{-7}\)</span>, <span class="math inline">\(\rho_c = 0.894\)</span>) ถ้างานวิจัยให้ Rater 1 ประเมินแปลงควบคุม และ Rater 2 ประเมินแปลงที่พ่นสาร ความต่างระหว่างผู้ประเมินจะปนกับผลของสาร ผู้ประเมินแต่ละคนจึงควรประเมินทุกกรรมวิธีในบล็อกที่รับผิดชอบ หรือใช้ผู้ประเมินเป็นปัจจัยบล็อกในการวิเคราะห์</p>
 </section><section id="sec-ch25-exercises" class="level2" data-number="24.6"><h2 data-number="24.6" class="anchored" data-anchor-id="sec-ch25-exercises">
 <span class="header-section-number">24.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -959,9 +968,9 @@ T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 <li>
 <strong>สัมประสิทธิ์ความแปรผัน (CV):</strong> คำนวณ <span class="math inline">\(CV = SD / \text{mean} \times 100\)</span> ของการประเมินสองครั้งของ Rater 1 สำหรับแต่ละใบ แล้วพล็อตกับ severity เฉลี่ยของใบนั้น ทำไม CV จึงสูงมากที่ severity ต่ำ (ต่ำกว่า 5%) และ CV เหมาะเป็นตัววัด precision ของการประเมินโรคหรือไม่</li>
 <li>
-<strong>Bland–Altman ระหว่างผู้ประเมิน:</strong> ใช้ <code>bland_altman_plot()</code> สร้างแผนภาพของ Rater 2 เทียบกับ Rater 1 รายงานผลต่างเฉลี่ยและช่วงจำกัดความสอดคล้อง 95% ผลต่างเปลี่ยนไปตาม severity หรือไม่ และสอดคล้องกับความชันใน <a href="#fig-interrater" class="quarto-xref">รูปที่&nbsp;<span>24.3</span></a> อย่างไร</li>
+<strong>Bland–Altman ระหว่างผู้ประเมิน:</strong> ใช้ <code>bland_altman_plot(rater_df$r1_t1, rater_df$r2_t1, "Rater 2 vs Rater 1", y_lab = "Difference, Rater 2 - Rater 1 (%)")</code> สร้างแผนภาพของ Rater 2 เทียบกับ Rater 1 (ไม่ต้องใส่ <code>ylim</code> เพราะ <code>ba_ylim</code> สร้างจากข้อมูลการประเมินซ้ำและจะตัดจุดของการเปรียบเทียบนี้) รายงานผลต่างเฉลี่ยและช่วงจำกัดความสอดคล้อง 95% ผลต่างเปลี่ยนไปตาม severity หรือไม่ และสอดคล้องกับความชันใน <a href="#fig-interrater" class="quarto-xref">รูปที่&nbsp;<span>24.3</span></a> อย่างไร</li>
 <li>
-<strong>ขนาดตัวอย่าง:</strong> จำลอง Rater 2 ใหม่โดยใช้ 100 ใบแทน 35 ใบ แล้วทดสอบจุดตัดแกนและความชันซ้ำ ข้อสรุปเรื่อง constant variation และ systematic variation เปลี่ยนไปหรือไม่</li>
+<strong>ขนาดตัวอย่าง:</strong> จำลอง Rater 2 ใหม่โดยใช้ 100 ใบแทน 35 ใบ แล้วทดสอบซ้ำด้วย paired <span class="math inline">\(t\)</span>-test ของผลต่างและการถดถอยของผลต่างบนค่าเฉลี่ย ข้อสรุปเรื่อง constant variation และ systematic variation เปลี่ยนไปหรือไม่</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
 <p><span class="citation" data-cites="nutter1993">Nutter และคณะ (<a href="references.html#ref-nutter1993" role="doc-biblioref">1993</a>)</span> เสนอวิธีมาตรฐานในการประเมิน accuracy, intrarater repeatability และ interrater reliability ของระบบประเมินโรค <span class="citation" data-cites="shokes1987">Shokes และคณะ (<a href="references.html#ref-shokes1987" role="doc-biblioref">1987</a>)</span> เป็นงานแรก ๆ ที่ใช้การทดสอบซ้ำวัด repeatability ของการประเมินโรคใบจุดถั่วลิสง <span class="citation" data-cites="bland1986">Bland และ Altman (<a href="references.html#ref-bland1986" role="doc-biblioref">1986</a>)</span> เป็นบทความคลาสสิกด้านการวัดความสอดคล้องระหว่างวิธีวัดทางคลินิก <span class="citation" data-cites="lin1989">Lin (<a href="references.html#ref-lin1989" role="doc-biblioref">1989</a>)</span> เสนอ concordance correlation coefficient และ <span class="citation" data-cites="madden2007"><span class="nocase">Madden และคณะ</span> (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 2 สรุปสถิติที่ใช้ประเมินความสอดคล้องของการวัดโรคพืช</p>
 

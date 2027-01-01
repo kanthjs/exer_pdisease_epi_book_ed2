@@ -1016,10 +1016,15 @@ V &amp;= \text{AUC}(1 - \text{AUC}) \\
 &amp;\quad + (N_- - 1)(Q_2 - \text{AUC}^2)
 \end{aligned}
 \tag{30.5}\]</span></span></p>
-<p>โดย <span class="math inline">\(Q_1 = \text{AUC} / (2 - \text{AUC})\)</span>, <span class="math inline">\(Q_2 = 2\,\text{AUC}^2 / (1 + \text{AUC})\)</span>, <span class="math inline">\(N_+ = a + c\)</span> คือจำนวนกรณี และ <span class="math inline">\(N_- = b + d\)</span> คือจำนวนกรณีควบคุม การทดสอบ <span class="math inline">\(H_0: \text{AUC} = 0.5\)</span> ใช้ <span class="math inline">\(Z = (\text{AUC} - 0.5) / SE_{\text{AUC}}\)</span> และการเปรียบเทียบตัวชี้วัดทั้งสองใช้</p>
+<p>โดย <span class="math inline">\(Q_1 = \text{AUC} / (2 - \text{AUC})\)</span>, <span class="math inline">\(Q_2 = 2\,\text{AUC}^2 / (1 + \text{AUC})\)</span>, <span class="math inline">\(N_+ = a + c\)</span> คือจำนวนกรณี และ <span class="math inline">\(N_- = b + d\)</span> คือจำนวนกรณีควบคุม</p>
+<p>สูตรนี้ตั้งอยู่บนการจัดอันดับคะแนนความเสี่ยงแบบต่อเนื่อง <span class="math inline">\(Q_1\)</span> และ <span class="math inline">\(Q_2\)</span> คือความน่าจะเป็นที่กรณีสองรายได้คะแนนสูงกว่ากรณีควบคุมหนึ่งราย และที่กรณีหนึ่งรายได้คะแนนสูงกว่ากรณีควบคุมสองราย ซึ่งประมาณจาก AUC โดยสมมติการแจกแจงคะแนนแบบเอกซ์โพเนนเชียล ตัวชี้วัดในบทนี้ไม่มีคะแนนต่อเนื่องให้จัดอันดับ มีเพียงเกณฑ์เดียว AUC จึงเป็นฟังก์ชันของสัดส่วนทวินามสองตัวที่เป็นอิสระต่อกัน (กรณีกับกรณีควบคุมเป็นคนละกลุ่ม) ตาม <a href="#eq-auc-binary" class="quarto-xref">สมการ&nbsp;<span>30.4</span></a> จึงหา standard error ได้ตรง ๆ จากความแปรปรวนของสัดส่วนทวินาม</p>
+<p><span id="eq-binomial-se"><span class="math display">\[
+SE^{\text{bin}}_{\text{AUC}} = \frac{1}{2} \sqrt{\frac{Se\,(1 - Se)}{N_+} + \frac{Sp\,(1 - Sp)}{N_-}}
+\tag{30.6}\]</span></span></p>
+<p>ค่าจาก <a href="#eq-binomial-se" class="quarto-xref">สมการ&nbsp;<span>30.6</span></a> เล็กกว่าค่าจาก <a href="#eq-hanley-mcneil" class="quarto-xref">สมการ&nbsp;<span>30.5</span></a> อย่างสม่ำเสมอในข้อมูลชุดนี้ และตรงกับส่วนเบี่ยงเบนมาตรฐานที่ได้จากการจำลองการสุ่มซ้ำ สูตรของ Hanley และ McNeil จึงให้ค่าสูงเกินไปเมื่อใช้กับตัวชี้วัดแบบทวิภาค บทนี้แสดงทั้งสองค่าไว้เทียบกัน แต่ใช้ <a href="#eq-binomial-se" class="quarto-xref">สมการ&nbsp;<span>30.6</span></a> ในการทดสอบ ส่วนต้นฉบับใช้ <a href="#eq-hanley-mcneil" class="quarto-xref">สมการ&nbsp;<span>30.5</span></a> การทดสอบ <span class="math inline">\(H_0: \text{AUC} = 0.5\)</span> ใช้ <span class="math inline">\(Z = (\text{AUC} - 0.5) / SE_{\text{AUC}}\)</span> และการเปรียบเทียบตัวชี้วัดสองตัวใช้</p>
 <p><span id="eq-auc-z"><span class="math display">\[
 Z = \frac{\text{AUC}_1 - \text{AUC}_2}{\sqrt{SE_1^2 + SE_2^2}}
-\tag{30.6}\]</span></span></p>
+\tag{30.7}\]</span></span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">calc_hanley_se</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">auc</span>, <span class="va">n_pos</span>, <span class="va">n_neg</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">q1</span> <span class="op">&lt;-</span> <span class="va">auc</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">-</span> <span class="va">auc</span><span class="op">)</span></span>
@@ -1028,46 +1033,64 @@ Z = \frac{\text{AUC}_1 - \text{AUC}_2}{\sqrt{SE_1^2 + SE_2^2}}
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">num</span> <span class="op">/</span> <span class="op">(</span><span class="va">n_pos</span> <span class="op">*</span> <span class="va">n_neg</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
+<span><span class="co"># Direct binomial standard error for a single-threshold (binary) indicator</span></span>
+<span><span class="va">calc_binom_se</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">se</span>, <span class="va">sp</span>, <span class="va">n_pos</span>, <span class="va">n_neg</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fl">0.5</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">se</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">se</span><span class="op">)</span> <span class="op">/</span> <span class="va">n_pos</span> <span class="op">+</span> <span class="va">sp</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">sp</span><span class="op">)</span> <span class="op">/</span> <span class="va">n_neg</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
 <span><span class="va">auc_df</span> <span class="op">&lt;-</span> <span class="va">comparison_df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    AUC <span class="op">=</span> <span class="op">(</span><span class="va">Sensitivity</span> <span class="op">+</span> <span class="va">Specificity</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span>,</span>
-<span>    SE_AUC <span class="op">=</span> <span class="fu">calc_hanley_se</span><span class="op">(</span><span class="va">AUC</span>, <span class="va">TP</span> <span class="op">+</span> <span class="va">FN</span>, <span class="va">FP</span> <span class="op">+</span> <span class="va">TN</span><span class="op">)</span>,</span>
-<span>    Z_vs_0.5 <span class="op">=</span> <span class="op">(</span><span class="va">AUC</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="va">SE_AUC</span>,</span>
+<span>    SE_hanley <span class="op">=</span> <span class="fu">calc_hanley_se</span><span class="op">(</span><span class="va">AUC</span>, <span class="va">TP</span> <span class="op">+</span> <span class="va">FN</span>, <span class="va">FP</span> <span class="op">+</span> <span class="va">TN</span><span class="op">)</span>,</span>
+<span>    SE_binom <span class="op">=</span> <span class="fu">calc_binom_se</span><span class="op">(</span><span class="va">Sensitivity</span>, <span class="va">Specificity</span>, <span class="va">TP</span> <span class="op">+</span> <span class="va">FN</span>, <span class="va">FP</span> <span class="op">+</span> <span class="va">TN</span><span class="op">)</span>,</span>
+<span>    Z_vs_0.5 <span class="op">=</span> <span class="op">(</span><span class="va">AUC</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="va">SE_binom</span>,</span>
 <span>    P_vs_0.5 <span class="op">=</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">Z_vs_0.5</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
-<span><span class="va">compare_auc</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">df</span>, <span class="va">ind1</span>, <span class="va">ind2</span><span class="op">)</span> <span class="op">{</span></span>
+<span><span class="va">compare_auc</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">df</span>, <span class="va">ind1</span>, <span class="va">ind2</span>, <span class="va">se_col</span> <span class="op">=</span> <span class="st">"SE_binom"</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">Indicator</span> <span class="op">==</span> <span class="va">ind1</span><span class="op">)</span></span>
 <span>  <span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">Indicator</span> <span class="op">==</span> <span class="va">ind2</span><span class="op">)</span></span>
-<span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">AUC</span> <span class="op">-</span> <span class="va">y</span><span class="op">$</span><span class="va">AUC</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">SE_AUC</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="va">y</span><span class="op">$</span><span class="va">SE_AUC</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">AUC</span> <span class="op">-</span> <span class="va">y</span><span class="op">$</span><span class="va">AUC</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">x</span><span class="op">[[</span><span class="va">se_col</span><span class="op">]</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="va">y</span><span class="op">[[</span><span class="va">se_col</span><span class="op">]</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>Comparison <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">ind1</span>, <span class="st">"vs"</span>, <span class="va">ind2</span><span class="op">)</span>, Difference <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">AUC</span> <span class="op">-</span> <span class="va">y</span><span class="op">$</span><span class="va">AUC</span>,</span>
 <span>         Z <span class="op">=</span> <span class="va">z</span>, P_value <span class="op">=</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
-<span><span class="va">pairwise_auc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
-<span>  <span class="fu">compare_auc</span><span class="op">(</span><span class="va">auc_df</span>, <span class="st">"UCSC model"</span>, <span class="st">"3-10 rule"</span><span class="op">)</span>,</span>
-<span>  <span class="fu">compare_auc</span><span class="op">(</span><span class="va">auc_df</span>, <span class="st">"UCSC model"</span>, <span class="st">"EPI model"</span><span class="op">)</span>,</span>
-<span>  <span class="fu">compare_auc</span><span class="op">(</span><span class="va">auc_df</span>, <span class="st">"EPI model"</span>, <span class="st">"3-10 rule"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<span><span class="va">pairwise_auc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"UCSC model"</span>, <span class="st">"3-10 rule"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"UCSC model"</span>, <span class="st">"EPI model"</span><span class="op">)</span>,</span>
+<span>                     <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"EPI model"</span>, <span class="st">"3-10 rule"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html">map_dfr</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">pair</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">bin</span> <span class="op">&lt;-</span> <span class="fu">compare_auc</span><span class="op">(</span><span class="va">auc_df</span>, <span class="va">pair</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">pair</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="st">"SE_binom"</span><span class="op">)</span></span>
+<span>    <span class="va">hm</span> <span class="op">&lt;-</span> <span class="fu">compare_auc</span><span class="op">(</span><span class="va">auc_df</span>, <span class="va">pair</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">pair</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="st">"SE_hanley"</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span><span class="va">bin</span>, Z_HM <span class="op">=</span> <span class="va">hm</span><span class="op">$</span><span class="va">Z</span>, P_HM <span class="op">=</span> <span class="va">hm</span><span class="op">$</span><span class="va">P_value</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Worked example from the original exercise</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">auc_df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">Indicator</span>, <span class="va">AUC</span>, <span class="va">SE_AUC</span>, <span class="va">Z_vs_0.5</span>, <span class="va">P_vs_0.5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">Indicator</span>, <span class="va">AUC</span>, <span class="va">SE_hanley</span>, <span class="va">SE_binom</span>, <span class="va">Z_vs_0.5</span>, <span class="va">P_vs_0.5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>P_vs_0.5 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">P_vs_0.5</span> <span class="op">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">P_vs_0.5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>`SE of AUC` <span class="op">=</span> <span class="va">SE_AUC</span>, `Z (vs 0.5)` <span class="op">=</span> <span class="va">Z_vs_0.5</span>, `P (vs 0.5)` <span class="op">=</span> <span class="va">P_vs_0.5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>`SE (Hanley-McNeil)` <span class="op">=</span> <span class="va">SE_hanley</span>, `SE (binomial)` <span class="op">=</span> <span class="va">SE_binom</span>,</span>
+<span>         `Z (vs 0.5)` <span class="op">=</span> <span class="va">Z_vs_0.5</span>, `P (vs 0.5)` <span class="op">=</span> <span class="va">P_vs_0.5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-auc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-auc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;30.5: Area under the ROC curve (AUC) of three binary risk indicators (hypothetical counts), Hanley-McNeil standard errors, and Z-tests of AUC = 0.5.
+ตารางที่&nbsp;30.5: Area under the ROC curve (AUC) of three binary risk indicators (hypothetical counts), standard errors from the Hanley-McNeil formula and from the binomial formula for a single-threshold indicator, and Z-tests of AUC = 0.5 based on the binomial standard error.
 </figcaption><div aria-describedby="tbl-auc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 8%">
+<col style="width: 26%">
+<col style="width: 19%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Indicator</th>
 <th style="text-align: right;">AUC</th>
-<th style="text-align: right;">SE of AUC</th>
+<th style="text-align: right;">SE (Hanley-McNeil)</th>
+<th style="text-align: right;">SE (binomial)</th>
 <th style="text-align: right;">Z (vs 0.5)</th>
 <th style="text-align: left;">P (vs 0.5)</th>
 </tr></thead>
@@ -1076,21 +1099,24 @@ Z = \frac{\text{AUC}_1 - \text{AUC}_2}{\sqrt{SE_1^2 + SE_2^2}}
 <td style="text-align: left;">3-10 rule</td>
 <td style="text-align: right;">0.676</td>
 <td style="text-align: right;">0.077</td>
-<td style="text-align: right;">2.284</td>
-<td style="text-align: left;">0.022</td>
+<td style="text-align: right;">0.061</td>
+<td style="text-align: right;">2.865</td>
+<td style="text-align: left;">0.004</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">EPI model</td>
 <td style="text-align: right;">0.708</td>
 <td style="text-align: right;">0.075</td>
-<td style="text-align: right;">2.781</td>
-<td style="text-align: left;">0.005</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">3.244</td>
+<td style="text-align: left;">0.001</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">UCSC model</td>
 <td style="text-align: right;">0.871</td>
 <td style="text-align: right;">0.054</td>
-<td style="text-align: right;">6.926</td>
+<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">8.107</td>
 <td style="text-align: left;">&lt; 0.001</td>
 </tr>
 </tbody>
@@ -1102,37 +1128,54 @@ Z = \frac{\text{AUC}_1 - \text{AUC}_2}{\sqrt{SE_1^2 + SE_2^2}}
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pairwise_auc</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>P_value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">P_value</span> <span class="op">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">P_value</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>`P value` <span class="op">=</span> <span class="va">P_value</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">P_value</span>, <span class="va">P_HM</span><span class="op">)</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">p</span> <span class="op">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">p</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>`Z (binomial)` <span class="op">=</span> <span class="va">Z</span>, `P (binomial)` <span class="op">=</span> <span class="va">P_value</span>,</span>
+<span>         `Z (Hanley-McNeil)` <span class="op">=</span> <span class="va">Z_HM</span>, `P (Hanley-McNeil)` <span class="op">=</span> <span class="va">P_HM</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-auc-pairwise" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-auc-pairwise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;30.6: Pairwise Z-tests comparing AUCs of the three indicators (hypothetical counts), treating the AUCs as independent as in the original exercise.
+ตารางที่&nbsp;30.6: Pairwise Z-tests comparing AUCs of the three indicators (hypothetical counts), with the binomial standard error and, for comparison, the Hanley-McNeil standard error used by the original exercise. Both treat the AUCs as independent.
 </figcaption><div aria-describedby="tbl-auc-pairwise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 11%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Comparison</th>
 <th style="text-align: right;">Difference</th>
-<th style="text-align: right;">Z</th>
-<th style="text-align: left;">P value</th>
+<th style="text-align: right;">Z (binomial)</th>
+<th style="text-align: left;">P (binomial)</th>
+<th style="text-align: right;">Z (Hanley-McNeil)</th>
+<th style="text-align: left;">P (Hanley-McNeil)</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">UCSC model vs 3-10 rule</td>
 <td style="text-align: right;">0.195</td>
+<td style="text-align: right;">2.553</td>
+<td style="text-align: left;">0.011</td>
 <td style="text-align: right;">2.084</td>
 <td style="text-align: left;">0.037</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">UCSC model vs EPI model</td>
 <td style="text-align: right;">0.164</td>
+<td style="text-align: right;">2.080</td>
+<td style="text-align: left;">0.038</td>
 <td style="text-align: right;">1.781</td>
 <td style="text-align: left;">0.075</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">EPI model vs 3-10 rule</td>
 <td style="text-align: right;">0.032</td>
+<td style="text-align: right;">0.359</td>
+<td style="text-align: left;">0.720</td>
 <td style="text-align: right;">0.297</td>
 <td style="text-align: left;">0.767</td>
 </tr>
@@ -1172,9 +1215,9 @@ Z = \frac{\text{AUC}_1 - \text{AUC}_2}{\sqrt{SE_1^2 + SE_2^2}}
 </div>
 </div>
 </div>
-<p>จาก <a href="#tbl-auc" class="quarto-xref">ตารางที่&nbsp;<span>30.5</span></a> ตัวชี้วัดทั้งสามมี AUC มากกว่า 0.5 อย่างมีนัยสำคัญ (กฎ 3-10: AUC <span class="math inline">\(= 0.676\)</span>, <span class="math inline">\(P = 0.022\)</span>; EPI: AUC <span class="math inline">\(= 0.708\)</span>, <span class="math inline">\(P = 0.0054\)</span>; UCSC: AUC <span class="math inline">\(= 0.871\)</span>, <span class="math inline">\(P &lt; 0.001\)</span>) ต่างจากตัวอย่างของต้นฉบับใน <a href="#tbl-example-metrics" class="quarto-xref">ตารางที่&nbsp;<span>30.2</span></a> ซึ่งมี AUC เพียง 0.54 และไม่ต่างจาก 0.5 (<span class="math inline">\(P = 0.57\)</span>)</p>
-<p>เมื่อเปรียบเทียบเป็นคู่ (<a href="#tbl-auc-pairwise" class="quarto-xref">ตารางที่&nbsp;<span>30.6</span></a>) UCSC มี AUC สูงกว่ากฎ 3-10 อย่างมีนัยสำคัญ (<span class="math inline">\(Z = 2.08\)</span>, <span class="math inline">\(P = 0.037\)</span>) แต่ความต่างระหว่าง UCSC กับ EPI ยังไม่มีนัยสำคัญที่ระดับ 0.05 (<span class="math inline">\(Z = 1.78\)</span>, <span class="math inline">\(P = 0.075\)</span>) และ EPI กับกฎ 3-10 แทบไม่ต่างกัน (<span class="math inline">\(P = 0.77\)</span>) แม้ UCSC จะดูดีกว่าทุกดัชนีใน <a href="#tbl-three-indicators" class="quarto-xref">ตารางที่&nbsp;<span>30.4</span></a> แต่ด้วยกรณีเพียง 52 กรณี ความต่างที่เห็นยังอาจเกิดจากความแปรผันของการสุ่มได้</p>
-<p>การทดสอบใน <a href="#eq-auc-z" class="quarto-xref">สมการ&nbsp;<span>30.6</span></a> สมมติว่า AUC ทั้งสองเป็นอิสระต่อกัน ซึ่งต้นฉบับก็สมมติเช่นนี้ แต่ในความจริงตัวชี้วัดทั้งสามประเมินกับวันฝนตกชุดเดียวกัน AUC จึงมีสหสัมพันธ์กัน การทดสอบที่ถูกต้องควรใช้วิธีสำหรับ AUC แบบจับคู่ (paired) เช่น วิธีของ DeLong ซึ่งใช้ได้ใน <code><a href="https://rdrr.io/pkg/pROC/man/roc.test.html">pROC::roc.test()</a></code> เมื่อมีข้อมูลรายกรณี</p>
+<p>จาก <a href="#tbl-auc" class="quarto-xref">ตารางที่&nbsp;<span>30.5</span></a> ตัวชี้วัดทั้งสามมี AUC มากกว่า 0.5 อย่างมีนัยสำคัญ (กฎ 3-10: AUC <span class="math inline">\(= 0.676\)</span>, <span class="math inline">\(P = 0.0042\)</span>; EPI: AUC <span class="math inline">\(= 0.708\)</span>, <span class="math inline">\(P = 0.0012\)</span>; UCSC: AUC <span class="math inline">\(= 0.871\)</span>, <span class="math inline">\(P &lt; 0.001\)</span>) ต่างจากตัวอย่างของต้นฉบับใน <a href="#tbl-example-metrics" class="quarto-xref">ตารางที่&nbsp;<span>30.2</span></a> ซึ่งมี AUC เพียง 0.54 และไม่ต่างจาก 0.5 (<span class="math inline">\(P = 0.51\)</span>)</p>
+<p>เมื่อเปรียบเทียบเป็นคู่ (<a href="#tbl-auc-pairwise" class="quarto-xref">ตารางที่&nbsp;<span>30.6</span></a>) UCSC มี AUC สูงกว่ากฎ 3-10 อย่างมีนัยสำคัญ (<span class="math inline">\(Z = 2.55\)</span>, <span class="math inline">\(P = 0.011\)</span>) ส่วน EPI กับกฎ 3-10 แทบไม่ต่างกัน (<span class="math inline">\(P = 0.72\)</span>) คู่ที่ข้อสรุปขึ้นกับสูตร standard error คือ UCSC กับ EPI ด้วย <a href="#eq-binomial-se" class="quarto-xref">สมการ&nbsp;<span>30.6</span></a> ความต่างมีนัยสำคัญที่ระดับ 0.05 (<span class="math inline">\(Z = 2.08\)</span>, <span class="math inline">\(P = 0.038\)</span>) แต่ด้วยสูตรของ Hanley และ McNeil ที่ต้นฉบับใช้ กลับไม่มีนัยสำคัญ (<span class="math inline">\(Z = 1.78\)</span>, <span class="math inline">\(P = 0.075\)</span>) ความต่างของ standard error เพียงเล็กน้อยจึงพลิกข้อสรุปได้เมื่อค่า P อยู่ใกล้ 0.05 และด้วยกรณีเพียง 52 กรณี ความต่างที่เห็นยังอาจเกิดจากความแปรผันของการสุ่มได้ จึงไม่ควรสรุปจากค่า P เพียงค่าเดียว</p>
+<p>การทดสอบใน <a href="#eq-auc-z" class="quarto-xref">สมการ&nbsp;<span>30.7</span></a> สมมติว่า AUC ทั้งสองเป็นอิสระต่อกัน ซึ่งต้นฉบับก็สมมติเช่นนี้ แต่ในความจริงตัวชี้วัดทั้งสามประเมินกับวันฝนตกชุดเดียวกัน AUC จึงมีสหสัมพันธ์กัน การทดสอบที่ถูกต้องควรใช้วิธีสำหรับ AUC แบบจับคู่ (paired) เช่น วิธีของ DeLong ซึ่งใช้ได้ใน <code><a href="https://rdrr.io/pkg/pROC/man/roc.test.html">pROC::roc.test()</a></code> เมื่อมีข้อมูลรายกรณี นอกจากนี้วันฝนตกในฤดูเดียวกันและในแปลงเดียวกันก็ไม่เป็นอิสระต่อกัน ข้อมูล 52 กรณีจากแปลงเดียวสามปีจึงให้ข้อมูลน้อยกว่า 52 ค่าที่เป็นอิสระ และค่า P ทุกค่าในสองตารางข้างต้นต่ำกว่าที่ควรเป็น ซึ่ง DeLong ก็แก้ให้ไม่ได้ ถ้ามีหลายฤดูหรือหลายแปลงควรใช้ bootstrap ที่สุ่มทั้งฤดูหรือทั้งแปลงเป็นกลุ่ม (cluster bootstrap)</p>
 </section><section id="sec-ch31-exercises" class="level2" data-number="30.6"><h2 data-number="30.6" class="anchored" data-anchor-id="sec-ch31-exercises">
 <span class="header-section-number">30.6</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -1185,7 +1228,7 @@ Z = \frac{\text{AUC}_1 - \text{AUC}_2}{\sqrt{SE_1^2 + SE_2^2}}
 <li>
 <strong>AUC ของตัวชี้วัดแบบทวิภาค:</strong> แสดงว่าตัวชี้วัดทั้งสองที่มี <span class="math inline">\((Se, Sp) = (0.90, 0.60)\)</span> และ <span class="math inline">\((0.60, 0.90)\)</span> มี AUC เท่ากัน แล้วอภิปรายว่า AUC เพียงค่าเดียวเพียงพอสำหรับเลือกตัวชี้วัดหรือไม่ เมื่อต้นทุนของผลบวกเท็จและผลลบเท็จไม่เท่ากัน</li>
 <li>
-<strong>การออกแบบการประเมินระบบเตือนภัยโรคไหม้ข้าว:</strong> สมมติว่าศูนย์วิจัยข้าวมีระบบเตือนภัยโรคไหม้ที่ใช้ชั่วโมงใบเปียกและอุณหภูมิ ท่านจะกำหนด “กรณี” (<span class="math inline">\(O+\)</span>) และ “กรณีควบคุม” (<span class="math inline">\(O-\)</span>) อย่างไร ควรเก็บข้อมูลอะไรในแปลงบ้าง และหน่วยของการประเมิน (วัน แปลง หรือฤดูปลูก) ควรเป็นอะไร เพื่อสร้างตาราง <span class="math inline">\(2 \times 2\)</span> ที่เชื่อถือได้</li>
+<strong>การออกแบบการประเมินระบบเตือนภัยโรคไหม้ข้าว:</strong> สมมติว่าศูนย์วิจัยข้าวมีระบบเตือนภัยโรคไหม้ที่ใช้ชั่วโมงใบเปียกและอุณหภูมิ ท่านจะกำหนด “กรณี” (<span class="math inline">\(O+\)</span>) และ “กรณีควบคุม” (<span class="math inline">\(O-\)</span>) อย่างไร ควรเก็บข้อมูลอะไรในแปลงบ้าง และหน่วยของการประเมิน (วัน แปลง หรือฤดูปลูก) ควรเป็นอะไร เพื่อสร้างตาราง <span class="math inline">\(2 \times 2\)</span> ที่เชื่อถือได้ ในคำตอบให้ระบุสามข้อนี้ด้วย คือ ช่วงเวลา (lag) ระหว่างคำเตือนกับการแสดงอาการซึ่งต้องเผื่อระยะฟักตัว การที่หน่วยที่อยู่ติดกันไม่เป็นอิสระต่อกัน (ดูย่อหน้าท้าย <a href="#sec-roc-analysis" class="quarto-xref"><span>หัวข้อ 30.5</span></a>) และการพ่นสารที่ทำไปแล้วซึ่งทำให้สภาพจริงที่สังเกตได้บิดเบือนจากสิ่งที่ตัวชี้วัดพยากรณ์</li>
 </ol></section><section id="อานเพมเตม" class="level2 unnumbered page-columns page-full"><h2 class="unnumbered anchored" data-anchor-id="อานเพมเตม">อ่านเพิ่มเติม</h2>
 <p><span class="citation" data-cites="carisse2015">Carisse และคณะ (<a href="references.html#ref-carisse2015" role="doc-biblioref">2015</a>)</span> อธิบายตัวชี้วัดโรคราน้ำค้างองุ่นทั้งสามแบบและขั้นตอนการประเมินอย่างละเอียด <span class="citation" data-cites="hanley1982">Hanley และ McNeil (<a href="references.html#ref-hanley1982" role="doc-biblioref">1982</a>)</span> เป็นบทความคลาสสิกที่อธิบายความหมายของ AUC และวิธีคำนวณความคลาดเคลื่อนมาตรฐาน <span class="citation" data-cites="madden2007"><span class="nocase">Madden และคณะ</span> (<a href="references.html#ref-madden2007" role="doc-biblioref">2007</a>)</span> บทที่ 11 สรุปการตัดสินใจจัดการโรคพืชและการประเมินระบบพยากรณ์ และ <span class="citation" data-cites="krause1975">Krause และคณะ (<a href="references.html#ref-krause1975" role="doc-biblioref">1975</a>)</span> พัฒนาระบบเตือนภัย BLITECAST สำหรับโรคใบไหม้มันฝรั่ง ซึ่งเป็นตัวอย่างแรก ๆ ของระบบพยากรณ์โรคที่ใช้คอมพิวเตอร์</p>
 

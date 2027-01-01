@@ -788,7 +788,7 @@ Gibbons, Jean Dickinson. 1976. <em>Nonparametric Methods for Quantitative Analys
 <li>ค่าสถิติมาตรฐาน <span class="math inline">\(Z\)</span> คำนวณได้จาก:</li>
 </ul>
 <p><span class="math display">\[
-Z = \frac{U - E(U) + 0.5}{\sqrt{V(U)}}
+Z = \frac{U - E(U)}{\sqrt{V(U)}}
 \]</span></p>
 <p>โดยให้ <span class="math inline">\(N\)</span> คือจำนวนต้นทั้งหมดในแถว และ <span class="math inline">\(m\)</span> คือจำนวนต้นเป็นโรค ค่าคาดหมายและความแปรปรวนของจำนวน run ภายใต้สมมติฐานว่าโรคเกิดแบบสุ่ม คือ</p>
 <p><span id="eq-runs-moments"><span class="math display">\[
@@ -797,10 +797,13 @@ E(U) &amp;= 1 + \frac{2m(N - m)}{N} \\
 V(U) &amp;= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
 \end{aligned}
 \tag{4.1}\]</span></span></p>
-<p>ค่า <span class="math inline">\(+0.5\)</span> ใน <span class="math inline">\(Z\)</span> คือ continuity correction เพราะ <span class="math inline">\(U\)</span> เป็นจำนวนเต็มแต่ประมาณด้วย normal distribution ซึ่งต่อเนื่อง ตัวอย่างเช่น แถวข้างบนมี <span class="math inline">\(N = 11\)</span>, <span class="math inline">\(m = 6\)</span> จะได้ <span class="math inline">\(E(U) = 1 + 2(6)(5)/11 \approx 6.45\)</span> เทียบกับ <span class="math inline">\(U = 5\)</span> ที่สังเกตได้</p>
+<p>ตัวอย่างเช่น แถวข้างบนมี <span class="math inline">\(N = 11\)</span>, <span class="math inline">\(m = 6\)</span> จะได้ <span class="math inline">\(E(U) = 1 + 2(6)(5)/11 \approx 6.45\)</span> เทียบกับ <span class="math inline">\(U = 5\)</span> ที่สังเกตได้</p>
+<p>สมการนี้ไม่มี continuity correction และเป็นสูตรเดียวกับที่ <code><a href="https://emdelponte.github.io/r4pde/reference/oruns_test.html">oruns_test()</a></code> ใน <code>r4pde</code> ใช้คำนวณ <span class="math inline">\(Z\)</span> ตำราบางเล่มเติม <span class="math inline">\(+0.5\)</span> ที่ตัวเศษเมื่อทดสอบหางซ้าย (<span class="math inline">\(Z = [U - E(U) + 0.5]/\sqrt{V(U)}\)</span>) เพราะ <span class="math inline">\(U\)</span> เป็นจำนวนเต็มแต่ประมาณด้วย normal distribution ซึ่งต่อเนื่อง การเติมทำให้ <span class="math inline">\(Z\)</span> เข้าใกล้ 0 มากขึ้นเล็กน้อย ผู้อ่านที่ทำด้วยมือโดยเติม <span class="math inline">\(+0.5\)</span> จึงจะได้ค่าไม่ตรงกับที่ฟังก์ชันคืนมา ซึ่งไม่ใช่ความผิดพลาด (แบบฝึกหัดข้อ 1 ให้ลองทั้งสองแบบ)</p>
 <p>เมื่อทดสอบทิศทางเดียว (one-tailed test) เพื่อตรวจการเกาะกลุ่ม:</p>
 <ul>
 <li>ถ้า <span class="math inline">\(Z &lt; -1.64\)</span> (ที่ระดับนัยสำคัญ <span class="math inline">\(\alpha = 0.05\)</span>) หรือ <span class="math inline">\(Z &lt; -2.33\)</span> (<span class="math inline">\(\alpha = 0.01\)</span>) แสดงว่าปฏิเสธสมมติฐานหลัก และสรุปได้ว่าโรคมีการ <strong>เกาะกลุ่ม (aggregation)</strong>
+</li>
+<li>ค่า <span class="math inline">\(p\)</span> ทางเดียวของการทดสอบนี้คือ <span class="math inline">\(P(Z \le z_{\text{obs}}) = \Phi(z_{\text{obs}})\)</span> ซึ่งใน R คือ <code>pnorm(Z)</code>
 </li>
 </ul></section><section id="การวเคราะห-runs-test-ดวย-r4pde" class="level3" data-number="4.3.2"><h3 data-number="4.3.2" class="anchored" data-anchor-id="การวเคราะห-runs-test-ดวย-r4pde">
 <span class="header-section-number">4.3.2</span> การวิเคราะห์ Runs Test ด้วย <code>r4pde</code>
@@ -815,24 +818,26 @@ V(U) &amp;= \frac{2m(N - m)\left[2m(N - m) - N\right]}{N^2 (N - 1)}
 <span><span class="va">res_rand</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://emdelponte.github.io/r4pde/reference/oruns_test.html">oruns_test</a></span><span class="op">(</span><span class="va">row_random</span><span class="op">)</span></span>
 <span><span class="va">res_clust</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://emdelponte.github.io/r4pde/reference/oruns_test.html">oruns_test</a></span><span class="op">(</span><span class="va">row_clustered</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># oruns_test() returns U, EU, sU, Z, pvalue and result</span></span>
+<span><span class="co"># oruns_test() returns U, EU, sU, Z, pvalue and result;</span></span>
+<span><span class="co"># its Z has no continuity correction. Its pvalue is 1 - pnorm(abs(Z)),</span></span>
+<span><span class="co"># not the one-sided aggregation p-value, so we use pnorm(Z) instead.</span></span>
 <span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
 <span>  Pattern <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Simulated random"</span>, <span class="st">"Simulated clustered"</span><span class="op">)</span>,</span>
 <span>  N_plants <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">row_random</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">row_clustered</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  Observed_runs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">res_rand</span><span class="op">$</span><span class="va">U</span>, <span class="va">res_clust</span><span class="op">$</span><span class="va">U</span><span class="op">)</span>,</span>
 <span>  Expected_runs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">res_rand</span><span class="op">$</span><span class="va">EU</span>, <span class="va">res_clust</span><span class="op">$</span><span class="va">EU</span><span class="op">)</span>,</span>
 <span>  Z_score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">res_rand</span><span class="op">$</span><span class="va">Z</span>, <span class="va">res_clust</span><span class="op">$</span><span class="va">Z</span><span class="op">)</span>,</span>
-<span>  P_value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">res_rand</span><span class="op">$</span><span class="va">pvalue</span>, <span class="va">res_clust</span><span class="op">$</span><span class="va">pvalue</span><span class="op">)</span></span>
+<span>  P_one_sided <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="va">res_rand</span><span class="op">$</span><span class="va">Z</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="va">res_clust</span><span class="op">$</span><span class="va">Z</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 6
-  Pattern             N_plants Observed_runs Expected_runs Z_score    P_value
-  &lt;chr&gt;                  &lt;int&gt;         &lt;dbl&gt;         &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;
-1 Simulated random          30            19          15.9    1.14 0.126     
-2 Simulated clustered       30             4          15.4   -4.42 0.00000495</code></pre>
+  Pattern             N_plants Observed_runs Expected_runs Z_score P_one_sided
+  &lt;chr&gt;                  &lt;int&gt;         &lt;dbl&gt;         &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt;
+1 Simulated random          30            19          15.9    1.14  0.874     
+2 Simulated clustered       30             4          15.4   -4.42  0.00000495</code></pre>
 </div>
 </div>
-<p>ผลการทดสอบแสดงว่า แถวพืชที่สุ่มขึ้นมีค่า <span class="math inline">\(Z = 1.14\)</span> (<span class="math inline">\(p = 0.13\)</span>) ส่วนแถวที่จัดให้เกาะกลุ่มมีค่า <span class="math inline">\(Z = -4.42\)</span> (<span class="math inline">\(p = 4.9\times 10^{-6}\)</span>) ฟังก์ชันสรุปผลไว้ใน <code>result</code> ว่า “randomness” และ “aggregation or clustering” ตามลำดับ (ข้อมูลสมมติ ตัวเลขจะเปลี่ยนถ้าเปลี่ยน <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code>)</p>
+<p>ผลการทดสอบแสดงว่า แถวพืชที่สุ่มขึ้นมีค่า <span class="math inline">\(Z = 1.14\)</span> และ <span class="math inline">\(p = 0.87\)</span> จึงไม่พบการเกาะกลุ่ม ส่วนแถวที่จัดให้เกาะกลุ่มมีค่า <span class="math inline">\(Z = -4.42\)</span> และ <span class="math inline">\(p = 4.9\times 10^{-6}\)</span> ค่า <span class="math inline">\(Z\)</span> ในตารางเป็นค่าที่ <code><a href="https://emdelponte.github.io/r4pde/reference/oruns_test.html">oruns_test()</a></code> คืนมา (ไม่มี continuity correction) ส่วน <span class="math inline">\(p\)</span> คำนวณเองเป็น <code>pnorm(Z)</code> ไม่ใช่ <code>pvalue</code> ของฟังก์ชัน เพราะ <code>pvalue</code> คือ <span class="math inline">\(1 - \Phi(|Z|)\)</span> ซึ่งเป็นหางบนของ <span class="math inline">\(|Z|\)</span> จึงเท่ากับ <span class="math inline">\(\Phi(Z)\)</span> เฉพาะเมื่อ <span class="math inline">\(Z &lt; 0\)</span> ในแถวสุ่มที่ <span class="math inline">\(Z = 1.14\)</span> ฟังก์ชันให้ <code>pvalue</code> = 0.13 ทั้งที่ <span class="math inline">\(p\)</span> ของการทดสอบการเกาะกลุ่มคือ 0.87 ฟังก์ชันสรุปผลไว้ใน <code>result</code> ว่า “randomness” และ “aggregation or clustering” ตามลำดับ ซึ่งใช้เกณฑ์ <span class="math inline">\(Z &lt; -1.64\)</span> ตรงกับการทดสอบหางซ้ายที่ <span class="math inline">\(\alpha = 0.05\)</span> (ข้อมูลสมมติ ตัวเลขจะเปลี่ยนถ้าเปลี่ยน <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code>)</p>
 <hr></section></section><section id="sec-join-count" class="level2 page-columns page-full" data-number="4.4"><h2 data-number="4.4" class="anchored" data-anchor-id="sec-join-count">
 <span class="header-section-number">4.4</span> การวิเคราะห์ข้อมูลตารางกริด (Lattice Data) ด้วย Join Count</h2>
 <p>เมื่อแปลงพืชถูกสำรวจเป็นตารางกริด 2 มิติ (แถวและคอลัมน์) เราสามารถทดสอบความสัมพันธ์ระหว่างต้นข้างเคียงด้วยวิธี <strong>Join Count Statistics</strong></p>
@@ -1160,7 +1165,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 <p>ดัชนีทั้งสามให้ข้อสรุปทางเดียวกัน แต่ตีความต่างกัน <span class="math inline">\(I_D\)</span> วัดความแปรปรวนส่วนเกินเทียบกับค่าเฉลี่ย <span class="math inline">\(I_P\)</span> และ <span class="math inline">\(I_\delta\)</span> วัดว่าต้นเป็นโรคอยู่รวมกันมากกว่ากรณีสุ่มกี่เท่า ค่าทั้งหมดขึ้นกับขนาด quadrat ดังหัวข้อถัดไป</p>
 </section><section id="ขนาด-quadrat-มผลตอขอสรป" class="level3 page-columns page-full" data-number="4.6.4"><h3 data-number="4.6.4" class="anchored" data-anchor-id="ขนาด-quadrat-มผลตอขอสรป">
 <span class="header-section-number">4.6.4</span> ขนาด quadrat มีผลต่อข้อสรุป</h3>
-<p>ค่าดัชนีการเกาะกลุ่มไม่ใช่สมบัติของแปลงเพียงอย่างเดียว แต่ขึ้นกับขนาดของ quadrat ด้วย ถ้า quadrat เล็กกว่ากลุ่มของต้นเป็นโรคมาก แต่ละ quadrat จะเห็นเพียงบางส่วนของกลุ่ม ถ้า quadrat ใหญ่กว่ากลุ่มมาก ความแตกต่างระหว่าง quadrat จะถูกเกลี่ยจนลดลง</p>
+<p>ค่าดัชนีการเกาะกลุ่มไม่ใช่สมบัติของแปลงเพียงอย่างเดียว แต่ขึ้นกับขนาดของ quadrat ด้วย ถ้า quadrat เล็กกว่ากลุ่มของต้นเป็นโรคมาก แต่ละ quadrat จะเห็นเพียงบางส่วนของกลุ่ม ส่วนเมื่อ quadrat ใหญ่ขึ้น ดัชนีแต่ละชนิดตอบสนองต่างกัน ดังที่เห็นในรูปและข้อความใต้รูป</p>
 <div class="cell page-columns page-full">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">quadrat_D</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">pts</span>, <span class="va">size</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">q</span> <span class="op">&lt;-</span> <span class="fu">count_quadrats</span><span class="op">(</span><span class="va">pts</span>, <span class="va">size</span><span class="op">)</span></span>
@@ -1184,7 +1189,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 </div>
 </div>
 </div>
-<p>ในแปลงจำลองนี้ <span class="math inline">\(I_D\)</span> ของแปลงเกาะกลุ่มเพิ่มขึ้นตามขนาด quadrat ส่วนแปลงสุ่มอยู่ใกล้ 1 ยกเว้นที่ quadrat ใหญ่สุดซึ่งเหลือเพียง 6 หน่วย ทำให้ค่าประมาณแกว่งมาก ข้อสรุปเชิงปฏิบัติคือ เวลารายงานหรือเปรียบเทียบดัชนีการเกาะกลุ่ม ต้องบอกขนาดของหน่วยตัวอย่างเสมอ และเปรียบเทียบได้เฉพาะเมื่อใช้หน่วยขนาดเดียวกัน</p>
+<p>ในแปลงจำลองนี้ <span class="math inline">\(I_D\)</span> ของแปลงเกาะกลุ่มเพิ่มขึ้นตามขนาด quadrat จาก 2.3 ที่ 2.5 เมตร เป็น 18.7 ที่ 25 เมตร ทั้งที่ quadrat ขนาด 25 เมตรใหญ่กว่ากลุ่มมาก (กลุ่มมีส่วนเบี่ยงเบนมาตรฐานรอบ focus 3 เมตรตามที่ตั้งใน chunk <code>sim-quadrat-data</code>) จึงไม่ได้ “เกลี่ย” ความต่างระหว่าง quadrat ให้ลดลงอย่างที่อาจคาด สาเหตุคือ <span class="math inline">\(I_D = s^2/\bar{x}\)</span> เทียบความแปรปรวนกับค่าเฉลี่ย และค่าเฉลี่ยต่อ quadrat โตตามพื้นที่ (จาก 0.36 เป็น 33.3 ต้น) จากนิยามของ Lloyd จะได้ <span class="math inline">\(I_D = 1 + \bar{x}(I_P - 1)\)</span> ดังนั้นแม้ความเกาะกลุ่มสัมพัทธ์ลดลง <span class="math inline">\(I_D\)</span> ก็ยังเพิ่มได้ถ้า <span class="math inline">\(\bar{x}\)</span> โตเร็วกว่า ดัชนีที่เป็นอัตราส่วนเทียบกับกรณีสุ่มแสดงการเกลี่ยที่คาดไว้จริง <span class="math inline">\(I_P\)</span> ลดจาก 4.72 เหลือ 1.53 และ <span class="math inline">\(I_\delta\)</span> ลดจาก 4.73 เหลือ 1.45 เพราะ quadrat ใหญ่รวมหลายกลุ่มไว้ด้วยกันจนแต่ละ quadrat คล้ายกันมากขึ้น ส่วนแปลงสุ่ม <span class="math inline">\(I_D\)</span> อยู่ที่ 0.9–1.09 ที่ 2.5–10 เมตร แต่เป็น 2.67 ที่ 25 เมตร เพราะแปลงกว้าง 70 เมตรหารด้วย 25 ไม่ลงตัว quadrat ริมกว้างเพียง 20 เมตร พื้นที่ไม่เท่ากัน จำนวนจุดที่คาดหมายจึงต่างกันระหว่าง quadrat แม้จุดวางสุ่มจริง และเมื่อ <span class="math inline">\(\bar{x}\)</span> สูงถึง 33.3 ต้น <span class="math inline">\(I_P\)</span> ที่เบี่ยงจาก 1 เพียง 0.05 ก็ดัน <span class="math inline">\(I_D\)</span> ให้สูงกว่า 1 มาก จำลองแปลงสุ่มซ้ำ 2,000 ครั้งได้ <span class="math inline">\(I_D\)</span> เฉลี่ยที่ 25 เมตรเท่ากับ 1.43 ไม่ใช่ 1 (นอกจากนี้ที่ขนาดนี้เหลือเพียง 6 quadrat ค่าประมาณจึงแกว่งมาก) ข้อสรุปเชิงปฏิบัติคือ เวลารายงานหรือเปรียบเทียบดัชนีการเกาะกลุ่ม ต้องบอกขนาดของหน่วยตัวอย่างเสมอ เปรียบเทียบได้เฉพาะเมื่อใช้หน่วยขนาดเดียวกัน และ <span class="math inline">\(I_D\)</span> ไม่ควรใช้เทียบข้ามขนาด quadrat</p>
 <hr></section></section><section id="sec-ch4-exercises" class="level2" data-number="4.7"><h2 data-number="4.7" class="anchored" data-anchor-id="sec-ch4-exercises">
 <span class="header-section-number">4.7</span> แบบฝึกหัดท้ายบท</h2>
 <ol type="1">
@@ -1195,14 +1200,14 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 </li>
 <li>คำนวณค่าคาดหมาย <span class="math inline">\(E(U)\)</span> และความแปรปรวน <span class="math inline">\(V(U)\)</span>
 </li>
-<li>คำนวณค่าสถิติ <span class="math inline">\(Z\)</span> และสรุปผลว่าโรคมีการเกาะกลุ่มหรือไม่ที่ <span class="math inline">\(\alpha = 0.05\)</span>
+<li>คำนวณค่าสถิติ <span class="math inline">\(Z\)</span> ตามสมการในบท (ไม่มี continuity correction) ตรวจกับ <code><a href="https://emdelponte.github.io/r4pde/reference/oruns_test.html">oruns_test()</a></code> แล้วลองเติม <span class="math inline">\(+0.5\)</span> ที่ตัวเศษเพื่อเทียบ และสรุปผลว่าโรคมีการเกาะกลุ่มหรือไม่ที่ <span class="math inline">\(\alpha = 0.05\)</span> โดยใช้ <span class="math inline">\(p = \Phi(Z)\)</span>
 </li>
 </ul>
 </li>
 <li>
 <strong>การเปรียบเทียบ Point Pattern:</strong> ใช้ชุดข้อมูล <code>SpatialRandom</code> และ <code>SpatialAggregated</code> ใน <code>r4pde</code>:
 <ul>
-<li>แปลงพิกัดจุดเป็นตารางกริด (quadrat counting) ขนาด <span class="math inline">\(5 \times 5\)</span> ช่อง</li>
+<li>แปลงพิกัดจุดเป็นตารางกริด (quadrat counting) ขนาด <span class="math inline">\(5 \times 5\)</span> ช่อง (แบ่งแต่ละแกนเป็น 5 ส่วนเท่ากัน ได้ 25 ช่อง โดยใช้ขอบเขตของพิกัดร่วมกันทั้งสองชุดข้อมูล พิกัดมีค่าติดลบ จึงเลื่อนให้เริ่มที่ 0 ก่อน หรือใช้ <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> เพราะ <code>count_quadrats()</code> ในบทนี้ใช้กับพิกัดติดลบไม่ได้)</li>
 <li>เปรียบเทียบค่าเฉลี่ยและความแปรปรวนของจำนวนจุดต่อช่องในแต่ละชุดข้อมูล</li>
 </ul>
 </li>
@@ -1219,7 +1224,7 @@ by_epiphy 10.69118 2.695956 2.655779</code></pre>
 <li>
 <strong>จำลองแปลงเอง:</strong> เปลี่ยนจำนวน focus ใน chunk <code>sim-quadrat-data</code> จาก 15 เป็น 5 และ 50 (คงจำนวนต้นเป็นโรค 200 ต้น) ค่า <span class="math inline">\(I_D\)</span> และ <span class="math inline">\(k\)</span> เปลี่ยนไปอย่างไร และผลนี้สอดคล้องกับชีววิทยาของการแพร่ระบาดจาก focus อย่างไร</li>
 <li>
-<strong>ขนาด quadrat:</strong> จาก <a href="#fig-quadrat-size" class="quarto-xref">รูปที่&nbsp;<span>4.5</span></a> อธิบายว่าทำไมแปลงเกาะกลุ่มจึงได้ค่า <span class="math inline">\(I_D\)</span> ต่างกันตามขนาด quadrat และทำไมแปลงสุ่มได้ค่าใกล้ 1 ที่ quadrat ขนาด 2.5–10 เมตร แต่เบี่ยงไปที่ 25 เมตร (แนะ: ที่ 25 เมตรมี quadrat เพียง 6 หน่วย)</li>
+<strong>ขนาด quadrat:</strong> จาก <a href="#fig-quadrat-size" class="quarto-xref">รูปที่&nbsp;<span>4.5</span></a> อธิบายว่าทำไมแปลงเกาะกลุ่มจึงได้ค่า <span class="math inline">\(I_D\)</span> ต่างกันตามขนาด quadrat และทำไมแปลงสุ่มได้ค่าใกล้ 1 ที่ quadrat ขนาด 2.5–10 เมตร แต่เบี่ยงไปที่ 25 เมตร (แนะ: ที่ 25 เมตรมี quadrat เพียง 6 หน่วย และ 70 เมตรหารด้วย 25 ไม่ลงตัว ให้ดู <span class="math inline">\(I_P\)</span> ประกอบด้วย โดยใช้ความสัมพันธ์ <span class="math inline">\(I_D = 1 + \bar{x}(I_P - 1)\)</span>)</li>
 </ol>
 
 
