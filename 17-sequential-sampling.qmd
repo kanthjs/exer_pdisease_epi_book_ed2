@@ -209,13 +209,17 @@ sprt_bout <- function(lines, n, p, a, b, aggregated, min_N = 5, max_N = 100) {
 }
 
 # OC and ASN curves by simulation
+# OC is the share of decided bouts that accept H0; undecided = share of bouts
+# that reached max_N without crossing a line (ASN counts those bouts as max_N)
 oc_asn <- function(p_grid, p0, p1, alpha, beta, n, Ax, b, nsim = 200,
-                   lines_type = "betabinomial", data_aggregated = TRUE) {
+                   lines_type = "betabinomial", data_aggregated = TRUE,
+                   min_N = 5, max_N = 100) {
   a <- a_from_Ax(Ax, b, n)
   lines <- sprt_lines(p0, p1, alpha, beta, n, a, b, lines_type)
   map(p_grid, \(p) {
-    res <- replicate(nsim, sprt_bout(lines, n, p, a, b, data_aggregated))
-    tibble(p = p, OC = mean(res["accept_H0", ], na.rm = TRUE), ASN = mean(res["units", ]))
+    res <- replicate(nsim, sprt_bout(lines, n, p, a, b, data_aggregated, min_N, max_N))
+    tibble(p = p, OC = mean(res["accept_H0", ], na.rm = TRUE), ASN = mean(res["units", ]),
+           undecided = mean(is.na(res["accept_H0", ])))
   }) |> bind_rows()
 }
 ```
@@ -256,6 +260,7 @@ tibble(N = 0:40) |>
 #| fig-width: 7
 #| fig-height: 6
 #| cache: true
+#| dependson: "sprt-functions"
 set.seed(1701)
 p_grid <- seq(0.01, 0.20, by = 0.01)
 plans <- bind_rows(
@@ -333,6 +338,7 @@ expand_grid(Incidence = c(0.01, 0.05, 0.1, 0.3, 0.5, 0.75),
 ```{r}
 #| label: sprt-exercises
 #| cache: true
+#| dependson: "sprt-functions"
 set.seed(1703)
 # Example 3: effect of pt
 ex3 <- map(c(0.05, 0.10, 0.15, 0.20), \(pt)
@@ -363,6 +369,16 @@ ex7 <- bind_rows(
   oc_asn(p_grid, 0.05, 0.15, 0.05, 0.05, 15, 2.5, 1.4, lines_type = "binomial", data_aggregated = TRUE) |>
     mutate(Series = "4: binomial lines, beta-binomial data"))
 ```
+
+```{r}
+#| label: undecided-summary
+#| include: false
+und_max <- \(d) d |> slice_max(undecided, n = 1, with_ties = FALSE)
+und3 <- ex3 |> group_by(Series) |> und_max() |> ungroup()
+und4 <- ex4 |> group_by(Series) |> und_max() |> ungroup()
+```
+
+ข้อควรระวังในการอ่านผล: ถ้ารอบใดเก็บครบ 100 หน่วยแล้วยังไม่ข้ามเส้นใด ฟังก์ชัน `sprt_bout()` ไม่ตัดสินให้ (ถือว่า $p \approx p_t$) ค่า OC ในรูปจึงเป็นสัดส่วนที่ยอมรับ $H_0$ **เฉพาะรอบที่ตัดสินได้** ส่วน ASN นับรอบที่ไม่ตัดสินเป็น 100 หน่วย สองค่านี้จึงเฉลี่ยจากชุดรอบที่ไม่เหมือนกัน ยิ่งสัดส่วนรอบที่ไม่ตัดสิน (`undecided` ในผลของ `oc_asn()`) สูง ASN ยิ่งถูกดึงเข้าหาเพดาน 100 และ OC ใกล้ $p_t$ ยิ่งคลาดไปจากความน่าจะเป็นที่แท้จริง เพราะตัดรอบที่ยังกำกวมทิ้ง ที่ $p$ ใกล้ $p_t$ ปัญหานี้รุนแรงในตัวอย่างที่ 3 และ 4 สัดส่วนรอบที่ไม่ตัดสินสูงสุดของตัวอย่างที่ 3 อยู่ที่ `r round(100 * min(und3$undecided))`% (ที่ $p_t$ = 0.05) ถึง `r round(100 * max(und3$undecided))`% (ที่ $p_t$ = 0.20) และของตัวอย่างที่ 4 สูงถึง `r round(100 * max(und4$undecided))`% ในแผน $p_0$ = 0.09, $p_1$ = 0.11 ดังนั้น ASN ที่ใกล้เพดานในตัวอย่างเหล่านี้ (ราว `r round(und3$ASN[3])`–`r round(und3$ASN[4])` หน่วยที่ $p_t$ = 0.15–0.20 และราว `r round(und4$ASN[4])` หน่วยในตัวอย่างที่ 4) สะท้อนข้อจำกัดของเพดาน 100 หน่วยมากกว่าจำนวนหน่วยที่แผนต้องการจริง การเทียบแผนด้วยรูปเหล่านี้จึงบอกได้เฉพาะทิศทาง ไม่ควรอ่านค่า ASN ที่ชิดเพดานเป็นค่าที่แท้จริง ผู้อ่านปรับเพดานและขั้นต่ำได้ด้วยอาร์กิวเมนต์ `max_N` และ `min_N` ของ `oc_asn()` (ดูแบบฝึกหัดข้อ 6)
 
 ### ตัวอย่างที่ 3: ผลของ $p_t$
 
@@ -445,7 +461,7 @@ ex7_err <- ex7 |>
 3. **ผลของการเกาะกลุ่มต่อ sequential estimation:** จาก @tbl-seq-aggregation อธิบายด้วย stop line ว่าทำไมเมื่อ $b > 1$ จึงต้องเก็บน้อยลงที่ incidence ต่ำสำหรับ $A_x$ เดียวกัน และให้คำอธิบายเชิงสัญชาตญาณ
 4. **$p_t$, $p_0/p_1$ และอัตราความคลาดเคลื่อน:** จาก @fig-ex3 ถึง @fig-ex5 การเปลี่ยน $p_t$ ทำให้ความชันของ OC เปลี่ยนหรือไม่ เพราะอะไร การเปลี่ยน $p_0/p_1$ และอัตราความคลาดเคลื่อนมีผลต่อความกว้างของ band, OC และ ASN อย่างไร พารามิเตอร์ใดมีผลต่อ OC และ ASN มากที่สุด
 5. **เลือก stop line:** ถ้าต้องสร้าง stop line โดยไม่รู้การแจกแจงจริงของข้อมูล แต่สงสัยว่ามีการเกาะกลุ่ม จะเลือก stop line แบบ binomial หรือ beta-binomial เพราะอะไร (ใช้ผลของตัวอย่างที่ 6 และ 7)
-6. **โรคข้าว:** ออกแบบแผน SPRT สำหรับตัดสินใจพ่นสารป้องกันโรคไหม้คอรวง โดยหน่วยตัวอย่างคือกอข้าว และส่วนคือรวง ($n$ = 10 รวงต่อกอ) สมมติเกณฑ์ $p_t = 0.05$ และพารามิเตอร์ binary power law $A_x = 2$, $b = 1.2$ (ค่าสมมติ) เลือก $p_0$, $p_1$ และอัตราความคลาดเคลื่อน แล้วประเมิน OC และ ASN ถ้าเกษตรกรรับได้ที่จะตรวจไม่เกิน 30 กอ แผนใดเหมาะที่สุด
+6. **โรคข้าว:** ออกแบบแผน SPRT สำหรับตัดสินใจพ่นสารป้องกันโรคไหม้คอรวง โดยหน่วยตัวอย่างคือกอข้าว และส่วนคือรวง ($n$ = 10 รวงต่อกอ) สมมติเกณฑ์ $p_t = 0.05$ และพารามิเตอร์ binary power law $A_x = 2$, $b = 1.2$ (ค่าสมมติ) เลือก $p_0$, $p_1$ และอัตราความคลาดเคลื่อน แล้วประเมิน OC และ ASN ถ้าเกษตรกรรับได้ที่จะตรวจไม่เกิน 30 กอ แผนใดเหมาะที่สุด (ตั้ง `max_N = 30` ใน `oc_asn()` และดูสัดส่วนรอบที่ไม่ตัดสิน `undecided` ประกอบ)
 
 ## อ่านเพิ่มเติม {.unnumbered}
 

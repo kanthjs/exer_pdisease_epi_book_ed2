@@ -91,7 +91,9 @@ $$
 T_2 = \beta_0 + \beta_1 T_1 + \varepsilon
 $$ {#eq-retest-reg}
 
-ผู้ประเมินที่มี repeatability สมบูรณ์จะได้ $\beta_0 = 0$, $\beta_1 = 1$, $R^2 = 1$ และ $SEE_y = 0$ จุดตัดแกนที่ต่างจาก 0 อย่างมีนัยสำคัญแสดง constant variation คือครั้งที่สองสูงหรือต่ำกว่าครั้งแรกเป็นปริมาณคงที่ ความชันที่ต่างจาก 1 อย่างมีนัยสำคัญแสดง systematic variation คือความต่างเปลี่ยนไปตามระดับโรค ส่วน $R^2$ และ $SEE_y$ วัด random variation เราคำนวณ Lin's CCC (@eq-lin-ccc) ประกอบด้วย
+ผู้ประเมินที่มี repeatability สมบูรณ์จะได้ $\beta_0 = 0$, $\beta_1 = 1$, $R^2 = 1$ และ $SEE_y = 0$ จุดตัดแกนที่ต่างจาก 0 แสดง constant variation คือครั้งที่สองสูงหรือต่ำกว่าครั้งแรกเป็นปริมาณคงที่ ความชันที่ต่างจาก 1 แสดง systematic variation คือความต่างเปลี่ยนไปตามระดับโรค ส่วน $R^2$ และ $SEE_y$ วัด random variation เราคำนวณ Lin's CCC (@eq-lin-ccc) ประกอบด้วย
+
+มีข้อควรระวังในการทดสอบ $H_0: \beta_1 = 1$ จากการถดถอยนี้ ค่าครั้งแรก $T_1$ เป็นค่าประเมินที่มีความคลาดเคลื่อนเอง ไม่ใช่ตัวแปรอิสระที่วัดได้ไร้ความคลาดเคลื่อนตามข้อสมมติของ OLS ความชันจึงถูกดึงเข้าหาศูนย์ (attenuation bias, ดู @sec-errors-in-variables) และการทดสอบว่าความชันเท่ากับ 1 เอนเอียงไปทางปฏิเสธ $H_0$ แม้ผู้ประเมินไม่มีความเอนเอียงเชิงระบบเลย ในบทนี้เราจึงรายงานจุดตัดแกนและความชันของ OLS เป็นตัวบรรยาย และใช้การทดสอบที่ไม่ขึ้นกับปัญหานี้แทน ได้แก่ paired $t$-test ของผลต่าง $d = T_2 - T_1$ ($H_0$: ผลต่างเฉลี่ยเท่ากับ 0 ตรวจ constant variation) และการถดถอยของ $d$ บนค่าเฉลี่ย $(T_1 + T_2)/2$ ($H_0$: ความชันเท่ากับ 0 ตรวจว่าผลต่างเปลี่ยนตามระดับโรคหรือไม่ คือ systematic variation) ซึ่งเป็นแนวทางเดียวกับแผนภาพ Bland–Altman ในหัวข้อถัดไป
 
 ```{r}
 #| label: regression-intrarater
@@ -106,9 +108,11 @@ calc_agreement_stats <- function(x, y, name) {
   tibble(
     Comparison = name,
     Intercept = ct[1, 1],
-    P_intercept = ct[1, 4],                                        # H0: beta0 = 0
+    P_intercept_ols = ct[1, 4],                                    # H0: beta0 = 0 (descriptive only)
     Slope = ct[2, 1],
-    P_slope = 2 * pt(-abs((ct[2, 1] - 1) / ct[2, 2]), df = s$df[2]), # H0: beta1 = 1
+    # tests that do not treat the first rating as error-free:
+    P_bias = t.test(y, x, paired = TRUE)$p.value,                  # H0: mean(y - x) = 0
+    P_trend = coef(summary(lm(I(y - x) ~ I((x + y) / 2))))[2, 4],  # H0: slope of difference on mean = 0
     R2 = s$r.squared,
     SEE = s$sigma,
     Lin_CCC = 2 * sxy / (sx2 + sy2 + (my - mx)^2)
@@ -128,8 +132,10 @@ ia <- function(name) filter(intrarater_tbl, Comparison == name)
 
 ```{r}
 #| label: tbl-intrarater
-#| tbl-cap: "Intrarater repeatability statistics from regressing the repeated rating ($T_2$) on the first rating ($T_1$) for two hypothetical raters (simulated data). P_intercept tests $\\beta_0$ = 0, P_slope tests $\\beta_1$ = 1, and SEE is the standard error of the estimate."
-knitr::kable(intrarater_tbl, digits = 3)
+#| tbl-cap: "Intrarater repeatability statistics from regressing the repeated rating ($T_2$) on the first rating ($T_1$) for two hypothetical raters (simulated data). Intercept and Slope are descriptive OLS estimates (the slope is attenuated because $T_1$ contains rating error), P_bias is the paired t-test of mean difference = 0, P_trend tests whether the difference changes with the mean of the two ratings (slope = 0), and SEE is the standard error of the estimate."
+intrarater_tbl |>
+  mutate(across(starts_with("P_"), \(p) ifelse(p < 0.001, "< 0.001", sprintf("%.3f", p)))) |>
+  knitr::kable(digits = 3)
 ```
 
 ```{r}
@@ -151,9 +157,9 @@ plot_retest(rater_df$r1_t1, rater_df$r1_t2, "A. Rater 1") +
   plot_retest(rater_df$r2_t1, rater_df$r2_t2, "B. Rater 2")
 ```
 
-จาก @tbl-intrarater และ @fig-intrarater-reg Rater 1 มี repeatability ดีมาก ($R^2 = `r sprintf("%.3f", ia("Rater 1")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 1")$SEE)`$, $\rho_c = `r sprintf("%.3f", ia("Rater 1")$Lin_CCC)`$) จุดตัดแกน`r sig_diff(ia("Rater 1")$P_intercept)` 0 อย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 1")$P_intercept)`$) และความชัน`r sig_diff(ia("Rater 1")$P_slope)` 1 อย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 1")$P_slope)`$)
+จาก @tbl-intrarater และ @fig-intrarater-reg Rater 1 มี repeatability ดีมาก ($R^2 = `r sprintf("%.3f", ia("Rater 1")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 1")$SEE)`$, $\rho_c = `r sprintf("%.3f", ia("Rater 1")$Lin_CCC)`$) ผลต่างเฉลี่ย`r sig_diff(ia("Rater 1")$P_bias)` 0 อย่างมีนัยสำคัญ (paired $t$-test, $P = `r sprintf("%.2f", ia("Rater 1")$P_bias)`$) และผลต่าง`r if (ia("Rater 1")$P_trend < 0.05) "เปลี่ยน" else "ไม่เปลี่ยน"`ตามระดับโรคอย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 1")$P_trend)`$)
 
-Rater 2 มี random variation สูงกว่ามาก ($R^2 = `r sprintf("%.3f", ia("Rater 2")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 2")$SEE)`$ จุดร้อยละ) ความชัน `r sprintf("%.3f", ia("Rater 2")$Slope)` `r sig_diff(ia("Rater 2")$P_slope)` 1 อย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 2")$P_slope)`$) และจุดตัดแกน `r sprintf("%.2f", ia("Rater 2")$Intercept)` `r sig_diff(ia("Rater 2")$P_intercept)` 0 อย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 2")$P_intercept)`$) แม้ในการจำลองเราตั้งให้ครั้งที่สองต่ำกว่าครั้งแรกจริง แต่ด้วยข้อมูล 35 ใบและความคลาดเคลื่อนสุ่มระดับนี้ การทดสอบจุดตัดแกนและความชันแยกกันยังแยก constant variation กับ systematic variation ออกจาก random variation ได้ไม่ชัด ผลนี้แสดงว่าผลการทดสอบที่ "ไม่มีนัยสำคัญ" ไม่ได้แปลว่าไม่มีความเอนเอียง
+Rater 2 มี random variation สูงกว่ามาก ($R^2 = `r sprintf("%.3f", ia("Rater 2")$R2)`$, $SEE_y = `r sprintf("%.2f", ia("Rater 2")$SEE)`$ จุดร้อยละ) ผลต่างเฉลี่ยของครั้งที่สองกับครั้งแรกคือ `r sprintf("%.1f", mean(rater_df$r2_t2 - rater_df$r2_t1))` จุดร้อยละ ซึ่ง`r sig_diff(ia("Rater 2")$P_bias)` 0 อย่างมีนัยสำคัญ (paired $t$-test, $P = `r signif(ia("Rater 2")$P_bias, 2)`$) นั่นคือ Rater 2 มี constant variation ชัดเจน ส่วนผลต่าง`r if (ia("Rater 2")$P_trend < 0.05) "เปลี่ยน" else "ไม่เปลี่ยน"`ตามระดับโรคอย่างมีนัยสำคัญ ($P = `r sprintf("%.2f", ia("Rater 2")$P_trend)`$) ในการจำลองเราตั้งให้ครั้งที่สองต่ำกว่าครั้งแรกจริง ผลจากการถดถอย OLS ของ $T_2$ บน $T_1$ จึงต้องอ่านด้วยความระวัง ความชัน `r sprintf("%.3f", ia("Rater 2")$Slope)` และจุดตัดแกน `r sprintf("%.2f", ia("Rater 2")$Intercept)` ($P = `r sprintf("%.2f", ia("Rater 2")$P_intercept_ols)`$ สำหรับ $H_0: \beta_0 = 0$) ถูกกระทบจากความคลาดเคลื่อนใน $T_1$ และการทดสอบจุดตัดแกนกับความชันแยกกันมีอำนาจต่ำกว่าการทดสอบผลต่างโดยตรงมาก ผลการทดสอบที่ "ไม่มีนัยสำคัญ" จึงไม่ได้แปลว่าไม่มีความเอนเอียง
 
 ## แผนภาพ Bland–Altman {#sec-bland-altman}
 
@@ -177,7 +183,7 @@ ba_tbl <- bind_rows(
   ba_stats(rater_df$r2_t1, rater_df$r2_t2, "Rater 2")
 )
 
-bland_altman_plot <- function(x, y, title_str, ylim) {
+bland_altman_plot <- function(x, y, title_str, ylim = NULL, y_lab = "Difference, time 2 - time 1 (%)") {
   df <- tibble(mean_val = (x + y) / 2, diff_val = y - x)
   st <- ba_stats(x, y, title_str)
   ggplot(df, aes(mean_val, diff_val)) +
@@ -186,7 +192,7 @@ bland_altman_plot <- function(x, y, title_str, ylim) {
     geom_hline(yintercept = c(st$lower, st$upper), linetype = "dashed", linewidth = 0.7) +
     geom_point(size = 2) +
     coord_cartesian(ylim = ylim) +
-    labs(x = "Mean of two ratings (%)", y = "Difference, time 2 - time 1 (%)", title = title_str)
+    labs(x = "Mean of two ratings (%)", y = y_lab, title = title_str)
 }
 
 # Common y-axis range covering every point and every limit of agreement
@@ -209,7 +215,7 @@ bland_altman_plot(rater_df$r1_t1, rater_df$r1_t2, "A. Rater 1", ba_ylim) +
   bland_altman_plot(rater_df$r2_t1, rater_df$r2_t2, "B. Rater 2", ba_ylim)
 ```
 
-ใน @fig-bland-altman Rater 1 มีผลต่างเฉลี่ย `r sprintf("%.2f", ba("Rater 1")$mean_d)` จุดร้อยละ แทบไม่มีความเอนเอียง และมีช่วงจำกัดความสอดคล้องแคบ ตั้งแต่ `r sprintf("%.1f", ba("Rater 1")$lower)` ถึง `r sprintf("%.1f", ba("Rater 1")$upper)` จุดร้อยละ Rater 2 มีผลต่างเฉลี่ย `r sprintf("%.1f", ba("Rater 2")$mean_d)` จุดร้อยละ คือการประเมินครั้งที่สองต่ำกว่าครั้งแรกโดยเฉลี่ย และช่วงจำกัดความสอดคล้องกว้างมาก ตั้งแต่ `r sprintf("%.1f", ba("Rater 2")$lower)` ถึง `r sprintf("%.1f", ba("Rater 2")$upper)` จุดร้อยละ ความเอนเอียงเฉลี่ยของ Rater 2 ซึ่งการทดสอบจุดตัดแกนกับความชันแยกกันใน @tbl-intrarater ตรวจไม่ชัด จึงเห็นได้ง่ายกว่าในแผนภาพนี้
+ใน @fig-bland-altman Rater 1 มีผลต่างเฉลี่ย `r sprintf("%.2f", ba("Rater 1")$mean_d)` จุดร้อยละ แทบไม่มีความเอนเอียง และมีช่วงจำกัดความสอดคล้องแคบ ตั้งแต่ `r sprintf("%.1f", ba("Rater 1")$lower)` ถึง `r sprintf("%.1f", ba("Rater 1")$upper)` จุดร้อยละ Rater 2 มีผลต่างเฉลี่ย `r sprintf("%.1f", ba("Rater 2")$mean_d)` จุดร้อยละ คือการประเมินครั้งที่สองต่ำกว่าครั้งแรกโดยเฉลี่ย และช่วงจำกัดความสอดคล้องกว้างมาก ตั้งแต่ `r sprintf("%.1f", ba("Rater 2")$lower)` ถึง `r sprintf("%.1f", ba("Rater 2")$upper)` จุดร้อยละ ความเอนเอียงเฉลี่ยของ Rater 2 เห็นได้ง่ายในแผนภาพนี้ เพราะจุดส่วนใหญ่อยู่ใต้เส้น 0 และ paired $t$-test ใน @tbl-intrarater ยืนยันว่าต่างจาก 0 อย่างชัดเจน
 
 ## Interrater agreement {#sec-interrater-analysis}
 
@@ -231,14 +237,14 @@ plot_retest(rater_df$r1_t1, rater_df$r2_t1, NULL) +
   labs(x = "Rater 1 severity (%)", y = "Rater 2 severity (%)")
 ```
 
-ใน @fig-interrater เส้นถดถอยมีความชัน `r sprintf("%.2f", inter$Slope)` และจุดตัดแกน `r sprintf("%.2f", inter$Intercept)` ($P = `r signif(inter$P_intercept, 2)`$ สำหรับ $H_0: \beta_0 = 0$) Rater 2 ให้ค่าสูงกว่า Rater 1 โดยเฉลี่ย `r sprintf("%.1f", inter_ba$mean_d)` จุดร้อยละ ($\rho_c = `r sprintf("%.3f", inter$Lin_CCC)`$) ถ้างานวิจัยให้ Rater 1 ประเมินแปลงควบคุม และ Rater 2 ประเมินแปลงที่พ่นสาร ความต่างระหว่างผู้ประเมินจะปนกับผลของสาร ผู้ประเมินแต่ละคนจึงควรประเมินทุกกรรมวิธีในบล็อกที่รับผิดชอบ หรือใช้ผู้ประเมินเป็นปัจจัยบล็อกในการวิเคราะห์
+ใน @fig-interrater เส้นถดถอยมีความชัน `r sprintf("%.2f", inter$Slope)` และจุดตัดแกน `r sprintf("%.2f", inter$Intercept)` ($P = `r signif(inter$P_intercept_ols, 2)`$ สำหรับ $H_0: \beta_0 = 0$ แต่ความชันและจุดตัดแกนนี้ถูกกระทบจากความคลาดเคลื่อนใน Rater 1 เช่นกัน) Rater 2 ให้ค่าสูงกว่า Rater 1 โดยเฉลี่ย `r sprintf("%.1f", inter_ba$mean_d)` จุดร้อยละ (paired $t$-test $P = `r signif(inter$P_bias, 2)`$, $\rho_c = `r sprintf("%.3f", inter$Lin_CCC)`$) ถ้างานวิจัยให้ Rater 1 ประเมินแปลงควบคุม และ Rater 2 ประเมินแปลงที่พ่นสาร ความต่างระหว่างผู้ประเมินจะปนกับผลของสาร ผู้ประเมินแต่ละคนจึงควรประเมินทุกกรรมวิธีในบล็อกที่รับผิดชอบ หรือใช้ผู้ประเมินเป็นปัจจัยบล็อกในการวิเคราะห์
 
 ## แบบฝึกหัดท้ายบท {#sec-ch25-exercises}
 
 1. **การวางแผนผู้ประเมินหลายคน:** ทีมวิจัยโรคไหม้ข้าวมีผู้ประเมิน 3 คน และต้องประเมินข้าว 40 พันธุ์ในแปลง 3 ซ้ำ ระหว่าง (ก) ให้แต่ละคนรับผิดชอบคนละ 1 ซ้ำเต็ม กับ (ข) ให้แต่ละคนรับผิดชอบ 13–14 พันธุ์ในทุกซ้ำ แบบใดดีกว่า เพราะเหตุใด ใช้แนวคิดเรื่อง interrater variation อธิบาย
 2. **สัมประสิทธิ์ความแปรผัน (CV):** คำนวณ $CV = SD / \text{mean} \times 100$ ของการประเมินสองครั้งของ Rater 1 สำหรับแต่ละใบ แล้วพล็อตกับ severity เฉลี่ยของใบนั้น ทำไม CV จึงสูงมากที่ severity ต่ำ (ต่ำกว่า 5%) และ CV เหมาะเป็นตัววัด precision ของการประเมินโรคหรือไม่
-3. **Bland–Altman ระหว่างผู้ประเมิน:** ใช้ `bland_altman_plot()` สร้างแผนภาพของ Rater 2 เทียบกับ Rater 1 รายงานผลต่างเฉลี่ยและช่วงจำกัดความสอดคล้อง 95% ผลต่างเปลี่ยนไปตาม severity หรือไม่ และสอดคล้องกับความชันใน @fig-interrater อย่างไร
-4. **ขนาดตัวอย่าง:** จำลอง Rater 2 ใหม่โดยใช้ 100 ใบแทน 35 ใบ แล้วทดสอบจุดตัดแกนและความชันซ้ำ ข้อสรุปเรื่อง constant variation และ systematic variation เปลี่ยนไปหรือไม่
+3. **Bland–Altman ระหว่างผู้ประเมิน:** ใช้ `bland_altman_plot(rater_df$r1_t1, rater_df$r2_t1, "Rater 2 vs Rater 1", y_lab = "Difference, Rater 2 - Rater 1 (%)")` สร้างแผนภาพของ Rater 2 เทียบกับ Rater 1 (ไม่ต้องใส่ `ylim` เพราะ `ba_ylim` สร้างจากข้อมูลการประเมินซ้ำและจะตัดจุดของการเปรียบเทียบนี้) รายงานผลต่างเฉลี่ยและช่วงจำกัดความสอดคล้อง 95% ผลต่างเปลี่ยนไปตาม severity หรือไม่ และสอดคล้องกับความชันใน @fig-interrater อย่างไร
+4. **ขนาดตัวอย่าง:** จำลอง Rater 2 ใหม่โดยใช้ 100 ใบแทน 35 ใบ แล้วทดสอบซ้ำด้วย paired $t$-test ของผลต่างและการถดถอยของผลต่างบนค่าเฉลี่ย ข้อสรุปเรื่อง constant variation และ systematic variation เปลี่ยนไปหรือไม่
 
 ## อ่านเพิ่มเติม {.unnumbered}
 

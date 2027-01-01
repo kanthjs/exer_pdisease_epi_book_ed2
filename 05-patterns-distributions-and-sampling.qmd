@@ -108,7 +108,38 @@ p_gof_agg <- distr_fit$gof$aggregated$p.value
 
 เมื่อต้องการเปรียบเทียบ incidence ระหว่างกรรมวิธี (เช่น พันธุ์หรือสารป้องกันกำจัด) เรามักใช้ GLM แบบ binomial (`glm(cbind(i, n - i) ~ treatment, family = binomial)`) ซึ่งสมมติว่าความแปรปรวนระหว่างหน่วยตัวอย่างเป็นไปตาม binomial ถ้าโรคเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่านั้นตามตัวคูณ $1 + (n-1)\rho$ แต่โมเดลไม่ได้นำความแปรปรวนส่วนเกินนี้มาคิดด้วย ผลคือ standard error ของผลต่างระหว่างกรรมวิธีต่ำเกินจริงและค่า p เล็กเกินไป เราจึงสรุปว่ากรรมวิธีต่างกันบ่อยกว่าที่ควร
 
-วิธีแก้ที่ใช้ใน R มีสองทาง ทางแรกคือ `family = quasibinomial` ซึ่งประมาณตัวคูณความแปรปรวน (dispersion parameter) จากข้อมูลแล้วขยาย standard error ตาม ทางที่สองคือใช้ beta-binomial regression โดยตรง เช่น ฟังก์ชัน `glmmTMB()` ใน `glmmTMB` ที่ `family = betabinomial` วิธีตรวจเบื้องต้นว่ามีปัญหาหรือไม่ คือหาร residual deviance ด้วย residual degrees of freedom ถ้าได้ค่ามากกว่า 1 ชัดเจน แสดงว่ามี overdispersion
+วิธีแก้ที่ใช้ใน R มีสองทาง ทางแรกคือ `family = quasibinomial` ซึ่งประมาณตัวคูณความแปรปรวน (dispersion parameter) จากข้อมูลแล้วขยาย standard error ตาม ทางที่สองคือใช้ beta-binomial regression โดยตรง เช่น ฟังก์ชัน `glmmTMB()` ใน `glmmTMB` ที่ `family = betabinomial` วิธีตรวจเบื้องต้นว่ามีปัญหาหรือไม่ คือหาร Pearson $\chi^2$ (`sum(residuals(fit, "pearson")^2)`) ด้วย residual degrees of freedom ถ้าได้ค่ามากกว่า 1 ชัดเจน แสดงว่ามี overdispersion ใช้ Pearson แทน residual deviance เพราะเมื่อ incidence ต่ำมาก deviance มักประเมินความแปรปรวนส่วนเกินต่ำเกินจริง
+
+ข้อควรระวังที่สำคัญกว่า: สองวิธีข้างต้นแก้ได้ก็ต่อเมื่อแต่ละหน่วยตัวอย่างเป็นซ้ำที่อิสระของกรรมวิธี ถ้าเก็บ quadrat หลายจุดจากแปลงทดลอง (plot) เดียวกัน quadrat เหล่านั้น**ไม่ใช่ซ้ำ** หน่วยทดลองที่แท้จริงคือแปลง แปลงที่ต่างกันมี incidence ต่างกันอยู่แล้วแม้ไม่มีผลของกรรมวิธี ถ้าใส่ quadrat ทุกจุดเป็นหนึ่งแถวข้อมูล โมเดลจะนับความต่างระหว่างแปลงเป็นความต่างระหว่าง quadrat จำนวนมาก ได้ degrees of freedom และ SE ที่ดีเกินจริง และพบผลของกรรมวิธีที่ไม่มีอยู่ บ่อยกว่าระดับนัยสำคัญที่ตั้งไว้ ทางแก้มีสองทาง ทางแรกคือรวม $i$ และ $n$ เป็นค่ารายแปลงก่อน แล้ววิเคราะห์ด้วย `glm(cbind(i, n - i) ~ treatment, family = quasibinomial)` โดยหนึ่งแถวต่อหนึ่งแปลง ทางที่สองคือคง quadrat ไว้แต่เพิ่ม random effect ของแปลง เช่น `glmer(cbind(i, n - i) ~ treatment + (1 | plot), family = binomial)` ในแพ็กเกจ `lme4` (หรือ `glmmTMB()` ซึ่งใส่ `betabinomial` ได้ด้วย) ถ้ามีการจัดบล็อก ให้ใส่บล็อกเป็นปัจจัยในโมเดลด้วย การจำลองข้างล่างแสดงผลของความต่างนี้
+
+```{r}
+#| label: tbl-quadrat-vs-plot
+#| tbl-cap: "Proportion of 1,000 simulated experiments with no treatment effect in which a quasibinomial GLM declared the treatments different at the 5% level, with one row per quadrat or one row per plot. Hypothetical data: 2 treatments x 4 plots x 10 quadrats of 10 plants, between-plot SD 0.5 on the logit scale."
+#| cache: true
+set.seed(5)
+one_expt <- function() {
+  d <- expand_grid(treatment = c("A", "B"), rep = 1:4, quadrat = 1:10) |>
+    mutate(plot = paste(treatment, rep), n = 10)
+  plot_eff <- rnorm(8, 0, 0.5)
+  d$i <- rbinom(nrow(d), d$n, plogis(-1 + plot_eff[match(d$plot, unique(d$plot))]))
+  by_plot <- d |>
+    group_by(treatment, plot) |>
+    summarise(i = sum(i), n = sum(n), .groups = "drop")
+  p_of <- \(dat) {
+    fit <- glm(cbind(i, n - i) ~ treatment, family = quasibinomial, data = dat)
+    coef(summary(fit))["treatmentB", "Pr(>|t|)"]
+  }
+  c(quadrat = p_of(d), plot = p_of(by_plot))
+}
+p_sim <- replicate(1000, one_expt())
+tibble(
+  Unit = c("One row per quadrat (wrong)", "One row per plot"),
+  `Rejection rate` = rowMeans(p_sim < 0.05)
+) |>
+  knitr::kable(digits = 3)
+```
+
+ในการจำลองนี้ไม่มีผลของกรรมวิธีเลย จึงควรปฏิเสธเพียงราว 5% แต่การวิเคราะห์ระดับ quadrat ปฏิเสธ `r round(100 * mean(p_sim["quadrat", ] < 0.05))`% ขณะที่การวิเคราะห์ระดับแปลงปฏิเสธ `r round(100 * mean(p_sim["plot", ] < 0.05))`%
 :::
 
 ```{r}
@@ -143,11 +174,19 @@ $$ {#eq-bpl}
 - ถ้า $A > 1$ และ $b = 1$: โรคเกาะกลุ่มในระดับคงที่ คือความแปรปรวนจริงสูงกว่า $V_{bin}$ ด้วยสัดส่วนเท่ากันทุกระดับ
 - ถ้า $b > 1$: ระดับการเกาะกลุ่ม (อัตราส่วน $V/V_{bin}$) เพิ่มขึ้นเมื่อ $V_{bin}$ เพิ่มขึ้น
 
+เกณฑ์ "$A > 1$ แปลว่าเกาะกลุ่ม" ใช้ได้เฉพาะเมื่อ $b = 1$ เท่านั้น เมื่อ $b \ne 1$ ต้องเทียบ $V$ กับ $V_{bin}$ โดยตรงที่ค่า $V_{bin}$ ที่สนใจ อัตราส่วนคือ
+
+$$
+\frac{V}{V_{bin}} = A \, (V_{bin})^{b-1}
+$$ {#eq-bpl-ratio}
+
+ถ้ามากกว่า 1 ความแปรปรวนสูงกว่าแบบสุ่ม (เกาะกลุ่ม) ถ้าเท่ากับ 1 เป็นแบบสุ่ม และถ้าน้อยกว่า 1 ความแปรปรวนต่ำกว่า binomial (สม่ำเสมอกว่าสุ่ม) เพราะ $V_{bin} = p(1-p)/n$ ขึ้นกับทั้ง incidence และขนาดหน่วยตัวอย่าง $n$ อัตราส่วนนี้จึงต้องคำนวณที่ช่วง $p$ และ $n$ ที่ใช้จริง ค่า $A$ เองก็ขึ้นกับสเกลที่ใช้วัดความแปรปรวนเมื่อ $b \ne 1$ (สัดส่วนหรือจำนวนต้น) จึงเทียบ $A$ ข้ามการศึกษาที่ใช้ $n$ ต่างกันไม่ได้ตรง ๆ
+
 ข้อควรระวังคือ $V_{bin} = p(1-p)/n$ ไม่ได้เพิ่มตาม incidence ไปตลอด แต่สูงสุดที่ $p = 0.5$ แล้วลดลง ดังนั้น $b > 1$ จึงหมายความว่าการเกาะกลุ่มเด่นชัดขึ้นเมื่อ incidence เข้าใกล้ 0.5 ไม่ใช่ว่ายิ่งโรคมากยิ่งเกาะกลุ่มมาก
 
 ### การวิเคราะห์ Binary Power Law ด้วย `epiphy::power_law`
 
-เราสามารถติดตามการระบาดของโรคไวรัสข้ามหลายช่วงเวลา (เช่น ปี 1991 ถึง 1995) เพื่อประเมินพารามิเตอร์ $A$ และ $b$:
+เราสามารถติดตามการระบาดของโรคไวรัสข้ามหลายช่วงเวลา (เช่น ปี 1991 ถึง 1994) เพื่อประเมินพารามิเตอร์ $A$ และ $b$:
 
 ```{r}
 #| label: bpl-demo
@@ -187,9 +226,12 @@ lnA   <- bpl_par["(Intercept): log_base(Ar)", "Estimate"]
 n_pts <- length(residuals(bpl_fit$model))
 t_b1  <- (b_hat - 1) / b_se
 p_b1  <- 2 * pt(abs(t_b1), df = n_pts - 2, lower.tail = FALSE)
+# fitted V / V_bin at the observed V_bin values (eq-bpl-ratio)
+vbin_obs  <- bpl_fit$coord_obs$x
+ratio_fit <- exp(lnA) * vbin_obs^(b_hat - 1)
 ```
 
-จาก @fig-bpl-plot ได้ $\ln(A) = `r round(lnA, 2)`$ ($A \approx `r round(exp(lnA), 1)`$) และ $b = `r round(b_hat, 2)`$ (SE `r round(b_se, 2)`) ค่า $A > 1$ บ่งชี้ว่าข้อมูลชุดนี้เกาะกลุ่ม แต่เมื่อทดสอบว่า $b$ ต่างจาก 1 หรือไม่ ได้ $t = `r round(t_b1, 2)`$ ($p = `r signif(p_b1, 2)`$) เพราะกราฟมีเพียง `r n_pts` จุด (หนึ่งจุดต่อปี) ข้อมูลนี้จึงยังสรุปไม่ได้ว่าการเกาะกลุ่มเปลี่ยนไปตาม $V_{bin}$ การประมาณ BPL ให้เชื่อถือได้ต้องใช้ข้อมูลหลายชุด (หลายแปลงหรือหลายวันประเมิน) ที่ครอบคลุม incidence กว้าง
+จาก @fig-bpl-plot ได้ $\ln(A) = `r round(lnA, 2)`$ ($A \approx `r round(exp(lnA), 1)`$) และ $b = `r round(b_hat, 2)`$ (SE `r round(b_se, 2)`) ค่า $A \approx `r round(exp(lnA), 1)`$ ไม่ได้แปลว่าความแปรปรวนสูงกว่า binomial ราวนั้นเท่า เพราะ $b \ne 1$ อัตราส่วนที่แท้จริงตาม @eq-bpl-ratio ที่ $V_{bin}$ ซึ่งสังเกตได้ (`r round(min(vbin_obs), 3)`–`r round(max(vbin_obs), 3)`) คือ `r round(min(ratio_fit), 2)`–`r round(max(ratio_fit), 2)` เท่า ข้อมูลชุดนี้จึงเกาะกลุ่มปานกลาง แต่เมื่อทดสอบว่า $b$ ต่างจาก 1 หรือไม่ ได้ $t = `r round(t_b1, 2)`$ ($p = `r signif(p_b1, 2)`$) เพราะกราฟมีเพียง `r n_pts` จุด (หนึ่งจุดต่อปี) ข้อมูลนี้จึงยังสรุปไม่ได้ว่าการเกาะกลุ่มเปลี่ยนไปตาม $V_{bin}$ การประมาณ BPL ให้เชื่อถือได้ต้องใช้ข้อมูลหลายชุด (หลายแปลงหรือหลายวันประเมิน) ที่ครอบคลุม incidence กว้าง
 
 ---
 
@@ -336,7 +378,7 @@ $$
 
    เมื่อ $Z_{\alpha/2}$ คือค่าวิกฤตของ standard normal distribution ที่ระดับนัยสำคัญ $\alpha$ (1.96 เมื่อ $\alpha = 0.05$)
 
-2. **กรณีโรคเกาะกลุ่ม (Beta-Binomial / Binary Power Law):**
+2. **กรณีโรคเกาะกลุ่ม (Beta-Binomial):**
 เมื่อโรคมีการเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่าค่าสุ่มด้วยตัวคูณ $1 + (n - 1)\rho$:
 $$
 N_{agg} = N_{rand} \times [1 + (n - 1)\rho]
@@ -384,9 +426,10 @@ ggplot(df_sample, aes(x = p, y = N_required, color = Pattern, linetype = Pattern
 1. **การคำนวณ Overdispersion:** ในการสำรวจโรคไหม้คอรวงข้าว สุ่มเก็บแปลงย่อยละ 10 รวง ($n = 10$) พบว่า incidence เฉลี่ย $p = 0.20$ แต่ความแปรปรวนของสัดส่วนรวงเป็นโรคจากการสำรวจมีค่า $V = 0.032$
    - จงคำนวณความแปรปรวนทางทฤษฎีแบบ Binomial ($V_{bin} = p(1-p)/n$)
    - คำนวณอัตราส่วน Overdispersion ($V / V_{bin}$) และประเมินค่าสัมประสิทธิ์สหสัมพันธ์ $\rho$
-2. **การตีความ Binary Power Law:** นักวิจัยฟิต Binary Power Law จากข้อมูลโรคกาบใบแห้ง 12 แปลง ได้สมการ $\ln(V) = 0.85 + 1.28 \ln(V_{bin})$
-   - จงแปลความหมายของพารามิเตอร์ $A = \exp(0.85)$ และ $b = 1.28$
-   - spatial pattern ของโรคกาบใบแห้งในแปลงนี้เป็นแบบสุ่มหรือเกาะกลุ่ม เพราะเหตุใด
+2. **การตีความ Binary Power Law:** นักวิจัยฟิต Binary Power Law จากข้อมูลโรคกาบใบแห้ง 12 แปลง (ข้อมูลสมมติ) โดยใช้ความแปรปรวนของสัดส่วนต้นเป็นโรคต่อหน่วยตัวอย่างขนาด $n = 10$ กอ ได้สมการ $\ln(V) = 1.60 + 1.28 \ln(V_{bin})$ เมื่อ $V_{bin} = p(1-p)/n$ และ $\ln$ คือลอการิทึมธรรมชาติ
+   - จงแปลความหมายของพารามิเตอร์ $A = \exp(1.60)$ และ $b = 1.28$
+   - คำนวณ $V/V_{bin} = A (V_{bin})^{b-1}$ ที่ $p = 0.05$, $0.20$ และ $0.50$ แล้วสรุปว่า spatial pattern ของโรคกาบใบแห้งเป็นแบบสุ่มหรือเกาะกลุ่ม ระดับการเกาะกลุ่มเปลี่ยนไปตาม incidence อย่างไร และเพราะเหตุใดจึงดูเพียงค่า $A$ ไม่ได้
+   - ลองเปลี่ยนเป็น $\ln(A) = 0.85$ (ยังคง $b = 1.28$ และ $n = 10$) ข้อสรุปเปลี่ยนไปอย่างไร
 3. **การวางแผนสุ่มตัวอย่างในแปลงนา:** หากนักวิชาการต้องการสำรวจโรคขอบใบแห้งในแปลงนา โดยยอมรับความคลาดเคลื่อนสัมพัทธ์ $D = 0.15$ ที่ระดับความเชื่อมั่น 95% ($Z = 1.96$) และคาดว่าโรคมี incidence เฉลี่ยราว 15% ($p = 0.15$) โดยสุ่มนับจุดละ 10 กอ ($n = 10$):
    - หากโรคกระจายแบบสุ่ม ($\rho = 0$) ต้องสุ่มกี่จุด
    - หากโรคมีการเกาะกลุ่มที่ $\rho = 0.15$ ต้องสุ่มเพิ่มขึ้นเป็นกี่จุด
