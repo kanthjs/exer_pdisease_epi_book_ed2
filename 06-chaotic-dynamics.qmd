@@ -241,7 +241,7 @@ s_mid <- simulate_years(list(rh = 0.1, b = 0.05, a = mid_a, T = 150), n_years = 
 
 ---
 
-## ความไวต่อค่าเริ่มต้น {#sec-sensitivity}
+## ความไวต่อค่าเริ่มต้น (sensitive dependence on initial conditions) {#sec-sensitivity}
 
 ลักษณะสำคัญของ chaos คือความไวต่อค่าเริ่มต้น (sensitive dependence on initial conditions) ทดลองโดยจำลองกรณี A สองครั้ง ครั้งแรกเริ่มที่ $h(0) = 0.01$ ครั้งที่สองเริ่มที่ $h(0) = 0.01 \times (1 + 10^{-6})$ ซึ่งต่างกันน้อยกว่าที่เครื่องมือวัดโรคใด ๆ จะแยกได้
 

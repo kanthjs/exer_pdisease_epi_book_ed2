@@ -252,7 +252,7 @@ scale_free <- function(N, M, c_new = 3) {
 
 ```{r}
 #| label: fig-network-types
-#| fig-cap: "Examples of the four directed network types with 25 nodes and 50 arrows: local (geometric local, p = 0.8), random, small-world (p = 0.8, b = 0.1) and scale-free (c = 3). Nodes are arranged on a circle; node size is proportional to total degree."
+#| fig-cap: "Examples of the four directed network types with 25 nodes and 50 arrows: local (geometric local, p = 0.8), random, small-world (p = 0.8, b = 0.1) and scale-free (c = 3). Nodes are arranged on a circle; node size is proportional to total degree. Each panel is one simulated network."
 #| fig-alt: "Four network diagrams with nodes on a circle. Local: arrows join only neighboring nodes around the circle. Random: arrows cross the circle in all directions. Small-world: mostly arrows between neighbors with a few long arrows across the circle. Scale-free: a few large hub nodes hold most of the arrows and many small nodes have only one."
 #| fig-width: 8
 #| fig-height: 8
@@ -540,7 +540,7 @@ nets |>
 
 ```{r}
 #| label: fig-sisc
-#| fig-cap: "Mean infection level after 200 time steps of the SISc model ($p_p$ = 0.5) started from one fully infected node chosen at random, against the probability of transmission $p_t$, for the four network types (N = 100, M = 400; 20 networks per type and value). Vertical lines: mean epidemic thresholds from the largest eigenvalue."
+#| fig-cap: "Mean infection level after 200 time steps of the SISc model ($p_p$ = 0.5) started from one fully infected node chosen at random, against the probability of transmission $p_t$, for the four network types (N = 100, M = 400; 20 networks per type and value). Vertical lines: mean epidemic thresholds from the largest eigenvalue. All values come from simulated networks and epidemics."
 #| fig-alt: "Line chart of mean infection level against probability of transmission from 0.02 to 0.20. Local, small-world and random networks stay at zero up to 0.12 and then rise abruptly, to about 1 in local and small-world networks and about 0.88 in random networks. Scale-free networks become infected from about 0.05, but their infection level stays between about 0.2 and 0.5."
 #| fig-width: 7
 #| fig-height: 4

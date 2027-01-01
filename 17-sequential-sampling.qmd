@@ -7,7 +7,7 @@
 
 ## การเตรียมตัว {.unnumbered}
 
-ผู้อ่านควรเข้าใจแนวคิดการสุ่มตัวอย่างพื้นฐาน ควรอ่าน @sec-patterns-distributions-sampling ก่อน โดยเฉพาะ beta-binomial distribution และ binary power law ซึ่งบทนี้ใช้เป็นฐาน และอ่านเพิ่มได้จากบทที่ 10–11 ของ @madden2007study ต้นฉบับใช้ Excel workbook ที่มี macro สองไฟล์ เล่มนี้เขียนเป็นฟังก์ชัน R ทั้งหมด ใช้เพียง `tidyverse` การทำแบบฝึกหัดใช้เวลาราว 2–3 ชั่วโมง
+ผู้อ่านควรเข้าใจแนวคิดการสุ่มตัวอย่างพื้นฐาน ควรอ่าน @sec-patterns-distributions-sampling ก่อน โดยเฉพาะ beta-binomial distribution และ binary power law ซึ่งบทนี้ใช้เป็นฐาน และอ่านเพิ่มได้จากบทที่ 10–11 ของ @madden2007 ต้นฉบับใช้ Excel workbook ที่มี macro สองไฟล์ เล่มนี้เขียนเป็นฟังก์ชัน R ทั้งหมด ใช้เพียง `tidyverse` ข้อมูลทุกชุดในบทนี้เป็นข้อมูลสมมติที่จำลองขึ้นจาก beta-binomial distribution ไม่ใช่ข้อมูลจากแปลงจริง การทำแบบฝึกหัดใช้เวลาราว 2–3 ชั่วโมง
 
 เมื่อจบบทนี้ ผู้อ่านควรทำสิ่งต่อไปนี้ได้
 
@@ -94,7 +94,7 @@ a_from_Ax(2.5, 1.2, 15)    # 0.2865, as in the original example
 
 ## Sequential estimation {#sec-seq-estimation}
 
-ข้อดีหลักของ sequential estimation คือไม่ต้องรู้ incidence ล่วงหน้า ซึ่งแผนการสุ่มแบบกำหนดจำนวนตายตัว (fixed sampling plan) ต้องใช้ [@madden2007study] precision วัดด้วย $C$ คือ standard error ของ $\hat{p}$ หารด้วย $\hat{p}$ เมื่อข้อมูลเป็นไปตาม binary power law
+ข้อดีหลักของ sequential estimation คือไม่ต้องรู้ incidence ล่วงหน้า ซึ่งแผนการสุ่มแบบกำหนดจำนวนตายตัว (fixed sampling plan) ต้องใช้ [@madden2007] precision วัดด้วย $C$ คือ standard error ของ $\hat{p}$ หารด้วย $\hat{p}$ เมื่อข้อมูลเป็นไปตาม binary power law
 
 $$
 C = \frac{\sqrt{a\,[\hat{p}(1-\hat{p})]^b / N}}{\hat{p}}
@@ -457,7 +457,7 @@ ex7_err <- ex7 |>
 ## แบบฝึกหัดท้ายบท {#sec-ch17-exercises}
 
 1. **sequential estimation เทียบกับแผนจำนวนตายตัว:** ข้อดีและข้อควรระวังของ sequential estimation เมื่อเทียบกับแผนจำนวนตายตัวคืออะไร ใช้ @tbl-fixed-vs-seq ประกอบ และอธิบายว่าทำไมการเดา incidence ผิดจึงกระทบแผนจำนวนตายตัวทั้งสองทิศ
-2. **จำลอง sequential estimation:** เขียนฟังก์ชันที่สร้างหน่วยตัวอย่างทีละหน่วยด้วย `r_units()` แล้วหยุดเมื่อ $T_N$ ข้าม stop line ใน @fig-seq-est-example จำลอง 500 รอบที่ $p = 0.1$ และ $p = 0.7$ ค่าเฉลี่ยของ $\hat{p}$ และของ $C$ ที่ได้ตรงกับที่กำหนดหรือไม่ มีความลำเอียงหรือไม่ (sequential estimation มักลำเอียงเล็กน้อย เพราะกฎการหยุดขึ้นกับข้อมูลเอง)
+2. **จำลอง sequential estimation:** เขียนฟังก์ชันที่สร้างหน่วยตัวอย่างทีละหน่วยด้วย `r_units()` แล้วหยุดเมื่อ $T_N$ ข้าม stop line ใน @fig-seq-est-example จำลอง 500 รอบที่ $p = 0.1$ และ $p = 0.7$ ค่าเฉลี่ยของ $\hat{p}$ และของ $C$ ที่ได้ตรงกับที่กำหนดหรือไม่ มีความเอนเอียงหรือไม่ (sequential estimation มักเอนเอียงเล็กน้อย เพราะกฎการหยุดขึ้นกับข้อมูลเอง)
 3. **ผลของการเกาะกลุ่มต่อ sequential estimation:** จาก @tbl-seq-aggregation อธิบายด้วย stop line ว่าทำไมเมื่อ $b > 1$ จึงต้องเก็บน้อยลงที่ incidence ต่ำสำหรับ $A_x$ เดียวกัน และให้คำอธิบายเชิงสัญชาตญาณ
 4. **$p_t$, $p_0/p_1$ และอัตราความคลาดเคลื่อน:** จาก @fig-ex3 ถึง @fig-ex5 การเปลี่ยน $p_t$ ทำให้ความชันของ OC เปลี่ยนหรือไม่ เพราะอะไร การเปลี่ยน $p_0/p_1$ และอัตราความคลาดเคลื่อนมีผลต่อความกว้างของ band, OC และ ASN อย่างไร พารามิเตอร์ใดมีผลต่อ OC และ ASN มากที่สุด
 5. **เลือก stop line:** ถ้าต้องสร้าง stop line โดยไม่รู้การแจกแจงจริงของข้อมูล แต่สงสัยว่ามีการเกาะกลุ่ม จะเลือก stop line แบบ binomial หรือ beta-binomial เพราะอะไร (ใช้ผลของตัวอย่างที่ 6 และ 7)
@@ -465,4 +465,4 @@ ex7_err <- ex7 |>
 
 ## อ่านเพิ่มเติม {.unnumbered}
 
-@madden1999sampling และ @madden2007study ทบทวนการสุ่มตัวอย่างสำหรับ incidence ของโรคพืช @turechek2011bpl อธิบายรูปแบบต่าง ๆ ของ binary power law อย่างละเอียด @madden1996inverse อธิบาย sequential estimation และ inverse sampling @gent2007hop เป็นตัวอย่างการพัฒนาแผน sequential sampling สำหรับโรคราแป้งของ hop และ @binns2000 เป็นตำราหลักของการสุ่มตัวอย่างในการอารักขาพืช รวมถึงข้อมูลแบบนับ
+@madden1999sampling และ @madden2007 ทบทวนการสุ่มตัวอย่างสำหรับ incidence ของโรคพืช @turechek2011bpl อธิบายรูปแบบต่าง ๆ ของ binary power law อย่างละเอียด @madden1996inverse อธิบาย sequential estimation และ inverse sampling @gent2007hop เป็นตัวอย่างการพัฒนาแผน sequential sampling สำหรับโรคราแป้งของ hop และ @binns2000 เป็นตำราหลักของการสุ่มตัวอย่างในการอารักขาพืช รวมถึงข้อมูลแบบนับ

@@ -156,7 +156,7 @@ $$ {#eq-spore-concentration}
 
 ```{r}
 #| label: tbl-class-data
-#| tbl-cap: "Spore counts recorded by each student for the three samplers."
+#| tbl-cap: "Spore counts recorded by each student for the three samplers. Hypothetical data."
 # Hypothetical class counts (5-hour sampling period)
 hours <- 5
 class_counts <- tribble(
@@ -175,7 +175,7 @@ knitr::kable(class_counts)
 
 ```{r}
 #| label: tbl-concentrations
-#| tbl-cap: "Mean, standard deviation (SD) and coefficient of variation (CV) of estimated spore concentrations for each sampler."
+#| tbl-cap: "Mean, standard deviation (SD) and coefficient of variation (CV) of estimated spore concentrations for each sampler. Hypothetical data."
 conc <- class_counts |>
   transmute(
     student,
@@ -211,7 +211,7 @@ $$ {#eq-poisson-cv}
 
 ```{r}
 #| label: tbl-poisson-ci
-#| tbl-cap: "Estimated spore concentrations with exact Poisson 95% confidence intervals for the three samplers."
+#| tbl-cap: "Estimated spore concentrations with exact Poisson 95% confidence intervals for the three samplers. Hypothetical data."
 count_ci <- function(count, multiplier, volume_m3) {
   ci <- poisson.test(count)$conf.int
   tibble(
@@ -271,7 +271,7 @@ tibble(X = 5:400) |>
 
 ```{r}
 #| label: tbl-dispersion-test
-#| tbl-cap: "Index of dispersion and chi-square test of the counts for each sampler against the Poisson distribution."
+#| tbl-cap: "Index of dispersion and chi-square test of the counts for each sampler against the Poisson distribution. Hypothetical data."
 disp_test <- function(x) {
   D <- var(x) / mean(x)
   chi2 <- D * (length(x) - 1)
