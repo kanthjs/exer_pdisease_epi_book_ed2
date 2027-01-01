@@ -99,9 +99,23 @@ distr_fit$gof
 p_llr <- distr_fit$llr[2, "Pr(>Chisq)"]
 p_gof_rand <- distr_fit$gof$random$p.value
 p_gof_agg <- distr_fit$gof$aggregated$p.value
+
+# same test for other years and quadrat sizes
+llr_p <- function(year, size) {
+  quads <- citrus_ctv$IVI3and4 |>
+    filter(t == year) |>
+    mutate(qx = ceiling(x / size), qy = ceiling(y / size)) |>
+    summarise(i = sum(i), n = n(), .by = c(qx, qy))
+  fit <- suppressWarnings(fit_two_distr(incidence(quads)))
+  list(p = fit$llr[2, "Pr(>Chisq)"], N = nrow(quads))
+}
+llr_3x3  <- llr_p(1991, 3)
+llr_1993 <- llr_p(1993, 2)
 ```
 
-ผลสองชุดนี้ชี้ไปคนละทาง goodness of fit ปฏิเสธ binomial ($p = `r signif(p_gof_rand, 2)`$) แต่ไม่ปฏิเสธ beta-binomial ($p = `r signif(p_gof_agg, 2)`$) ขณะที่ likelihood ratio test ไม่พบว่า beta-binomial ดีกว่า binomial อย่างมีนัยสำคัญ ($p = `r signif(p_llr, 2)`$) คำเตือน "Chi-squared approximation may be incorrect" ที่ขึ้นตอนฟิตบอกว่าบางกลุ่มความถี่มีค่าคาดหมายต่ำกว่า 5 ค่า p ของ goodness of fit จึงน่าเชื่อถือต่ำ ข้อสรุปที่ระมัดระวังสำหรับข้อมูลชุดนี้คือ มีสัญญาณของการเกาะกลุ่มเล็กน้อย แต่ด้วยหน่วยตัวอย่างขนาด $n = 4$ ต้น หลักฐานยังไม่หนักแน่นพอจะยืนยัน ถ้าใช้หน่วยตัวอย่างใหญ่ขึ้น (เช่น $3 \times 3$ ต้น) หรือใช้ข้อมูลปีที่ incidence สูงกว่า ผลอาจชัดขึ้น ซึ่งผู้อ่านสามารถทดลองปรับโค้ดตรวจสอบเองได้
+ผลสองชุดนี้ชี้ไปคนละทาง goodness of fit ปฏิเสธ binomial ($p = `r signif(p_gof_rand, 2)`$) แต่ไม่ปฏิเสธ beta-binomial ($p = `r signif(p_gof_agg, 2)`$) ขณะที่ likelihood ratio test ไม่พบว่า beta-binomial ดีกว่า binomial อย่างมีนัยสำคัญ ($p = `r signif(p_llr, 2)`$) คำเตือน "Chi-squared approximation may be incorrect" ที่ขึ้นตอนฟิตบอกว่าบางกลุ่มความถี่มีค่าคาดหมายต่ำกว่า 5 ค่า p ของ goodness of fit จึงน่าเชื่อถือต่ำ ข้อสรุปที่ระมัดระวังสำหรับข้อมูลชุดนี้คือ มีสัญญาณของการเกาะกลุ่มเล็กน้อย แต่ด้วยหน่วยตัวอย่างขนาด $n = 4$ ต้น หลักฐานยังไม่หนักแน่นพอจะยืนยัน การขยายหน่วยตัวอย่างเป็น $3 \times 3$ ต้นไม่ช่วยในกรณีนี้ เพราะจำนวนหน่วยลดจาก `r nrow(ctv_1991)` เหลือ `r llr_3x3$N` และ likelihood ratio test ได้ $p = `r signif(llr_3x3$p, 2)`$ ซึ่งสอดคล้องกับผลของข้อมูลปีเดียวกันใน @sec-agg-indices ส่วนปี 1993 ซึ่ง incidence สูงกว่า ให้ผลชัดกว่าที่หน่วย $2 \times 2$ เท่าเดิม ($p = `r signif(llr_1993$p, 2)`$)
+
+ค่า p ของ likelihood ratio test ข้างต้นยังสูงเกินจริงด้วย สมมติฐานหลัก $\rho = 0$ อยู่ที่ขอบของช่วงค่าที่ beta-binomial ยอมให้เป็นได้ ($\rho \ge 0$) การแจกแจงอ้างอิงที่ถูกต้องจึงเป็นส่วนผสมของ $\chi^2_0$ กับ $\chi^2_1$ อย่างละครึ่ง ไม่ใช่ $\chi^2_1$ ล้วนที่ `fit_two_distr()` ใช้ [@self1987] ในทางปฏิบัติให้หารค่า p ด้วยสอง สำหรับปี 1991 จึงได้ราว `r signif(p_llr / 2, 1)` ซึ่งยังไม่ถึงระดับ 0.05 ข้อสรุปจึงไม่เปลี่ยน
 
 ::: {.callout-note}
 ### overdispersion กับการเปรียบเทียบกรรมวิธีด้วย GLM
@@ -231,7 +245,7 @@ vbin_obs  <- bpl_fit$coord_obs$x
 ratio_fit <- exp(lnA) * vbin_obs^(b_hat - 1)
 ```
 
-จาก @fig-bpl-plot ได้ $\ln(A) = `r round(lnA, 2)`$ ($A \approx `r round(exp(lnA), 1)`$) และ $b = `r round(b_hat, 2)`$ (SE `r round(b_se, 2)`) ค่า $A \approx `r round(exp(lnA), 1)`$ ไม่ได้แปลว่าความแปรปรวนสูงกว่า binomial ราวนั้นเท่า เพราะ $b \ne 1$ อัตราส่วนที่แท้จริงตาม @eq-bpl-ratio ที่ $V_{bin}$ ซึ่งสังเกตได้ (`r round(min(vbin_obs), 3)`–`r round(max(vbin_obs), 3)`) คือ `r round(min(ratio_fit), 2)`–`r round(max(ratio_fit), 2)` เท่า ข้อมูลชุดนี้จึงเกาะกลุ่มปานกลาง แต่เมื่อทดสอบว่า $b$ ต่างจาก 1 หรือไม่ ได้ $t = `r round(t_b1, 2)`$ ($p = `r signif(p_b1, 2)`$) เพราะกราฟมีเพียง `r n_pts` จุด (หนึ่งจุดต่อปี) ข้อมูลนี้จึงยังสรุปไม่ได้ว่าการเกาะกลุ่มเปลี่ยนไปตาม $V_{bin}$ การประมาณ BPL ให้เชื่อถือได้ต้องใช้ข้อมูลหลายชุด (หลายแปลงหรือหลายวันประเมิน) ที่ครอบคลุม incidence กว้าง
+จาก @fig-bpl-plot ได้ $\ln(A) = `r round(lnA, 2)`$ ($A \approx `r round(exp(lnA), 1)`$) และ $b = `r round(b_hat, 2)`$ (SE `r round(b_se, 2)`) ค่า $A \approx `r round(exp(lnA), 1)`$ ไม่ได้แปลว่าความแปรปรวนสูงกว่า binomial ราวนั้นเท่า เพราะ $b \ne 1$ อัตราส่วนที่แท้จริงตาม @eq-bpl-ratio ที่ $V_{bin}$ ซึ่งสังเกตได้ (`r round(min(vbin_obs), 3)`–`r round(max(vbin_obs), 3)`) คือ `r round(min(ratio_fit), 2)`–`r round(max(ratio_fit), 2)` เท่า ข้อมูลชุดนี้จึงเกาะกลุ่มปานกลาง แต่เมื่อทดสอบว่า $b$ ต่างจาก 1 หรือไม่ ได้ $t = `r round(t_b1, 2)`$ ($p = `r signif(p_b1, 2)`$) เพราะกราฟมีเพียง `r n_pts` จุด (หนึ่งจุดต่อปี) และทั้งหมดมาจากแปลงเดิมที่วัดซ้ำ จุดจึงไม่เป็นอิสระต่อกันและ SE ที่ได้เชื่อถือได้น้อยลงอีก ข้อมูลนี้จึงยังสรุปไม่ได้ว่าการเกาะกลุ่มเปลี่ยนไปตาม $V_{bin}$ การประมาณ BPL ให้เชื่อถือได้ต้องใช้ข้อมูลหลายชุด (หลายแปลงหรือหลายวันประเมิน) ที่ครอบคลุม incidence กว้าง
 
 ---
 
@@ -290,16 +304,30 @@ $k$ และดัชนีการเกาะกลุ่มอื่นข�
 #| warning: false
 aph_2x2 <- clump(cnt_aphids, unit_size = c(x = 2, y = 2))
 fit_aph_2x2 <- fit_two_distr(aph_2x2)
-tibble(
-  unit_size = c("1 x 1", "2 x 2"),
-  n_units   = c(nrow(cnt_aphids$data), nrow(aph_2x2$data)),
-  mean      = c(mean(cnt_aphids$data$i), mean(aph_2x2$data$i)),
-  I_D       = c(agg_index(cnt_aphids)$index, agg_index(aph_2x2)$index),
-  k         = c(k_aph, fit_aph_2x2$param$aggregated["k", "Estimate"])
+
+# the 1 x 1 units that clump() keeps (x up to 6, y up to 8),
+# so that both unit sizes cover the same area
+aph_kept <- aphids |>
+  filter(x <= 6, y <= 8) |>
+  epiphy::count(mapping(x = x, y = y, i = i))
+fit_aph_kept <- fit_two_distr(aph_kept)
+
+aph_size <- tibble(
+  unit_size = c("1 x 1 (all)", "1 x 1 (same area)", "2 x 2"),
+  n_units   = c(nrow(cnt_aphids$data), nrow(aph_kept$data), nrow(aph_2x2$data)),
+  total     = c(sum(cnt_aphids$data$i), sum(aph_kept$data$i), sum(aph_2x2$data$i)),
+  mean      = total / n_units,
+  I_D       = c(agg_index(cnt_aphids)$index, agg_index(aph_kept)$index,
+                agg_index(aph_2x2)$index),
+  k         = c(k_aph, fit_aph_kept$param$aggregated["k", "Estimate"],
+                fit_aph_2x2$param$aggregated["k", "Estimate"])
 )
+aph_size
 ```
 
-`clump()` ต้องตัดหน่วยที่เหลือเศษทิ้งเพื่อให้ได้กลุ่มขนาดเท่ากัน (ฟังก์ชันจะแจ้งเตือนจำนวนหน่วยที่ถูกตัดออกขณะรัน) การเปรียบเทียบ $k$ หรือ $I_D$ ระหว่างการศึกษาจึงทำได้เฉพาะเมื่อใช้หน่วยตัวอย่างขนาดเดียวกัน
+`clump()` ต้องตัดหน่วยที่เหลือเศษทิ้งเพื่อให้ได้กลุ่มขนาดเท่ากัน (ฟังก์ชันจะแจ้งเตือนจำนวนหน่วยที่ถูกตัดออกขณะรัน) ตาราง 7 × 9 หน่วยนี้จึงเหลือเพียง `r aph_size$n_units[2]` จาก `r aph_size$n_units[1]` หน่วย และจำนวนเพลี้ยหายไป `r round(100 * (1 - aph_size$total[2] / aph_size$total[1]))`% การดูผลของขนาดหน่วยจึงต้องเทียบแถวที่สองกับแถวที่สามซึ่งครอบคลุมพื้นที่เดียวกัน ไม่ใช่แถวแรกกับแถวที่สาม เมื่อเทียบบนพื้นที่เดียวกัน หน่วยที่ใหญ่ขึ้นทำให้ $I_D$ เพิ่มจาก `r round(aph_size$I_D[2], 1)` เป็น `r round(aph_size$I_D[3], 1)` และ $k$ เพิ่มจาก `r round(aph_size$k[2], 2)` เป็น `r round(aph_size$k[3], 2)`
+
+การเปรียบเทียบ $k$ หรือ $I_D$ ระหว่างการศึกษาจึงทำได้เฉพาะเมื่อใช้หน่วยตัวอย่างขนาดเดียวกัน
 
 ### Taylor's power law
 
@@ -353,7 +381,7 @@ $$
 \mathrm{Var}(\bar{x}) = \frac{\sigma^2}{N}, \qquad \mathrm{SE}(\bar{x}) = \frac{\sigma}{\sqrt{N}}
 $$ {#eq-var-mean}
 
-เพิ่มจำนวนหน่วยสี่เท่า SE จึงลดลงเพียงครึ่งเดียว และที่สำคัญคือ $\sigma^2$ ขึ้นกับ spatial pattern แปลงที่เกาะกลุ่มมี $\sigma^2$ สูงกว่า จึงต้องใช้ $N$ มากกว่าเพื่อให้ได้ precision เท่ากัน สูตรขนาดตัวอย่างทั้งหมดในหัวข้อนี้มาจากการกำหนดให้ $\mathrm{SE}(\bar{x})$ หรือช่วงความเชื่อมั่นของค่าเฉลี่ยไม่เกินสัดส่วน $D$ ของค่าเฉลี่ย แล้วแก้สมการหา $N$ ตัวอย่างการจำลองข้างล่างยืนยัน @eq-var-mean ด้วยข้อมูล `aphids`
+เพิ่มจำนวนหน่วยสี่เท่า SE จึงลดลงเพียงครึ่งเดียว และที่สำคัญคือ $\sigma^2$ ขึ้นกับ spatial pattern แปลงที่เกาะกลุ่มมี $\sigma^2$ สูงกว่า จึงต้องใช้ $N$ มากกว่าเพื่อให้ได้ precision เท่ากัน สูตรขนาดตัวอย่างทั้งหมดในหัวข้อนี้มาจากการกำหนดให้ครึ่งความกว้างของช่วงความเชื่อมั่นของค่าเฉลี่ยเท่ากับสัดส่วน $D$ ของค่าเฉลี่ย แล้วแก้สมการหา $N$ ตัวอย่างการจำลองข้างล่างยืนยัน @eq-var-mean ด้วยข้อมูล `aphids`
 
 ```{r}
 #| label: sim-var-mean
@@ -369,14 +397,22 @@ sim_se
 
 เป้าหมายสำคัญประการหนึ่งของการศึกษา spatial pattern คือการกำหนด **ขนาดตัวอย่างที่เหมาะสม ($N$)** เพื่อให้การประมาณ incidence เฉลี่ยมีความคลาดเคลื่อนไม่เกินระดับที่ยอมรับได้ (เช่น relative error $D = 0.10$ หรือ 10% ของค่าเฉลี่ย)
 
+ให้ $Z_{\alpha/2}$ คือค่าวิกฤตของ standard normal distribution ที่ระดับนัยสำคัญ $\alpha$ (1.96 เมื่อ $\alpha = 0.05$) สำหรับข้อมูล incidence แบบสุ่ม ความแปรปรวนของสัดส่วนต้นเป็นโรคต่อหน่วยคือ $\sigma^2 = p(1-p)/n$ เงื่อนไขข้างต้นจึงเขียนและแก้หา $N$ ได้ดังนี้
+
+$$
+Z_{\alpha/2} \sqrt{\frac{p(1-p)}{nN}} = D\,p
+\quad\Rightarrow\quad
+N = \frac{Z_{\alpha/2}^2}{D^2} \left( \frac{1 - p}{n p} \right)
+$$ {#eq-n-derivation}
+
+ตำราบางเล่มนิยาม $D$ เป็น $\mathrm{SE}(\bar{x})/\bar{x}$ (coefficient of variation ของค่าเฉลี่ย) ซึ่งไม่มี $Z_{\alpha/2}$ ในสูตร ที่ $D$ เท่ากัน $N$ ของสองนิยามต่างกัน $1.96^2 \approx 3.84$ เท่า จึงต้องตรวจนิยามก่อนเทียบจำนวนตัวอย่างข้ามเอกสาร
+
 สมการคำนวณจำนวนหน่วยตัวอย่าง (quadrats) ตาม @karandinos1976 และ @madden2007:
 
 1. **กรณีโรคกระจายแบบสุ่ม (Binomial):**
 $$
 N_{rand} = \frac{Z_{\alpha/2}^2}{D^2} \left( \frac{1 - p}{n p} \right)
 $$
-
-   เมื่อ $Z_{\alpha/2}$ คือค่าวิกฤตของ standard normal distribution ที่ระดับนัยสำคัญ $\alpha$ (1.96 เมื่อ $\alpha = 0.05$)
 
 2. **กรณีโรคเกาะกลุ่ม (Beta-Binomial):**
 เมื่อโรคมีการเกาะกลุ่ม ความแปรปรวนจริงจะสูงกว่าค่าสุ่มด้วยตัวคูณ $1 + (n - 1)\rho$:
@@ -416,7 +452,7 @@ ggplot(df_sample, aes(x = p, y = N_required, color = Pattern, linetype = Pattern
 
 @fig-sample-size-curve ชี้ให้เห็นหลักการที่สำคัญมากในทางปฏิบัติ:
 
-- เมื่อ incidence ของโรคต่ำ ($p < 0.10$) ต้องใช้จำนวนตัวอย่างสูงมากเพื่อตรวจจับโรคให้แม่นยำ
+- เมื่อ incidence ของโรคต่ำ ($p < 0.10$) ต้องใช้จำนวนตัวอย่างสูงมากเพื่อประมาณ incidence ให้ได้ความคลาดเคลื่อนสัมพัทธ์เท่าเดิม กราฟนี้ใช้กับการประมาณ incidence เท่านั้น ถ้าต้องการเพียงตรวจว่ามีโรคในแปลงหรือไม่ (detection) ให้คิดจากความน่าจะเป็นที่จะพบต้นเป็นโรคอย่างน้อยหนึ่งต้น คือ $1 - (1 - p)^{nN}$ เมื่อโรคกระจายแบบสุ่ม ซึ่งต้องการตัวอย่างน้อยกว่ามาก
 - **การเกาะกลุ่ม ($\rho > 0$) เพิ่มจำนวนตัวอย่างที่ต้องสุ่มขึ้นหลายเท่าตัว** เช่น ที่ $\rho = 0.25$ และ $n = 10$ เราต้องสุ่มตัวอย่างเพิ่มขึ้นถึง $1 + 9(0.25) = 3.25$ เท่า เมื่อเทียบกับกรณีที่สมมติว่าโรคกระจายแบบสุ่ม
 
 ---

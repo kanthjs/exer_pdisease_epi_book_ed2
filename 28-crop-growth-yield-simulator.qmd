@@ -146,6 +146,8 @@ yield_potential <- simulate_rice_disease(x0 = 0)$summary$YIELD_kgha
 
 ถ้าไม่มีโรคเลย โมเดลนี้ให้ผลผลิต `r format(round(yield_potential), big.mark = ",")` kg/ha ซึ่งใช้เป็นผลผลิตอ้างอิงตลอดบท
 
+AUDPC ในบทนี้คือผลรวมรายวันของพื้นที่ใบที่เป็นโรค (diseased LAI) มีหน่วยเป็น m² วัน/m² ต่างจาก AUDPC ใน @sec-audpc-audps ซึ่งคำนวณจาก severity ด้วยกฎสี่เหลี่ยมคางหมูและมีหน่วยเป็น % วัน ตัวเลขของสองบทจึงเทียบกันไม่ได้
+
 ## ผลของ damage coefficient $PSR$ {#sec-ex1-psr}
 
 ในหัวข้อนี้ เราเปรียบเทียบ $PSR = 0.5$, 1 และ 2 โดยให้โรคเริ่มวันที่ 30 และพารามิเตอร์อื่นเท่าเดิม

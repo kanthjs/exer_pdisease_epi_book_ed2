@@ -166,6 +166,8 @@ peak_tbl |>
                col.names = c("s(0)", "b (per day)", "Peak day", "Peak h", "End-of-season h"))
 ```
 
+แถวที่ peak day เท่ากับ 150 คือกรณีที่เชื้อยังเพิ่มอยู่เมื่อสิ้นฤดู ค่านั้นจึงเป็นขอบของฤดู ไม่ใช่จุดสูงสุดที่เชื้อเริ่มลดลง
+
 ทั้งการเพิ่ม $s(0)$ และการเพิ่ม $b$ ทำให้โรคถึงจุดสูงสุดเร็วขึ้นและต่ำลง แต่ทำงานต่างกัน $s(0)$ เปลี่ยนจุดเริ่มต้นของ hyperparasite เท่านั้น ส่วน $b$ เปลี่ยนทั้งอัตราที่ hyperparasite ทำลายเชื้อและอัตราที่ hyperparasite เพิ่มจำนวน ผลของ $b$ จึงทบกันสองทาง ในแบบฝึกหัดข้อ 1 ผู้อ่านจะเทียบผลของสองพารามิเตอร์นี้ต่อการลดระดับโรคสูงสุด
 
 ---
@@ -312,6 +314,30 @@ lyap_tbl |>
 ```
 
 จาก @tbl-lyapunov กรณี A ได้ $\lambda \approx$ `r round(lyap_tbl$lambda[1], 2)` ต่อปี ความคลาดเคลื่อนเริ่มต้นจึงขยายราว $e$ เท่าทุก `r round(1 / lyap_tbl$lambda[1], 1)` ปี ซึ่งยืนยันว่าเป็น chaos กรณี B ได้ค่าลบชัดเจน เพราะเข้าสู่สมดุลที่เสถียร กรณี C ได้ค่าใกล้ศูนย์ เพราะเมื่อ hyperparasite สูญพันธุ์ ระยะห่างในทิศของ $\ln s$ ไม่ขยายและไม่หดอย่างมีนัยสำคัญ ส่วนทิศของ $\ln h$ หดเข้าหาสมดุลของเชื้อ ค่านี้จึงไม่ได้แปลว่าเป็น chaos
+
+### ผล chaos ขึ้นกับความยาวฤดู {#sec-chaos-season-length}
+
+ต้นฉบับไม่ได้ระบุ $T$ และเล่มนี้เลือก 150 วัน จึงควรตรวจว่าข้อสรุปว่ากรณี A เป็น chaos ทนต่อการเลือกนี้เพียงใด @tbl-lyapunov-T คำนวณ $\lambda$ ของกรณี A ซ้ำที่ความยาวฤดูใกล้เคียง โดยคงพารามิเตอร์อื่นไว้
+
+```{r}
+#| label: tbl-lyapunov-T
+#| cache: true
+#| dependson: "tbl-lyapunov"
+#| tbl-cap: "Lyapunov exponent (per year) of scenario A for different season lengths T, with the other parameters unchanged ($r_h$ = 0.1 per day, b = 0.15, a = 0.02)."
+lyap_T <- tibble(T_days = c(140, 145, 150, 155, 160, 180)) |>
+  mutate(lambda = map_dbl(T_days, \(len)
+    lyapunov(list(rh = 0.1, b = 0.15, a = 0.02, T = len))))
+lyap_T |>
+  knitr::kable(digits = 2, col.names = c("Season length T (days)", "Lyapunov exponent"))
+```
+
+```{r}
+#| label: lyapunov-T-values
+#| include: false
+lam_T <- function(len) sprintf("%.2f", lyap_T$lambda[lyap_T$T_days == len])
+```
+
+ที่ $T = 150$ วันได้ $\lambda = `r lam_T(150)`$ แต่เมื่อเปลี่ยนความยาวฤดูเพียง 5 วัน เป็น 145 หรือ 155 วัน ค่ากลับเป็นลบ (`r lam_T(145)` และ `r lam_T(155)`) คือระบบเข้าสู่รอบที่เสถียร แล้วกลับเป็นบวกอีกที่ 180 วัน (`r lam_T(180)`) โมเดลนี้จึงเกิด chaos ได้จริง แต่ chaos ไม่ได้เกิดทั่วไปรอบค่าตั้งต้น ช่วงที่เป็น chaos สลับกับช่วงที่เป็นรอบเสถียร ข้อสรุปที่ใช้ได้คือโมเดลง่าย ๆ ให้พฤติกรรมที่ทำนายระยะยาวไม่ได้ ไม่ใช่ว่าระบบจริงที่มีพารามิเตอร์ใกล้เคียงกันจะเป็น chaos
 
 ---
 

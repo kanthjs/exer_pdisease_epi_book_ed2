@@ -342,7 +342,7 @@ fit_cnt_agg$llr
 plot(fit_cnt_agg)
 ```
 
-likelihood ratio test บอกว่า negative binomial อธิบายข้อมูลได้ดีกว่า Poisson หรือไม่ ส่วนค่า $k$ ที่ประมาณได้ใช้บอกระดับการเกาะกลุ่ม ผู้อ่านควรลองกับ `cnt_random` ด้วย ซึ่งควรได้ $k$ สูงมาก (ใกล้ Poisson) และ likelihood ratio test ไม่มีนัยสำคัญ
+likelihood ratio test บอกว่า negative binomial อธิบายข้อมูลได้ดีกว่า Poisson หรือไม่ ค่า p ที่ฟังก์ชันรายงานสูงกว่าที่ควรราวสองเท่า เพราะ Poisson อยู่ที่ขอบของช่วงค่าพารามิเตอร์ ($k \to \infty$) ในทางปฏิบัติให้หารด้วยสอง [@self1987] ส่วนค่า $k$ ที่ประมาณได้ใช้บอกระดับการเกาะกลุ่ม ผู้อ่านควรลองกับ `cnt_random` ด้วย ซึ่งควรได้ $k$ สูงมาก (ใกล้ Poisson) และ likelihood ratio test ไม่มีนัยสำคัญ
 
 ### Lloyd's index และ Morisita's index {#sec-lloyd-morisita}
 

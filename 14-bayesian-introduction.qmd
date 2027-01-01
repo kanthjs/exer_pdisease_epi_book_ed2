@@ -47,11 +47,11 @@ theme_set(theme_minimal(base_family = "Google Sans"))
 
 ## ข้อมูลและโมเดล {#sec-bayes-model}
 
-ข้อมูลเป็น severity (ความรุนแรงของโรค) ของโรคใบไหม้ (late blight, *Phytophthora infestans*) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate (@sec-linearization) [@vanderplank1963]
+ข้อมูลเป็น severity (ความรุนแรงของโรค) ของโรคใบไหม้ (late blight, *Phytophthora infestans*) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง ตัวเลขมาจากตัวอย่างในต้นฉบับ ไม่ใช่ข้อมูลสมมติ วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate (@sec-linearization) [@vanderplank1963]
 
 ```{r}
 #| label: tbl-blight-data
-#| tbl-cap: "Disease severity (percent) on six assessment dates (Julian day) and its logit transformation."
+#| tbl-cap: "Disease severity (percent) on six assessment dates (Julian day) and its logit transformation. Data from the original APS exercise."
 blight <- tibble(
   julian_day = c(204, 215, 221, 228, 235, 243),
   disease = c(3.7, 15, 80.6, 94.4, 96.9, 99.1)
