@@ -620,7 +620,7 @@ window.Quarto = {
   <li>
 <a href="#sec-two-distr" id="toc-sec-two-distr" class="nav-link" data-scroll-target="#sec-two-distr"><span class="header-section-number">5.2</span> การเปรียบเทียบการแจกแจง: Binomial vs Beta-Binomial</a>
   <ul class="collapse">
-<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%88%E0%B8%81%E0%B9%81%E0%B8%88%E0%B8%87%E0%B8%94%E0%B8%A7%E0%B8%A2-epiphyfit_two_distr" id="toc-การปรบการแจกแจงดวย-epiphyfit_two_distr" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%88%E0%B8%81%E0%B9%81%E0%B8%88%E0%B8%87%E0%B8%94%E0%B8%A7%E0%B8%A2-epiphyfit_two_distr"><span class="header-section-number">5.2.1</span> การปรับการแจกแจงด้วย <code>epiphy::fit_two_distr</code></a></li>
+<li><a href="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9F%E0%B8%95%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%88%E0%B8%81%E0%B9%81%E0%B8%88%E0%B8%87%E0%B8%94%E0%B8%A7%E0%B8%A2-epiphyfit_two_distr" id="toc-การฟตการแจกแจงดวย-epiphyfit_two_distr" class="nav-link" data-scroll-target="#%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9F%E0%B8%95%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%88%E0%B8%81%E0%B9%81%E0%B8%88%E0%B8%87%E0%B8%94%E0%B8%A7%E0%B8%A2-epiphyfit_two_distr"><span class="header-section-number">5.2.1</span> การฟิตการแจกแจงด้วย <code>epiphy::fit_two_distr</code></a></li>
   </ul>
 </li>
   <li>
@@ -697,8 +697,8 @@ P(X = x) = \binom{n}{x} \frac{B(x + \alpha, n - x + \beta)}{B(\alpha, \beta)}
 V_{bb} = n p (1 - p) [1 + (n - 1)\rho]
 \]</span> สูตรนี้อยู่บนสเกลจำนวนต้นเป็นโรคต่อหน่วยตัวอย่าง ถ้าใช้สเกลสัดส่วน (<span class="math inline">\(x/n\)</span>) ให้หารด้วย <span class="math inline">\(n^2\)</span> จะได้ <span class="math inline">\(V_{bin} = p(1-p)/n\)</span> และ <span class="math inline">\(V_{bb} = V_{bin}[1 + (n-1)\rho]\)</span> ตั้งแต่หัวข้อ binary power law เป็นต้นไป บทนี้ใช้สเกลสัดส่วน</p></li>
 </ol>
-<section id="การปรบการแจกแจงดวย-epiphyfit_two_distr" class="level3 page-columns page-full" data-number="5.2.1"><h3 data-number="5.2.1" class="anchored" data-anchor-id="การปรบการแจกแจงดวย-epiphyfit_two_distr">
-<span class="header-section-number">5.2.1</span> การปรับการแจกแจงด้วย <code>epiphy::fit_two_distr</code>
+<section id="การฟตการแจกแจงดวย-epiphyfit_two_distr" class="level3 page-columns page-full" data-number="5.2.1"><h3 data-number="5.2.1" class="anchored" data-anchor-id="การฟตการแจกแจงดวย-epiphyfit_two_distr">
+<span class="header-section-number">5.2.1</span> การฟิตการแจกแจงด้วย <code>epiphy::fit_two_distr</code>
 </h3>
 <p>เราใช้ข้อมูลการระบาดของโรคไวรัส <code>citrus_ctv</code> ในแพ็กเกจ <code>epiphy</code> โดยแบ่งแปลงย่อยขนาด <span class="math inline">\(2 \times 2\)</span> ต้น (<span class="math inline">\(n = 4\)</span>):</p>
 <div class="cell">

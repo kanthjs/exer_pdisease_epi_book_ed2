@@ -642,7 +642,7 @@ window.Quarto = {
   <li><a href="#%E0%B8%94-residual-%E0%B9%84%E0%B8%A1%E0%B9%83%E0%B8%8A%E0%B8%94%E0%B9%81%E0%B8%84-r2" id="toc-ด-residual-ไมใชดแค-r2" class="nav-link" data-scroll-target="#%E0%B8%94-residual-%E0%B9%84%E0%B8%A1%E0%B9%83%E0%B8%8A%E0%B8%94%E0%B9%81%E0%B8%84-r2"><span class="header-section-number">3.5.4</span> ดู residual ไม่ใช่ดูแค่ <span class="math inline">\(R^2\)</span></a></li>
   </ul>
 </li>
-  <li><a href="#sec-multi-fit" id="toc-sec-multi-fit" class="nav-link" data-scroll-target="#sec-multi-fit"><span class="header-section-number">3.6</span> การปรับโมเดลหลายเส้นด้วย <code>epifitter::fit_multi</code></a></li>
+  <li><a href="#sec-multi-fit" id="toc-sec-multi-fit" class="nav-link" data-scroll-target="#sec-multi-fit"><span class="header-section-number">3.6</span> การฟิตโมเดลหลายเส้นด้วย <code>epifitter::fit_multi</code></a></li>
   <li><a href="#sec-ch3-exercises" id="toc-sec-ch3-exercises" class="nav-link" data-scroll-target="#sec-ch3-exercises"><span class="header-section-number">3.7</span> แบบฝึกหัดท้ายบท</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/edit/main/03-visualizing-describing-dpc.qmd" class="toc-action"><i class="bi bi-github"></i>แก้ไขหน้านี้</a></li><li><a href="https://github.com/kanthjs/exer_pdisease_epi_book_ed2/issues/new" class="toc-action"><i class="bi empty"></i>แจ้งข้อผิดพลาด</a></li></ul></div></nav>
     </div>
@@ -675,7 +675,7 @@ window.Quarto = {
 <li>
 <strong>การสรุปข้อมูลโดยไม่พึ่งโมเดล (non-parametric summary):</strong> การใช้ <strong>AUDPC</strong> และ <strong>AUDPS</strong> (พื้นที่ใต้เส้นการพัฒนาของโรค) เพื่อสรุป disease intensity (ปริมาณโรค) ตลอดฤดูปลูกเป็นค่าตัวเลขเดียว</li>
 <li>
-<strong>การปรับโมเดลหลายเส้นพร้อมกัน (Multi-curve modeling):</strong> การใช้ฟังก์ชันขั้นสูง เช่น <code><a href="https://alvesks.github.io/epifitter/reference/fit_multi.html">fit_multi()</a></code> ของแพ็กเกจ <code>epifitter</code> เพื่อหาพารามิเตอร์อัตราการระบาด (<span class="math inline">\(r\)</span>) แยกตามกรรมวิธีอย่างรวดเร็ว</li>
+<strong>การฟิตโมเดลหลายเส้นพร้อมกัน (Multi-curve modeling):</strong> การใช้ฟังก์ชันขั้นสูง เช่น <code><a href="https://alvesks.github.io/epifitter/reference/fit_multi.html">fit_multi()</a></code> ของแพ็กเกจ <code>epifitter</code> เพื่อหาพารามิเตอร์อัตราการระบาด (<span class="math inline">\(r\)</span>) แยกตามกรรมวิธีอย่างรวดเร็ว</li>
 </ol>
 <p>บทนี้จะพาลงมือปฏิบัติการวิเคราะห์ข้อมูล DPC ตั้งแต่ขั้นตอนการสำรวจข้อมูลด้วยกราฟ การคำนวณสถิติสรุป ไปจนถึงการเปรียบเทียบพารามิเตอร์ของโมเดล</p>
 <div class="cell">
@@ -917,12 +917,12 @@ Simko, Ivan, และ Hans-Peter Piepho. 2012. <span>“The Area Under the Dise
 </section><section id="สญกรณ-y_0" class="level3" data-number="3.5.3"><h3 data-number="3.5.3" class="anchored" data-anchor-id="สญกรณ-y_0">
 <span class="header-section-number">3.5.3</span> สัญกรณ์ <span class="math inline">\(y_0^*\)</span>
 </h3>
-<p>เมื่อปรับโมเดลบนสเกลที่แปลงรูปแล้ว ความชันของเส้นตรงคือ <span class="math inline">\(r\)</span> ของโมเดลนั้นโดยตรง ใช้เปรียบเทียบกันได้ทันทีโดยไม่ต้องแปลงกลับ (<a href="02-models-of-disease-progress.html#tbl-transformations" class="quarto-xref">ตารางที่&nbsp;<span>2.2</span></a>) แต่ intercept ไม่ใช่ <span class="math inline">\(y_0\)</span> ในหน่วยของโรค บทนี้จึงใช้เครื่องหมายดอกจันกำกับเฉพาะค่า intercept บนสเกลแปลงรูป เช่น ใน logistic model ได้ <span class="math inline">\(y_0^* = \ln[y_0/(1-y_0)]\)</span> ถ้า <span class="math inline">\(y_0^* = -4\)</span> ระดับโรคเริ่มต้นจริงคือ <span class="math inline">\(y_0 = 1/(1 + e^{4}) \approx 0.018\)</span> ไม่ใช่ <span class="math inline">\(-4\)</span> นักศึกษามักพลาดตรงนี้เวลาอ่าน output ของ <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> หรือ <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> คอลัมน์ <code>Linearized</code> ใน output ของ <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> คือ <span class="math inline">\(y_0^*\)</span> ส่วนคอลัมน์ <code>Estimate</code> คือ <span class="math inline">\(y_0\)</span> ที่แปลงกลับแล้ว</p>
+<p>เมื่อฟิตโมเดลบนสเกลที่แปลงรูปแล้ว ความชันของเส้นตรงคือ <span class="math inline">\(r\)</span> ของโมเดลนั้นโดยตรง ใช้เปรียบเทียบกันได้ทันทีโดยไม่ต้องแปลงกลับ (<a href="02-models-of-disease-progress.html#tbl-transformations" class="quarto-xref">ตารางที่&nbsp;<span>2.2</span></a>) แต่ intercept ไม่ใช่ <span class="math inline">\(y_0\)</span> ในหน่วยของโรค บทนี้จึงใช้เครื่องหมายดอกจันกำกับเฉพาะค่า intercept บนสเกลแปลงรูป เช่น ใน logistic model ได้ <span class="math inline">\(y_0^* = \ln[y_0/(1-y_0)]\)</span> ถ้า <span class="math inline">\(y_0^* = -4\)</span> ระดับโรคเริ่มต้นจริงคือ <span class="math inline">\(y_0 = 1/(1 + e^{4}) \approx 0.018\)</span> ไม่ใช่ <span class="math inline">\(-4\)</span> นักศึกษามักพลาดตรงนี้เวลาอ่าน output ของ <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> หรือ <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> คอลัมน์ <code>Linearized</code> ใน output ของ <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> คือ <span class="math inline">\(y_0^*\)</span> ส่วนคอลัมน์ <code>Estimate</code> คือ <span class="math inline">\(y_0\)</span> ที่แปลงกลับแล้ว</p>
 </section><section id="ด-residual-ไมใชดแค-r2" class="level3 page-columns page-full" data-number="3.5.4"><h3 data-number="3.5.4" class="anchored" data-anchor-id="ด-residual-ไมใชดแค-r2">
 <span class="header-section-number">3.5.4</span> ดู residual ไม่ใช่ดูแค่ <span class="math inline">\(R^2\)</span>
 </h3>
 <p>residual คือผลต่างระหว่างค่าสังเกตกับค่าที่โมเดลทำนาย (<span class="math inline">\(y - \hat{y}\)</span>) ถ้าโมเดลเหมาะสม residual ควรกระจายแบบสุ่มรอบศูนย์ตลอดช่วงเวลา ถ้า residual เรียงเป็นรูปแบบ เช่น เป็นบวกช่วงต้น ลบช่วงกลาง แล้วบวกอีกช่วงปลาย (รูปตัว U) หรือกลับกัน แปลว่าโมเดลมีรูปร่างไม่ตรงกับข้อมูลอย่างเป็นระบบ แม้ <span class="math inline">\(R^2\)</span> จะสูงก็ตาม</p>
-<p>ตัวอย่างข้างล่างใช้แปลง Drip, High moisture, block 1 ชุดเดียวกับ <a href="02-models-of-disease-progress.html#sec-fitting-example" class="quarto-xref"><span>หัวข้อ 2.6</span></a> ปรับทั้งห้าโมเดล แล้วพล็อต residual บนสเกลเดิมเทียบกับเวลา (<a href="#fig-residuals" class="quarto-xref">รูปที่&nbsp;<span>3.4</span></a>)</p>
+<p>ตัวอย่างข้างล่างใช้แปลง Drip, High moisture, block 1 ชุดเดียวกับ <a href="02-models-of-disease-progress.html#sec-fitting-example" class="quarto-xref"><span>หัวข้อ 2.6</span></a> ฟิตทั้งห้าโมเดล แล้วพล็อต residual บนสเกลเดิมเทียบกับเวลา (<a href="#fig-residuals" class="quarto-xref">รูปที่&nbsp;<span>3.4</span></a>)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pm_one</span> <span class="op">&lt;-</span> <span class="va">PowderyMildew</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">irrigation_type</span> <span class="op">==</span> <span class="st">"Drip"</span>, <span class="va">moisture</span> <span class="op">==</span> <span class="st">"High moisture"</span>, <span class="va">block</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
@@ -1041,9 +1041,9 @@ Simko, Ivan, และ Hans-Peter Piepho. 2012. <span>“The Area Under the Dise
 </div>
 <p>จำนวน runs ที่น้อยเมื่อเทียบกับจำนวนจุด (เช่น 2–3 runs จาก 10 จุด) บ่งชี้ว่า residual เรียงเป็นรูปแบบ โมเดลนั้นมีรูปร่างไม่ตรงกับข้อมูล</p>
 <hr></section></section><section id="sec-multi-fit" class="level2 page-columns page-full" data-number="3.6"><h2 data-number="3.6" class="anchored" data-anchor-id="sec-multi-fit">
-<span class="header-section-number">3.6</span> การปรับโมเดลหลายเส้นด้วย <code>epifitter::fit_multi</code>
+<span class="header-section-number">3.6</span> การฟิตโมเดลหลายเส้นด้วย <code>epifitter::fit_multi</code>
 </h2>
-<p>แทนที่จะเขียนลูปปรับโมเดลทีละแปลง ฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_multi.html">fit_multi()</a></code> ของ <code>epifitter</code> ช่วยให้เราปรับโมเดล monomolecular, exponential, logistic หรือ Gompertz กับทุกกลุ่มการทดลองได้พร้อมกัน</p>
+<p>แทนที่จะเขียนลูปฟิตโมเดลทีละแปลง ฟังก์ชัน <code><a href="https://alvesks.github.io/epifitter/reference/fit_multi.html">fit_multi()</a></code> ของ <code>epifitter</code> ช่วยให้เราฟิตโมเดล monomolecular, exponential, logistic หรือ Gompertz กับทุกกลุ่มการทดลองได้พร้อมกัน</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># fit nonlinear models to every treatment with fit_multi</span></span>
 <span><span class="va">multi_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://alvesks.github.io/epifitter/reference/fit_multi.html">fit_multi</a></span><span class="op">(</span></span>
@@ -1185,7 +1185,7 @@ Simko, Ivan, และ Hans-Peter Piepho. 2012. <span>“The Area Under the Dise
 </ul>
 </li>
 <li>
-<strong>จำนวนครั้งที่ประเมิน:</strong> ใช้แปลง Drip, High moisture, block 1 เก็บไว้เพียง 3 วันประเมิน (วันที่ 0, 28 และ 63) แล้วปรับทั้งห้าโมเดลอีกครั้ง
+<strong>จำนวนครั้งที่ประเมิน:</strong> ใช้แปลง Drip, High moisture, block 1 เก็บไว้เพียง 3 วันประเมิน (วันที่ 0, 28 และ 63) แล้วฟิตทั้งห้าโมเดลอีกครั้ง
 <ul>
 <li>
 <span class="math inline">\(R^2\)</span> และ RMSE ของแต่ละโมเดลเปลี่ยนไปอย่างไร</li>
