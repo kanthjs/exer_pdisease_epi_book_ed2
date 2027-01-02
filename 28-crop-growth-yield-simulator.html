@@ -773,6 +773,7 @@ LAI_t = LAI_{pot, t} - S_{nat, t} - LSA \cdot DIS_t
 <span><span class="va">yield_potential</span> <span class="op">&lt;-</span> <span class="fu">simulate_rice_disease</span><span class="op">(</span>x0 <span class="op">=</span> <span class="fl">0</span><span class="op">)</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">YIELD_kgha</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>ถ้าไม่มีโรคเลย โมเดลนี้ให้ผลผลิต 6,096 kg/ha ซึ่งใช้เป็นผลผลิตอ้างอิงตลอดบท</p>
+<p>AUDPC ในบทนี้คือผลรวมรายวันของพื้นที่ใบที่เป็นโรค (diseased LAI) มีหน่วยเป็น m² วัน/m² ต่างจาก AUDPC ใน <a href="03-visualizing-describing-dpc.html#sec-audpc-audps" class="quarto-xref"><span>หัวข้อ 3.4</span></a> ซึ่งคำนวณจาก severity ด้วยกฎสี่เหลี่ยมคางหมูและมีหน่วยเป็น % วัน ตัวเลขของสองบทจึงเทียบกันไม่ได้</p>
 </section></section><section id="sec-ex1-psr" class="level2 page-columns page-full" data-number="27.3"><h2 data-number="27.3" class="anchored" data-anchor-id="sec-ex1-psr">
 <span class="header-section-number">27.3</span> ผลของ damage coefficient <span class="math inline">\(PSR\)</span>
 </h2>

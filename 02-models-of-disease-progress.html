@@ -58,7 +58,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
@@ -906,8 +925,10 @@ y(t) = \exp\left[\ln(y_0) e^{-r_G t}\right]
 <p>โมเดลทั้งสี่แบบตั้งอยู่บนข้อสมมติสองข้อที่ในแปลงจริงมักไม่เป็นจริง ข้อแรกคือโรคเพิ่มได้จนถึง 100% ข้อที่สองคือ <span class="math inline">\(r\)</span> คงที่ตลอดการระบาด ซึ่งเท่ากับสมมติว่าสภาพแวดล้อมและความอ่อนแอของพืชคงที่</p>
 <section id="ระดบโรคสงสดนอยกวา-100" class="level3 page-columns page-full" data-number="2.4.1"><h3 data-number="2.4.1" class="anchored" data-anchor-id="ระดบโรคสงสดนอยกวา-100">
 <span class="header-section-number">2.4.1</span> ระดับโรคสูงสุดน้อยกว่า 100%</h3>
-<p>โรคหลายชนิดไม่เคยถึง 100% เช่น โรคราสนิมที่พื้นที่ใบซึ่งถูก pustule ปกคลุมสูงสุดเพียงราว 37% เราแก้ได้โดยแทน 1 ด้วยระดับโรคสูงสุด <span class="math inline">\(K\)</span> (หรือ <span class="math inline">\(y_{max}\)</span>, <span class="math inline">\(0 &lt; K \le 1\)</span>) เช่น logistic model กลายเป็น</p>
-<p><span id="eq-logi-K"><span class="math display">\[
+<p>โรคหลายชนิดไม่เคยถึง 100% เช่น โรคราสนิมของธัญพืช ซึ่ง modified Cobb scale ตามฉบับของ <span class="citation" data-cites="peterson1948">Peterson และคณะ (<a href="references.html#ref-peterson1948" role="doc-biblioref">1948</a>)</span> กำหนดให้ severity 100% เท่ากับพื้นที่ใบที่ pustule ปกคลุมจริงราว 37% เราแก้ได้โดยแทน 1 ด้วยระดับโรคสูงสุด <span class="math inline">\(K\)</span> (หรือ <span class="math inline">\(y_{max}\)</span>, <span class="math inline">\(0 &lt; K \le 1\)</span>) เช่น logistic model กลายเป็น</p>
+<div class="no-row-height column-margin column-container"><div id="ref-peterson1948" class="csl-entry" role="listitem">
+Peterson, R. F., A. B. Campbell, และ A. E. Hannah. 1948. <span>“A Diagrammatic Scale for Estimating Rust Intensity on Leaves and Stems of Cereals”</span>. <em>Canadian Journal of Research</em> 26c (5): 496–500. <a href="https://doi.org/10.1139/cjr48c-033">https://doi.org/10.1139/cjr48c-033</a>.
+</div></div><p><span id="eq-logi-K"><span class="math display">\[
 \begin{aligned}
 \frac{dy}{dt} &amp;= r_L\, y \left(1 - \frac{y}{K}\right) \\
 y(t) &amp;= \frac{K}{1 + \left(\frac{K - y_0}{y_0}\right) e^{-r_L t}}
@@ -1296,6 +1317,7 @@ Monomolecular         NA          NA         NA         NA</code></pre>
 <li>
 <strong>การเลือกระหว่าง Linearization และ Nonlinear Regression:</strong> อธิบายข้อดีและข้อจำกัดของการวิเคราะห์ด้วย <code><a href="https://alvesks.github.io/epifitter/reference/fit_lin.html">fit_lin()</a></code> เทียบกับ <code><a href="https://alvesks.github.io/epifitter/reference/fit_nlin.html">fit_nlin()</a></code> เมื่อข้อมูลในแปลงมีค่า <span class="math inline">\(y = 0\)</span> หลายจุด</li>
 </ol>
+
 
 
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">

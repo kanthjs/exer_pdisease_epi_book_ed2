@@ -634,6 +634,7 @@ window.Quarto = {
 <a href="#sec-sensitivity" id="toc-sec-sensitivity" class="nav-link" data-scroll-target="#sec-sensitivity"><span class="header-section-number">6.5</span> ความไวต่อค่าเริ่มต้น (sensitive dependence on initial conditions)</a>
   <ul class="collapse">
 <li><a href="#lyapunov-exponent" id="toc-lyapunov-exponent" class="nav-link" data-scroll-target="#lyapunov-exponent"><span class="header-section-number">6.5.1</span> Lyapunov exponent</a></li>
+  <li><a href="#sec-chaos-season-length" id="toc-sec-chaos-season-length" class="nav-link" data-scroll-target="#sec-chaos-season-length"><span class="header-section-number">6.5.2</span> ผล chaos ขึ้นกับความยาวฤดู</a></li>
   </ul>
 </li>
   <li><a href="#sec-bifurcation" id="toc-sec-bifurcation" class="nav-link" data-scroll-target="#sec-bifurcation"><span class="header-section-number">6.6</span> Bifurcation diagram: จากสมดุลสู่ chaos</a></li>
@@ -883,6 +884,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </figure>
 </div>
 </div>
+<p>แถวที่ peak day เท่ากับ 150 คือกรณีที่เชื้อยังเพิ่มอยู่เมื่อสิ้นฤดู ค่านั้นจึงเป็นขอบของฤดู ไม่ใช่จุดสูงสุดที่เชื้อเริ่มลดลง</p>
 <p>ทั้งการเพิ่ม <span class="math inline">\(s(0)\)</span> และการเพิ่ม <span class="math inline">\(b\)</span> ทำให้โรคถึงจุดสูงสุดเร็วขึ้นและต่ำลง แต่ทำงานต่างกัน <span class="math inline">\(s(0)\)</span> เปลี่ยนจุดเริ่มต้นของ hyperparasite เท่านั้น ส่วน <span class="math inline">\(b\)</span> เปลี่ยนทั้งอัตราที่ hyperparasite ทำลายเชื้อและอัตราที่ hyperparasite เพิ่มจำนวน ผลของ <span class="math inline">\(b\)</span> จึงทบกันสองทาง ในแบบฝึกหัดข้อ 1 ผู้อ่านจะเทียบผลของสองพารามิเตอร์นี้ต่อการลดระดับโรคสูงสุด</p>
 <hr></section></section><section id="sec-across-years" class="level2 page-columns page-full" data-number="6.4"><h2 data-number="6.4" class="anchored" data-anchor-id="sec-across-years">
 <span class="header-section-number">6.4</span> พลวัตข้ามปี: สมดุล การแกว่ง และ chaos</h2>
@@ -1036,18 +1038,70 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 </div>
 </div>
 <p>จาก <a href="#tbl-lyapunov" class="quarto-xref">ตารางที่&nbsp;<span>6.2</span></a> กรณี A ได้ <span class="math inline">\(\lambda \approx\)</span> 0.27 ต่อปี ความคลาดเคลื่อนเริ่มต้นจึงขยายราว <span class="math inline">\(e\)</span> เท่าทุก 3.7 ปี ซึ่งยืนยันว่าเป็น chaos กรณี B ได้ค่าลบชัดเจน เพราะเข้าสู่สมดุลที่เสถียร กรณี C ได้ค่าใกล้ศูนย์ เพราะเมื่อ hyperparasite สูญพันธุ์ ระยะห่างในทิศของ <span class="math inline">\(\ln s\)</span> ไม่ขยายและไม่หดอย่างมีนัยสำคัญ ส่วนทิศของ <span class="math inline">\(\ln h\)</span> หดเข้าหาสมดุลของเชื้อ ค่านี้จึงไม่ได้แปลว่าเป็น chaos</p>
+</section><section id="sec-chaos-season-length" class="level3" data-number="6.5.2"><h3 data-number="6.5.2" class="anchored" data-anchor-id="sec-chaos-season-length">
+<span class="header-section-number">6.5.2</span> ผล chaos ขึ้นกับความยาวฤดู</h3>
+<p>ต้นฉบับไม่ได้ระบุ <span class="math inline">\(T\)</span> และเล่มนี้เลือก 150 วัน จึงควรตรวจว่าข้อสรุปว่ากรณี A เป็น chaos ทนต่อการเลือกนี้เพียงใด <a href="#tbl-lyapunov-T" class="quarto-xref">ตารางที่&nbsp;<span>6.3</span></a> คำนวณ <span class="math inline">\(\lambda\)</span> ของกรณี A ซ้ำที่ความยาวฤดูใกล้เคียง โดยคงพารามิเตอร์อื่นไว้</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lyap_T</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>T_days <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">140</span>, <span class="fl">145</span>, <span class="fl">150</span>, <span class="fl">155</span>, <span class="fl">160</span>, <span class="fl">180</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>lambda <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map_dbl</a></span><span class="op">(</span><span class="va">T_days</span>, \<span class="op">(</span><span class="va">len</span><span class="op">)</span></span>
+<span>    <span class="fu">lyapunov</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="fl">0.1</span>, b <span class="op">=</span> <span class="fl">0.15</span>, a <span class="op">=</span> <span class="fl">0.02</span>, T <span class="op">=</span> <span class="va">len</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">lyap_T</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Season length T (days)"</span>, <span class="st">"Lyapunov exponent"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-lyapunov-T" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lyapunov-T-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+ตารางที่&nbsp;6.3: Lyapunov exponent (per year) of scenario A for different season lengths T, with the other parameters unchanged (<span class="math inline">\(r_h\)</span> = 0.1 per day, b = 0.15, a = 0.02).
+</figcaption><div aria-describedby="tbl-lyapunov-T-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: right;">Season length T (days)</th>
+<th style="text-align: right;">Lyapunov exponent</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">-0.45</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">-0.46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">0.27</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">-0.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">-0.02</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">0.44</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>ที่ <span class="math inline">\(T = 150\)</span> วันได้ <span class="math inline">\(\lambda = 0.27\)</span> แต่เมื่อเปลี่ยนความยาวฤดูเพียง 5 วัน เป็น 145 หรือ 155 วัน ค่ากลับเป็นลบ (-0.46 และ -0.11) คือระบบเข้าสู่รอบที่เสถียร แล้วกลับเป็นบวกอีกที่ 180 วัน (0.44) โมเดลนี้จึงเกิด chaos ได้จริง แต่ chaos ไม่ได้เกิดทั่วไปรอบค่าตั้งต้น ช่วงที่เป็น chaos สลับกับช่วงที่เป็นรอบเสถียร ข้อสรุปที่ใช้ได้คือโมเดลง่าย ๆ ให้พฤติกรรมที่ทำนายระยะยาวไม่ได้ ไม่ใช่ว่าระบบจริงที่มีพารามิเตอร์ใกล้เคียงกันจะเป็น chaos</p>
 <hr></section></section><section id="sec-bifurcation" class="level2 page-columns page-full" data-number="6.6"><h2 data-number="6.6" class="anchored" data-anchor-id="sec-bifurcation">
 <span class="header-section-number">6.6</span> Bifurcation diagram: จากสมดุลสู่ chaos</h2>
 <p>กรณี A และ B ต่างกันแค่ค่า <span class="math inline">\(b\)</span> คำถามที่ตามมาคือ ระบบเปลี่ยนจากสมดุลไปเป็น chaos ทันทีหรือค่อยเป็นค่อยไป <strong>bifurcation diagram</strong> ตอบคำถามนี้ได้ โดยไล่ค่า <span class="math inline">\(b\)</span> ทีละน้อย ที่แต่ละค่าจำลองให้ผ่านช่วงเริ่มต้นไปก่อน แล้วพล็อตระดับเชื้อเมื่อสิ้นฤดูของทุกปีที่เหลือบนแกนตั้งเดียวกัน ถ้าระบบอยู่ในสมดุลจะเห็นจุดเดียว ถ้าแกว่งเป็นรอบสองปีจะเห็นสองจุด ถ้าเป็น chaos จะเห็นจุดกระจายเป็นแถบ</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bif</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>b <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.20</span>, by <span class="op">=</span> <span class="fl">0.0025</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bif</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>b <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.20</span>, by <span class="op">=</span> <span class="fl">0.0025</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>out <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">b</span>, \<span class="op">(</span><span class="va">bb</span><span class="op">)</span></span>
 <span>    <span class="fu">simulate_years</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>rh <span class="op">=</span> <span class="fl">0.1</span>, b <span class="op">=</span> <span class="va">bb</span>, a <span class="op">=</span> <span class="fl">0.02</span>, T <span class="op">=</span> <span class="fl">150</span><span class="op">)</span>, n_years <span class="op">=</span> <span class="fl">300</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&gt;</span> <span class="fl">200</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">bif</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">b</span>, <span class="va">h</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">bif</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">b</span>, <span class="va">h</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.3</span>, alpha <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Hyperparasite attack rate b (per day)"</span>, y <span class="op">=</span> <span class="st">"End-of-season pathogen h"</span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display page-columns page-full">
@@ -1068,7 +1122,7 @@ h_{k+1}(0) = a\,h_k, \qquad s_{k+1}(0) = a\,s_k
 <p>ข้อมูลการระบาดของโรคพืชที่มีจริงส่วนใหญ่ยาวแค่ 5–20 ปี ลองนึกว่าเรามีข้อมูลระดับเชื้อเมื่อสิ้นฤดูของกรณี A เพียง 12 ปี สิ่งที่เห็นคือระดับเชื้อสลับสูงต่ำปีเว้นปีเกือบตลอด แต่ค่าสูงและค่าต่ำไม่เท่ากันในแต่ละรอบ ผู้วิเคราะห์ส่วนใหญ่จะสรุปว่ามีรอบสองปีซึ่งอาจมาจากชีววิทยาของเชื้อ และส่วนที่ผันผวนรอบ ๆ รอบนั้นมาจากสภาพอากาศที่สุ่มแปรไปแต่ละปี ข้อสรุปครึ่งหลังผิด เพราะโมเดลไม่มีส่วนสุ่มเลย</p>
 <p>เครื่องมือง่าย ๆ ที่ช่วยแยกสองกรณีนี้คือ <strong>return map</strong> ซึ่งพล็อตระดับเชื้อปีถัดไป (<span class="math inline">\(h_{k+1}\)</span>) เทียบกับปีนี้ (<span class="math inline">\(h_k\)</span>) ถ้าระดับเชื้อปีหน้าถูกกำหนดโดยปีนี้ จุดจะเรียงตัวเป็นเส้นหรือแถบบาง ๆ ถ้าความผันผวนเป็นการสุ่มอิสระแต่ละปี จุดจะกระจายเป็นกลุ่มก้อน <a href="#fig-return-map" class="quarto-xref">รูปที่&nbsp;<span>6.5</span></a> เทียบสามชุด คือ 12 ปีของกรณี A, 500 ปีของกรณี A และ 500 ปีเดิมที่สลับลำดับปีแบบสุ่ม ชุดสุดท้ายมีค่าชุดเดียวกันทุกค่า ต่างกันแค่ลำดับ จึงแทนข้อมูลที่ผันผวนแบบสุ่มโดยไม่มีพลวัตเชื่อมปีต่อปี</p>
 <div class="cell page-columns page-full">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">long_A</span> <span class="op">&lt;-</span> <span class="fu">simulate_years</span><span class="op">(</span><span class="va">pA</span>, n_years <span class="op">=</span> <span class="fl">600</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">long_A</span> <span class="op">&lt;-</span> <span class="fu">simulate_years</span><span class="op">(</span><span class="va">pA</span>, n_years <span class="op">=</span> <span class="fl">600</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&gt;</span> <span class="fl">100</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="va">year</span> <span class="op">-</span> <span class="fl">100</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">6</span><span class="op">)</span></span>

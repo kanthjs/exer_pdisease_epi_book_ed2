@@ -742,15 +742,16 @@ R_{t+1} = (1 - b)(1 - d) \, S_t \left\{ 1 - p \left[ 1 - e^{-c (1 - b) I_t} \rig
 </div>
 </section><section id="สมดล-การระบาดเปนรอบ-และการลมสลาย" class="level3 page-columns page-full" data-number="22.2.2"><h3 data-number="22.2.2" class="anchored" data-anchor-id="สมดล-การระบาดเปนรอบ-และการลมสลาย">
 <span class="header-section-number">22.2.2</span> สมดุล การระบาดเป็นรอบ และการล่มสลาย</h3>
-<p>ต้นฉบับให้ลองเปลี่ยนพารามิเตอร์ในช่วงต่ำ กลาง และสูงตาม Table 23.1 เราเลือกสามชุดที่ให้พฤติกรรมต่างกันชัดเจน (<a href="#fig-baseline-dynamics" class="quarto-xref">รูปที่&nbsp;<span>22.1</span></a>)</p>
+<p>ต้นฉบับให้ลองเปลี่ยนพารามิเตอร์ในช่วงต่ำ กลาง และสูง เล่มนี้เลือกสามชุดที่ให้พฤติกรรมต่างกันชัดเจน (<a href="#fig-baseline-dynamics" class="quarto-xref">รูปที่&nbsp;<span>22.1</span></a>)</p>
 <ol type="1">
 <li>
-<strong>ค่าเริ่มต้น:</strong> พารามิเตอร์ของ procedure 1</li>
+<strong>ค่าเริ่มต้น:</strong> ค่าเริ่มต้นของอาร์กิวเมนต์ใน <code>simulate_rust_system()</code>
+</li>
 <li>
 <strong>เชื้อกลับมาแพร่เชื้อได้ทุกต้น:</strong> เหมือนชุดแรก แต่ <span class="math inline">\(p = 1\)</span>
 </li>
 <li>
-<strong>เชื้อรุนแรงและพืชเติบโตดี:</strong> พารามิเตอร์ของเชื้อระดับสูง (<span class="math inline">\(c = 0.8\)</span>, <span class="math inline">\(p = 1\)</span>) กับพารามิเตอร์ของพืชระดับสูง (<span class="math inline">\(a = 60\)</span>, <span class="math inline">\(b = d = 0.1\)</span>, <span class="math inline">\(\lambda_{dd} = 0.2\)</span>)</li>
+<strong>เชื้อรุนแรงและพืชเติบโตดี:</strong> ปรับพารามิเตอร์ของเชื้อให้สูงขึ้น (<span class="math inline">\(c = 0.8\)</span>, <span class="math inline">\(p = 1\)</span>) และปรับพารามิเตอร์ของพืชให้ประชากรเติบโตเร็วขึ้น (<span class="math inline">\(a = 60\)</span>, <span class="math inline">\(b = d = 0.1\)</span>, <span class="math inline">\(\lambda_{dd} = 0.2\)</span>)</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">res_base</span> <span class="op">&lt;-</span> <span class="fu">simulate_rust_system</span><span class="op">(</span>tmax <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>

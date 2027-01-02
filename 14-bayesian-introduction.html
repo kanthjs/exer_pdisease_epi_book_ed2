@@ -685,7 +685,7 @@ p(\theta \mid y) = \frac{p(y \mid \theta)\,p(\theta)}{p(y)} \;\propto\; p(y \mid
 </div>
 <hr></section><section id="sec-bayes-model" class="level2 page-columns page-full" data-number="14.2"><h2 data-number="14.2" class="anchored" data-anchor-id="sec-bayes-model">
 <span class="header-section-number">14.2</span> ข้อมูลและโมเดล</h2>
-<p>ข้อมูลเป็น severity (ความรุนแรงของโรค) ของโรคใบไหม้ (late blight, <em>Phytophthora infestans</em>) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>หัวข้อ 2.5</span></a>) <span class="citation" data-cites="vanderplank1963">(<a href="references.html#ref-vanderplank1963" role="doc-biblioref">Vanderplank 1963</a>)</span></p>
+<p>ข้อมูลเป็น severity (ความรุนแรงของโรค) ของโรคใบไหม้ (late blight, <em>Phytophthora infestans</em>) ในแปลงมันฝรั่งที่ไม่พ่นสารป้องกันกำจัดโรคในสวีเดน ประเมิน 6 ครั้ง ตัวเลขมาจากตัวอย่างในต้นฉบับ ไม่ใช่ข้อมูลสมมติ วันที่เป็น Julian day (ลำดับวันของปี) การวิเคราะห์แบบดั้งเดิมสมมติว่า logit ของระดับโรคเพิ่มเป็นเส้นตรงตามเวลา ด้วยความชันที่เรียกว่า apparent infection rate (<a href="02-models-of-disease-progress.html#sec-linearization" class="quarto-xref"><span>หัวข้อ 2.5</span></a>) <span class="citation" data-cites="vanderplank1963">(<a href="references.html#ref-vanderplank1963" role="doc-biblioref">Vanderplank 1963</a>)</span></p>
 <div class="no-row-height column-margin column-container"><div id="ref-vanderplank1963" class="csl-entry" role="listitem">
 Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academic Press.
 </div></div><div class="cell">
@@ -701,7 +701,7 @@ Vanderplank, J. E. 1963. <em>Plant Diseases: Epidemics and Control</em>. Academi
 <span><span class="op">)</span></span></code></pre></div><button title="คัดลอก" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-blight-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-blight-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-ตารางที่&nbsp;14.1: Disease severity (percent) on six assessment dates (Julian day) and its logit transformation.
+ตารางที่&nbsp;14.1: Disease severity (percent) on six assessment dates (Julian day) and its logit transformation. Data from the original APS exercise.
 </figcaption><div aria-describedby="tbl-blight-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">

@@ -1132,8 +1132,10 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </div>
-<p>likelihood ratio test บอกว่า negative binomial อธิบายข้อมูลได้ดีกว่า Poisson หรือไม่ ส่วนค่า <span class="math inline">\(k\)</span> ที่ประมาณได้ใช้บอกระดับการเกาะกลุ่ม ผู้อ่านควรลองกับ <code>cnt_random</code> ด้วย ซึ่งควรได้ <span class="math inline">\(k\)</span> สูงมาก (ใกล้ Poisson) และ likelihood ratio test ไม่มีนัยสำคัญ</p>
-</section><section id="sec-lloyd-morisita" class="level3" data-number="4.6.3"><h3 data-number="4.6.3" class="anchored" data-anchor-id="sec-lloyd-morisita">
+<p>likelihood ratio test บอกว่า negative binomial อธิบายข้อมูลได้ดีกว่า Poisson หรือไม่ ค่า p ที่ฟังก์ชันรายงานสูงกว่าที่ควรราวสองเท่า เพราะ Poisson อยู่ที่ขอบของช่วงค่าพารามิเตอร์ (<span class="math inline">\(k \to \infty\)</span>) ในทางปฏิบัติให้หารด้วยสอง <span class="citation" data-cites="self1987">(<a href="references.html#ref-self1987" role="doc-biblioref">Self และ Liang 1987</a>)</span> ส่วนค่า <span class="math inline">\(k\)</span> ที่ประมาณได้ใช้บอกระดับการเกาะกลุ่ม ผู้อ่านควรลองกับ <code>cnt_random</code> ด้วย ซึ่งควรได้ <span class="math inline">\(k\)</span> สูงมาก (ใกล้ Poisson) และ likelihood ratio test ไม่มีนัยสำคัญ</p>
+<div class="no-row-height column-margin column-container"><div id="ref-self1987" class="csl-entry" role="listitem">
+Self, Steven G., และ Kung-Yee Liang. 1987. <span>“Asymptotic Properties of Maximum Likelihood Estimators and Likelihood Ratio Tests under Nonstandard Conditions”</span>. <em>Journal of the American Statistical Association</em> 82 (398): 605–10. <a href="https://doi.org/10.1080/01621459.1987.10478472">https://doi.org/10.1080/01621459.1987.10478472</a>.
+</div></div></section><section id="sec-lloyd-morisita" class="level3" data-number="4.6.3"><h3 data-number="4.6.3" class="anchored" data-anchor-id="sec-lloyd-morisita">
 <span class="header-section-number">4.6.3</span> Lloyd’s index และ Morisita’s index</h3>
 <p>สำหรับข้อมูล count จาก <span class="math inline">\(N_q\)</span> quadrat ที่มีค่าเฉลี่ย <span class="math inline">\(\bar{x}\)</span> และความแปรปรวน <span class="math inline">\(s^2\)</span> Lloyd นิยาม mean crowding และ index of patchiness ว่า</p>
 <p><span id="eq-lloyd"><span class="math display">\[
